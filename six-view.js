@@ -210,7 +210,8 @@
       <div class="sx-table"><table><thead><tr><th>ต่อแล้ว</th><th>สาย / เน็ต</th><th>ต้นทาง → ปลายทาง</th><th>ตัด (มม.)</th><th>ช่วงดัดจากต้นทาง (มม.)</th></tr></thead><tbody data-el="rows"></tbody></table></div></details>`;
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
-    const storageKey='lagus3-six-physical-completed-v1';
+    // Completion marks refer to this layout's W numbers and sockets.
+    const storageKey='lagus3-six-physical-centered-v2';
     let done = new Set();
     try {done = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id=>byId.has(id)));} catch {}
     let mode='top', selected='', matches=records, visible=new Set(records), isolate=false;

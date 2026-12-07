@@ -75,7 +75,10 @@ for idx,(old,role,part,netlist) in enumerate(records):
     slot=idx%4+1
     ident=f"{board}-U{slot}"
     assignment[old]=ident
-    col=[3,15,27,39][slot-1]
+    # L1 and L3 reserve the right-hand columns for switches and LEDs.
+    # On the other boards the two outside DIP edges are ~15.5 mm from the case.
+    columns = (3,15,27,39) if board in ("L1","L3") else (6,21,36,51)
+    col = columns[slot-1]
     half=len(netlist)//2
     pins=[]
     for n,net in enumerate(netlist,1):
