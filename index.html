@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morse Code Decoder (C &amp; N) — Pure Moore FSM (LAGUS3) | Digital Circuit &amp; Logic Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="woner_extra.css" />
+  <style>
+    #digi-current-wave { scroll-margin-top: 90px; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    .container, .card, .tab-panel, .sim-panel > *, .kmap-pair > *, .compare-grid > *, .pinout-grid > *, .study-qa-grid > *, .state-detail-grid > *, .flow-step > * { min-width: 0; max-width: 100%; }
+    h1, h2, h3, h4, p, li, code, .callout, .script-box, .glossary-rule-box { overflow-wrap: anywhere; word-break: break-word; }
+    .table-wrap, .svg-box, .vwf-svg-box, .waveform-wrap, .woner-conn-wrap, .code-block { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 > * { min-width: 0; }
+    @media (max-width: 720px) {
+      .grid-2, .sim-panel, .kmap-pair, .compare-grid, .pinout-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .site-header { padding: 20px 14px 18px; }
+      .container { padding: 14px 10px 32px; }
+      .card { padding: 14px 12px; }
+      .download-bar .dl-btn { max-width: 100%; white-space: normal; text-align: left; }
+    }
+    .study-qa-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    @media (max-width: 820px) { .study-qa-grid { grid-template-columns: 1fr; } }
+    .study-qa-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e40af; border-radius: 10px; padding: 12px 14px; }
+    .study-qa-card h4 { margin: 0 0 6px; font-size: 0.94rem; color: #1e3a8a; }
+    .study-qa-card p { margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.6; }
+    .ff-card { background: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0284c7; border-radius: 10px; padding: 14px; }
+    .ff-card h3 { margin: 0 0 6px; font-size: 1rem; color: #0f172a; }
+    .ff-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; color: #334155; }
+    .flow-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; margin-bottom: 8px; }
+    .flow-num { flex: 0 0 32px; height: 32px; border-radius: 50%; background: #1e40af; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; }
+    .state-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    @media (max-width: 820px) { .state-detail-grid { grid-template-columns: 1fr; } }
+    .state-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #fff; }
+    .state-card h4 { margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; font-size: 0.96rem; }
+    .state-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; color: #334155; }
+    .script-box { background: #f8fafc; border-left: 4px solid #059669; padding: 10px 12px; border-radius: 6px; font-size: 0.87rem; line-height: 1.65; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <div class="header-badge">
+          <span>DIGITAL CIRCUIT &amp; LOGIC DESIGN</span>
+          <span>•</span>
+          <span>INDIVIDUAL MINI PROJECT</span>
+        </div>
+        <h1>Morse Code Decoder with Latching LED Indicators</h1>
+        <p class="header-sub">
+          รหัสนักศึกษาลงท้าย <strong>92</strong> → <code>92 mod 50 = 42</code> → เป้าหมาย <strong>N (— •)</strong> และ <strong>C (— • — •)</strong> • 3-Bit <strong>Pure Moore FSM</strong> (<code>LAGUS3</code> • <code>LED_N = S6</code>, <code>LED_C = S7</code>)
+        </p>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn btn-glass" onclick="switchTab('tab-sim')">▶ เปิด Simulator สด</button>
+        <button class="btn btn-glass" onclick="switchTab('tab-woner')">🔬 ดูผัง Quartus + ไล่ทุกสาย</button>
+        <button class="btn btn-glass" onclick="switchTab('tab-breadboard')">🧩 แท็บ 8: Breadboard 3D/2D</button>
+        <button class="btn btn-glass" onclick="switchTab('tab-video14')">🎬 แท็บ 9: สคริปต์ 14 สเต็ป</button>
+        <button class="btn btn-glass" onclick="window.print()">🖨️ พิมพ์คู่มือทั้งเว็บ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY TABS -->
+  <nav class="tab-nav-wrap no-print" aria-label="Project Sections">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="tab-overview">1. ภาพรวม &amp; โจทย์อาจารย์</button>
+      <button class="tab-btn" data-tab="tab-sim">2. State Diagram, วิเคราะห์ทุก State &amp; Simulator</button>
+      <button class="tab-btn" data-tab="tab-kmap">3. State Table, 5-Var K-Map &amp; สมการ</button>
+      <button class="tab-btn" data-tab="tab-woner">4. 🔬 ผัง Quartus (LAGUS3) ทุกสาย/ทุก FF</button>
+      <button class="tab-btn" data-tab="tab-hw">5. ทางเลือก K-Map SOP, FBD &amp; Verilog</button>
+      <button class="tab-btn" data-tab="tab-timing">6. ผลจำลอง ModelSim (VCD) และกราฟตารางสถานะ</button>
+      <button class="tab-btn" data-tab="tab-present">7. ซ้อมสัมภาษณ์ 32 ข้อและเดโมสั้น</button>
+      <button class="tab-btn" data-tab="tab-breadboard">8. 🧩 Breadboard 8 แผ่น (4×2) &amp; ผัง IC 24 ตัว</button>
+      <button class="tab-btn" data-tab="tab-video14">9. 🎬 สคริปต์วิดีโอ 14 สเต็ป (Task 5)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ================================================================
+         TAB 1: OVERVIEW, PROFESSOR SPEC & LATEST PURE MOORE LAGUS3
+    ================================================================= -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card" id="digi-evidence-review" style="border-left:5px solid #059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
+        <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (56 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
+        <p style="margin:6px 0;">
+          <strong>ผังวงจร Quartus จริงล่าสุด (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม):</strong>
+          ใช้โครงสร้าง <strong>Pure Moore FSM แท้</strong> — ต่อเอาต์พุตตรงจากตัวถอดรหัสสถานะ <strong><code>LED_N = S6</code></strong> และ <strong><code>LED_C = S7</code></strong> โดยไม่มีเกตกั้นเพิ่มเติม, จัดเรียงสายฝั่งกล่องขวา (Stage 1) ใหม่ให้แยกแกนแนวตั้งชัดเจนไม่พันกัน (รวม <code>PAUSE_NOT</code> ชื่อล่าสุด) และผูกขาอินพุตฝั่งที่ 2 ที่ไม่ได้ใช้ของ <code>RX_FF (7474)</code> (<code>2PRN, 2D, 2CLRN, 2CLK</code>) เข้า <code>LOGIC_HIGH (VCC)</code> ไม่ปล่อยขาลอย • ผัง Breadboard รุ่นประกอบใช้ IC 24 ตัว และบอร์ด STM32F103C8T6 สร้าง Clock 4 Hz ที่ขา PA8
+        </p>
+        <p style="margin:6px 0;">
+          <strong>ผลคอมไพล์ Quartus Prime 19.1 &amp; ซิม ModelSim จริง (<code>D:\LAGUS3_Edit\simulation\qsim\LAGUS3.msim.vcd</code> — 11 สัญญาณถึง <code>21,200 ns</code>):</strong>
+          Analysis &amp; Synthesis ผ่าน (<code>0 errors, 0 warnings</code>) และ Fitter บน Cyclone V ใช้ <strong><code>10 ALMs</code></strong>, <strong><code>12 registers</code></strong>, <code>11 pins</code> ส่วน ModelSim รายงาน <strong>0 errors / 0 warnings</strong> ในการจำลอง ช่วงเวลาที่บันทึกใน VCD ให้ <strong><code>LED_N = S6</code> และ <code>LED_C = S7</code></strong> ผลตรวจสมการของ Core ครบ 32 แถวอยู่ในแท็บ 3
+          <strong><code>LED_C</code> ดับที่ <code>3,150 ns</code></strong> (ขอบขาขึ้น Clock แรกที่รับ DASH → ย้าย <code>S7→S1</code>), <strong><code>LED_N</code> ดับที่ <code>5,050 ns</code></strong> (ขอบขาขึ้น Clock แรกที่รับ DOT → ย้าย <code>S6→S5</code>) และเคส<strong>แตะสั้น <code>20,170–20,190 ns</code></strong> ไม่มี <code>PULSE</code> <strong>ไฟ <code>LED_N</code> ยังติดค้างถึง <code>21,200 ns</code></strong>!
+          <em>(หมายเหตุตามจริง: Timing Analyzer ยังมี <code>Critical Warning (332148)</code> ค่า slack ติดลบใน Setup <code>-0.687</code>, Recovery <code>-0.770</code>, Min Pulse Width <code>-0.724</code> เนื่องจากยังไม่ได้เพิ่มไฟล์ <code>.sdc</code> และยังไม่ได้ยืนยันบนบอร์ด FPGA หรือเบรดบอร์ดจริงครับ)</em>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-primary" type="button" onclick="switchTab('tab-woner');">🔬 ดูผัง LAGUS3 + ไล่ทุกสาย/ทุก FF</button>
+          <button class="btn" type="button" onclick="switchTab('tab-sim');">🧭 อ่านวิเคราะห์ State Diagram &amp; ทุก State</button>
+          <button class="btn" type="button" onclick="switchTab('tab-timing'); document.getElementById('digi-current-wave').scrollIntoView();">📊 ดูผลซิม 11 สัญญาณ (21,200 ns)</button>
+          <button class="btn" type="button" onclick="switchTab('tab-present');">🎤 ซ้อมสัมภาษณ์ 32 ข้อและเดโมสั้น</button>
+          <a class="btn" href="LAGUS3_Quartus.zip" download="LAGUS3_Quartus.zip">📦 โหลด LAGUS3_Quartus.zip</a>
+        </div>
+      </div>
+
+      <!-- 1.1 SPEC & ASSIGNMENT -->
+      <div class="card">
+        <h2>📋 1.1 รายละเอียดใบงานอาจารย์และรหัสเป้าหมาย (Specification — <code>MorseCode_Mini_Project_11092.pdf</code>)</h2>
+        <p>
+          โปรเจกต์นี้ออกแบบ จำลองการทำงาน และเตรียมต่อวงจรจริงของ <strong>วงจรดิจิทัลเชิงลำดับแบบซิงโครนัส (Synchronous Sequential Digital Circuit)</strong>
+          สำหรับถอดรหัสมอร์สแบบอนุกรม (Serial Morse Code) โดยใช้ <strong>Pure Moore Finite State Machine</strong>, State Assignment,
+          5-Variable Karnaugh Maps, สมการบูลีนลดรูป และวงจรถอดรหัส <code>74138 + OR–AND–OR</code> ควบคุมหลอด LED แสดงสถานะแบบค้างไฟ (Latching LED Indicators)
+        </p>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="letter-card card-n">
+            <span class="badge badge-green">เป้าหมายที่ 1 • LED_N (สีเขียว)</span>
+            <h3 style="margin:8px 0 4px;">ตัวอักษร N</h3>
+            <div class="morse-big">— •</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+              ลำดับสัญลักษณ์: <code>DASH (10) → DOT (01) → END (11)</code><br />
+              ค้างสถานะที่ <strong>S6 (110)</strong> → <code>LED_N = S6 = 1, LED_C = 0</code>
+            </p>
+          </div>
+          <div class="letter-card card-c">
+            <span class="badge badge-blue">เป้าหมายที่ 2 • LED_C (สีฟ้า/แดง)</span>
+            <h3 style="margin:8px 0 4px;">ตัวอักษร C</h3>
+            <div class="morse-big">— • — •</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+              ลำดับสัญลักษณ์: <code>DASH (10) → DOT (01) → DASH (10) → DOT (01) → END (11)</code><br />
+              ค้างสถานะที่ <strong>S7 (111)</strong> → <code>LED_C = S7 = 1, LED_N = 0</code>
+            </p>
+          </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:14px;">
+          <strong>⚠️ หัวใจความท้าทายของคู่รหัส 42 (N และ C) — Shared Prefix Problem:</strong><br />
+          สังเกตว่า <code>N (— •)</code> เป็น <strong>Prefix (ส่วนต้น)</strong> ของ <code>C (— • — •)</code> พอดี!
+          ดังนั้นเมื่อรับ <code>— •</code> ถึงสถานะ <code>S2</code> <strong>ห้ามเปิด LED_N ทันทีเด็ดขาด</strong> ต้องรอจนกว่าจะได้รับสัญญาณ
+          <strong>End-of-Character Delimiter (<code>11</code>, Idle &gt; 2s)</strong> จึงจะเปลี่ยนไป <code>S6 (LED_N = 1)</code>
+          แต่หากมี <code>DASH (10)</code> เข้ามาต่อ วงจรต้องเดินหน้าไป <code>S3</code> เพื่อถอดรหัสตัว <code>C</code> ต่อไปโดยที่ <code>LED_N</code> ยังคงดับสนิท!
+        </div>
+
+        <h3>📄 เอกสารโจทย์ต้นฉบับทั้ง 3 หน้าจากอาจารย์ (คลิกขยายเพื่ออ่านทุกบรรทัด)</h3>
+        <div class="compare-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="img-card" onclick="openImgLightbox('spec-page-1-highlighted.png','ใบงานหน้า 1 — Objective &amp; Functional Specifications')">
+            <img src="spec-page-1-highlighted.png" alt="ใบงานหน้า 1 Objective และ Functional Specifications" loading="lazy" />
+            <div class="cap">📄 <strong>ใบงานหน้า 1</strong>: วัตถุประสงค์, Input Timing (Dot/Dash/Delimiter) และกฎ Hold &amp; Auto-Clear</div>
+          </div>
+          <div class="img-card" onclick="openImgLightbox('spec-page-2-highlighted.png','ใบงานหน้า 2 — Trap State, Master Reset &amp; Character Assignment Table')">
+            <img src="spec-page-2-highlighted.png" alt="ใบงานหน้า 2 Trap State, Master Reset และตารางรหัสนักศึกษา" loading="lazy" />
+            <div class="cap">📄 <strong>ใบงานหน้า 2</strong>: Trap State, Master Reset และตารางจับคู่ 00–49 (ไฮไลต์แถว 42: C, N)</div>
+          </div>
+          <div class="img-card" onclick="openImgLightbox('spec-page-3-highlighted.png','ใบงานหน้า 3 — Required Deliverables &amp; Assessment')">
+            <img src="spec-page-3-highlighted.png" alt="ใบงานหน้า 3 Required Deliverables และเกณฑ์ประเมิน" loading="lazy" />
+            <div class="cap">📄 <strong>ใบงานหน้า 3</strong>: Deliverables 5 ข้อ (FSM, K-Map, Sim a–e, Demo, Interview) + ตัวอย่างสายไฟที่ห้ามทำตาม</div>
+          </div>
+        </div>
+
+        <h3>กฎการทำงานทั้ง 6 ข้อ (Spec Section 2) &amp; สิ่งที่ต้องส่ง 5 ข้อ (Spec Section 4)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ข้อ</th>
+                <th>ข้อกำหนดจากใบงานอาจารย์</th>
+                <th>การทำงานจริงในวงจร <code>LAGUS3</code> (Pure Moore)</th>
+                <th class="center">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Target Character Pair</strong> (ID <code>**92 mod 50 = 42</code>)</td>
+                <td>ถอดรหัส <code>N (— •)</code> และ <code>C (— • — •)</code> แยกแสดงผล 2 หลอดตรงๆ: <code>LED_N = S6</code> และ <code>LED_C = S7</code> (หรือรวมหลอดเดียว <code>LED_ANY = Q2·Q1</code>)</td>
+                <td class="center"><span class="badge badge-green">ตรงใบงาน</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Input Encoding &amp; Timing</strong> (Dot ~1–500ms, Dash ~900–1500ms, END &gt; 2s)</td>
+                <td>Stage 1 ใช้ <code>74161×2 + 7474</code> สร้าง <code>00=WAIT</code>, <code>01=DOT</code>, <code>10=DASH</code>, <code>11=END</code> ที่ 4 Hz กดคร่อม 1–3 ขอบได้ DOT ตั้งแต่ 4 ขอบได้ DASH เช่น 900 ms อาจคร่อม 3 หรือ 4 ขอบตามเฟส และการแตะระหว่างขอบอาจถูกข้าม ช่วงว่างขอบที่ 8 ทำให้ QD=1 แล้ว FSM รับ END ที่ขอบที่ 9</td>
+                <td class="center"><span class="badge badge-blue">ขึ้นกับเฟส Clock</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Detection &amp; Latching Behavior</strong></td>
+                <td><code>S2 + END(11) → S6 (LED_N=1)</code> และ <code>S4 + END(11) → S7 (LED_C=1)</code> ค้างไฟต่อเนื่องตลอดเมื่อรับ <code>WAIT (00)</code> หรือ <code>END (11)</code></td>
+                <td class="center"><span class="badge badge-green">ซิมผ่าน ✓</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Strict End-of-Character Verification</strong></td>
+                <td>ที่ <code>S2 (— •)</code> และ <code>S4 (— • — •)</code> กำหนด <code>LED_N = 0, LED_C = 0</code> 100% เพื่อไม่ให้ไฟติดก่อนเจอ <code>END (11)</code></td>
+                <td class="center"><span class="badge badge-green">ซิมผ่าน ✓</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Hold &amp; Auto-Clear Mechanism</strong></td>
+                <td>ขณะค้างที่ <code>S6/S7</code> ไฟเดิมติดค้างจนถึง<strong>ขอบขาขึ้น Clock แรกที่ FSM รับ DOT/DASH ของตัวใหม่</strong> จากนั้นย้ายไป <code>S1</code> (DASH) หรือ <code>S5</code> (DOT) และ<strong>ดับไฟเดิมพร้อมกันทันที</strong>โดยไม่เสียสัญลักษณ์แรก</td>
+                <td class="center"><span class="badge badge-green">ซิมผ่าน ✓</span></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>Trap State &amp; Master Reset (RST_N)</strong></td>
+                <td>ลำดับผิดหรือยาวเกินเข้า <code>S5 (TRAP)</code> ขังจนกว่าจะเจอ <code>END(11) → S0</code> และมี <code>RST_N</code> (Active-LOW Async) ล้าง <code>STATE_FF</code> กลับ <code>S0</code> ทันที</td>
+                <td class="center"><span class="badge badge-green">ซิมผ่าน ✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.2 WHY PURE MOORE & SYNCHRONOUS AUTO-CLEAR DEFINITION -->
+      <div class="card" style="border-color:#059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
+        <h2 style="color:#065f46;">⚡ 1.2 ทำไมรุ่นนี้จึงออกแบบเป็น Pure Moore FSM แท้ (ต่อ <code>LED_N = S6</code>, <code>LED_C = S7</code> ตรงๆ)</h2>
+        <div class="grid-2">
+          <div class="callout green" style="margin:0;">
+            <strong>✅ จุดแข็งของการต่อ Pure Moore ตรงจาก <code>S6 / S7</code>:</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li><strong>Pure Moore FSM แท้ตามตำรา 100%:</strong> เอาต์พุตขึ้นอยู่กับ <em>Present State</em> (<code>Q2, Q1, Q0</code>) เท่านั้น ไม่ปนสัญญาณอินพุตหรือ Asynchronous Preset ระหว่างรอบ Clock</li>
+              <li><strong>ลดอุปกรณ์และลดความซับซ้อนจริง:</strong> เหลือ <strong>56 สัญลักษณ์</strong> (362 ช่วงสาย, 79 จุดเชื่อม), ตัด <code>74LS11 (AND3)</code> ออกทั้งตัว, ลด <code>74LS08</code> และ <code>74LS04</code>, ใช้ <code>RX_FF</code> แค่ฝั่งเดียว และบน Cyclone V ใช้เพียง <strong><code>10 ALMs</code> / <code>12 registers</code></strong></li>
+              <li><strong>Verilog ในแท็บ 5 จำลอง Core FSM:</strong> รับ <code>X1X0</code> ที่จำแนกแล้ว ใช้สมการ <code>led_n = q2 &amp; q1 &amp; ~q0</code> และ <code>led_c = q2 &amp; q1 &amp; q0</code> เช่นเดียวกับเอาต์พุตของผัง Quartus ส่วนการวัดปุ่มกดและช่วงว่างอยู่ใน Stage 1 ของ <code>LAGUS3.bdf</code></li>
+            </ul>
+          </div>
+          <div class="callout blue" style="margin:0;">
+            <strong>📝 จุดสำคัญที่ควรระบุในรายงานและตอนสัมภาษณ์เรื่องคำว่า "ดับทันที":</strong>
+            <p style="margin:6px 0 6px;">
+              ใบงานหน้า 1 ระบุ: <em>"Upon receiving the first symbol of the new character, the LED must immediately turn OFF and the FSM must transition to evaluate the new character."</em>
+            </p>
+            <p style="margin:0;">
+              เมื่อไฟค้างที่ <code>S6/S7</code> และผู้ใช้ปล่อยปุ่มที่กดคร่อมขอบนาฬิกา วงจรสร้าง <code>PULSE</code> แล้ว FSM รับ <code>X1X0</code> ที่ขอบขาขึ้นถัดไป ถ้าเป็น DASH จะไป <code>S1</code> ถ้าเป็น DOT จะไป <code>S5</code> ไฟเดิมดับพร้อมการเปลี่ยนสถานะ ใน VCD คาบ <code>100 ns</code> ไฟ <code>LED_C</code> ดับที่ <code>3,150 ns</code> และ <code>LED_N</code> ดับที่ <code>5,050 ns</code> ทั้งสองกรณีอยู่หลังเริ่ม <code>PULSE</code> เป็นเวลา <code>50 ns</code> ที่ 4 Hz เวลาจากปล่อยปุ่มถึงขอบถัดไปขึ้นกับเฟสของ Clock (หนึ่งคาบ 250 ms)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 ARCHITECTURE & HANDWRITTEN AUDIT -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>🏗️ 1.3 สถาปัตยกรรม 2 ขั้นตอน (Modular 2-Stage Architecture)</h2>
+          <p>
+            หากนับเวลา Dot (~500ms), Dash (~1000ms) และ Delimiter (&gt;2000ms) รวมไว้ใน Core FSM ตัวเดียวกันโดยตรง จะต้องเพิ่มสถานะนับเวลาอีกหลายสิบสถานะจนขนาด K-Map บานปลาย จึงแยกออกเป็น 2 Stage:
+          </p>
+          <ul>
+            <li><strong>Stage 1 — Front-End Timing Classifier (กล่องขวาของ <code>LAGUS3.bdf</code>):</strong> ใช้ <code>RX_FF (7474)</code> + <code>PRESS_COUNT (74161)</code> + <code>PAUSE_COUNT (74161)</code> แปลงสัญญาณปุ่มกด <code>Morse_In</code> เป็นรหัสสัญลักษณ์ 2 บิต <code>(X1, X0)</code> พร้อมพัลส์ <code>PULSE</code> ตอนปล่อยปุ่ม</li>
+            <li><strong>Stage 2 — Core 3-Bit Pure Moore FSM (กล่องซ้ายของ <code>LAGUS3.bdf</code>):</strong> ใช้ <code>STATE_FF (74175)</code> เก็บสถานะ 3 บิต (<code>2<sup>3</sup> = 8 States</code> ใช้ครบ 8/8 รหัส ไม่มี Unused State Codes) ถอดรหัสผ่าน <code>STATE_DECODER (74138) + NOT×8</code> และคำนวณ <code>D2, D1, D0</code> ผ่านบล็อก <code>OR–AND–OR</code> แล้วส่ง <code>S6 → LED_N</code>, <code>S7 → LED_C</code> ตรงๆ</li>
+          </ul>
+          <div class="callout purple">
+            <strong>Master Reset (<code>RST_N</code> — Active-LOW <code>CLRN</code>):</strong> ต่อเข้าขา <code>CLRN</code> ของ <code>STATE_FF (74175)</code> โดยตรง เมื่อกดปุ่ม Reset (<code>RST_N = 0</code>) จะล้าง <code>Q2Q1Q0 = 000 (S0)</code> และดับ <code>LED_N = LED_C = 0</code> แบบ Asynchronous ทันที (จำเป็นต้องมีเมื่อเปิดไฟเลี้ยงครั้งแรกเพื่อกำหนดสถานะเริ่มต้นที่ S0)
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🔍 1.4 ตรวจทานลายมือหน้า 4–7 ในเอกสาร <code>MorseCode_Mini_Project_11092.pdf</code></h2>
+          <p>จากการตรวจเทียบลายมือหน้า 4–7 ของคุณกับผัง <code>LAGUS3.bdf</code> และตาราง 32 แถว พบว่า <strong>ตรรกะหลักถูกต้องครบ 100%</strong> เหลือเพียงจุดเล็กน้อยที่ควรรู้ไว้ก่อนส่ง/พรีเซนต์:</p>
+          <ul>
+            <li><strong>หน้า 4 (State Diagram):</strong> เส้นลูกศรและสถานะครบ 8 ตัวถูกต้อง — โน้ตเล็กน้อยคือวงกลม <code>S5/0</code> ควรเขียน <code>S5/00</code> ให้ครบ 2 บิต (<code>LED_N, LED_C</code>), ลูกศรวนตัวเองของ <code>S5</code> เติม <code>00</code> เป็น <code>00, 01, 10</code> และช่องคำอธิบาย <code>S1–S7</code> ด้านล่างที่เว้นไว้ <strong>เราเขียนเติมให้อย่างละเอียดครบทั้ง 8 สถานะในแท็บ 2 แล้ว!</strong></li>
+            <li><strong>หน้า 5 (State Table &amp; สมการ):</strong> ค่า Next State ครบ 32 ช่องและคอลัมน์ <code>LED N/C</code> (<code>10</code> ที่ S6, <code>01</code> ที่ S7) ถูกต้องทั้งหมด! — โน้ตเล็กน้อยคือหัวคอลัมน์ <em>Present state</em> เขียนว่า <code>D2 D1 D0</code> ควรแก้ชื่อหัวคอลัมน์เป็น <code>Q2 Q1 Q0</code> (เพราะ <code>D</code> คือ Next State ที่ป้อนเข้า Flip-Flop)</li>
+            <li><strong>หน้า 6 (สมการบูลีนรูป <code>X1, X0, S0–S7</code>):</strong> <strong>ถูกต้องครบ 100% ทุกเทอม</strong> ตรงกับวงจร <code>LAGUS3.bdf</code> ทุกบรรทัด!</li>
+            <li><strong>หน้า 7</strong> เป็นผังขา CD4060 ในเอกสารอ้างอิง สำหรับการประกอบรุ่นนี้ ให้ใช้ STM32F103C8T6 ขา PA8 ตามแท็บ 8</li>
+          </ul>
+          <div class="audit-banner" id="live-audit-banner">
+            <h3>ตรวจสมการ Core FSM ด้วย JavaScript</h3>
+            <div class="audit-grid">
+              <div class="audit-stat">
+                <div class="val" id="audit-rows" data-audit-rows>รอตรวจ</div>
+                <div class="lbl">แถวที่ D2, D1, D0 และ LED_N, LED_C ตรงกับตาราง</div>
+              </div>
+              <div class="audit-stat">
+                <div class="val">56 Syms</div>
+                <div class="lbl">Pure Moore BDF</div>
+              </div>
+              <div class="audit-stat">
+                <div class="val">10 ALMs</div>
+                <div class="lbl">12 Regs • 11 Pins</div>
+              </div>
+              <div class="audit-stat">
+                <div class="val">ID **92 → 42</div>
+                <div class="lbl">N (—•) &amp; C (—•—•)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 STUDENT ID TABLE LOOKUP -->
+      <div class="card">
+        <h2>🔢 1.5 ตรวจสอบตารางรหัสนักศึกษา (Spec Section 3: ID mod 50 Lookup)</h2>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <label for="id-input"><strong>เลขท้าย 2 หลักของรหัสนักศึกษา:</strong></label>
+          <input id="id-input" type="number" min="0" max="99" value="92" style="padding:7px 12px; border:1px solid var(--border-strong); border-radius:6px; width:90px; font-weight:700;" />
+          <span id="id-result" class="badge badge-blue" style="font-size:0.9rem; padding:6px 12px;">92 mod 50 = 42 → C (— • — •) &amp; N (— •)</span>
+        </div>
+        <details>
+          <summary style="cursor:pointer; font-weight:600; color:var(--primary);">คลิกเพื่อดูตาราง Assignment Table ครบทั้ง 00–49 (ไฮไลต์แถว 42)</summary>
+          <div class="table-wrap" style="max-height:300px; overflow-y:auto; margin-top:10px;">
+            <table id="id-table">
+              <thead>
+                <tr><th>ID mod 50</th><th>Letters</th><th>Morse Patterns</th><th>ID mod 50</th><th>Letters</th><th>Morse Patterns</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%); border-color:#93c5fd;">
+        <h2>📖 1.6 สรุปใจความสำคัญสำหรับอ่านทบทวนก่อนสอบ (อ่านจบใน 1 นาที)</h2>
+        <ul style="margin:6px 0 0;">
+          <li><strong>ทำไมได้ตัว N กับ C?</strong> รหัสลงท้าย <code>92</code> → <code>92 mod 50 = 42</code> → <strong>N (<code>— •</code>)</strong> และ <strong>C (<code>— • — •</code>)</strong></li>
+          <li><strong>ความยากของคู่นี้คืออะไร?</strong> <code>N</code> เป็นส่วนต้น (Shared Prefix) ของ <code>C</code> → ที่สถานะ <code>S2 (— •)</code> จึง <strong>ห้ามเปิดไฟ N ทันที</strong> ต้องรอ <code>END (11)</code> เท่านั้นถึงค่อยเข้า <code>S6 (LED_N = 1)</code></li>
+          <li><strong>ทำไมแยกเป็น 2 Stage?</strong> Stage 1 (<code>7474 + 74161×2</code>) วัดความกว้างปุ่ม (<code>QC=4</code> แยก DOT/DASH) และช่วงว่าง (<code>QD=8</code> สร้าง END) แปลงเป็น 2 บิต <code>X1, X0</code> ทำให้ Stage 2 (Pure Moore FSM) เหลือแค่ 8 สถานะ (ใช้ D-FF 3 ตัวพอดี <code>2<sup>3</sup>=8</code>)</li>
+          <li><strong>Pure Moore Auto-Clear ทำงานอย่างไร?</strong> ต่อ <code>LED_N = S6</code> และ <code>LED_C = S7</code> ตรงๆ — ขณะไฟค้างที่ <code>S6/S7</code> เมื่อปล่อยปุ่มรับ DOT หรือ DASH แรกของตัวใหม่ ขอบขาขึ้น Clock แรกที่ FSM รับสัญลักษณ์จะย้ายไป <code>S1</code> (DASH) หรือ <code>S5</code> (DOT) และ<strong>ดับไฟเดิมพร้อมกันทันที</strong> (<code>LED_C</code> ดับ <code>3,150 ns</code>, <code>LED_N</code> ดับ <code>5,050 ns</code>) โดยไม่เสียสัญลักษณ์แรก!</li>
+          <li><strong>สเปกไฟล์ Quartus ล่าสุด (<code>D:\LAGUS3_Edit</code>):</strong> <strong>56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม</strong> (บน FPGA Cyclone V ใช้ <strong><code>10 ALMs</code>, <code>12 registers</code></strong>; ใช้ IC <strong>24 ตัว</strong> บนเบรดบอร์ด และแยกภาค Clock ไว้ที่ STM32) ผ่าน ModelSim ครบ 11 สัญญาณถึง <code>21,200 ns</code> และแตะสั้น <code>20,170–20,190 ns</code> ไฟเดิมยังคงติดค้าง!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: STATE DIAGRAM, DEEP WHY/Q&A, ALL 8 STATES & SIMULATOR
+    ================================================================= -->
+    <section id="tab-sim" class="tab-panel">
+      <div class="card">
+        <h2>🔄 2.1 Interactive State Diagram &amp; Live Morse Code Simulator</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          ทดลองส่งรหัสมอร์สได้ทั้งแบบ <strong>กดทีละสัญลักษณ์ (Direct Synchronous)</strong> และแบบ <strong>กดค้างเหมือนคันเคาะมอร์สจริง (Real Morse Key / Spacebar)</strong> พร้อมดูสถานะ Flip-Flop, หลอด LED และกราฟคลื่นสัญญาณแบบเรียลไทม์
+        </p>
+
+        <!-- LED & STATE RACK -->
+        <div class="led-rack">
+          <div class="led-unit">
+            <div class="led-bulb" id="led-n-bulb"></div>
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">LED_N (= S6 ตรง)</div>
+              <div class="mono" style="font-size:0.75rem; color:#94a3b8;" id="led-n-val">OFF (0)</div>
+            </div>
+          </div>
+          <div class="led-unit">
+            <div class="led-bulb" id="led-c-bulb"></div>
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">LED_C (= S7 ตรง)</div>
+              <div class="mono" style="font-size:0.75rem; color:#94a3b8;" id="led-c-val">OFF (0)</div>
+            </div>
+          </div>
+          <div class="led-unit">
+            <div class="led-bulb" id="led-trap-bulb"></div>
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">TRAP Monitor (S5)</div>
+              <div class="mono" style="font-size:0.75rem; color:#94a3b8;" id="led-trap-val">NORMAL</div>
+            </div>
+          </div>
+          <div class="state-readout">
+            <div class="st-name" id="sim-state-name">S0 (IDLE)</div>
+            <div class="st-bits mono" id="sim-state-bits">Q2 Q1 Q0 = 0 0 0 | Seq: —</div>
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <!-- INTERACTIVE SVG STATE DIAGRAM -->
+          <div class="svg-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:0.9rem; color:var(--primary);">Pure Moore FSM State Diagram (S0–S7)</strong>
+              <span style="font-size:0.76rem; color:var(--text-light);">
+                สีดำ = เส้นทางหลัก • สีเขียว/ฟ้า = Latch • สีส้ม = Trap • เส้นประน้ำเงิน/ม่วง = Auto-Clear • สีแดง = END / RST_N
+              </span>
+            </div>
+            <svg id="fsm-svg" viewBox="0 0 820 480" width="100%" style="min-width:600px; height:auto;">
+              <defs>
+                <marker id="arr-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+                <marker id="arr-trap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+                </marker>
+                <marker id="arr-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="arr-latch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+                <marker id="arr-auto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+              </defs>
+
+              <!-- Reset arrow -->
+              <path d="M 18 145 L 58 145" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-end)" />
+              <text x="8" y="136" fill="#dc2626" font-size="11.5" font-weight="700">RST_N</text>
+
+              <!-- Top END reset bus (from S1, S3, S5 back to S0 on 11) -->
+              <path d="M 245 113 L 245 48 L 95 48 L 95 111" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-end)" />
+              <path d="M 555 113 L 555 48 L 245 48" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <path d="M 165 325 L 40 325 L 40 48 L 95 48" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <text x="275" y="40" fill="#dc2626" font-size="11.5" font-weight="700">11 (END) จาก S1, S3, S5 → กลับ S0 (IDLE)</text>
+
+              <!-- Main Happy Path: S0 -> S1 -> S2 -> S3 -> S4 -->
+              <path d="M 129 145 L 209 145" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-main)" />
+              <text x="155" y="137" fill="#0f172a" font-size="11.5" font-weight="700">10 (—)</text>
+
+              <path d="M 281 145 L 361 145" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-main)" />
+              <text x="308" y="137" fill="#0f172a" font-size="11.5" font-weight="700">01 (•)</text>
+
+              <path d="M 433 145 L 513 145" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-main)" />
+              <text x="459" y="137" fill="#0f172a" font-size="11.5" font-weight="700">10 (—)</text>
+
+              <path d="M 585 145 L 665 145" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-main)" />
+              <text x="612" y="137" fill="#0f172a" font-size="11.5" font-weight="700">01 (•)</text>
+
+              <!-- Latching transitions: S2->S6 (11) & S4->S7 (11) -->
+              <path d="M 397 179 L 397 291" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-latch)" />
+              <text x="405" y="242" fill="#059669" font-size="11.5" font-weight="700">11 (END)</text>
+
+              <path d="M 701 179 L 701 291" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-latch)" />
+              <text x="709" y="242" fill="#0284c7" font-size="11.5" font-weight="700">11 (END)</text>
+
+              <!-- Trap bus (orange) from S0(01), S1(10), S2(01), S3(10), S4(01/10) -> S5 -->
+              <path d="M 108 176 L 108 228 L 200 228 L 200 291" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr-trap)" />
+              <text x="112" y="206" fill="#ea580c" font-size="10.5" font-weight="700">01</text>
+
+              <path d="M 245 179 L 245 228 L 200 228" fill="none" stroke="#ea580c" stroke-width="1.8" />
+              <text x="250" y="206" fill="#ea580c" font-size="10.5" font-weight="700">10</text>
+
+              <path d="M 378 174 L 378 228 L 245 228" fill="none" stroke="#ea580c" stroke-width="1.8" />
+              <text x="357" y="206" fill="#ea580c" font-size="10.5" font-weight="700">01</text>
+
+              <path d="M 555 179 L 555 228 L 378 228" fill="none" stroke="#ea580c" stroke-width="1.8" />
+              <text x="561" y="206" fill="#ea580c" font-size="10.5" font-weight="700">10</text>
+
+              <path d="M 735 145 L 775 145 L 775 228 L 555 228" fill="none" stroke="#ea580c" stroke-width="1.8" />
+              <text x="742" y="137" fill="#ea580c" font-size="10.5" font-weight="700">01/10</text>
+
+              <!-- Auto-Clear dashed lines from S6 & S7 -->
+              <path d="M 370 302 L 265 262 L 265 180" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr-auto)" />
+              <path d="M 672 308 L 510 262 L 265 262" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4" />
+              <text x="435" y="256" fill="#2563eb" font-size="10.5" font-weight="700">Auto-Clear: 10 (DASH) → S1</text>
+
+              <path d="M 397 360 L 397 398 L 200 398 L 200 362" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-trap)" />
+              <path d="M 701 360 L 701 398 L 397 398" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,4" />
+              <text x="455" y="414" fill="#7c3aed" font-size="10.5" font-weight="700">Auto-Clear: 01 (DOT) → S5 (TRAP)</text>
+
+              <!-- Self-loops -->
+              <text x="68" y="101" fill="#64748b" font-size="10">↻ 00, 11</text>
+              <text x="225" y="101" fill="#64748b" font-size="10">↻ 00</text>
+              <text x="377" y="101" fill="#64748b" font-size="10">↻ 00</text>
+              <text x="535" y="101" fill="#64748b" font-size="10">↻ 00</text>
+              <text x="681" y="101" fill="#64748b" font-size="10">↻ 00</text>
+              <text x="115" y="366" fill="#ea580c" font-size="10">↻ 00, 01, 10</text>
+              <text x="310" y="346" fill="#059669" font-size="10">↻ 00, 11</text>
+              <text x="612" y="346" fill="#0284c7" font-size="10">↻ 00, 11</text>
+
+              <!-- Pure Moore Output Summary Box -->
+              <rect x="255" y="426" width="540" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <text x="525" y="444" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">✓ Pure Moore FSM Output: LED_N = S6 (110) • LED_C = S7 (111) (ต่อตรงไม่มีเกตกั้น)</text>
+              <text x="525" y="460" text-anchor="middle" fill="#064e3b" font-size="10.1" font-weight="600">เมื่อปล่อยปุ่มรับ DOT/DASH → ขอบขาขึ้น Clock แรกย้ายจาก S6/S7 ไป S1/S5 พร้อมดับไฟเดิมทันที!</text>
+
+              <!-- STATE NODES -->
+              <g class="fsm-node active" id="node-0" transform="translate(95,145)">
+                <circle r="33" fill="#eff6ff" stroke="#1e40af" stroke-width="2.5" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">S0 (000)</text>
+                <text y="9" text-anchor="middle" font-size="10" fill="#475569">IDLE</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-1" transform="translate(245,145)">
+                <circle r="33" fill="#f8fafc" stroke="#334155" stroke-width="2.2" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">S1 (001)</text>
+                <text y="9" text-anchor="middle" font-size="11" fill="#475569">—</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-2" transform="translate(397,145)">
+                <circle r="33" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">S2 (010)</text>
+                <text y="9" text-anchor="middle" font-size="11" fill="#166534">— • (N?)</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-3" transform="translate(555,145)">
+                <circle r="33" fill="#f8fafc" stroke="#334155" stroke-width="2.2" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">S3 (011)</text>
+                <text y="9" text-anchor="middle" font-size="11" fill="#475569">— • —</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-4" transform="translate(701,145)">
+                <circle r="33" fill="#f0f9ff" stroke="#0369a1" stroke-width="2.2" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#0c4a6e">S4 (100)</text>
+                <text y="9" text-anchor="middle" font-size="10.5" fill="#075985">—•—• (C?)</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-5" transform="translate(200,325)">
+                <circle r="33" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">S5 (101)</text>
+                <text y="9" text-anchor="middle" font-size="10.5" fill="#b91c1c">TRAP</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">LED: 00</text>
+              </g>
+              <g class="fsm-node" id="node-6" transform="translate(397,325)">
+                <circle r="33" fill="#ecfdf5" stroke="#059669" stroke-width="2.8" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">S6 (110)</text>
+                <text y="9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">LED_N</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">LED: 10</text>
+              </g>
+              <g class="fsm-node" id="node-7" transform="translate(701,325)">
+                <circle r="33" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.8" />
+                <text y="-6" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">S7 (111)</text>
+                <text y="9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">LED_C</text>
+                <text y="22" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0284c7">LED: 01</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- CONTROLS -->
+          <div>
+            <div style="background:var(--surface-2); padding:16px; border-radius:var(--radius); border:1px solid var(--border); margin-bottom:14px;">
+              <div class="callout green" style="margin:0 0 12px; font-size:0.83rem;">
+                <strong>✅ โหมดจำลอง Pure Moore <code>LAGUS3 (D:\LAGUS3_Edit — Core 32/32)</code>:</strong>
+                เมื่อไฟค้างที่ <code>S6/S7</code> ขอบ Clock ที่รับ <code>DOT (01)</code> จะย้ายไป <code>S5</code> ขอบที่รับ <code>DASH (10)</code> จะย้ายไป <code>S1</code> ทั้งสองกรณีไฟเดิมดับที่ขอบนั้น
+              </div>
+
+              <h3 style="margin:0 0 10px; font-size:0.95rem;">🎛️ โหมด A: ส่งอินพุตซิงโครนัสทีละ Clock</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="btn" onclick="simStep(0)"><code>00</code> WAIT (คงที่)</button>
+                <button class="btn btn-n" onclick="simStep(1)"><code>01</code> DOT ( • )</button>
+                <button class="btn btn-c" onclick="simStep(2)"><code>10</code> DASH ( — )</button>
+                <button class="btn btn-warn" onclick="simStep(3)"><code>11</code> END</button>
+              </div>
+              <div style="margin-top:8px;">
+                <button class="btn" style="width:100%; background:#f0f9ff; border-color:#0284c7; color:#075985; font-weight:700;" onclick="simShortTapMiss()">⚡ ทดสอบแตะสั้นระหว่างขอบ Clock (20,170–20,190 ns — ไม่เกิด PULSE → ไฟเดิมยังติด!)</button>
+              </div>
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-danger" style="flex:1;" onclick="simReset()">🔄 Master Reset (RST_N)</button>
+                <button class="btn" onclick="clearWaveform()">🧹 เริ่มการจำลองใหม่และล้างกราฟ</button>
+              </div>
+            </div>
+
+            <div style="background:var(--primary-light); padding:16px; border-radius:var(--radius); border:1px solid var(--primary-border); margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:0.95rem;">📡 โหมด B: คันเคาะมอร์สจริง (กดค้าง / Spacebar)</h3>
+                <label style="font-size:0.8rem; cursor:pointer;">
+                  <input type="checkbox" id="sound-toggle" checked /> เสียงบี๊บ 700Hz
+                </label>
+              </div>
+              <p style="font-size:0.8rem; margin:6px 0 8px; color:var(--text-muted);">
+                <strong>Clock 4 Hz (250 ms/คาบ)</strong> กดคร่อม 1–3 ขอบขาขึ้นได้ DOT ตั้งแต่ 4 ขอบได้ DASH ถ้าแตะและปล่อยระหว่างขอบจะไม่มี PULSE เมื่อปล่อยปุ่ม FSM รับสัญลักษณ์ที่ขอบขาขึ้นถัดไป
+              </p>
+              <p style="font-size:0.8rem; margin:6px 0 8px; color:var(--text-muted);">
+                ลองกด DOT 2 คาบ (500 ms) หรือ DASH 4 คาบ (1,000 ms) แล้วเว้นระหว่างสัญลักษณ์ให้มีขอบอ่านการปล่อยปุ่ม เมื่อต้องการจบตัวอักษร ให้ว่าง 10 คาบ (2,500 ms) เพื่อเผื่อเฟส ค่าอ้างอิงช่วงว่าง 8 คาบคือ 2,000 ms ตัวนับหยุดที่ 8 และ FSM รับ END ที่ขอบว่างที่ 9
+              </p>
+              <button id="morse-key-btn" class="morse-key-btn">กดค้างที่นี่ (หรือกด Spacebar)</button>
+              <div class="meter-bar"><div class="meter-fill" id="key-meter"></div></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-light); margin-bottom:4px;" class="mono">
+                <span>0 ขอบ</span><span>1 (DOT)</span><span>2 (DOT)</span><span>3 (DOT)</span><span>4+ (DASH)</span>
+              </div>
+              <div class="mono" style="font-size:0.78rem; color:var(--text-muted);" id="key-status">พร้อมรับสัญญาณที่ Clock 4 Hz</div>
+            </div>
+
+            <div style="background:#fff; padding:14px; border-radius:var(--radius); border:1px solid var(--border);">
+              <h3 style="margin:0 0 8px; font-size:0.92rem;">🧪 ปุ่มรันชุดทดสอบมาตรฐาน 5 กรณี (Spec 4.3 a–e)</h3>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <button class="btn btn-sm" onclick="runPreset('a')">(a) ทดสอบ N (— • + END) → LED_N ติดค้าง</button>
+                <button class="btn btn-sm" onclick="runPreset('b')">(b) ทดสอบ C (— • — • + END) → LED_C ติดค้าง (N ไม่ติดก่อน)</button>
+                <button class="btn btn-sm" onclick="runPreset('c')">(c) ทดสอบ Hold ข้ามหลายรอบ Idle (WAIT/END + แตะสั้น)</button>
+                <button class="btn btn-sm" onclick="runPreset('d')">(d) ทดสอบ Auto-Clear (N ค้าง → รับ DASH → ดับไฟเข้า S1 → C)</button>
+                <button class="btn btn-sm" onclick="runPreset('e')">(e) ทดสอบปฏิเสธลำดับผิด / Prefix-Only / ยาวเกิน (TRAP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE WAVEFORM -->
+        <h3 style="margin-top:20px;">📈 2.2 Live Timing Waveform (Oscilloscope / Logic Analyzer)</h3>
+        <div class="waveform-wrap">
+          <canvas id="live-waveform" width="1180" height="286"></canvas>
+        </div>
+        <div id="sim-log" class="mono" style="margin-top:10px; font-size:0.82rem; color:var(--text-muted); background:var(--surface-2); padding:10px 14px; border-radius:var(--radius-sm); max-height:110px; overflow-y:auto;">
+          [CLK 0] Master Reset → State S0 (000), LED_N=0, LED_C=0
+        </div>
+      </div>
+
+      <!-- NEW SECTION 2.3: WHY THIS CIRCUIT? SELF-STUDY Q&A FROM STATE DIAGRAM -->
+      <div class="card" style="border-color:#2563eb;">
+        <h2>💡 2.3 วิเคราะห์ตั้งแต่ต้น: วงจรนี้คืออะไร? ทำไมต้องออกแบบเป็นวงจรนี้? (ถาม–ตอบสำหรับอ่านเข้าใจจริง)</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          ก่อนจะลงรายละเอียดตารางและสายไฟ ให้เริ่มจากคำถาม 6 ข้อนี้ที่อธิบาย <strong>"เหตุผลเบื้องหลังการออกแบบทุกจุด"</strong> ของ State Diagram นี้ครับ:
+        </p>
+        <div class="study-qa-grid">
+          <div class="study-qa-card">
+            <h4>❓ Q1: วงจรที่เราออกแบบนี้คือวงจรอะไร และทำงานอย่างไรในภาพรวม?</h4>
+            <p><strong>คำตอบ:</strong> คือ <strong>วงจรถอดรหัสมอร์สแบบอนุกรมที่มีไฟแสดงผลแบบค้างสถานะ (Serial Morse Code Decoder with Latching LEDs)</strong> ทำงานแบบซิงโครนัสตามจังหวะ Clock โดยรับสัญญาณกดปุ่มทีละจังหวะแล้วจำแนกว่าเป็น <code>DOT (•)</code>, <code>DASH (—)</code> หรือช่องว่างจบตัวอักษร <code>END (&gt;2s)</code> ถ้าตรงกับ <strong>N (— •)</strong> จะเปิด <code>LED_N</code> ค้างไว้ ถ้าตรงกับ <strong>C (— • — •)</strong> จะเปิด <code>LED_C</code> ค้างไว้ และถ้าส่งผิดหรือยาวเกินจะกันไม่ให้ไฟติดครับ</p>
+          </div>
+          <div class="study-qa-card">
+            <h4>❓ Q2: ทำไมต้องออกแบบเป็น Pure Moore FSM แทนที่จะเป็น Mealy FSM?</h4>
+            <p><strong>คำตอบ:</strong> เพราะโจทย์ต้องการ <strong>Latching LED (ไฟติดค้างตามผลที่ถอดรหัสได้)</strong> ซึ่งใน Pure Moore FSM เอาต์พุตขึ้นอยู่กับ <em>Present State</em> เพียงอย่างเดียว (<code>LED_N = S6</code>, <code>LED_C = S7</code>) ไฟจึงนิ่งสนิทไม่กระพริบตามอินพุต <code>X1X0</code> ที่เปลี่ยนระหว่างรอบ Clock และต่อสายตรงจากตัวถอดรหัสสถานะ <code>74138</code> ออกหลอด LED ได้เลยโดยไม่ต้องเพิ่มเกตกั้นครับ</p>
+          </div>
+          <div class="study-qa-card">
+            <h4>❓ Q3: ทำไมต้องมีพอดี 8 สถานะ (S0–S7) ใช้ Flip-Flop กี่ตัว และมีสถานะเหลือทิ้งไหม?</h4>
+            <p><strong>คำตอบ:</strong> เราต้องจำ 4 ขั้นระหว่างทาง (<code>S1=—, S2=—•, S3=—•—, S4=—•—•</code>) + สถานะเริ่มต้น (<code>S0</code>) + กับดักความผิดพลาด (<code>S5</code>) + สถานะค้างไฟ 2 ตัว (<code>S6=N, S7=C</code>) รวมเป็น <strong>8 สถานะพอดี</strong> ซึ่งตรงกับ <code>2<sup>3</sup> = 8</code> จึงใช้ D Flip-Flop เพียง <strong>3 ตัว</strong> และใช้รหัสครบ <strong>8/8 สถานะ (Zero Unused States)</strong> คุ้มค่าที่สุดครับ!</p>
+          </div>
+          <div class="study-qa-card">
+            <h4>❓ Q4: ทำไมที่ S2 (รับ — • ครบ N แล้ว) ถึงห้ามเปิด LED_N ทันที?</h4>
+            <p><strong>คำตอบ:</strong> เพราะรหัส <code>N (— •)</code> เป็น <strong>Shared Prefix (ส่วนต้น)</strong> ของรหัส <code>C (— • — •)</code>! ถ้าเปิด <code>LED_N</code> ตั้งแต่ S2 พอผู้ส่งกดตัว C ไฟ N จะกระพริบติดก่อนเวลาซึ่งผิดกฎ <em>Strict End-of-Character Verification</em> ที่ S2 จึงต้องตั้ง <code>LED = 00</code> แล้วรอดูตัวถัดไป: ถ้าเป็น <code>END (11)</code> ถึงเข้า <code>S6 (LED_N=1)</code> แต่ถ้าเป็น <code>DASH (10)</code> จะไป <code>S3</code> ต่อครับ</p>
+          </div>
+          <div class="study-qa-card">
+            <h4>❓ Q5: ทำไมต้องมีสถานะ S5 (TRAP)? ถ้าผิดแล้วรีเซ็ตกลับ S0 เลยไม่ได้เหรอ?</h4>
+            <p><strong>คำตอบ:</strong> <strong>ไม่ได้เด็ดขาดครับ!</strong> ลองนึกภาพผู้ส่งเคาะตัว <strong>R (• — •)</strong> ซึ่งไม่ใช่ทั้ง N และ C — ถ้าไม่มี S5 พอรับจุดแรก <code>•</code> แล้วดีดกลับ <code>S0</code> สองตัวหลังที่เหลือคือ <code>— •</code> จะกลายเป็นตัว <strong>N</strong> ทำให้ไฟ <code>LED_N</code> ติดมั่วทันที! S5 จึงมีไว้ "ขัง" ความผิดพลาดไม่ให้หลุดกลับ <code>S0</code> จนกว่าจะจบตัวอักษรด้วย <code>END (11)</code> ครับ</p>
+          </div>
+          <div class="study-qa-card">
+            <h4>❓ Q6: ทำไมตอนไฟค้างที่ S6/S7 แล้วมีสัญลักษณ์ใหม่เข้ามา ต้องกระโดดไป S1 หรือ S5 เลย (ไม่กลับ S0)?</h4>
+            <p><strong>คำตอบ:</strong> เพราะสัญลักษณ์แรกที่เข้ามาตอนไฟค้างอยู่ <strong>คือสัญลักษณ์ตัวที่ 1 ของตัวอักษรถัดไป!</strong> ถ้าเราย้ายกลับไป S0 จะเท่ากับโยนสัญลักษณ์แรกทิ้งไปฟรีๆ ดังนั้นที่ S6/S7 เมื่อขอบ Clock รับ <code>DASH (10)</code> จึงกระโดดตรงไป <code>S1</code> (ดับไฟเดิม + นับขีดแรกแล้ว!) และถ้ารับ <code>DOT (01)</code> ซึ่งไม่มีทางเป็น N หรือ C จึงกระโดดตรงไป <code>S5 (TRAP)</code> ทันทีครับ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION 2.4: EXTREME DETAIL STATE-BY-STATE BREAKDOWN (S0-S7) -->
+      <div class="card">
+        <h2>🧭 2.4 เจาะลึกการทำงานของแต่ละ State (S0–S7) อย่างละเอียดครบทุกตัว</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          รายละเอียดครบทั้ง 8 สถานะ (เติมเต็มจากช่อง <code>S0–S7</code> ในลายมือหน้า 4 ของคุณ) เพื่อให้อ่านไล่เส้นทางและวิเคราะห์ State Table ต่อได้ทันที:
+        </p>
+
+        <div class="state-detail-grid">
+          <div class="state-card" style="border-top:4px solid #1e40af;">
+            <h4><span><strong>S0 — IDLE (สถานะเริ่มต้น/ว่าง)</strong></span><span class="badge badge-slate">000 | LED: 00</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> ยังไม่ได้รับสัญลักษณ์ใดๆ ของตัวอักษรปัจจุบัน (เข้าสถานะนี้เมื่อกด <code>RST_N=0</code> หรือจบตัวอักษรที่ผิด/ไม่ครบด้วย <code>END</code>)</p>
+            <ul>
+              <li><code>00 (WAIT) → S0</code>: ยังไม่กดปุ่ม รออยู่ที่เดิม</li>
+              <li><code>11 (END) → S0</code>: ช่องว่างยาวตอนยังไม่มีข้อมูล อยู่ S0 ต่อ</li>
+              <li><code>10 (DASH —) → S1</code>: <strong>ถูกตัวแรก!</strong> เพราะทั้ง N และ C ขึ้นต้นด้วยขีด</li>
+              <li><code>01 (DOT •) → S5 (TRAP)</code>: <strong>ผิดตั้งแต่ตัวแรก!</strong> เพราะไม่มีตัวเป้าหมายที่ขึ้นต้นด้วยจุด → ขังใน TRAP</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #334155;">
+            <h4><span><strong>S1 — รับ <code>—</code> แล้ว (1 ตัว)</strong></span><span class="badge badge-slate">001 | LED: 00</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> รับขีดแรก <code>—</code> เรียบร้อย (มาได้จาก <code>S0</code> หรือ Auto-Clear จาก <code>S6/S7</code> เมื่อรับ <code>DASH</code>)</p>
+            <ul>
+              <li><code>00 (WAIT) → S1</code>: รอสัญลักษณ์ตัวที่ 2</li>
+              <li><code>01 (DOT •) → S2</code>: <strong>ถูกตัวที่ 2!</strong> สะสมได้ <code>— •</code> (เข้าใกล้ตัว N และเดินต่อเป็น C ได้)</li>
+              <li><code>10 (DASH —) → S5 (TRAP)</code>: ได้ <code>— —</code> (ตัว M/G/O/Q ไม่ใช่ N/C) → ขังใน TRAP</li>
+              <li><code>11 (END) → S0</code>: จบแค่ <code>—</code> (ตัว T เป็น Prefix-only) → รีเซ็ตกลับ S0 ไฟไม่ติด</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #15803d; background:#f0fdf4;">
+            <h4><span><strong>S2 — รับ <code>— •</code> (จุดแยกสำคัญ N หรือ C!)</strong></span><span class="badge badge-amber">010 | LED: 00 (ห้ามติด!)</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> จุดแยก <em>Shared Prefix</em>! รูปแบบตรงกับ N แล้ว แต่ยังไม่จบตัวอักษร ห้ามเปิด <code>LED_N</code> เด็ดขาด</p>
+            <ul>
+              <li><code>00 (WAIT) → S2</code>: คงที่ S2 (ไฟยังคง 00)</li>
+              <li><code>11 (END) → S6 (LED_N)</code>: <strong>ยืนยันตัว N!</strong> จบตัวอักษรพอดี → เปิดไฟเขียว <code>LED_N = 1</code> ค้างไว้</li>
+              <li><code>10 (DASH —) → S3</code>: <strong>เดินหน้าต่อเป็น C!</strong> สะสมได้ <code>— • —</code> โดย <code>LED_N</code> ไม่เคยกระพริบเลย</li>
+              <li><code>01 (DOT •) → S5 (TRAP)</code>: ได้ <code>— • •</code> (ตัว D/B/X ผิดทาง) → ขังใน TRAP</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #334155;">
+            <h4><span><strong>S3 — รับ <code>— • —</code> แล้ว (3 ตัว)</strong></span><span class="badge badge-slate">011 | LED: 00</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> ผ่านจุดแยก N มาแล้ว กำลังเดินบนเส้นทางของตัว C เท่านั้น (ต้องการจุด <code>•</code> อีกแค่ตัวเดียว)</p>
+            <ul>
+              <li><code>00 (WAIT) → S3</code>: รอสัญลักษณ์ตัวที่ 4</li>
+              <li><code>01 (DOT •) → S4</code>: <strong>ครบ 4 ตัวของ C!</strong> สะสมได้ <code>— • — •</code> (รอ END ยืนยัน)</li>
+              <li><code>10 (DASH —) → S5 (TRAP)</code>: ได้ <code>— • — —</code> (ตัว Y ผิด) → ขังใน TRAP</li>
+              <li><code>11 (END) → S0</code>: จบแค่ <code>— • —</code> (ตัว K ไม่ครบ C) → กลับ S0 ไฟไม่ติด</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #0369a1; background:#f0f9ff;">
+            <h4><span><strong>S4 — รับ <code>— • — •</code> (รอยืนยัน C)</strong></span><span class="badge badge-amber">100 | LED: 00 (รอ END!)</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> รับครบ 4 สัญลักษณ์ของ C แล้ว ถ้ารับ DOT หรือ DASH ตัวที่ 5 ก่อน <code>END</code> จะยาวเกินและเข้า <code>S5</code></p>
+            <ul>
+              <li><code>00 (WAIT) → S4</code>: คงที่ S4 (ไฟยังคง 00)</li>
+              <li><code>11 (END) → S7 (LED_C)</code>: <strong>ยืนยันตัว C สมบูรณ์!</strong> → เปิดไฟฟ้า <code>LED_C = 1</code> ค้างไว้</li>
+              <li><code>01 (DOT) / 10 (DASH) → S5</code>: <strong>ยาวเกิน 4 ตัว!</strong> (Over-length) → ดีดไปขังใน TRAP โดยไฟ C ไม่ติด</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #dc2626; background:#fef2f2;">
+            <h4><span><strong>S5 — TRAP / ERROR (กับดักรหัสผิด)</strong></span><span class="badge badge-red">101 | LED: 00</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> สถานะขังข้อผิดพลาด ดูดซับทุกสัญลักษณ์ที่เหลือของตัวอักษรที่ผิดไม่ให้ไปปนเป็น N/C</p>
+            <ul>
+              <li><code>00 (WAIT) → S5</code>: ขังอยู่ที่ S5</li>
+              <li><code>01 (DOT) / 10 (DASH) → S5</code>: กดอะไรต่อก็ยังโดนขังที่ S5 ไฟดับสนิท</li>
+              <li><code>11 (END) → S0</code>: <strong>ทางออกเดียว!</strong> เมื่อจบตัวอักษรที่ผิดแล้วจึงล้างกับดักกลับไปเริ่มใหม่ที่ S0</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #059669; background:#ecfdf5;">
+            <h4><span><strong>S6 — LATCHED LED_N (ค้างไฟตัว N)</strong></span><span class="badge badge-green">110 | LED_N = 1</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> ถอดรหัส <strong>N (— • + END)</strong> สำเร็จ! สาย <code>S6</code> ต่อตรงออกพิน <code>LED_N</code> ทำให้ไฟสว่างค้าง</p>
+            <ul>
+              <li><code>00 (WAIT) / 11 (END) → S6</code>: <strong>Hold!</strong> ค้างไฟ <code>LED_N = 1</code> ตลอดช่วงว่าง</li>
+              <li><code>10 (DASH —) → S1</code>: <strong>Auto-Clear!</strong> ขอบ Clock ย้ายไป S1 → <code>LED_N</code> ดับทันทีพร้อมนับขีดแรกของตัวใหม่</li>
+              <li><code>01 (DOT •) → S5 (TRAP)</code>: <strong>Auto-Clear!</strong> ขอบ Clock ย้ายไป S5 → <code>LED_N</code> ดับทันทีเพราะตัวใหม่ขึ้นต้นผิด</li>
+            </ul>
+          </div>
+
+          <div class="state-card" style="border-top:4px solid #0284c7; background:#f0f9ff;">
+            <h4><span><strong>S7 — LATCHED LED_C (ค้างไฟตัว C)</strong></span><span class="badge badge-blue">111 | LED_C = 1</span></h4>
+            <p style="margin:0 0 6px; font-size:0.84rem;"><strong>ความหมาย:</strong> ถอดรหัส <strong>C (— • — • + END)</strong> สำเร็จ! สาย <code>S7</code> ต่อตรงออกพิน <code>LED_C</code> ทำให้ไฟสว่างค้าง</p>
+            <ul>
+              <li><code>00 (WAIT) / 11 (END) → S7</code>: <strong>Hold!</strong> ค้างไฟ <code>LED_C = 1</code> ตลอดช่วงว่าง</li>
+              <li><code>10 (DASH —) → S1</code>: <strong>Auto-Clear!</strong> ขอบ Clock ย้ายไป S1 → <code>LED_C</code> ดับทันทีพร้อมเริ่มประเมินตัวใหม่</li>
+              <li><code>01 (DOT •) → S5 (TRAP)</code>: <strong>Auto-Clear!</strong> ขอบ Clock ย้ายไป S5 → <code>LED_C</code> ดับทันทีเพราะตัวใหม่ขึ้นต้นผิด</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px;">🎤 2.5 บทพูดสำหรับพรีเซนต์หน้า State Diagram &amp; Simulator (พูดตามนี้ได้เลย!)</h3>
+        <div class="callout green" style="margin-bottom:0;">
+          <ol style="margin:4px 0 0; padding-left:20px;">
+            <li><strong>เกริ่นภาพรวมวงจร:</strong> <em>"จาก State Diagram นี้ครับ วงจรของเราออกแบบเป็น Pure Moore FSM จำนวน 8 สถานะ (S0–S7) ใช้ D Flip-Flop 3 ตัวพอดี (2<sup>3</sup>=8 ไม่มี Unused State) เพื่อถอดรหัสตัว <strong>N (— •)</strong> และ <strong>C (— • — •)</strong> โดยต่อเอาต์พุตตรงเป็น <code>LED_N = S6</code> และ <code>LED_C = S7</code> ครับ"</em></li>
+            <li><strong>อธิบายเส้นทางหลัก &amp; จุดแยก S2:</strong> <em>"เริ่มจาก S0 (IDLE) เมื่อได้ DASH (10) จะไป S1 และได้ DOT (01) จะมาที่ S2 ซึ่งเป็นจุดแยก Shared Prefix ครับ ที่ S2 ไฟ LED_N จะยังไม่ติด (00) หากได้รับ END (11) ถึงจะเข้า S6 เปิดไฟ LED_N ค้างไว้ แต่ถ้าได้รับ DASH (10) ต่อจะเดินหน้าไป S3 → รับ DOT ไป S4 แล้วรอ END เพื่อเข้า S7 เปิดไฟ LED_C ค้างไว้ครับ"</em></li>
+            <li><strong>อธิบาย Trap &amp; Pure Moore Auto-Clear:</strong> <em>"หากส่งรหัสผิดหรือยาวเกิน 4 ตัว วงจรจะส่งไปขังที่ S5 (TRAP) จนกว่าจะเจอ END จึงกลับ S0 และตอนที่ไฟค้างอยู่ที่ S6 หรือ S7 ทันทีที่ขอบขาขึ้น Clock แรกได้รับสัญลักษณ์ตัวแรกของตัวอักษรใหม่ วงจรจะย้ายจาก S6/S7 ไป S1 (ถ้าเป็น DASH) หรือ S5 (ถ้าเป็น DOT) ทำให้ไฟเดิมดับลงพร้อมกันทันทีโดยไม่เสียสัญลักษณ์แรกครับ"</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: STATE TABLE, 5-VAR K-MAP & BOTH EQUATION FORMS
+    ================================================================= -->
+    <section id="tab-kmap" class="tab-panel">
+      <div class="card">
+        <h2>📊 3.1 วิธีสร้าง State Table &amp; ตาราง State Transition / Excitation Table (32 แถว)</h2>
+        <p>ผลตรวจสมการตรงกับตาราง <strong data-audit-rows>รอตรวจ</strong> แถว แต่ละแถวเทียบ <code>D2, D1, D0</code> กับสถานะถัดไป และเทียบ <code>LED_N, LED_C</code> กับไฟของสถานะปัจจุบัน</p>
+        <div class="callout blue" style="margin-top:0;">
+          <strong>📘 ขั้นตอนการทำ State Table (จาก State Diagram → ตาราง 32 แถว — ตรงตาม Deliverable ข้อ 2):</strong>
+          <ol style="margin:6px 0 0; padding-left:20px;">
+            <li><strong>ขั้นที่ 1 — หาจำนวน Flip-Flop:</strong> มี 8 สถานะ (<code>S0–S7</code>) ใช้สูตร <code>2<sup>n</sup> ≥ 8</code> ได้ <code>n = 3</code> จึงใช้ <strong>D Flip-Flop 3 ตัว</strong> (<code>Q2, Q1, Q0</code> บน IC <code>74LS175</code>)</li>
+            <li><strong>ขั้นที่ 2 — State Assignment (กำหนดรหัสฐานสอง):</strong> กำหนดเรียงตรงตัว <code>S0 = 000</code>, <code>S1 = 001</code>, <code>S2 = 010</code>, <code>S3 = 011</code>, <code>S4 = 100</code>, <code>S5 = 101</code>, <code>S6 = 110</code>, <code>S7 = 111</code> (ข้อดี: <code>S6/S7</code> ขึ้นต้น <code>11x</code> เหมือนกัน ถ้าอยากรวม LED หลอดเดียวใช้แค่ <code>Q2·Q1</code>)</li>
+            <li><strong>ขั้นที่ 3 — แตกครบ 32 แถว:</strong> นำทุก Present State (8 สถานะ) จับคู่กับทุก Input (<code>X1X0 = 00, 01, 10, 11</code>) ได้ <code>8 × 4 = 32 แถว</code> แล้วอ่าน Next State จากลูกศรใน State Diagram</li>
+            <li><strong>ขั้นที่ 4 — Excitation Table ของ D Flip-Flop:</strong> เพราะ D Flip-Flop มีคุณสมบัติ <strong><code>Q(t+1) = D</code></strong> ดังนั้นบิตของ Next State (<code>Q2+, Q1+, Q0+</code>) จึงเป็นค่าอินพุต <strong><code>D2, D1, D0</code></strong> ที่ป้อนเข้าขา D ได้เลยทันที ส่วน Pure Moore Output คือ <code>LED_N = 1</code> เฉพาะแถว <code>S6 (110)</code> และ <code>LED_C = 1</code> เฉพาะแถว <code>S7 (111)</code></li>
+          </ol>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <label><strong>กรองตามสถานะ:</strong>
+            <select id="filter-state" style="padding:5px 10px; border-radius:6px; border:1px solid var(--border-strong);">
+              <option value="all">ทั้งหมด (S0–S7 = 32 แถว)</option>
+              <option value="0">S0 (000) IDLE</option>
+              <option value="1">S1 (001) —</option>
+              <option value="2">S2 (010) — •</option>
+              <option value="3">S3 (011) — • —</option>
+              <option value="4">S4 (100) — • — •</option>
+              <option value="5">S5 (101) TRAP</option>
+              <option value="6">S6 (110) LED_N</option>
+              <option value="7">S7 (111) LED_C</option>
+            </select>
+          </label>
+          <span class="badge badge-green">D Flip-Flop Excitation: D<sub>i</sub> = Q<sub>i</sub>(t+1)</span>
+        </div>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table id="truth-table">
+            <thead>
+              <tr>
+                <th class="center">Row</th>
+                <th>Present State</th>
+                <th class="center">Q2 Q1 Q0</th>
+                <th class="center">Input X1 X0</th>
+                <th>Symbol</th>
+                <th>Next State</th>
+                <th class="center">D2 D1 D0</th>
+                <th class="center">LED_N<br /><small>(S6)</small></th>
+                <th class="center">LED_C<br /><small>(S7)</small></th>
+                <th>คำอธิบายการทำงาน</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗺️ 3.2 Interactive 5-Variable Karnaugh Maps (Q2, Q1, Q0, X1, X0)</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          เลือกฟังก์ชันที่ต้องการดู แล้ว <strong>คลิกที่ปุ่มเทอมสมการ (Product Term)</strong> เพื่อไฮไลต์กลุ่มเซลล์บน K-Map ทั้ง 2 แผนที่ (<code>Q2 = 0</code> และ <code>Q2 = 1</code>) พร้อมอ่านเหตุผลของแต่ละเทอมแบบเรียลไทม์ ทุกสมการลดรูปด้วย Quine-McCluskey และพิสูจน์ครบ 32/32 แถวแล้ว!
+        </p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-primary kmap-sel" data-fn="D2">D2 (19 Minterms • 8 Terms)</button>
+          <button class="btn kmap-sel" data-fn="D1">D1 (10 Minterms • 5 Terms)</button>
+          <button class="btn kmap-sel" data-fn="D0">D0 (20 Minterms • 6 Terms)</button>
+          <button class="btn kmap-sel" data-fn="LED_N">LED_N (= S6 = 110)</button>
+          <button class="btn kmap-sel" data-fn="LED_C">LED_C (= S7 = 111)</button>
+        </div>
+
+        <div id="kmap-eq-box" class="callout blue"></div>
+        <div id="kmap-terms-bar" style="margin:10px 0;"></div>
+
+        <div class="kmap-pair">
+          <div>
+            <h3 style="margin:0 0 8px; text-align:center;">แผนที่ A: <code>Q2 = 0</code> (S0, S1, S2, S3)</h3>
+            <table class="kmap-table" id="kmap-q0"></table>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px; text-align:center;">แผนที่ B: <code>Q2 = 1</code> (S4, S5, S6, S7)</h3>
+            <table class="kmap-table" id="kmap-q1"></table>
+          </div>
+        </div>
+
+        <h3>📖 วิธีทำและอ่าน 5-Variable Karnaugh Map (อธิบายให้อาจารย์ฟังได้ทันที)</h3>
+        <div class="grid-2">
+          <div class="callout purple" style="margin:0;">
+            <strong>ขั้นตอนการลงตาราง &amp; จับกลุ่ม K-Map 5 ตัวแปร:</strong>
+            <ol style="margin:6px 0 0; padding-left:18px;">
+              <li><strong>ทำไมต้อง 5 ตัวแปร?</strong> เพราะ <code>D2, D1, D0</code> ขึ้นกับ Present State 3 บิต (<code>Q2, Q1, Q0</code>) + Input 2 บิต (<code>X1, X0</code>) = 5 ตัวแปร (<code>2<sup>5</sup> = 32</code> ช่อง)</li>
+              <li><strong>แยกเป็น 2 แผนที่ 4×4 ซ้อนกัน:</strong> ซ้ายคือชั้น <code>Q2 = 0</code> (<code>m0–m15</code>) ขวาคือชั้น <code>Q2 = 1</code> (<code>m16–m31</code>) เรียงแถว <code>Q1Q0</code> และคอลัมน์ <code>X1X0</code> แบบ <strong>Gray Code (<code>00, 01, 11, 10</code>)</strong> เพื่อให้ช่องติดกันต่างกันแค่ 1 บิต</li>
+              <li><strong>กฎการจับกลุ่มข้ามชั้น (Overlay Grouping):</strong> วงเลข <code>1</code> ขนาด <code>2<sup>k</sup></code> (1, 2, 4, 8, 16) ห่อขอบได้ และ <strong>วงซ้อนตำแหน่งตรงกันข้ามชั้น A กับ B ได้</strong> (ตัวแปร <code>Q2</code> จะถูกตัดหายไป!)</li>
+              <li><strong>ตัวอย่างเด็ดใน <code>D0</code>:</strong> คอลัมน์ <code>X1X0 = 10</code> เป็น <code>1</code> ครบทั้ง 4 แถวในชั้น A และ 4 แถวในชั้น B → วงเป็นกลุ่มใหญ่ 8 ช่องตัด <code>Q2, Q1, Q0</code> ทิ้งหมด เหลือเทอมสั้นๆ แค่ <strong><code>X1·X0'</code></strong>!</li>
+            </ol>
+          </div>
+          <div class="callout green" style="margin:0;">
+            <strong>🎤 บทพูดเวลาพรีเซนต์หน้า State Table &amp; K-Map:</strong>
+            <p style="margin:6px 0 0;">
+              <em>"จาก State Diagram เรานำมาสร้าง State Transition Table 32 แถว (8 สถานะ × 4 อินพุต) โดยใช้ D Flip-Flop ที่มีคุณสมบัติ D = Q(t+1) แล้วลงค่าใน <strong>5-Variable Karnaugh Map</strong> แบ่งเป็นชั้น Q2=0 และ Q2=1 เรียงแบบ Gray Code เพื่อลดรูปสมการของ D2 (8 เทอม), D1 (5 เทอม) และ D0 (6 เทอม) ส่วน Pure Moore Output ได้ <code>LED_N = Q2·Q1·Q0'</code> (S6) และ <code>LED_C = Q2·Q1·Q0</code> (S7) ซึ่งทุกสมการผ่านการตรวจสอบตรงกับตารางความจริงครบทั้ง 32/32 แถวครับ"</em>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 3.3 สรุปสมการบูลีนลดรูปทั้งหมด (K-Map SOP — Verified 32/32)</h2>
+        <div class="callout green">
+          <strong>D2 (MSB Flip-Flop Input — 8 Product Terms):</strong><br />
+          <code class="mono" style="font-size:0.95rem;">D2 = Q2·X1' + Q0'·X1'·X0 + Q1·X1'·X0 + Q1·Q0'·X0 + Q2·Q1·X0 + Q2·Q0'·X0 + Q2·Q1'·X0' + Q2'·Q0·X1·X0'</code>
+        </div>
+        <div class="callout blue">
+          <strong>D1 (Middle Flip-Flop Input — 5 Product Terms):</strong><br />
+          <code class="mono" style="font-size:0.95rem;">D1 = Q1·X1'·X0' + Q2'·Q1·Q0'·X1 + Q2·Q1·X1·X0 + Q2·Q0'·X1·X0 + Q2'·Q1'·Q0·X1'·X0</code>
+        </div>
+        <div class="callout purple">
+          <strong>D0 (LSB Flip-Flop Input — 6 Product Terms):</strong><br />
+          <code class="mono" style="font-size:0.95rem;">D0 = X1·X0' + Q0·X0' + Q0'·X1'·X0 + Q2·X1'·X0 + Q2·Q1'·Q0'·X0 + Q2·Q1·Q0</code>
+        </div>
+        <div class="callout warn">
+          <strong>Pure Moore Output Equations (ตรงกัน 100% ทั้งใน K-Map, Verilog และผัง Quartus <code>LAGUS3.bdf</code>):</strong><br />
+          <code class="mono" style="font-size:0.95rem;">LED_N = S6 = Q2 · Q1 · Q0'</code> &nbsp;&nbsp;(ติดค้างที่ S6 = 110)<br />
+          <code class="mono" style="font-size:0.95rem;">LED_C = S7 = Q2 · Q1 · Q0</code> &nbsp;&nbsp;(ติดค้างที่ S7 = 111)<br />
+          <code class="mono" style="font-size:0.90rem; color:#475569;">LED_ANY (ถ้าใช้หลอดเดียว) = S6 + S7 = Q2 · Q1</code>
+        </div>
+      </div>
+
+      <!-- NEW SECTION 3.4: 74138 DECODER FORM VS K-MAP SOP -->
+      <div class="card" style="border-color:#059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
+        <h2 style="color:#065f46;">🧩 3.4 สมการแบบ <code>74138 Decoder + OR–AND–OR</code> ที่ใช้ต่อจริงใน <code>LAGUS3.bdf</code> (ตรงลายมือหน้า 5–6!)</h2>
+        <p style="margin-top:0;">
+          ในผัง Quartus จริง (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code>) เราจัดรูปสมการแยกตามกรณีอินพุตทั้ง 4 (<code>IN_00=X1'X0'</code>, <code>IN_01=X1'X0</code>, <code>IN_10=X1X0'</code>, <code>IN_11=X1X0</code>) คูณกับสายสถานะ <code>S0–S7</code> จาก <code>74138 + NOT×8</code> ซึ่งให้ค่าตรรกะ <strong>เท่ากับสมการ K-Map ด้านบนทุกประการ 32/32 แถว</strong> และมีข้อดีคือไล่สายตรงกับตารางได้ทันที:
+        </p>
+        <div class="callout purple" style="margin-top:0;">
+          <strong>สมการจริงใน <code>LAGUS3.bdf</code> เรียงตาม <code>WAIT (IN_00), DOT (IN_01), DASH (IN_10), END (IN_11)</code>:</strong><br />
+          • <code>D0</code> = <code>(S1 + S3 + S5 + S7)</code>·IN_00 + <code>((S0 + S2 + S4 + S5) + (S6 + S7))</code>·IN_01 + <strong><code>(1 · IN_10)</code></strong> + <code>(S4 + S7)</code>·IN_11<br />
+          • <code>D1</code> = <code>(S2 + S3 + S6 + S7)</code>·IN_00 + <code>S1</code>·IN_01 + <code>S2</code>·IN_10 + <code>(S2 + S4 + S6 + S7)</code>·IN_11<br />
+          • <code>D2</code> = <code>(S4 + S5 + S6 + S7)</code>·IN_00 + <strong><code>S1_NOT</code></strong>·IN_01 + <code>(S1 + S3 + S4 + S5)</code>·IN_10 + <code>(S2 + S4 + S6 + S7)</code>·IN_11<br />
+          • <code>LED_N</code> = <code>S6</code> (ต่อตรงจาก <code>S6_N.OUT</code>) &nbsp;•&nbsp; <code>LED_C</code> = <code>S7</code> (ต่อตรงจาก <code>S7_N.OUT</code>)
+        </div>
+        <div class="study-qa-grid">
+          <div class="study-qa-card" style="border-left-color:#059669;">
+            <h4>💡 ทริกลดเกตจุดที่ 1: ทำไม <code>D0_10N = LOGIC_HIGH · IN_10</code>?</h4>
+            <p>เปิดดูคอลัมน์ <code>10 (DASH)</code> ใน State Table: ไม่ว่าจะอยู่สถานะไหนตั้งแต่ S0 ถึง S7 พอรับ <code>DASH (10)</code> สถานะถัดไปจะเป็น <code>S1 (001)</code>, <code>S3 (011)</code> หรือ <code>S5 (101)</code> เท่านั้น ซึ่งทุกตัวมีบิต <strong><code>D0 = 1</code> ครบ 8/8 สถานะ!</strong> ดังนั้น <code>(S0+S1+...+S7) = 1</code> จึงเอา <code>LOGIC_HIGH (1)</code> มา AND กับ <code>IN_10</code> ได้เลย ประหยัดเกต OR ไปถึง 7 ตัว!</p>
+          </div>
+          <div class="study-qa-card" style="border-left-color:#059669;">
+            <h4>💡 ทริกลดเกตจุดที่ 2: ทำไม <code>D2_01N = S1_NOT · IN_01</code>?</h4>
+            <p>เปิดดูคอลัมน์ <code>01 (DOT)</code> ใน State Table: ทุกสถานะยกเว้น S1 เมื่อรับ <code>DOT (01)</code> จะไป <code>S4 (100)</code> หรือ <code>S5 (101)</code> ซึ่งมี <code>D2 = 1</code> มีเพียง <strong>S1 ตัวเดียว</strong> ที่ไป <code>S2 (010)</code> ซึ่ง <code>D2 = 0</code>! และขา <code>Y1N</code> ของ <code>74138</code> เป็น Active-LOW (=0 เฉพาะ S1, =1 ในอีก 7 สถานะที่เหลือ) อยู่แล้ว เราจึงดึง <code>Y1N</code> (ตั้งชื่อสาย <code>S1_NOT</code>) เข้า <code>D2_01N</code> ตัวเดียวจบ!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: QUARTUS SCHEMATIC (LAGUS3.BDF), EVERY FF, EVERY WIRE & GLOSSARY -->
+    <!-- ================================================================== -->
+    <section id="tab-woner" class="tab-panel">
+      <div class="card">
+        <h2>🔬 4.1 ผังวงจร Quartus จริงแบบอินเทอร์แอกทีฟ — <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (56 สัญลักษณ์, 11 พิน — Pure Moore)</h2>
+        <p id="active-edition-meta" style="margin:0.4rem 0 0.7rem; font-size:0.88rem; color:#334155;">
+          <strong>กำลังแสดงผังจริงรุ่นล่าสุด:</strong> <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (<strong>56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม, 10 ALMs, 12 Registers</strong> — กล่องซ้าย Core Pure Moore FSM <code>LED_N=S6, LED_C=S7</code> + กล่องขวา Stage 1 จัดสายใหม่พร้อม <code>PAUSE_NOT</code> และผูกขา <code>RX_FF</code> ฝั่ง 2 เข้า <code>LOGIC_HIGH</code>)
+        </p>
+
+        <div class="woner-toolbar">
+          <button type="button" class="woner-view-btn active" data-view="full" onclick="setWonerView('full')">🗺️ ดูทั้งแผ่น (Full)</button>
+          <button type="button" class="woner-view-btn" data-view="stage1" onclick="setWonerView('stage1')">⏱️ กล่องขวา: Stage 1 (จัดสายใหม่)</button>
+          <button type="button" class="woner-view-btn" data-view="stage2" onclick="setWonerView('stage2')">🧠 กล่องซ้าย: Core FSM (74138 + OR–AND–OR)</button>
+          <button type="button" class="woner-view-btn" data-view="ff" onclick="setWonerView('ff')">🔲 โฟกัส Flip-Flop &amp; Counter ทั้ง 4 ตัว</button>
+          <button type="button" class="woner-view-btn" data-view="pinD" onclick="setWonerView('pinD')">🔌 โฟกัส 74138 (STATE_DECODER)</button>
+          <button type="button" class="woner-view-btn" style="background:#ecfdf5;border-color:#059669;color:#065f46;font-weight:700;" data-view="ledout" onclick="setWonerView('ledout')">💡 โฟกัส Pure Moore LED (S6→LED_N, S7→LED_C)</button>
+        </div>
+
+        <label for="woner-symbol-picker">เลือกชิ้นส่วนเพื่อซูมและดูขาที่ต่ออยู่</label> <select id="woner-symbol-picker" style="max-width:100%;margin:0 0 10px"></select>
+        <div class="woner-viewer-grid">
+          <div class="woner-svg-wrap">
+            <svg id="woner-schematic-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="woner-svg-hint">
+              <span>🎨 สีฟ้า = Stage 1 • สีม่วง = State Reg &amp; 74138 • สีเขียวเข้ม = Pure Moore LED (S6_N/S7_N) • สีเขียว/น้ำเงิน = เกต D0/D1/D2</span>
+              <span>มุมมอง LED แสดงสายจากเกต S6_N ไปพิน LED_N สีเขียว และ S7_N ไปพิน LED_C สีฟ้า คลิกเกตเพื่อดูขาเข้าและขาออก</span>
+            </div>
+          </div>
+
+          <div class="woner-inspector">
+            <div id="woner-inspector-body">
+              <p>กำลังโหลดข้อมูลชิ้นส่วน...</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding:10px 12px; background:#f0fdf4; border:1px solid #86efac; border-radius:10px;">
+          <div style="font-weight:700; font-size:0.85rem; color:#065f46; margin-bottom:6px;">📦 ชุดดาวน์โหลดรุ่นล่าสุด — <code>D:\LAGUS3_Edit</code> (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม, 10 ALMs)</div>
+          <div class="download-bar" style="margin:0;">
+            <a class="dl-btn primary" href="LAGUS3_Quartus.zip" download="LAGUS3_Quartus.zip">📦 โหลดทั้งโปรเจกต์ LAGUS3_Quartus.zip (พร้อมเปิด Quartus)</a>
+            <a class="dl-btn" href="LAGUS3.bdf" download="LAGUS3.bdf">⬇ โหลด LAGUS3.bdf (56 สัญลักษณ์ 11 พิน)</a>
+            <a class="dl-btn blue" href="Waveform.vwf" download="Waveform.vwf">⬇ โหลด Waveform.vwf (11 สัญญาณ, 21,200 ns)</a>
+            <a class="dl-btn" href="LAGUS3.msim.vcd" download="LAGUS3.msim.vcd">⬇ โหลด LAGUS3.msim.vcd (ผลซิม ModelSim จริง)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION 4.2: DEEP-DIVE INTO EVERY FLIP-FLOP & COUNTER -->
+      <div class="card" style="border-color:#0284c7;">
+        <h2>🔲 4.2 เจาะลึก Flip-Flop และ Counter ทั้ง 4 ตัวในวงจร (อ่านให้เข้าใจทะลุปรุโปร่ง)</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          หัวใจของวงจรเชิงลำดับคือตัวจำสถานะและตัวนับทั้ง 4 ตัวนี้ครับ (คลิกชื่อเพื่อซูมดูบนผัง 4.1 ได้เลย):
+        </p>
+        <div class="grid-2">
+          <div class="ff-card" style="border-top-color:#0284c7;">
+            <h3>1) <code>RX_FF</code> — Dual D Flip-Flop (<code>7474</code>) <button type="button" class="glossary-jump-btn" onclick="window.focusGlossarySymbol('RX_FF')">ชี้ในผัง ↑</button></h3>
+            <ul>
+              <li><strong>หน้าที่หลัก (ฝั่งที่ 1):</strong> เป็นตัวหน่วงเวลา 1 รอบ Clock (<code>1D = Morse_In</code>, <code>1CLK = CLK</code> → <code>1Q = MORSE_PREV</code>) เพื่อจำระดับปุ่มที่ขอบขาขึ้นล่าสุด ถ้าวงจรเคยอ่านว่ากด เมื่อปล่อยจะเกิด <code>PULSE</code> ตั้งแต่ปล่อยถึงขอบขาขึ้นถัดไป ความกว้างพัลส์ขึ้นกับเฟสที่ปล่อย</li>
+              <li><strong>ทำไมต้องมี <code>MORSE_PREV</code>?</strong> เอาไปใช้ 2 งานพร้อมกัน: (ก) <code>AND</code> กับ <code>NOT_MORSE</code> ที่ <code>RELEASE_PULSE</code> เพื่อสร้างพัลส์ <code>PULSE</code> เฉพาะจังหวะปล่อยปุ่ม และ (ข) <code>OR</code> กับ <code>Morse_In</code> ที่ <code>PRESS_CLEAR</code> เพื่อถ่วงเวลาไม่ให้ล้างตัวนับ <code>PRESS_COUNT</code> เร็วเกินไป</li>
+              <li><strong>การจัดการขาควบคุม:</strong> ฝั่งที่ 1 ผูก <code>1PRN = 1CLRN = LOGIC_HIGH (VCC)</code> • <strong>ฝั่งที่ 2 ไม่ได้ใช้แล้วในแบบ Pure Moore</strong> จึงรวบขาอินพุต <code>2PRN, 2D, 2CLRN, 2CLK</code> ผูก <code>LOGIC_HIGH (VCC)</code> ทั้งหมดไม่ให้ขาลอย และเว้นขาเอาต์พุต <code>1QN, 2Q, 2QN</code> ว่างไว้</li>
+            </ul>
+          </div>
+
+          <div class="ff-card" style="border-top-color:#0ea5e9;">
+            <h3>2) <code>PRESS_COUNT</code> — 4-Bit Sync Counter (<code>74161</code>) <button type="button" class="glossary-jump-btn" onclick="window.focusGlossarySymbol('PRESS_COUNT')">ชี้ในผัง ↑</button></h3>
+            <ul>
+              <li><strong>หน้าที่หลัก:</strong> นับจำนวนขอบขาขึ้น Clock ตลอดเวลาที่ผู้ใช้กดปุ่ม <code>Morse_In = 1</code> เพื่อแยก <strong>DOT (อ่านปุ่มกดได้ 1–3 ขอบ)</strong> ออกจาก <strong>DASH (≥ 4 รอบ)</strong></li>
+              <li><strong>ทำไมใช้ขา <code>QC</code>?</strong> ในตัวนับฐานสอง 4 บิต <code>QA=1, QB=2, QC=4, QD=8</code> ดังนั้นทันทีที่นับครบ 4 รอบ Clock (<code>0100</code>) ขา <code>QC</code> (สาย <code>DASH</code>) จะขึ้นเป็น <code>1</code> ทันที!</li>
+              <li><strong>กลไกหยุดนับไม่ให้ล้น (Self-Lock):</strong> นำ <code>DASH</code> ผ่าน <code>DASH_NOT</code> ได้ <code>NOT_QC</code> ป้อนกลับเข้า <code>ENP</code> และ <code>ENT</code> พอถึง 4 ปุ๊บ <code>NOT_QC = 0</code> ตัวนับจึงหยุดค้างที่ 4 ตลอดไม่ว่าผู้ใช้จะกดค้างนานแค่ไหน!</li>
+              <li><strong>ขาล้าง <code>CLRN</code>:</strong> รับสาย <code>PRESS_CLR_N = Morse_In + MORSE_PREV</code> ทำให้ตอนปล่อยปุ่มค่านับยังไม่หายจนกว่าจะผ่านขอบขาขึ้น Clock ถัดไปที่ FSM อ่านค่าเสร็จแล้ว (ขาโหลด <code>A–D = TIMING_GND</code>, <code>LDN = LOGIC_HIGH</code>)</li>
+            </ul>
+          </div>
+
+          <div class="ff-card" style="border-top-color:#6366f1;">
+            <h3>3) <code>PAUSE_COUNT</code> — 4-Bit Sync Counter (<code>74161</code>) <button type="button" class="glossary-jump-btn" onclick="window.focusGlossarySymbol('PAUSE_COUNT')">ชี้ในผัง ↑</button></h3>
+            <ul>
+              <li><strong>หน้าที่หลัก:</strong> นับจำนวนขอบขาขึ้น Clock ตลอดเวลาที่ผู้ใช้<strong>ปล่อยปุ่มว่าง</strong> เพื่อตรวจจับช่องว่างจบตัวอักษร <strong><code>END (11)</code> เมื่ออ่านช่วงปล่อยครบ 8 ขอบ</strong></li>
+              <li><strong>ขาล้าง <code>CLRN</code>:</strong> ต่อตรงกับ <code>NOT_MORSE</code> — ทุกครั้งที่ผู้ใช้กดปุ่ม (<code>Morse_In=1 → NOT_MORSE=0</code>) ตัวนับช่วงว่างจะถูกล้างเป็น <code>0000</code> ทันที! และจะเริ่มนับเมื่อปล่อยปุ่มว่าง (<code>NOT_MORSE=1</code>)</li>
+              <li><strong>ทำไมใช้ขา <code>QD</code>?</strong> ขา <code>QD</code> มีน้ำหนัก <strong>8 รอบ Clock (<code>1000</code>)</strong> ที่ 4 Hz แต่ละคาบยาว 250 ms ระยะจากปล่อยถึงขอบที่ 8 อยู่ราว 1.75–2.00 s ตามเฟส ขอบนี้ยก <code>PAUSE</code> ส่งเข้าทั้ง <code>CODE_X1</code> และ <code>CODE_X0</code> ให้ <code>X1X0 = 11 (END)</code> แล้ว FSM จึงรับ END ที่ขอบขาขึ้นถัดไปหากปุ่มยังว่าง</li>
+              <li><strong>กลไกหยุดนับไม่ให้วน:</strong> นำ <code>PAUSE</code> ผ่าน <strong><code>PAUSE_NOT</code></strong> ได้ <code>NOT_QD</code> ป้อนกลับ <code>ENP</code>/<code>ENT</code> เพื่อล็อกให้หยุดค้างที่ 8 (ส่ง <code>11</code> ต่อเนื่องจนกว่าจะมีการกดปุ่มใหม่)</li>
+            </ul>
+          </div>
+
+          <div class="ff-card" style="border-top-color:#059669;">
+            <h3>4) <code>STATE_FF</code> — Quad D Flip-Flop (<code>74175</code>) <button type="button" class="glossary-jump-btn" onclick="window.focusGlossarySymbol('STATE_FF')">ชี้ในผัง ↑</button></h3>
+            <ul>
+              <li><strong>หน้าที่หลัก:</strong> เป็น <strong>State Register</strong> ของ Core Pure Moore FSM เก็บสถานะปัจจุบัน 3 บิต (<code>3D→3Q=Q2</code>, <code>2D→2Q=Q1</code>, <code>1D→1Q=Q0</code>)</li>
+              <li><strong>จังหวะเปลี่ยนสถานะ:</strong> ที่ทุกขอบขาขึ้นของ <code>CLK</code> จะคัดลอกค่า <code>D2, D1, D0</code> (ที่คำนวณจากบล็อก <code>OR–AND–OR</code>) ออกมาเป็น <code>Q2, Q1, Q0</code> พร้อมกันทั้ง 3 บิต ส่งเข้า <code>STATE_DECODER (74138)</code></li>
+              <li><strong>Master Reset (<code>CLRN</code>):</strong> ต่อตรงเข้าพิน <code>RST_N</code> (Active-LOW Asynchronous) กดเป็น <code>0</code> ปุ๊บล้าง <code>Q2Q1Q0 = 000 (S0)</code> และดับ <code>LED_N/LED_C</code> ทันทีโดยไม่ต้องรอ Clock</li>
+              <li><strong>ช่องที่ 4 ที่ไม่ได้ใช้:</strong> ต่อขา <code>4D = STATE_GND (0)</code> ไม่ปล่อยขาลอย และเว้นขาเอาต์พุต <code>1QN–4QN, 4Q</code> ว่างไว้</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION 4.3: END-TO-END SIGNAL FLOW + ALL 56 SYMBOLS MASTER TABLE -->
+      <div class="card">
+        <h2>🔗 4.3 ไล่เส้นทางสัญญาณทั้งวงจรทีละสาย (ตั้งแต่กดปุ่มจนหลอดไฟติด — 7 ขั้นตอน)</h2>
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div><strong>รับปุ่มกด &amp; กลับขั้ว (<code>Morse_In → MORSE_NOT → NOT_MORSE</code>):</strong> เมื่อกดปุ่ม <code>Morse_In=1</code>, <code>NOT_MORSE=0</code> (ล้าง <code>PAUSE_COUNT</code> เป็น 0) และส่ง <code>Morse_In</code> เข้า <code>RX_FF.1D</code> เพื่อบันทึกเป็น <code>MORSE_PREV=1</code> ที่ขอบขาขึ้น Clock แรก</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div><strong>จับเวลาความกว้างปุ่ม (<code>PRESS_COUNT → DASH / NOT_QC</code>):</strong> ระหว่างกดค้าง <code>PRESS_COUNT</code> นับขอบขาขึ้น Clock — ถ้าวงจรอ่านปุ่มที่กดได้ 1–3 ขอบจะได้ <code>DASH=0, NOT_QC=1</code> (DOT); ถ้าครบ 4 รอบจะได้ <code>DASH=1, NOT_QC=0</code> (DASH) และล็อกตัวเองหยุดนับที่ 4</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div><strong>ปล่อยปุ่มสร้างพัลส์เดียว (<code>RELEASE_PULSE → PULSE</code> + <code>PRESS_CLEAR → PRESS_CLR_N</code>):</strong> เมื่อขอบขาขึ้นก่อนหน้าอ่านปุ่มที่กดไว้ แล้วผู้ใช้ปล่อยปุ่ม <code>Morse_In=0 → NOT_MORSE=1</code> แต่ <code>MORSE_PREV</code> ยังค้าง <code>1</code> จนถึงขอบขาขึ้นถัดไป หากกดแล้วปล่อยระหว่างขอบโดยยังไม่เคยอ่านว่ากด จะไม่เกิดพัลส์ สำหรับการกดที่วงจรอ่านได้ <code>PULSE = MORSE_PREV · NOT_MORSE = 1</code> และ <code>PRESS_CLR_N = 1</code> คงค่า <code>DASH/NOT_QC</code> ไว้ให้อ่านทัน!</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div><strong>เข้ารหัส 2 บิต <code>X1, X0</code> (<code>DASH_PULSE / DOT_PULSE → CODE_X1 / CODE_X0</code>):</strong> <code>DASH_VALID = PULSE·DASH</code> เข้า <code>CODE_X1</code> (ได้ <code>10</code>), <code>DOT_VALID = PULSE·NOT_QC</code> เข้า <code>CODE_X0</code> (ได้ <code>01</code>), และถ้าปล่อยว่างครบ 8 รอบ <code>PAUSE=1</code> เข้าทั้ง <code>CODE_X1</code> และ <code>CODE_X0</code> (ได้ <code>11 = END</code>) ช่วงอื่นๆ เป็น <code>00 = WAIT</code></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div><strong>ถอดรหัสอินพุต 2-to-4 (<code>X1_NOT, X0_NOT → IN_00_GATE..IN_11_GATE</code>):</strong> แปลง <code>X1, X0</code> เป็นสายควบคุม 4 เส้น (<code>IN_00, IN_01, IN_10, IN_11</code>) ที่เป็น <code>1</code> ทีละเส้นตามกรณี WAIT/DOT/DASH/END</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">6</div>
+          <div><strong>ถอดรหัสสถานะ &amp; คำนวณ Next State (<code>STATE_DECODER 74138 → S0_N..S7_N → บล็อก D0/D1/D2</code>):</strong> <code>74138</code> แปลง <code>Q2,Q1,Q0</code> เป็น <code>Y0N..Y7N</code> ผ่าน NOT 8 ตัวได้บัสแนวตั้ง <code>S0..S7</code> (และดึง <code>Y1N</code> เป็น <code>S1_NOT</code>) จากนั้นบล็อก <code>OR–AND–OR</code> ของ <code>D0</code>, <code>D1</code>, <code>D2</code> คำนวณสถานะถัดไปส่งเข้า <code>STATE_FF</code></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">7</div>
+          <div><strong>อัปเดตสถานะ &amp; ขับหลอดไฟแบบ Pure Moore (<code>STATE_FF → S6→LED_N, S7→LED_C</code>):</strong> ที่ขอบขาขึ้น Clock ตัว <code>STATE_FF</code> อัปเดต <code>Q2,Q1,Q0</code> ใหม่พร้อมกัน — ถ้าเข้า <code>S6 (110)</code> สาย <code>S6</code> ขับพิน <code>LED_N = 1</code> ตรงๆ; ถ้าเข้า <code>S7 (111)</code> สาย <code>S7</code> ขับพิน <code>LED_C = 1</code> ตรงๆ; และเมื่อขอบ Clock รับสัญลักษณ์ใหม่ย้ายไป <code>S1/S5</code> หลอดไฟเดิมก็ดับทันที!</div>
+        </div>
+
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer; font-weight:700; color:var(--primary); padding:8px 0;">📋 คลิกเพื่อเปิดตารางวิเคราะห์ครบทุกชิ้นส่วนทั้ง 56 สัญลักษณ์ใน <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (พร้อมขาต่อจริงทุกเส้น)</summary>
+          <div class="table-wrap" style="max-height:460px; overflow-y:auto; margin-top:8px;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center" style="width:45px;">#</th>
+                  <th style="width:155px;">ชื่อชิ้นส่วน (Inst)</th>
+                  <th class="center" style="width:75px;">ชนิด</th>
+                  <th>หน้าที่และเหตุผลในวงจร</th>
+                  <th style="width:260px;">การเชื่อมต่อขาจริง (Port = Net)</th>
+                </tr>
+              </thead>
+              <tbody id="all-symbols-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- 4.4 SIGNAL GLOSSARY -->
+      <div class="card" id="signal-glossary-card">
+        <h2>📖 4.4 พจนานุกรมสายสัญญาณ (Net) &amp; ชื่อขา IC (Port) ครบทุกเส้นใน <code>LAGUS3</code></h2>
+        <p style="margin-top:0.25rem; font-size:0.88rem; color:#334155;">
+          สรุปคำเต็มและหน้าที่ของ<strong>ทุกสายสัญญาณ (69 Nets)</strong>, <strong>ชื่อขา IC (50 Ports)</strong>, <strong>พินโครงการทั้ง 11 ขา</strong> และ<strong>ขาเอาต์พุตเว้นว่างทั้ง 16 ขา</strong> ในผัง <code>D:\LAGUS3_Edit\LAGUS3.bdf</code>
+        </p>
+
+        <div class="glossary-rules-grid">
+          <div class="glossary-rule-box rule-ks">
+            <strong>✅ กลุ่ม Pure Moore LED (<code>LED_N|S6</code>, <code>LED_C|S7</code>)</strong>
+            <div>ต่อตรงจากขาออกของ <code>S6_N</code> → พิน <code>LED_N</code> และ <code>S7_N</code> → พิน <code>LED_C</code> ไม่มีเกตกั้น ไฟดับพร้อมการย้ายสถานะที่ขอบขาขึ้น Clock</div>
+          </div>
+          <div class="glossary-rule-box rule-low">
+            <strong>🔻 ลงท้ายด้วยตัว <code>N</code> ในขาควบคุม/สัญญาณกลับขั้ว (เช่น <code>RST_N</code>, <code>CLRN</code>, <code>Y0N</code>)</strong>
+            <div>ย่อมาจาก <strong>Active-LOW (Not / Bar ')</strong> — ทำงานเมื่อเป็นลอจิก <code>0</code> • <em>ยกเว้น <code>LED_N</code> ที่ตัว <code>N</code> คือชื่อตัวอักษร N</em></div>
+          </div>
+          <div class="glossary-rule-box rule-fsm">
+            <strong>🧠 รหัส <code>IN_xx</code>, <code>S0–S7</code>, <code>Q/D</code> และ <code>PULSE</code> vs <code>PAUSE</code></strong>
+            <div><code>PULSE</code> = พัลส์ปล่อยปุ่ม • <code>PAUSE</code> = ว่างครบ 8 รอบส่ง <code>END (11)</code> • <code>IN_00..11</code> = WAIT/DOT/DASH/END • <code>Q2..Q0</code> = สถานะปัจจุบัน • <code>D2..D0</code> = สถานะถัดไป</div>
+          </div>
+        </div>
+
+        <div class="glossary-controls">
+          <input type="text" id="signal-glossary-search" class="glossary-search" placeholder="🔍 ค้นได้ครบทุกสาย/พิน/ต้นทาง-ปลายทาง เช่น PULSE, PAUSE_NOT, S1_NOT, LED_N, D0_10N, DASH_NOT, PIN:LED_C ..." oninput="filterSignalGlossary()" />
+          <div class="glossary-cat-bar">
+            <button type="button" class="glossary-cat-btn active" data-cat="core" onclick="setGlossaryCat('core')">⭐ รายการหลัก (28)</button>
+            <button type="button" class="glossary-cat-btn" data-cat="main" onclick="setGlossaryCat('main')">⏱️ สัญญาณหลัก &amp; Stage 1</button>
+            <button type="button" class="glossary-cat-btn" data-cat="fsm" onclick="setGlossaryCat('fsm')">🧠 สถานะ &amp; Pure Moore LED</button>
+            <button type="button" class="glossary-cat-btn" data-cat="ports" onclick="setGlossaryCat('ports')">🔌 ชื่อขา IC (Port)</button>
+            <button type="button" class="glossary-cat-btn" data-cat="pins" onclick="setGlossaryCat('pins')">📌 พินโครงการ (11)</button>
+            <button type="button" class="glossary-cat-btn" data-cat="internal" onclick="setGlossaryCat('internal')">🔗 เน็ตภายใน &amp; ขาเว้น</button>
+            <button type="button" class="glossary-cat-btn" data-cat="all" onclick="setGlossaryCat('all')">📋 ทั้งหมดครบทุกเส้น</button>
+          </div>
+          <div id="signal-glossary-count" style="font-size:0.8rem; font-weight:700; color:#64748b;"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">ชื่อย่อในผัง</th>
+                <th style="width:26%;">คำเต็ม / ความหมายสั้น</th>
+                <th>หน้าที่ในวงจร &amp; เส้นทางสาย (ต้นทาง → ปลายทาง)</th>
+              </tr>
+            </thead>
+            <tbody id="signal-glossary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4.5 IMAGES GALLERY -->
+      <div class="card" id="woner-notes-gallery">
+        <h2>🖼️ 4.5 ภาพผังจริง <code>LAGUS3 (D:\LAGUS3_Edit — 56 สัญลักษณ์ 11 พิน)</code> และภาพลายมือหน้า 4–7 (คลิกขยายเต็มจอ)</h2>
+        <div class="compare-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom:0.95rem;">
+          <div class="img-card" style="border-color:#059669; background:#f0fdf4;" onclick="openImgLightbox('lagus3-schematic.png','ผังเต็ม LAGUS3.bdf ล่าสุด (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม — Pure Moore FSM)')">
+            <img src="lagus3-schematic.png" alt="ผังเต็ม LAGUS3.bdf รุ่นล่าสุด 56 สัญลักษณ์ 11 พิน" loading="lazy" />
+            <div class="cap" style="color:#065f46;">🆕 <strong>ผังเต็ม <code>LAGUS3.bdf</code> (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม)</strong>: Pure Moore ครบทั้งแผ่น</div>
+          </div>
+          <div class="img-card" style="border-color:#0284c7; background:#f0f9ff;" onclick="openImgLightbox('lagus3-right-box.png','ภาพขยายกล่องขวา Stage 1 ที่จัดสายใหม่ (RX_FF ฝั่ง 2 ผูก VCC, PAUSE_NOT, แยกแกนสายชัด)')">
+            <img src="lagus3-right-box.png" alt="ภาพขยายกล่องขวา Stage 1 ของ LAGUS3.bdf" loading="lazy" />
+            <div class="cap" style="color:#075985;">🔍 <strong>ขยายกล่องขวา Stage 1 (จัดสายใหม่)</strong>: แยกแกนแนวตั้งชัดเจน, <code>PAUSE_NOT</code>, <code>RX_FF</code> ฝั่ง 2 ผูก <code>VCC</code></div>
+          </div>
+          <div class="img-card" style="border-color:#10b981; background:#ecfdf5;" onclick="openImgLightbox('lagus3-leds-zoom.png','ภาพขยาย Pure Moore LED: S6 ต่อตรง LED_N และ S7 ต่อตรง LED_C')">
+            <img src="lagus3-leds-zoom.png" alt="ภาพขยาย Pure Moore LED S6->LED_N และ S7->LED_C" loading="lazy" />
+            <div class="cap" style="color:#065f46;">💡 <strong>ขยายโซน Pure Moore LED</strong>: สาย <code>S6 → LED_N</code> และ <code>S7 → LED_C</code> ต่อตรงไม่มีเกตกั้น</div>
+          </div>
+        </div>
+        <h3 style="margin-top:1.1rem;">📒 ภาพลายมือต้นฉบับจากไฟล์ <code>MorseCode_Mini_Project_11092.pdf</code> (หน้า 4–7)</h3>
+        <div class="img-gallery">
+          <div class="img-card" onclick="openImgLightbox('notes-page-4.jpg','หน้า 4 State Diagram')">
+            <img src="notes-page-4.jpg" alt="หน้า 4 State Diagram" loading="lazy" />
+            <div class="cap">หน้า 4 — State Diagram (S0–S7) • <em>โน้ต: S5/0 → S5/00</em></div>
+          </div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-5.jpg','หน้า 5 State Table')">
+            <img src="notes-page-5.jpg" alt="หน้า 5 State Table" loading="lazy" />
+            <div class="cap">หน้า 5 — State Table &amp; สมการ D0/D1/D2 • <em>โน้ต: หัวคอลัมน์ Present State → Q2Q1Q0</em></div>
+          </div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-6.jpg','หน้า 6 สมการบูลีน')">
+            <img src="notes-page-6.jpg" alt="หน้า 6 สมการบูลีน" loading="lazy" />
+            <div class="cap">หน้า 6 — สมการบูลีนในรูป X1, X0, S0–S7 (ถูกต้องครบ 100%)</div>
+          </div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-7.jpg','หน้า 7 CD4060')">
+            <img src="notes-page-7.jpg" alt="หน้า 7 CD4060" loading="lazy" />
+            <div class="cap">หน้า 7 — CD4060 ในใบงานต้นฉบับ รุ่นประกอบปัจจุบันใช้ STM32 PA8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.6 PINOUTS & IC BOM -->
+      <div class="card">
+        <h2>📌 4.6 ผังขา IC จริงสำหรับ <code>LAGUS3</code> &amp; ตารางรายการอุปกรณ์ (ฉบับ Pure Moore)</h2>
+        <p>ใช้ตำแหน่งขา PDIP ด้านล่างเทียบกับผังสายจริง ขา CLK ของฟลิปฟลอปและตัวนับทั้งสี่ตัวรับสัญญาณ 3.3 V จาก STM32 PA8 ส่วน IC ทำงานที่ 5 V โดยมีกราวด์ร่วมกัน</p>
+        <div id="woner-pinout-grid" class="pinout-grid"></div>
+
+        <h3>รายการ IC สำหรับบอร์ด L1–L4 และ R1–R4</h3>
+        <div class="table-wrap" style="margin-bottom:1rem;">
+          <table>
+            <thead>
+              <tr><th>เบอร์ IC แบบ PDIP</th><th>หน้าที่</th><th>ตำแหน่ง</th><th>จำนวน</th><th>VCC / GND</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>74LS138</td><td>ถอดรหัสสถานะ S0–S7</td><td>L4-U1</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74LS74A</td><td>เก็บระดับปุ่มจากขอบ Clock ก่อนหน้า</td><td>L1-U2</td><td>1</td><td>14 / 7</td></tr>
+              <tr><td>74LS161A</td><td>นับช่วงกดและช่วงพัก</td><td>L1-U3, L2-U1</td><td>2</td><td>16 / 8</td></tr>
+              <tr><td>74LS175</td><td>เก็บสถานะ FSM และรับ RST_N</td><td>L3-U3</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74HCT04</td><td>กลับขั้วสัญญาณและขับ LED ผ่านตัวต้านทาน</td><td>L2-U2, L4-U2, L4-U3</td><td>3</td><td>14 / 7</td></tr>
+              <tr><td>74HCT08</td><td>เกต AND สองอินพุต</td><td>L2-U3, L3-U2, R1-U3, R3-U1, R4-U2</td><td>5</td><td>14 / 7</td></tr>
+              <tr><td>74HCT32</td><td>เกต OR สองอินพุต</td><td>L3-U1, R1-U1, R1-U2, R2-U1, R2-U2, R2-U3, R3-U2, R3-U3, R4-U1, R4-U3</td><td>10</td><td>14 / 7</td></tr>
+              <tr><td>74HCT14</td><td>Schmitt trigger สำหรับปุ่ม Morse</td><td>L1-U1</td><td>1</td><td>14 / 7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem;color:#475569;"><strong>💡 สรุป FPGA vs Breadboard:</strong> บน FPGA (Cyclone V) <strong>Quartus Fitter ผ่าน</strong> ใช้เพียง <strong><code>10 ALMs</code>, <code>12 registers</code>, <code>11 pins</code></strong> และ ผล ModelSim บันทึกสัญญาณระดับบน 11 ขาถึง <code>21,200 ns</code> (หมายเหตุ: Timing Analyzer มี <code>Critical Warning (332148)</code> เนื่องจากยังไม่มี <code>.sdc</code>) • บนเบรดบอร์ดใช้ IC 24 ตัว และ STM32 หนึ่งบอร์ด แหล่งจ่ายและสายต่อสำหรับเดโมอยู่ในแท็บ 8</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: FBD, K-MAP SOP ALTERNATIVE, BREADBOARD & VERILOG HDL
+    ================================================================= -->
+    <section id="tab-hw" class="tab-panel">
+      <div class="callout blue" style="margin-bottom:14px;">
+        <strong>🧭 วิธีอ่านแท็บ 4 เทียบกับแท็บ 5:</strong> <strong>แท็บ 4</strong> คือผัง Quartus จริงรุ่นส่งงาน (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 56 สัญลักษณ์ 11 พิน แบบ <code>74138 + OR–AND–OR</code>) • ส่วน <strong>แท็บ 5 นี้</strong> แสดงภาพรวมระบบ (FBD), การตั้งค่าความถี่ Clock, ทางเลือกการต่อด้วย K-Map SOP, คู่มือ Breadboard และโค้ด <strong>Verilog HDL สำหรับ Core FSM ที่รับสัญลักษณ์ X1X0 จาก Stage 1</strong>
+      </div>
+      <div class="card">
+        <h2>🔌 5.1 Functional Block Diagram (FBD) — ระบบ 2 ขั้นตอน Pure Moore FSM</h2>
+        <div class="svg-box">
+          <svg viewBox="0 0 920 250" width="100%" style="min-width:680px; height:auto;">
+            <defs>
+              <marker id="hw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af" />
+              </marker>
+            </defs>
+            <!-- Stage 1 Box -->
+            <rect x="15" y="20" width="335" height="210" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="30" y="44" fill="#0369a1" font-size="13" font-weight="800">STAGE 1: Front-End Timing &amp; Symbol Classifier</text>
+
+            <rect x="30" y="65" width="125" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
+            <text x="92" y="92" text-anchor="middle" font-size="11.5" font-weight="700">Morse Key +</text>
+            <text x="92" y="109" text-anchor="middle" font-size="10.5" fill="#475569">74HCT14 Debounce</text>
+
+            <rect x="190" y="65" width="140" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
+            <text x="260" y="90" text-anchor="middle" font-size="11.5" font-weight="700">PRESS_COUNT + RX_FF</text>
+            <text x="260" y="107" text-anchor="middle" font-size="10" fill="#475569">QC=4 CLK | PULSE</text>
+
+            <rect x="190" y="148" width="140" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
+            <text x="260" y="173" text-anchor="middle" font-size="11.5" font-weight="700">PAUSE_COUNT (END)</text>
+            <text x="260" y="190" text-anchor="middle" font-size="10" fill="#475569">74161 (QD=8 CLK)</text>
+
+            <path d="M 155 95 L 188 95" stroke="#1e40af" stroke-width="2" marker-end="url(#hw-arr)" />
+            <path d="M 155 95 L 172 95 L 172 178 L 188 178" fill="none" stroke="#1e40af" stroke-width="2" marker-end="url(#hw-arr)" />
+
+            <!-- Inter-stage bus -->
+            <path d="M 330 95 L 405 95" stroke="#1e40af" stroke-width="2.5" marker-end="url(#hw-arr)" />
+            <text x="368" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">X1, X0</text>
+            <path d="M 330 178 L 343 178 L 343 95" fill="none" stroke="#1e40af" stroke-width="2" />
+            <text x="240" y="225" text-anchor="middle" font-size="10" fill="#075985">PULSE/DASH และ PAUSE → เข้ารหัส X1X0</text>
+
+            <!-- Stage 2 Box -->
+            <rect x="395" y="20" width="510" height="210" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="410" y="44" fill="#065f46" font-size="13" font-weight="800">STAGE 2: Core 3-Bit Pure Moore FSM (S0–S7)</text>
+
+            <rect x="412" y="65" width="150" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8" />
+            <text x="487" y="94" text-anchor="middle" font-size="11.5" font-weight="700">Next-State Logic</text>
+            <text x="487" y="112" text-anchor="middle" font-size="10" fill="#475569">74138 + NOT×8</text>
+            <text x="487" y="128" text-anchor="middle" font-size="10" fill="#475569">+ OR–AND–OR (32/32)</text>
+
+            <rect x="595" y="65" width="135" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8" />
+            <text x="662" y="94" text-anchor="middle" font-size="11.5" font-weight="700">State Register</text>
+            <text x="662" y="112" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700">1× 74LS175 (3 D-FF)</text>
+            <text x="662" y="130" text-anchor="middle" font-size="9.5" fill="#dc2626">Async CLRN (RST_N)</text>
+
+            <rect x="760" y="65" width="130" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="2" />
+            <text x="825" y="90" text-anchor="middle" font-size="11.5" font-weight="700">Pure Moore LEDs</text>
+            <text x="825" y="110" text-anchor="middle" font-size="10" fill="#059669" font-weight="800">LED_N = S6 (ตรง)</text>
+            <text x="825" y="128" text-anchor="middle" font-size="10" fill="#0284c7" font-weight="800">LED_C = S7 (ตรง)</text>
+
+            <path d="M 562 108 L 593 108" stroke="#1e40af" stroke-width="2.2" marker-end="url(#hw-arr)" />
+            <text x="577" y="100" text-anchor="middle" font-size="9.5" font-weight="700">D2..0</text>
+            <path d="M 730 108 L 758 108" stroke="#1e40af" stroke-width="2.2" marker-end="url(#hw-arr)" />
+            <text x="744" y="100" text-anchor="middle" font-size="9.5" font-weight="700">Q2..0</text>
+
+            <!-- Feedback loop Q2..Q0 -->
+            <path d="M 744 108 L 744 202 L 487 202 L 487 153" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#hw-arr)" />
+            <text x="615" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Present State Feedback (Q2, Q1, Q0)</text>
+            <text x="662" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">↑ Push-Button RST_N (Pull-up 10kΩ)</text>
+          </svg>
+        </div>
+        <div class="callout blue" style="margin-top:12px; margin-bottom:0;">
+          <strong>จำนวนขอบขาขึ้นที่ Stage 1 อ่านได้</strong>
+          <p>กดคร่อม 1–3 ขอบแล้วปล่อยเป็น DOT ตั้งแต่ 4 ขอบเป็น DASH การแตะระหว่างขอบอาจไม่ถูกอ่าน หลังปล่อย ตัวนับพักยก END ที่ขอบว่างที่ 8 และ FSM รับ END ที่ขอบถัดไปเมื่อปุ่มยังว่าง</p>
+          <div class="table-wrap" style="margin:8px 0 0; background:#fff;">
+            <table>
+              <thead><tr><th>การใช้งาน</th><th>Clock</th><th>กดปุ่ม</th><th>ปล่อยปุ่มต่อเนื่อง</th></tr></thead>
+              <tbody>
+                <tr><td>บอร์ด STM32 PA8 ตามผังปัจจุบัน</td><td>4 Hz · 250 ms/คาบ</td><td>ตัวอย่าง 2 คาบ ≈ 500 ms ขอบที่ 4 หลังเริ่มกดอยู่ราว 750–1,000 ms ตามเฟส</td><td>ขอบที่ 8 หลังปล่อยอยู่ราว 1.75–2.00 s แล้วอีก 250 ms จึงรับ END</td></tr>
+                <tr><td>ชุดจำลอง Quartus / ModelSim เท่านั้น</td><td>10 MHz · 100 ns/คาบ</td><td>ชุดทดสอบกด 200 ns คร่อม 2 ขอบ และ 400 ns คร่อม 4 ขอบ</td><td>ขอบว่างที่ 8 ให้ X1X0=11 ถ้าค่านี้ยังอยู่ อีก 100 ns จึงรับ END ดูเวลาจริงใน 6.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- K-MAP SOP ALTERNATIVE -->
+      <div class="card" style="border-color: var(--primary-border);">
+        <h2>🧩 5.2 ทางเลือก K-Map SOP: ผังร่าง Logic Gate (เปรียบเทียบกับแบบ <code>74138</code> ในแท็บ 4)</h2>
+        <p>ใช้ผังร่างนี้ฝึกแปลงเทอมใน K-map เป็น AND และ OR ส่วนผังที่ใช้ส่งงานคือ <code>LAGUS3.bdf</code> แบบ 74138 + OR–AND–OR ในแท็บ 4 เมื่อบันทึกช่วงสร้างวงจรในคลิป ให้ต่อเกตใน Quartus Schematic ตามขั้นตอนในแท็บ 9</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-primary q-view-btn" data-qview="overview">ภาพรวมผังฝึก SOP</button>
+          <button class="btn q-view-btn" data-qview="d2">บล็อก D2 (8 AND → OR8)</button>
+          <button class="btn q-view-btn" data-qview="d1">บล็อก D1 (5 AND → OR5)</button>
+          <button class="btn q-view-btn" data-qview="d0">บล็อก D0 (6 AND → OR6) &amp; LEDs</button>
+        </div>
+        <div class="svg-box" id="quartus-svg-box"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>🧰 5.3 เปรียบเทียบแนวทางฮาร์ดแวร์ (74138 vs K-Map SOP vs 74LS151 MUX)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>แนวทาง</th><th>ชิปหลักที่ใช้ (Core FSM)</th><th>จุดเด่น / ข้อควรพิจารณา</th></tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f0fdf4;">
+                  <td><strong>1. <code>74138 + OR–AND–OR</code></strong><br /><span class="badge badge-green">ใช้จริงใน LAGUS3</span></td>
+                  <td>74LS175 และ 74LS138 ร่วมกับเกต 74HCT04, 74HCT08 และ 74HCT32 รวมทั้งระบบ 24 IC ตามตารางในแท็บ 4</td>
+                  <td>ตรงกับลายมือหน้า 5–6, ไล่เช็ก 32 แถวตรงตัว, ใช้เฉพาะเกต 2/4 ขามาตรฐาน และดึง <code>S6/S7</code> ขับ LED ตรงๆ</td>
+                </tr>
+                <tr>
+                  <td><strong>2. K-Map SOP ลดรูป</strong></td>
+                  <td><code>74LS74×2, 74LS04×1, 74LS08/11/21 (~9 ตัว), 74LS32×4</code></td>
+                  <td>จำนวน OR น้อยกว่า แต่ต้องใช้เกต AND หลายขนาด (2, 3, 4 และ 5 อินพุต)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 8:1 MUX (<code>74LS151</code>)</strong></td>
+                  <td><code>74LS175×1 + 74LS151×3</code> + เกตเล็กของ <code>X1,X0</code></td>
+                  <td>ประหยัดพื้นที่บอร์ดมากที่สุดบน TTL แยกชิป (Select = <code>Q2,Q1,Q0</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>⚠️ 5.4 คู่มือการต่อ Breadboard (แก้ปัญหาจากภาพตัวอย่างหน้า 3)</h2>
+          <div class="callout danger">
+            <strong>หมายเหตุจากใบงานหน้า 3:</strong> <em>"Its wiring is not so good, don't do like this"</em> — อาจารย์ตรวจความเรียบร้อยของสายไฟและเสถียรภาพวงจรจริงตอน Demo!
+          </div>
+          <ul>
+            <li><strong>รหัสสีสายไฟมาตรฐาน:</strong> แดง = <code>+5V (VCC)</code>, ดำ = <code>GND</code>, เหลือง = <code>CLK</code>, น้ำเงิน = <code>Q2..Q0</code>, เขียว = <code>X1..X0</code></li>
+            <li><strong>Reset</strong> ใช้ตัวต้านทาน 10 kΩ ดึง <code>RST_N</code> ขึ้น 5 V และปุ่มกดลง GND สาย W53 เข้าขา 1 ของ 74LS175 ส่วนขา 1 ของ 74LS74A ผูก HIGH ด้วย W54</li>
+            <li><strong>ใส่ Decoupling Capacitor 0.1µF ทุก IC + จั๊มป์รอยขาดกลางรางไฟ MB-102:</strong> IC 14 ขา (VCC=14, GND=7), IC 16 ขา (VCC=16, GND=8) และเชื่อม Common GND ทุกแผงให้แน่น</li>
+            <li><strong>LED แบบ Active-HIGH</strong> สัญญาณ S6 และ S7 ออกจากขา 2 และ 4 ของ L4-U3 ตามลำดับ แต่ละขาต่อ R 1.5 kΩ อนุกรมกับขาบวก LED แล้วต่อขาลบลง GND</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VERILOG HDL -->
+      <div class="card">
+        <h2>💻 5.5 โค้ด Verilog HDL &amp; Self-Checking Testbench (เฉพาะ Core FSM)</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          โค้ดชุดนี้เป็น <strong>Pure Moore FSM (<code>LED_N = S6</code>, <code>LED_C = S7</code>)</strong> ของ Stage 2 เท่านั้น Testbench ป้อน <code>x[1:0]</code> ที่เข้ารหัส WAIT/DOT/DASH/END แล้ว ใช้ทบทวนตารางสถานะและเอาต์พุต LED ส่วนวงจรวัดปุ่มใน Stage 1 อยู่ใน <code>LAGUS3.bdf</code> คลิปส่วนสร้างวงจรใช้ Schematic เท่านั้น ดาวน์โหลด <a href="morse_decoder.v" download><strong>morse_decoder.v</strong></a> และ <a href="tb_morse_decoder.v" download><strong>tb_morse_decoder.v</strong></a>:
+        </p>
+        <div class="grid-2">
+          <div>
+            <h3>RTL Design: <code>morse_decoder.v</code></h3>
+            <div class="code-block">
+              <button class="btn btn-sm copy-btn" onclick="copyCode('verilog-rtl')">📋 คัดลอก</button>
+              <pre id="verilog-rtl"></pre>
+            </div>
+          </div>
+          <div>
+            <h3>Testbench (a–e): <code>tb_morse_decoder.v</code></h3>
+            <div class="code-block">
+              <button class="btn btn-sm copy-btn" onclick="copyCode('verilog-tb')">📋 คัดลอก</button>
+              <pre id="verilog-tb"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 6: REAL MODELSIM VCD WAVEFORM & TIMING VERIFICATION (a–e)
+    ================================================================= -->
+    <section id="tab-timing" class="tab-panel">
+      <div class="card">
+        <h2 id="digi-current-wave">🔬 6.1 ผลจำลองจริงจาก Quartus + ModelSim (<code>LAGUS3.msim.vcd</code> — 0 ถึง 21,200 ns) <span class="badge-ok">PURE MOORE • 11 SIGNALS VERIFIED</span></h2>
+        <p>กราฟด้านล่างวาดจากไฟล์ <strong>ผล ModelSim <code>LAGUS3.msim.vcd</code> (11 สัญญาณที่ขาบนสุด)</strong>:
+          ยืนยันพฤติกรรม Pure Moore (<code>LED_N == S6</code>, <code>LED_C == S7</code> ทุกจุดเวลา):
+          <strong>ไฟ <code>LED_C</code> ค้างตลอดช่วงกด DASH (<code>2,700–3,100 ns</code>) และดับทันทีที่ขอบขาขึ้น Clock แรก <code>3,150 ns</code></strong> พร้อมย้าย <code>S7 → S1</code>,
+          <strong>ไฟ <code>LED_N</code> ดับทันทีที่ขอบขาขึ้น Clock แรก <code>5,050 ns</code></strong> พร้อมย้าย <code>S6 → S5</code>,
+          และ<strong>แตะสั้น <code>20,170–20,190 ns</code></strong> ไม่มี <code>PULSE</code> <strong>ไฟ <code>LED_N</code> ยังคงติดค้างถึง <code>21,200 ns</code>!</strong>
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
+          <button type="button" class="woner-view-btn vwf-zoom-btn active" data-zoom="zoom" onclick="setRealVwfZoom('zoom')">🔍 ซูมช่วงดับไฟ 3,150 / 5,050 ns (0 – 6,000 ns)</button>
+          <button type="button" class="woner-view-btn vwf-zoom-btn" data-zoom="tap" onclick="setRealVwfZoom('tap')" style="border-color:#059669; color:#065f46; font-weight:700;">⚡ ซูมเคสแตะสั้นไม่ดับ (18,500 – 21,200 ns)</button>
+          <button type="button" class="woner-view-btn vwf-zoom-btn" data-zoom="full" onclick="setRealVwfZoom('full')">🗺️ ดูครบทั้งชุดทดสอบ (0 – 21,200 ns: a–e + Reset + แตะสั้น)</button>
+        </div>
+        <div class="vwf-svg-box">
+          <svg id="real-vwf-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="table-wrap" style="margin-top:0.75rem;">
+          <table>
+            <thead><tr><th>ช่วงเวลา (ns)</th><th>เหตุการณ์จาก VCD เมื่อป้อนอินพุตตาม <code>Waveform.vwf</code></th><th>สถานะ Q2Q1Q0</th><th>ผลที่อ่านจาก PULSE และ LED</th></tr></thead>
+            <tbody>
+              <tr><td>0 – 100</td><td><code>RST_N = 0</code> รีเซ็ตระบบเริ่มต้น</td><td>S0 (000)</td><td>LED_C = 0 / LED_N = 0</td></tr>
+              <tr><td>200 – 1,750</td><td><strong>(b)</strong> ส่ง <strong>C (— • — •)</strong>: 400ns → 200ns → 400ns → 200ns</td><td>S1 → S2 → S3 → S4</td><td>LED_C = 0 / LED_N = 0 ระหว่างส่ง C</td></tr>
+              <tr style="background:#eff6ff;"><td>2,450 – 3,149</td><td>ขอบว่างที่ 8 ให้ <code>X1X0 = 11 (END)</code> ที่ <code>2,450 ns</code> ขอบถัดไป <code>2,550 ns</code> รับ END → กด DASH <code>2,700–3,100 ns</code></td><td>S4 → <strong>S7 (111)</strong></td><td><strong>LED_C ขึ้นที่ 2,550 ns และค้างตลอดช่วงกดจนถึงขอบ Clock 3,150 ns ✓</strong></td></tr>
+              <tr style="background:#fffbeb;"><td><strong>3,100 → 3,150</strong></td><td><strong>(d) ⚡ ปล่อย DASH แรกของ N:</strong> <code>PULSE=1, X=10</code> ที่ <code>3,100 ns</code> → ขอบขาขึ้น Clock <code>3,150 ns</code></td><td>S7 → <strong>S1 (3,150 ns)</strong></td><td><strong>LED_C (=S7) ดับทันทีที่ขอบ Clock 3,150 ns พร้อมเข้า S1 ✓</strong></td></tr>
+              <tr style="background:#ecfdf5;"><td>3,200 – 5,049</td><td><strong>(a/c)</strong> ส่ง DOT → S2 ขอบว่างที่ 8 ให้ <code>END</code> ที่ <code>4,150 ns</code> ขอบถัดไป <code>4,250 ns</code> รับ END → กด DOT <code>4,800–5,000 ns</code></td><td>S1 → S2 → <strong>S6 (110)</strong></td><td>LED_C = 0 / <strong>LED_N ขึ้นที่ 4,250 ns และค้างถึงขอบ 5,050 ns ✓</strong></td></tr>
+              <tr style="background:#fffbeb;"><td><strong>5,000 → 5,050</strong></td><td><strong>(d/e) ⚡ ปล่อย DOT (ตัว E):</strong> <code>PULSE=1, X=01</code> ที่ <code>5,000 ns</code> → ขอบขาขึ้น Clock <code>5,050 ns</code></td><td>S6 → <strong>S5 (5,050 ns)</strong></td><td><strong>LED_N (=S6) ดับทันทีที่ขอบ Clock 5,050 ns พร้อมเข้า S5 (TRAP) ✓</strong></td></tr>
+              <tr><td>6,000 – 12,850</td><td><strong>(e)</strong> ทดสอบรหัสผิด/ยาวเกิน: <strong>D (—••)</strong>, <strong>K (—•—)</strong>, <strong>—•—••</strong></td><td>S5 / S0</td><td>LED_C = 0 / LED_N = 0 ดับสนิททุกกรณี ✓</td></tr>
+              <tr><td>13,000 – 15,200</td><td>ส่ง <strong>N</strong> → <code>LED_N = 1</code> (14,550 ns) แล้วกด <strong><code>RST_N = 0</code> (15,000 ns)</strong></td><td>S6 → <strong>S0 (000)</strong></td><td><strong>Async Master Reset ดับ LED_N ทันทีที่ 15,000 ns ✓</strong></td></tr>
+              <tr><td>15,500 – 19,750</td><td>ส่ง <strong>T (—)</strong> → S0, Reset กลางตัว (<code>17,700 ns</code>), ส่ง <strong>N</strong> → <code>LED_N = 1</code> (19,750 ns)</td><td>S0 → <strong>S6 (110)</strong></td><td>T ดับสนิท, Reset กลางตัวผ่าน, LED_N ติดค้าง ✓</td></tr>
+              <tr style="background:#ecfdf5;"><td><strong>20,170 – 20,190</strong></td><td><strong>⚡ ทดสอบแตะสั้นระหว่างขอบขาขึ้น Clock (20,150 / 20,250 ns)</strong></td><td><strong>S6 (110) คงเดิม</strong></td><td><strong><code>PULSE = 0</code> → LED_N ยังติดค้างถึง 21,200 ns ไม่ดับพลาด! ✓</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:0.9rem;">
+          <div class="img-card" style="border-color:#059669; background:#f0fdf4;" onclick="openImgLightbox('lagus3-waveform.png','ผลซิมจริง ModelSim ของ LAGUS3.msim.vcd รุ่น Pure Moore (11 สัญญาณถึง 21,200 ns)')">
+            <img src="lagus3-waveform.png" alt="ผลซิมจริง LAGUS3 Pure Moore 11 สัญญาณ" loading="lazy" />
+            <div class="cap" style="color:#065f46;">🆕 <strong>ภาพหลักฐานคลื่น ModelSim จริง <code>LAGUS3.msim.vcd</code> (คลิกขยายเต็มจอ)</strong>: ยืนยัน Pure Moore <code>LED_C</code> ดับ <code>3,150 ns</code> (<code>S7→S1</code>), <code>LED_N</code> ดับ <code>5,050 ns</code> (<code>S6→S5</code>) และแตะสั้น <code>20,170–20,190 ns</code> ไฟ N ยังติดค้าง ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="waveform-analysis-card" style="border-color:#0284c7;">
+        <h2>🧪 6.1B รายละเอียดการตั้งค่า <code>Waveform.vwf</code> &amp; ผล Quartus Compilation</h2>
+        <div class="grid-2">
+          <div class="callout blue" style="margin:0;">
+            <strong>1) สเกลเวลาและสัญญาณทั้ง 11 ขาใน Waveform:</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li><strong>สัญญาณทั้ง 11 ขา:</strong> อินพุต 3 ขา (<code>CLK, RST_N, Morse_In</code>) + เอาต์พุต 8 ขา (<code>PULSE, X1, X0, Q2, Q1, Q0, LED_N, LED_C</code>)</li>
+              <li><strong>ระยะเวลาซิม &amp; <code>CLK</code>:</strong> <code>21,200 ns</code>, กริด <code>10 ns</code>, คาบ <code>CLK = 100 ns</code> (ขอบขาขึ้นทุก <code>50, 150, 250, ... ns</code>)</li>
+              <li><strong>ตัวอย่างอินพุต <code>Morse_In</code> ในชุดทดสอบ:</strong> <strong>DOT</strong> = <code>200 ns</code> (2 CLK &lt; 4), <strong>DASH</strong> = <code>400 ns</code> (4 CLK → <code>QC=1</code>), ปล่อยค้างถึงขอบว่างที่ 8 จึงได้ <code>QD=PAUSE=1</code> และ <code>X1X0=11</code></li>
+            </ul>
+          </div>
+          <div class="callout warn" style="margin:0;">
+            <strong>2) สรุปผล Quartus Prime 19.1 (Cyclone V <code>5CGXFC7C7F23C8</code>):</strong>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li><strong>Analysis &amp; Synthesis:</strong> ผ่าน (<code>0 errors, 0 warnings</code>)</li>
+              <li><strong>Fitter (Place &amp; Route):</strong> ผ่าน — ใช้เพียง <strong><code>10 ALMs</code></strong> (&lt;1%), <strong><code>12 registers</code></strong>, <code>11 pins</code></li>
+              <li><strong>Timing Analyzer:</strong> ยังมี <code>Critical Warning (332148)</code> ค่า slack ติดลบใน Setup (<code>-0.687</code>), Recovery (<code>-0.770</code>), Min Pulse Width (<code>-0.724</code>) เพราะยังไม่มีไฟล์ <code>.sdc</code> (Quartus สมมติ Clock ~1 GHz ขณะที่ใช้งานจริงแค่ 4 Hz) — ยังไม่ได้กำหนด Pin FPGA หรือทดสอบบนเบรดบอร์ดจริง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📈 6.2 กราฟคาดการณ์จากตารางสถานะ กรณี (a)–(e)</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          อ่านทีละช่องจากซ้ายไปขวา แต่ละช่องคือสัญลักษณ์ที่รับหนึ่งครั้ง กราฟเปิดตาราง <code>NEXT_STATE[สถานะปัจจุบัน][X]</code> แล้วแสดงสถานะถัดไปกับไฟของสถานะนั้น (<code>LED_N = S6</code>, <code>LED_C = S7</code>) ใช้ 6.1 เมื่อต้องการอ่าน PULSE ขอบ Clock และเวลานาโนวินาทีจากไฟล์ VCD
+        </p>
+        <div id="static-timing-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 7: DETAILED PRESENTATION SCRIPT, DEMO & 32-QUESTION INTERVIEW BANK
+    ================================================================= -->
+    <section id="tab-present" class="tab-panel">
+      <div class="card">
+        <h2>🎤 7.1 ซ้อมสัมภาษณ์แบบสั้น</h2>
+        <p>จับคู่ซ้อม ให้ผู้ถามเลือกหนึ่งหัวข้อ ผู้ตอบเล่าเหตุผลแล้วชี้หลักฐานหนึ่งจุดในตาราง ผัง หรือคลื่น</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>คำถามซ้อม</th><th>ประเด็นที่ตอบและหลักฐานที่ชี้</th></tr></thead>
+          <tbody>
+            <tr><td>ทำไมต้องรอ END?</td><td>N (— •) เป็นสองสัญลักษณ์แรกของ C (— • — •) ชี้ S2 แล้วตาม END ไป S6 หรือ DASH ไป S3</td></tr>
+            <tr><td>วงจรอ่านปุ่มอย่างไร?</td><td>ตามจาก RX_FF และ PRESS_COUNT ไป PULSE กับ X1X0 บอกจำนวนขอบที่แยก DOT/DASH และเหตุที่ความกว้าง PULSE ขึ้นกับจังหวะปล่อย</td></tr>
+            <tr><td>พิสูจน์สมการอย่างไร?</td><td>เลือกหนึ่งแถวจาก 32 แถวในแท็บ 3 อ่าน D2D1D0 แล้วตามสาย STATE_FF → 74138 → S6/S7 ไปยัง LED ในแท็บ 4</td></tr>
+            <tr><td>อ่านจังหวะรับ END และดับไฟอย่างไร?</td><td>ในแท็บ 6 ชี้ END ของ C ที่ 2,450 ns แล้วชี้ S7 และ LED_C ที่ 2,550 ns เมื่อปล่อยขีดใหม่ที่ 3,100 ns ขอบ 3,150 ns พา S7 → S1 พร้อมดับไฟเดิม</td></tr>
+            <tr><td>จะสาธิตบอร์ดอย่างไร?</td><td>เปิดผังแท็บ 8 ชี้ STM32 PA8 ที่สร้าง Clock 4 Hz และเส้นทางจาก IC ไป LED แล้วใช้ชุดตัวอย่างใน 7.2 ซ้อมเดโม</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="callout blue"><strong>คลิปส่งประเมินใช้ลำดับ 14 Step ในแท็บ 9</strong> สำหรับ Step 1–3 ให้เริ่มจากกระดาษหรือหน้าจอเปล่า วาดและอธิบายวิธีคิดสดระหว่างบันทึก เก็บตารางซ้อมนี้ไว้ใช้ก่อนอัดคลิป <button type="button" class="btn btn-sm" onclick="switchTab('tab-video14')">เปิดแท็บ 9 คลิปส่งประเมิน</button> <button type="button" class="btn btn-sm" onclick="switchTab('tab-breadboard')">เปิดแท็บ 8 ผัง Breadboard</button></div>
+      <div class="card">
+        <h2>✅ 7.2 Live Demonstration Playbook &amp; 8 Random Test Vectors (เตรียมตัววันส่งงาน)</h2>
+        <div class="grid-2">
+          <div>
+            <h3>ตรวจเช็กก่อน Demo 5 นาที</h3>
+            <ul>
+              <li>วัดไฟเลี้ยง <code>VCC = 5.0V ± 0.25V</code> และเช็กจั๊มป์รอยขาดกลางรางไฟ + Common GND ทุกแผง</li>
+              <li>ทดสอบปุ่ม <strong>Master Reset (<code>RST_N</code>)</strong> — กดแล้ว <code>Q2 Q1 Q0 = 000</code> และ LED ดับทั้ง 2 หลอด</li>
+              <li><strong>เดโม Pure Moore Auto-Clear (กรณี d):</strong> ส่ง <code>N (— • END)</code> จนไฟเขียว <code>LED_N</code> ค้าง → รอ 3 วินาที → เคาะขีดแรกของตัว <code>C</code> ชี้ให้อาจารย์ดูว่า <strong>ไฟ <code>LED_N</code> ดับลงทันทีที่ขอบ Clock แรกที่รับ DASH</strong> แล้วเคาะต่ออีก 3 ตัว (<code>• — • END</code>) จนไฟฟ้า <code>LED_C</code> ติดค้าง!</li>
+              <li>ทดสอบกับดัก: ส่ง <code>• END</code> (E), <code>— END</code> (T), <code>— • — END</code> (K), <code>— • — • • END</code> (ยาวเกิน) → LED ต้องดับสนิททุกกรณี</li>
+            </ul>
+          </div>
+          <div>
+            <h3>ตาราง 8 Random Test Vectors ที่อาจารย์มักสุ่มทดสอบ</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ลำดับที่อาจารย์ส่ง</th><th>ตัวอักษร</th><th>เส้นทาง State</th><th>ผลลัพธ์ที่ถูกต้อง</th></tr></thead>
+                <tbody>
+                  <tr><td><code>— • END</code></td><td><strong>N</strong></td><td class="mono">S0→S1→S2→S6</td><td><span class="badge badge-green">LED_N ON</span></td></tr>
+                  <tr><td><code>— • — • END</code></td><td><strong>C</strong></td><td class="mono">S0→S1→S2→S3→S4→S7</td><td><span class="badge badge-blue">LED_C ON</span> (N ห้ามกระพริบ)</td></tr>
+                  <tr><td><code>— END</code></td><td>T (Prefix)</td><td class="mono">S0→S1→S0</td><td><span class="badge badge-slate">ALL OFF</span></td></tr>
+                  <tr><td><code>— • — END</code></td><td>K (Prefix C)</td><td class="mono">S0→S1→S2→S3→S0</td><td><span class="badge badge-slate">ALL OFF</span></td></tr>
+                  <tr><td><code>• — • END</code></td><td>R (หลอกมี N ท้าย!)</td><td class="mono">S0→S5→S5→S5→S0</td><td><span class="badge badge-red">TRAP! ALL OFF</span></td></tr>
+                  <tr><td><code>— • • END</code></td><td>D</td><td class="mono">S0→S1→S2→S5→S0</td><td><span class="badge badge-red">TRAP! ALL OFF</span></td></tr>
+                  <tr><td><code>— • — • • END</code></td><td>ยาวเกิน C</td><td class="mono">S0→..→S4→S5→S0</td><td><span class="badge badge-red">TRAP! ALL OFF</span></td></tr>
+                  <tr><td><code>N ค้าง → C ต่อทันที</code></td><td>Auto-Clear</td><td class="mono">S6→S1→S2→S3→S4→S7</td><td><span class="badge badge-blue">N ดับ → C ติด</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎤 7.3 คลังคำถามสัมภาษณ์เจาะลึก 32 ข้อ — ครบ 6 หมวด (คำตอบสั้น 15 วิ + อธิบายเจาะลึก + คีย์เวิร์ด)</h2>
+        <div class="glossary-controls" style="margin-bottom:10px;">
+          <input type="text" id="qa-search" class="glossary-search" placeholder="🔍 ค้นหาคำถามสัมภาษณ์ เช่น Pure Moore, 74161, S2, TRAP, PULSE, 74138, STM32, Timing, Debounce ..." oninput="renderQA()" />
+          <div id="qa-cat-bar" class="glossary-cat-bar"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
+            <div id="qa-count" style="font-size:0.82rem; font-weight:700; color:#64748b;"></div>
+            <div class="qa-controls" style="margin:0;">
+              <button type="button" onclick="toggleAllQA(false)">🙈 ซ่อนเฉลยทั้งหมด (โหมดซ้อมตอบ)</button>
+              <button type="button" onclick="toggleAllQA(true)">👁️ เปิดดูเฉลยทั้งหมด</button>
+            </div>
+          </div>
+        </div>
+        <div id="qa-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 8: 8-BOARD (4x2) BREADBOARD 3D/2D PLANNER & 24-IC MASTER MAP
+    ================================================================= -->
+    <section id="tab-breadboard" class="tab-panel">
+      <div class="card" style="border-left:5px solid #1e40af; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#065f46 100%); color:#fff;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+          <div>
+            <h2 style="color:#fff; margin-bottom:6px;">8.1 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32</h2>
+            <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
+              <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · รายการสาย W1–W232</strong><br />
+              ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+            <a class="btn btn-primary" href="breadboard.html" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn" href="LAGUS3_IC_Master_Map.png" target="_blank" download="LAGUS3_IC_Master_Map.png" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดรูปผังสรุป IC (PNG)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#059669;">
+        <h2>8.2 ตำแหน่ง IC และเบอร์ที่ใช้ประกอบ</h2>
+        <p style="margin-top:0; color:var(--text-muted);">
+          ผังแสดงเบอร์ IC และคอลัมน์ของขา 1 แยกตามบอร์ด อ่านรหัสตำแหน่งเดียวกับตารางสาย เช่น L4-U3 คือ IC ตัวที่สามบนบอร์ด L4
+        </p>
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('LAGUS3_IC_Master_Map.png','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 4×2) รุ่น STM32 PA8')">
+          <img src="LAGUS3_IC_Master_Map.png" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+          <div class="img-cap">คลิกเพื่อขยายผังตำแหน่ง IC และเส้นทาง Clock</div>
+        </div>
+        <div class="callout green" style="margin-top:12px; margin-bottom:0;">
+          <strong>📌 สรุปข้อควรจำก่อนลงมือเสียบสายจริง:</strong>
+          <ul style="margin:6px 0 0; padding-left:20px;">
+            <li>ตัวรับ Clock ใช้ตระกูล LS ส่วนเกตที่รับเอาต์พุตจาก LS ใช้ HCT ที่รองรับระดับ TTL ตรวจตัวอักษรบนตัวถังตามตารางก่อนเสียบ</li>
+            <li>ปิดไฟแล้ววัดความต่อเนื่องของราง 5 V และ GND ทุกแผ่น รวมถึงรางลบที่ขา K ของ LED ทั้งสองดวง ก่อนจ่ายไฟตรวจว่ารางบวกและลบไม่ลัดถึงกัน</li>
+            <li><strong>จัมเปอร์ข้ามกลางราง 19 จุดขึ้นกับบอร์ดจริง</strong> ถอดไฟแล้ววัดสองฝั่งของรอยแบ่งบนบอร์ดเปล่าทีละราง ใส่จัมเปอร์เฉพาะจุดที่แยกจากกัน ถ้ารางต่อถึงกันครบทั้ง 19 จุด จะใช้จัมเปอร์ราง 24 เส้น จากจำนวนสูงสุด 43 เส้น รายการ W1–W232 ยังคงมี 232 เส้น</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#1e40af;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;color:#1e40af;">8.3 ผังสาย 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
+            <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
+              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
+            </p>
+          </div>
+          <a class="btn btn-primary no-print" href="breadboard.html" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+        </div>
+        <div id="bb-iframe-host">
+          <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
+        </div>
+        <p>ตัวอย่าง N ใช้ขีด 4 ขอบ เว้น 2 ขอบ ตามด้วยจุด 2 ขอบ แล้วปล่อยต่อเนื่อง 10 ขอบ เมื่อปล่อยถึงขอบที่ 8 ตัวนับ PAUSE หยุดที่ 8 และ END ขึ้น ขอบที่ 9 ทำให้ FSM เข้า S6 เปิด LED_N ขอบที่ 10 ตัวนับและไฟยังค้างค่าเดิม</p>
+      </div>
+    </section>
+
+    <!-- TAB 9: VIDEO 14 STEPS SCRIPT & GUIDE -->
+    <section id="tab-video14" class="tab-panel">
+      <style>
+        #tab-video14 .v14-pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+        #tab-video14 .v14-pill {
+          display:inline-flex; align-items:center; gap:5px; padding:5px 10px; border-radius:999px;
+          background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; font-size:.86em; font-weight:600;
+          text-decoration:none; cursor:pointer; transition:all .15s ease;
+        }
+        #tab-video14 .v14-pill:hover { background:#dbeafe; transform:translateY(-1px); }
+        #tab-video14 .v14-pill.is-done { background:#dcfce7; border-color:#86efac; color:#166534; }
+        #tab-video14 .v14-step-card.is-done { border-left-color:#16a34a !important; background:linear-gradient(to right, rgba(22,163,74,.03), #ffffff 18%); }
+        #tab-video14 .v14-progress-track { width:100%; height:12px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin:8px 0; }
+        #tab-video14 .v14-progress-fill { height:100%; width:0%; background:linear-gradient(90deg, #2563eb, #10b981); transition:width .25s ease; }
+      </style>
+
+      <div class="card" style="background:linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);border:1.5px solid #93c5fd;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="badge badge-blue">Task 5 • บทซ้อมอัดคลิป</span>
+            <h2 style="margin:6px 0 4px;">9. 🎬 สคริปต์วิดีโอ 14 Chapters (ID 42: N และ C)</h2>
+            <p style="margin:0;color:#475569;">ใช้บทพูดซ้อมก่อนอัด เริ่มบทที่ 1 จากหน้ากระดาษเปล่า แล้วอัดตามลำดับ 1–14 ใช้ไฟล์งานของตนเองและชี้ผลจากการรันจริงทุกครั้งที่สรุปผล</p>
+          </div>
+          <button class="btn btn-sm" onclick="resetV14Progress()" style="background:#fff;border:1px solid #cbd5e1;color:#475569;cursor:pointer;">↺ ล้างเครื่องหมายซ้อม</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.92em;color:#1e293b;">
+            <span>ความคืบหน้าการอ่านทำความเข้าใจ &amp; อัดคลิป</span>
+            <span id="v14-progress-text">0 / 14 บท (0%)</span>
+          </div>
+          <div class="v14-progress-track"><div id="v14-progress-fill" class="v14-progress-fill"></div></div>
+          <div class="v14-pills" id="v14-quick-pills">
+            <a class="v14-pill" data-step-pill="1" href="#v14-s1" onclick="scrollToV14Step(event, 1)">Step 1</a><a class="v14-pill" data-step-pill="2" href="#v14-s2" onclick="scrollToV14Step(event, 2)">Step 2</a><a class="v14-pill" data-step-pill="3" href="#v14-s3" onclick="scrollToV14Step(event, 3)">Step 3</a><a class="v14-pill" data-step-pill="4" href="#v14-s4" onclick="scrollToV14Step(event, 4)">Step 4</a><a class="v14-pill" data-step-pill="5" href="#v14-s5" onclick="scrollToV14Step(event, 5)">Step 5</a><a class="v14-pill" data-step-pill="6" href="#v14-s6" onclick="scrollToV14Step(event, 6)">Step 6</a><a class="v14-pill" data-step-pill="7" href="#v14-s7" onclick="scrollToV14Step(event, 7)">Step 7</a><a class="v14-pill" data-step-pill="8" href="#v14-s8" onclick="scrollToV14Step(event, 8)">Step 8</a><a class="v14-pill" data-step-pill="9" href="#v14-s9" onclick="scrollToV14Step(event, 9)">Step 9</a><a class="v14-pill" data-step-pill="10" href="#v14-s10" onclick="scrollToV14Step(event, 10)">Step 10 · ยกเลิก</a><a class="v14-pill" data-step-pill="11" href="#v14-s11" onclick="scrollToV14Step(event, 11)">Step 11</a><a class="v14-pill" data-step-pill="12" href="#v14-s12" onclick="scrollToV14Step(event, 12)">Step 12</a><a class="v14-pill" data-step-pill="13" href="#v14-s13" onclick="scrollToV14Step(event, 13)">Step 13</a><a class="v14-pill" data-step-pill="14" href="#v14-s14" onclick="scrollToV14Step(event, 14)">Step 14</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card" style="border-top:4px solid #dc2626;">
+          <h3 style="margin-top:0;color:#991b1b;">🚨 การเตรียมอัดคลิป</h3>
+          <ol style="padding-left:20px;margin:0;line-height:1.7;color:#334155;">
+            <li><strong>Step 1–3 ห้ามเตรียมสื่อมาก่อน (No prepared material):</strong> ห้ามเปิดสไลด์หรือรูปที่วาดเสร็จแล้วมาชี้! ให้เริ่มจากแท็บเล็ต/กระดาษเปล่า แล้วเขียน-วาดสดๆ ต่อหน้ากล้อง พร้อมเล่า <em>“วิธีคิดกว่าจะได้มา (How you get it)”</em></li>
+            <li><strong>Step 5 ห้ามใช้ MUX และ DEMUX:</strong> แปลงด้วยเกต <code>NOT / AND / OR</code> ตรงๆ (และย้ำว่า <code>74138</code> ที่ใช้เป็น 3-to-8 Binary Decoder ไม่ใช่ Demux)</li>
+            <li><strong>Step 6 ห้ามใช้ VHDL/Verilog:</strong> ต่อวงจรใน Quartus เป็นไฟล์ Schematic <code>.bdf</code> ของตนเอง ถ่ายให้เห็นตอนวาง Symbol ลากสาย และตั้งชื่อ Net จัดแนวสายให้ตามจากอินพุตถึงเอาต์พุตได้ และซูมจุดเชื่อมให้เห็นชัด</li>
+          </ol>
+        </div>
+
+        <div class="card" style="border-top:4px solid #059669;">
+          <h3 style="margin-top:0;color:#065f46;">📄 สิ่งที่ต้องส่ง (PDF 4 รายการ + YouTube Chapters)</h3>
+          <ul style="padding-left:20px;margin:0 0 12px;line-height:1.65;color:#334155;">
+            <li>สมการ Left Box สำหรับ D2, D1, D0 และเอาต์พุต LED ทั้งสองดวง</li>
+            <li>Schematic ของ Left Box ที่แปลงจากสมการ</li>
+            <li>Schematic ของ Right Box ที่แสดงการรับปุ่ม จับเวลา และสร้าง X1X0</li>
+            <li>Schematic ที่ใช้ใน Quartus จากไฟล์งานของตนเอง</li>
+          </ul>
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:.88em;color:#334155;">⏱️ YouTube Chapters · เปลี่ยนเวลาตัวอย่างให้ตรงกับคลิปหลังตัดต่อ</strong>
+              <button class="btn btn-primary btn-sm" id="copy-yt-btn" onclick="copyYtChapters()">📋 คัดลอก Chapters</button>
+            </div>
+            <pre id="yt-chapters-box" style="margin:0;font-size:.8em;line-height:1.45;white-space:pre-wrap;color:#0f172a;max-height:145px;overflow:auto;">00:00 Step 1 — จากโจทย์ Morse N/C สู่ระบบสามกล่อง
+02:30 Step 2 — วาด State Diagram และยุบสถานะ
+06:30 Step 3 — สร้าง State Table จากลูกศร
+09:30 Step 4 — หาสมการ Left Box
+12:30 Step 5 — แปลงสมการเป็น Schematic
+15:30 Step 6 — สร้าง Left Box ใน Quartus
+19:00 Step 7 — ทดสอบ Left Box และไล่สายผิดสองจุด
+22:30 Step 8 — เพิ่มและทดสอบ Middle Box
+25:00 Step 9 — ออกแบบและทดสอบ Right Box
+28:00 Step 10 — อาจารย์ยกเลิกการทดสอบความถี่สูง
+28:15 Step 11 — ทดสอบรหัสมาตรฐานรายตัว A–Z และการค้างไฟ N/C
+32:00 Step 12 — ทดสอบรหัสผิด
+34:00 Step 13 — ป้อน A–Z ต่อเนื่อง
+37:30 Step 14 — ผลของสวิตช์เด้งและวิธีแก้</pre>
+          </div>
+        </div>
+      </div>
+
+      
+    <div class="card v14-step-card" id="v14-s1" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-red" style="margin-bottom:6px;display:inline-block;">วาดสดบนแท็บเล็ตเปล่า (ห้ามเตรียมสไลด์!)</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 1: ภาพรวมทั้งระบบตั้งแต่ต้นจนจบ — วิธีคิดจากศูนย์ (Overall System)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="1" onchange="toggleV14Done(1, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> กฎเหล็กอาจารย์: Without any prepared material + Never tell me how it works, but how you get it! (ห้ามเล่าแค่ว่าวงจรทำงานยังไง แต่ต้องเล่าว่า "เราคิดแยกปัญหาจนได้ระบบนี้ออกมาได้ยังไง")
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">เปิดแท็บเล็ตหน้าขาวโล่งๆ (ยังไม่มีรูปสำเร็จรูป)</li><li style="margin-bottom:4px;">เขียนคำนวณสดๆ: ID **92 → 92 mod 50 = 42 → N (— •) และ C (— • — •)</li><li style="margin-bottom:4px;">วาดบล็อกเปล่า 3 กล่องทีละกล่องตามลำดับปัญหา: [Right Box: Timing] → [Left Box: Combinational Next-State & Output] ↔ [Middle Box: 3-Bit D-FF Memory]</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>วิธีตีความ "How you get it" (ไม่ใช่วิธีการทำงานของวงจรเสร็จแล้ว):</strong> อาจารย์ไม่อยากฟังว่า <em>"ไฟเข้าขา A ออกขา B"</em> แต่อยากฟัง <strong>Design Journey</strong>: เริ่มจากข้อจำกัด (มีแค่ 1 ปุ่มกด) → เจอปัญหา (แยกความยาวเวลา + จำลำดับเก่า) → ตัดสินใจทางวิศวกรรม (แยก Timing กับ FSM, ใช้ 3 บิตเก็บ State).</li>
+      <li><strong>ทำไม 1 ปุ่มต้องผ่าน Right Box ก่อนเข้า FSM?:</strong> เพราะ FSM ประมวลผลเป็นสัญลักษณ์นามธรรม (<code>DOT, DASH, END</code>) ถ้าป้อนเวลาจริงเป็นวินาทีเข้า FSM โดยตรง ตาราง State จะใหญ่เกิน IC จะทำได้ Right Box จึงทำหน้าที่ <em>Time-to-Symbol Converter</em></li>
+      <li><strong>ทำไม Middle Box ต้องใช้ 3 บิต (Flip-Flop 3 ตัว)?:</strong> ตัว C ยาว 4 จังหวะ (ต้องใช้ขั้นต่ำ <code>S0..S4</code> = 5 ตัว) บวกจุดพลาด (<code>TRAP</code> = 1 ตัว) และจุดแสดงผล Latching (<code>LED_N</code>, <code>LED_C</code> = 2 ตัว) รวม 8 สถานะ → <code>⌈log₂(8)⌉ = 3 bits</code> (<code>74175</code> มี 4 D-FF ในตัวเดียว ใช้ 3 ตัวพอดีเป๊ะ!)</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“สวัสดีครับอาจารย์ รหัสนักศึกษาของผมลงท้าย 92 เมื่อนำ 92 mod 50 จะได้ 42 ตัวเป้าหมายคือ N และ C ครับ งานนี้ผมใช้ลอจิกและฟลิปฟลอปถอดรหัส ส่วน STM32 บนเบรดบอร์ดทำหน้าที่สร้าง Clock 4 Hz
+
+ใน Step 1 นี้นะครับ ผมจะเล่าตั้งแต่ศูนย์ว่าจากโจทย์เปล่าๆ ผมคิดยังไงจนออกแบบโครงสร้างทั้งระบบออกมาได้
+
+พอได้ Index 42 คือ N (— •) กับ C (— • — •) ผมก็ตั้งคำถามแรกว่า: ‘เรามีปุ่มกดแค่ปุ่มเดียว แต่ต้องรู้ทั้งความยาวที่กด และลำดับที่กดก่อนหน้า จะแก้ปัญหานี้ยังไง?’
+1. ปัญหาแรกคือเรื่อง ‘เวลา’ (กดสั้น-ยาว-หยุด 2 วิ): ถ้าเอาตัวนับเวลามาปนใน State Machine หลัก State จะบานเป็นหลายสิบตัว ผมเลยจับงานจับเวลาแยกออกมาเป็นกล่องหนึ่ง เรียกว่า <strong>Right Box</strong> ให้มันคอยจับเวลาแล้วส่งออกมาแค่รหัส 2 บิต (X1, X0) บอกว่าตอนนี้เป็น Wait, Dot, Dash หรือ End
+2. ปัญหาที่สองคือเรื่อง ‘ความจำ’: เพราะ Morse มาทีละขีดทีละจุด เช่น C ต้องจำถึง 4 ก้าว ผมเลยต้องมีหน่วยความจำไว้จำว่าเดินมาถึงไหนแล้ว จึงเกิดเป็น <strong>Middle Box</strong> ใช้ D Flip-Flop 3 บิต (74175)
+3. ปัญหาที่สามคือเรื่อง ‘การตัดสินใจ’: เมื่อรู้จุดที่ยืนอยู่ (จาก Middle Box) และรู้สิ่งที่เพิ่งกด (จาก Right Box) ก็ต้องมีสมองส่วนตรรกะคอยตัดสินใจว่าจะเดินไป State ไหนต่อ และติดไฟ N หรือ C เมื่อไหร่ ผมเลยสร้างวงจร Combinational Logic เป็น <strong>Left Box</strong> มารับหน้าที่นี้ครับ
+
+ทั้งหมดนี้จึงเป็นเหตุผลว่าทำไมระบบถึงแบ่งเป็น 3 กล่องต่อวนลูปกันแบบนี้ครับ”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s2" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 2 — วาด State Diagram และยุบสถานะ</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="2" onchange="toggleV14Done(2, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>จากหน้าเปล่า เขียนความหมาย X1X0 แล้ววาดทางร่วมของ N และ C วาดสถานะผิดแยกไว้สองวงก่อน ชี้เอาต์พุตและลูกศรครบสี่กรณีของทั้งคู่ แล้วค่อยยุบเป็น S5 ใช้ตารางท้ายบทตรวจคำตอบตอนซ้อม</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>ผมต้องบอก FSM ให้ได้สี่เหตุการณ์ จึงใช้สองบิตครับ 00 คือรอ 01 คือจุด 10 คือขีด และ 11 คือจบตัวอักษร จาก S0 เมื่อได้รับขีดแล้วตามด้วยจุด ผมยังเลือก N หรือ C ไม่ได้ จึงให้ทั้งคู่ใช้เส้นทาง S0 → S1 → S2 ร่วมกัน ถ้าสัญญาณถัดไปเป็น END จึงไป S6 เปิดไฟ N แต่ถ้าเป็นขีดแล้วจุด จะไป S3 แล้ว S4 และรอ END ก่อนเข้า S7 เปิดไฟ C</p><p>ตอนนี้ผมลองแยกกรณีผิดไว้สองวง วงแรกคือเริ่มด้วยจุด อีกวงคือส่งขีดสองตัวติดกัน ทั้งสองวงไฟดับเหมือนกัน ถ้ายังรอ ได้จุด หรือได้ขีดเพิ่ม ก็ยังปฏิเสธตัวเดิม พอได้ END ทั้งคู่กลับ S0 เมื่อแทนสองวงนี้ด้วย S5 ผลที่เห็นจากภายนอกจึงเหมือนเดิมครับ</p><p>สุดท้ายผมจะไล่ 00, 01, 10, 11 ที่แต่ละวงให้ครบ ตัวอย่างที่ S6 ถ้าเป็น 00 หรือ 11 ไฟ N ยังค้าง ถ้ารับขีดไป S1 ถ้ารับจุดไป S5 ที่ S7 ใช้ทางออกแบบเดียวกันแต่ไฟที่ค้างคือ C นับครบทั้งแปดวงจะได้ 32 กรณีครับ</p></div>
+      <p><strong>อ่านป้ายลูกศรย่อ</strong> ตัวอย่างทั่วไป <code>1xx</code> สำหรับอินพุตสามบิตครอบคลุม 100, 101, 110, 111 เพราะแต่ละ x เป็น 0 หรือ 1 ก็ได้ งานนี้มีอินพุตเหตุการณ์สองบิต X1X0 จึงใช้ป้ายอย่าง <code>0x</code> แทน 00 และ 01 เช่น ที่ S5 ทั้งคู่พากลับ S5 ส่วนลูกศร S6 → S6 ให้เขียน <code>00, 11</code> เพราะสองค่านี้ให้ปลายทางเดียวกัน</p>
+      <p><strong>เหตุใดต้องเก็บแปดสถานะ</strong> S6 และ S7 มีเอาต์พุตเฉพาะตัว ในหกสถานะที่ไฟดับ ให้ลองป้อน END ทันที จะมีเพียง S2 ที่เปิด N และ S4 ที่เปิด C ในสี่สถานะที่เหลือ DOT แล้ว END จะแยก S1 (เปิด N) และ S3 (เปิด C) สุดท้าย DASH, DOT, END ทำให้ S0 เปิด N แต่ S5 ยังปฏิเสธตัวนั้น จึงแยกพฤติกรรมของทั้งแปดสถานะได้</p>
+      <details><summary>ตารางสำหรับตรวจหลังวาดสด · 8 สถานะ × 4 อินพุต</summary><div style="overflow-x:auto"><table>
+        <thead><tr><th>State</th><th>รหัส Q2Q1Q0</th><th>00 (WAIT)</th><th>01 (DOT)</th><th>10 (DASH)</th><th>11 (END — ตรง LAGUS3.bdf 100%)</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S0 (IDLE)</strong></td><td><code>000</code></td><td>S0 (000)</td><td>S5 (101)</td><td>S1 (001)</td><td>S0 (000)</td><td>0, 0</td></tr>
+          <tr><td><strong>S1 (—)</strong></td><td><code>001</code></td><td>S1 (001)</td><td>S2 (010)</td><td>S5 (101)</td><td>S0 (000)</td><td>0, 0</td></tr>
+          <tr><td><strong>S2 (—•)</strong></td><td><code>010</code></td><td>S2 (010)</td><td>S5 (101)</td><td>S3 (011)</td><td>S6 (110)</td><td>0, 0</td></tr>
+          <tr><td><strong>S3 (—•—)</strong></td><td><code>011</code></td><td>S3 (011)</td><td>S4 (100)</td><td>S5 (101)</td><td>S0 (000)</td><td>0, 0</td></tr>
+          <tr><td><strong>S4 (—•—•)</strong></td><td><code>100</code></td><td>S4 (100)</td><td>S5 (101)</td><td>S5 (101)</td><td>S7 (111)</td><td>0, 0</td></tr>
+          <tr><td><strong>S5 (TRAP)</strong></td><td><code>101</code></td><td>S5 (101)</td><td>S5 (101)</td><td>S5 (101)</td><td>S0 (000)</td><td>0, 0</td></tr>
+          <tr><td><strong>S6 (LED_N)</strong></td><td><code>110</code></td><td>S6 (110)</td><td>S5 (101)</td><td>S1 (001)</td><td><strong>S6 (110) Latch!</strong></td><td><strong>LED_N = 1</strong></td></tr>
+          <tr><td><strong>S7 (LED_C)</strong></td><td><code>111</code></td><td>S7 (111)</td><td>S5 (101)</td><td>S1 (001)</td><td><strong>S7 (111) Latch!</strong></td><td><strong>LED_C = 1</strong></td></tr>
+        </tbody>
+      </table></div></details>
+    </div>
+
+    <div class="card v14-step-card" id="v14-s3" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-red" style="margin-bottom:6px;display:inline-block;">วาดสดคู่กัน: Diagram ข้างตารางเปล่า</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 3: การสร้าง State Table และความสัมพันธ์กับ Diagram</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="3" onchange="toggleV14Done(3, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> กฎอาจารย์: Display state diagram next to an empty state table. Fill in the table & emphasize the relationship between transition lines and table entries.
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">แบ่งจอแท็บเล็ต 2 ฝั่ง: ซ้ายคือ State Diagram (Step 2), ขวาคือตารางเปล่า (Present Q2Q1Q0 | Input X1X0 | Next D2D1D0 | Output LED_N, LED_C)</li><li style="margin-bottom:4px;">ใช้ปากกาสีจิ้มวงกลมต้นทาง → ลากนิ้วตามหัวลูกศร → อ่านปลายทางแล้วกรอกลงช่อง Next State แบบสดๆ</li><li style="margin-bottom:4px;">ย้ำการกรอกช่อง Output ตามหลัก Moore Machine (S6→1,0 และ S7→0,1 ในทุกแถวของ State นั้น)</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>หนึ่งคู่ (Present State, X1X0) ต่อหนึ่งแถว</strong> ถ้าลูกศรรวมหลายค่า ให้แยกทุกค่าบนป้ายเป็นคนละแถว เช่น S6 → S6 ที่ติดป้าย 00, 11 ให้กรอก 110 | 00 → 110 และ 110 | 11 → 110 ครบทุกคู่จะได้ 8 × 4 = 32 แถว</li>
+      <li><strong>ทำไม Output ต้องเหมือนเดิมทั้ง 4 แถวของ S6 และ S7?:</strong> เพราะนี่คือจุดเด่นของ <strong>Pure Moore Machine</strong> — ค่า Output ผูกติดกับสถานะปัจจุบันล้วนๆ (เช่น อยู่ <code>S6</code> ไม่ว่า Input จะมาเป็น <code>00, 01, 10, 11</code> ไฟ <code>LED_N</code> ต้องเป็น <code>1</code> ตลอดคาบ จนกว่าขอบ Clock ถัดไปจะพาไป State ใหม่)</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 3 ตอนนี้บนจอฝั่งซ้ายคือ State Diagram ที่เราวาดเสร็จเมื่อกี้ ส่วนฝั่งขวาคือ State Table เปล่าๆ ยังไม่ได้กรอกเลยครับ
+
+ผมเลือกสถานะต้นทางกับค่าอินพุตทีละค่าเพื่อกรอกหนึ่งแถวครับ ถ้าป้ายลูกศรมีหลายค่า ผมเขียนแยกแถวให้ครบทุกค่า โดยอ่านสามส่วนจากภาพ
+- วงกลมต้นทาง → คือ Present State (Q2 Q1 Q0)
+- เลขบนลูกศร → คือ Input (X1 X0)
+- วงกลมปลายลูกศร → คือ Next State (D2 D1 D0) ครับ
+
+ผมขอยกตัวอย่างลากนิ้วจับคู่สดๆ ตรงนี้นะครับ:
+- ที่วงกลม S2 (010): ถ้าดูเส้น 11 (END) ปลายลูกศรพุ่งไป S6 → ในแถว 010 | 11 ช่อง D2D1D0 ก็กรอก 110, ถ้าดูเส้น 10 (DASH) ไป S3 → แถว 010 | 10 กรอก 011
+- ที่วงกลม S6 (110): เส้น 00 และ 11 วนเข้า S6 → กรอก 110, เส้น 10 พุ่งไป S1 → กรอก 001 (Re-entry ทันที!)
+- ส่วน Output เราเป็น Moore Machine จึงดูแค่ Present State: ทุกแถวที่ Q2Q1Q0 = 110 (S6) ใส่ LED_N = 1 และ 111 (S7) ใส่ LED_C = 1 ส่วนที่เหลือเป็น 0 หมดครับ
+
+พอไล่ครบทั้ง 8 วงกลม จะได้ตาราง 32 แถวที่ตรงกับภาพ 100% ครับ”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s4" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;display:inline-block;">วิธีตั้งสมการ SOP + ลดรูปตรง LAGUS3.bdf 100%</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 4: การสกัดและลดรูปสมการ Left Box (Equation Derivation)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="4" onchange="toggleV14Done(4, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> ตรง LAGUS3.bdf 100%! ห้ามโชว์แค่สมการสำเร็จรูป ต้องอธิบายวิธีสกัดทีละขั้นว่าทำไมถึงแยกกลุ่ม Input 4 กรณี และทำไมถึงยุบรูป 3 จุดนี้ได้
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">วงกลมเฉพาะแถวที่ D2=1, D1=1, D0=1 เพื่อเขียน Sum-of-Products (SOP)</li><li style="margin-bottom:4px;">แสดงวิธีจัดรูปแยกตามกรณีอินพุตทั้ง 4 (IN_00, IN_01, IN_10, IN_11) เพื่อแชร์สัญญาณ S0–S7 จาก 74138</li><li style="margin-bottom:4px;">พิสูจน์การลดรูป 3 จุดทองของวงจร: (1) D0_10 = 1·IN_10, (2) D2_01 = S1_NOT·IN_01, (3) แชร์วงจร (S2+S4+S6+S7) ใช้ร่วมกันระหว่าง D1_11 กับ D2_11!</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>ทำไมเราใช้วิธี "Input-Factored SOP" แทน K-Map 5 ตัวแปรเพียวๆ?:</strong> เพราะ Left Box มี Input 5 ตัว (<code>Q2, Q1, Q0, X1, X0</code>) การลดรูปแบบแยกตาม <code>IN_00..IN_11</code> ทำให้ใช้สัญญาณถอดรหัส State <code>S0–S7</code> ร่วมกันได้ทั้ง <code>D2, D1, D0</code> และตรวจสอบตรงกับตารางทีละคอลัมน์ได้ทันทีโดยไม่สับสน!</li>
+      <li><strong>3 ทริกลดรูปจริงใน <code>LAGUS3.bdf</code>:</strong>
+        <br>1) <strong><code>D0_10 = 1 · IN_10</code>:</strong> คอลัมน์ <code>10 (DASH)</code> ทุก State วิ่งไป <code>S1(001), S3(011), S5(101)</code> ซึ่งบิตขวาสุด <code>D0=1</code> ทั้ง 8/8 แถว! กฎ <code>S0+S1+...+S7 = 1</code> เลยไม่ต้องใช้ OR Gate เลยสักตัว!
+        <br>2) <strong><code>D2_01 = S1_NOT · IN_01</code>:</strong> คอลัมน์ <code>01 (DOT)</code> ทุก State วิ่งไป <code>S4(100)</code> หรือ <code>S5(101)</code> (<code>D2=1</code>) ยกเว้น <strong>S1 ตัวเดียว</strong>ที่ไป <code>S2(010, D2=0)</code> และขา <code>Y1N</code> ของ <code>74138</code> เป็น <code>S1'</code> อยู่แล้ว จึงลาก <code>Y1N</code> เข้า AND ได้เลย ประหยัด OR Gate ไป 6 ตัว!
+        <br>3) <strong>แชร์พจน์ <code>D1_11_STATES = D2_11_STATES = (S2+S4+S6+S7)</code>:</strong> ในคอลัมน์ <code>11 (END)</code> ตัวที่ไป <code>S6(110)</code> หรือ <code>S7(111)</code> มีบิต <code>D2=1</code> และ <code>D1=1</code> เป็นชุดเดียวกันเป๊ะ คือ <code>S2, S4, S6, S7</code>! จึงสร้างชุด OR รวม <code>(S2+S4+S6+S7)</code> ครั้งเดียว แล้วแบ่งใช้ทั้ง <code>D1</code> และ <code>D2</code>!</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 4 เราจะแปลงตาราง 32 แถวเป็นสมการบูลีนของ Left Box ครับ
+
+วิธีคิดของเราคือ Sum-of-Products (SOP) แบบแยกกรณี Input ทั้ง 4 แบบ (IN_00 ถึง IN_11) วิธีการก็คือ อยากได้สมการของ D ตัวไหน ให้สแกนคอลัมน์นั้นแล้วจับเฉพาะแถวที่ค่าเป็น ‘1’ มา OR รวมกันครับ แต่แทนที่จะต่อทุก State ดิบๆ เราใช้คุณสมบัติของตารางมายุบเกตได้ 3 จุดเจ๋งๆ:
+
+จุดที่ 1 — ดูคอลัมน์ DASH (10) ของบิต D0: ทุก State ตั้งแต่ S0 ถึง S7 พอได้ Dash มันไปแค่ S1 (001), S3 (011), หรือ S5 (101) สังเกตไหมครับว่าบิต D0 เป็น ‘1’ หมดทั้ง 8 แถว! พอ S0+S1+...+S7 มีค่าเท่ากับ 1 เสมอ พจน์ D0_10 เลยยุบเหลือแค่ ‘IN_10’ เส้นเดียว ประหยัดเกตไปเยอะมาก!
+
+จุดที่ 2 — ดูคอลัมน์ DOT (01) ของบิต D2: ทุก State พอได้ Dot มันไป S4(100) หรือ S5(101) ที่มี D2=1 เกือบหมด <strong>ยกเว้น S1 ตัวเดียว</strong> ที่ไป S2(010, D2=0)! แทนที่เราจะเอา 7 ตัวมาบวกกัน เราใช้ตัวตรงข้ามคือ S1_NOT ซึ่งตรงกับขา Y1N ของ 74138 อยู่แล้ว เลยได้ ‘D2_01 = S1_NOT · IN_01’ สั้นนิดเดียว!
+
+จุดที่ 3 — ดูคอลัมน์ END (11) ของ D2 และ D1: เฉพาะ State ที่ทำให้ได้ผลลัพธ์เป็น N หรือ C (S2→S6, S4→S7, และตัว Latch S6→S6, S7→S7) เท่านั้นที่ไป 110 หรือ 111 ดังนั้น <strong>D2 และ D1 ตอน Input 11 ใช้กลุ่ม State ชุดเดียวกันเป๊ะคือ (S2 + S4 + S6 + S7)</strong> ส่วน D0 ตอน 11 มีแค่ (S4 + S7) ที่ไป 111!
+
+ส่วน Output LED_N ก็ต่อตรงจาก S6, LED_C ต่อตรงจาก S7 ได้เลยครับ”</div>
+      </div>
+      <div class="script-box" style="margin-top:12px;"><strong>📐 สมการจริงทั้งหมดใน <code>LAGUS3.bdf</code> (ตรง Tab 3 100%):</strong>
+<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:.9em;">IN_00 = X1'·X0' | IN_01 = X1'·X0 | IN_10 = X1·X0' | IN_11 = X1·X0
+
+• D0 = (S1 + S3 + S5 + S7)·IN_00 + ((S0 + S2 + S4 + S5) + (S6 + S7))·IN_01 + (1 · IN_10) + (S4 + S7)·IN_11
+• D1 = (S2 + S3 + S6 + S7)·IN_00 + S1·IN_01 + S2·IN_10 + (S2 + S4 + S6 + S7)·IN_11
+• D2 = (S4 + S5 + S6 + S7)·IN_00 + S1_NOT·IN_01 + (S1 + S3 + S4 + S5)·IN_10 + (S2 + S4 + S6 + S7)·IN_11
+• LED_N = S6   |   LED_C = S7</pre></div>
+    </div>
+
+    <div class="card v14-step-card" id="v14-s5" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-warn" style="margin-bottom:6px;display:inline-block;">กฎห้ามใช้ MUX/DEMUX + อธิบาย 74138</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 5: วิธีแปลงสมการเป็น Schematic (Schematic Conversion Method)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="5" onchange="toggleV14Done(5, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> กฎสำคัญ: Stress detailed method. The use of multiplexers and demultiplexers is NOT permitted!
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">เขียนกฎแปลง 3 ชั้น: เครื่องหมาย ' → NOT | คูณ (·) → AND | บวก (+) → OR</li><li style="margin-bottom:4px;">วาดแปลงสดจากสมการจริง 1–2 เส้น (เช่น IN_01 และสมการ D1 ครบทั้ง 4 เทอม + OR4)</li><li style="margin-bottom:4px;">ชี้แจงเรื่อง 74138 ว่าขา Enable ถูกล็อกเป็น Decoder 3-to-8 ไม่ได้ใช้เป็น Demux</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>ทำไมอาจารย์ห้าม MUX/DEMUX?:</strong> เพราะถ้าใช้ 8:1 MUX (เช่น 74151) เราแค่เอา State Table ยัดใส่ขา Data แล้วจบเลยโดยไม่ได้ฝึกออกแบบ Multi-level Combinational Gate Logic (<code>AND/OR/NOT</code>).</li>
+      <li><strong>74138 เป็น Decoder ไม่ใช่ Demux ต่างกันยังไง?</strong>: <em>Demux</em> เอาข้อมูล Data 1 เส้นเข้าขา Enable แล้วสับเปลี่ยนส่งออกตาม Select, แต่ในวงจรนี้ <strong>Enable (G1=VCC, G2A=GND, G2B=GND) ถูกผูกตายตัวตลอดกาล ไม่มีสัญญาณ Data เข้าขา Enable</strong> มันจึงทำงานเป็น <strong>3-to-8 Binary Decoder</strong> แปลงเลขฐาน 2 เป็น Active Flag S0–S7 แทน AND3 8 ตัวเท่านั้น (และขา Y0N–Y7N เป็น Active-LOW จึงผ่าน 7404 NOT Gate เป็น S0–S7)</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 5 เราจะแปลงสมการบูลีนให้กลายเป็นรูปวงจร Gate (Schematic) โดยมีกฎเหล็กคือห้ามใช้ MUX และ DEMUX เด็ดขาดครับ
+
+ผมแบ่งวิธีแปลงเป็น 3 ลำดับขั้นจากข้างในออกข้างนอก:
+1. ขั้น Invert (ตัวติด Prime '): ตัวแปรไหนติด Prime เช่น X1', X0' เราส่งผ่าน NOT Gate (7404) รอไว้ก่อน และสายจาก 74138 (Y0N–Y7N) ที่เป็น Active-LOW ก็ผ่าน NOT Gate เพื่อสร้าง Active-High S0–S7
+2. ขั้น Group / Product (ในวงเล็บและตัวคูณ ·): กลุ่ม State ที่บวกกันในวงเล็บ เช่น (S2 + S4 + S6 + S7) จับเข้า OR Gate 4-input ก่อน แล้วค่อยเอาผลลัพธ์ไป AND กับสัญญาณกรณี Input (เช่น IN_11) เพื่อสร้างพจน์ D1_11 และ D2_11
+3. ขั้น Sum รวมใหญ่ (+): พอได้ผลคูณของทั้ง 4 กรณี (00, 01, 10, 11) แล้ว ก็นำทั้ง 4 เส้นเข้า OR4 รวมเป็นสายสุดท้ายคือ D2, D1, D0 ครับ
+
+จากตัวอย่างในบท 4 พจน์ DASH ของ D0 ลดเหลือ IN_10 ผมจึงลากสาย IN_10 เข้า OR รวม D0 โดยตรง เดี๋ยวใน Quartus ผมจะชี้สายเดียวกันนี้ให้ดูครับ
+
+ส่วนเรื่อง IC 74138 ขอชี้แจงให้ชัดเจนว่าเราต่อขา G1=VCC, G2A=GND, G2B=GND ล็อกตายตัวไว้ตลอด จึงทำหน้าที่เป็น ‘3-to-8 Binary Decoder’ ถอดรหัส Q2Q1Q0 เป็น S0–S7 ไม่ได้เอา Data เข้าขา Enable เพื่อใช้เป็น Demultiplexer ครับ (หรือถ้าต้องการใช้เกตพื้นฐานล้วนๆ ก็สามารถใช้ 3×NOT + 8×AND3 แทนได้ผลลัพธ์ 100% เหมือนกันครับ)”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s6" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;display:inline-block;">Quartus .bdf Only (ห้าม VHDL)</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 6: การสร้างวงจรใน Quartus (Schematic .bdf Only)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="6" onchange="toggleV14Done(6, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> ห้ามเขียน VHDL/Verilog! ต้องอัดหน้าจอตอนวาง Symbol, ลากสาย/ตั้งชื่อ Net, และ Compile บน Quartus II ให้เห็นขั้นตอนจริง
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">File → New Project Wizard → File → New → Block Diagram/Schematic File (.bdf)</li><li style="margin-bottom:4px;">เปิด Symbol Tool → primitives/logic (not, and2, or2/3/4) และ maxplus2/74138 → วาง Input Pin & Output Pin</li><li style="margin-bottom:4px;">สาธิตการตั้งชื่อ Net Label (เช่น IN_01, S2, D1_11_STATES) เพื่อเชื่อมสายโดยไม่พันกันเป็นใยแมงมุม → Start Compilation จนได้ 0 Errors</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>ข้อควรระวังใน Quartus .bdf:</strong> การตั้งชื่อสาย (Net Label) ต้องสะกดตรงกันเป๊ะทุกตัวอักษร, ขา Unused บน IC 74xx เช่น <code>74138 G1</code> ต้องต่อ <code>VCC</code> และ <code>G2A, G2B</code> ต่อ <code>GND</code> ห้ามปล่อยลอย (Float) ไม่เช่นนั้นตอน Compile จะแจ้ง Error.</li>
+      <li><strong>ทริกจัดระเบียบใน .bdf:</strong> ใน <code>LAGUS3.bdf</code> เราแบ่งโซนซ้าย-ขวาชัดเจน และใช้ <code>7432 / OR4 / OR3</code> ร่วมกันเพื่อให้ง่ายต่อการถอดแบบไปต่อลง Breadboard 24 IC จริง</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 6 นะครับ เราจะนำผังจาก Step 5 มาต่อในโปรแกรม Quartus โดยใช้ไฟล์ Schematic (.bdf) ล้วนๆ ไม่มีโค้ด VHDL เลยแม้แต่บรรทัดเดียวครับ
+
+เริ่มจากสร้าง Project แล้วเลือก New → Block Diagram/Schematic File จากนั้นใช้ Symbol Tool ดึงชิ้นส่วนมาวาง:
+- ฝั่ง Input วาง Pin Q2, Q1, Q0 และ X1, X0
+- วาง 74138 ต่อขา Enable G1=VCC, G2A=G2B=GND แล้วต่อ NOT Gate ออกมาเป็น S0–S7
+- เทคนิคสำคัญเพื่อไม่ให้สายไฟพันกันเละเทะคือ ‘การใช้ชื่อสาย (Net Name)’ ครับ พอเราตั้งชื่อสายขาออกว่า ‘IN_01’ หรือ ‘S2’ แล้วไปลากขาสั้นๆ ฝั่ง AND/OR Gate พร้อมตั้งชื่อเดียวกัน Quartus จะเชื่อมถึงกันทางไฟฟ้าให้อัตโนมัติ
+
+ผมจะซูมจากชื่อสาย IN_10 ไปยังอินพุต OR ของ D0 ให้เห็นว่าพจน์ที่เราลดในบท 4 ไปอยู่ตรงไหนในไฟล์จริง
+
+เมื่อต่อสมการ D2, D1, D0, LED_N, LED_C ครบแล้ว กด Start Compilation จนขึ้น 0 Errors เพื่อพร้อมสำหรับการจำลองคลื่นสัญญาณใน Step 7 ครับ”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s7" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 7 — ทดสอบ Left Box และไล่สายผิดสองจุด</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="7" onchange="toggleV14Done(7, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ใช้สำเนา Left Box ของตนเอง ป้อน Q และ X ครบ 32 กรณี เทียบกับ State Table บันทึกกราฟปกติ แล้วเปลี่ยนครั้งละหนึ่งกิ่ง แสดงตำแหน่งบน schematic และใช้ Cursor เดิมเทียบก่อนแก้–หลังแก้ คืนสายเดิมก่อนทำจุดที่สอง</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>จุดแรก ผมตั้ง Q=001 และ X=01 แถวนี้ต้องได้ D=010 ตอนนี้ผมจะเปลี่ยนเฉพาะอินพุต S1 ของเกต AND ที่สร้างพจน์ S1·IN_01 ของ D1 ให้รับ S2 แทน ผมคงสาย Y1N ของ D2 และสายกิ่งอื่นไว้เหมือนเดิม เมื่ออยู่ S1 ค่า S2 เป็นศูนย์ บิต D1 จึงควรตกจากหนึ่งเป็นศูนย์ ผลที่คาดหลังทำสายผิดคือ 000 ผมจะหยุดกราฟที่อินพุตเดิม ไล่จาก D1 กลับไปที่เกต AND แล้วต่อ S1 คืนและรันซ้ำให้เห็น 010</p><p>จุดที่สอง ผมคง Q=000 และ X=10 แล้วอ่าน D2D1D0 ที่ Cursor เดิม ก่อนแก้ควรได้ 001 ผมจะชี้เกต AND ชื่อ <code>D0_10N</code> และเปลี่ยนเฉพาะขา <code>IN2</code> จาก <code>IN_10</code> เป็น <code>IN_00</code> โดยขาอีกด้านยังรับ LOGIC_HIGH ที่ X=10 ค่า IN_00 เป็นศูนย์ พจน์นี้จึงหายและควรเห็น 000 จากนั้นผมต่อ IN_10 กลับที่ D0_10N.IN2 รันใหม่ และตรวจว่าบิต D0 กลับเป็นหนึ่ง ผลที่คาดทั้งสามรอบคือ <code>001 → 000 → 001</code> ครับ</p></div>
+      <p>ทั้งสองตัวอย่างเป็นค่าคาดหมายสำหรับตรวจกราฟ ให้บันทึกค่าที่อ่านจริงในแต่ละรอบ หากต่างกันให้ตรวจชื่อเกต ขาที่เปลี่ยน และค่า Q กับ X ที่ Cursor หลังคืนสายจุดที่สองให้ทดสอบซ้ำทั้ง 32 กรณี</p>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s8" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;display:inline-block;">เพิ่ม 74175 + ทดสอบ Sequential Loop</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 8: การรวม Middle Box และทดสอบวงจร Sequential (74175 Integration)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="8" onchange="toggleV14Done(8, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> เพิ่ม Middle Box (74175 Quad D-FF) ปิด Feedback Loop แล้วทดสอบ State ไหลตามขอบขาขึ้นของ CLK พร้อม Async Reset (CLRN)
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">วาง 74175 (ใช้ 3 D-FF: 1D/1Q=Q0, 2D/2Q=Q1, 3D/3Q=Q2) ต่อ CLK และ CLRN = RST_N</li><li style="margin-bottom:4px;">เชื่อม D2, D1, D0 จาก Left Box เข้า 74175 และลาก Q2, Q1, Q0 วนกลับมาเข้า 74138</li><li style="margin-bottom:4px;">รัน .vwf ป้อน RST_N=0 เพื่อเคลียร์ 000 → ป้อน CLK + X1X0 ลำดับ 10→01→11 ดู State วิ่ง S0→S1→S2→S6 (LED_N ค้าง 1!)</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>ทำไมต้องมี Middle Box (D Flip-Flop) ถ้า Left Box คำนวณได้อยู่แล้ว?:</strong> ถ้าไม่มี Flip-Flop เอา Output D มาต่อกลับเข้า Q ตรงๆ จะเกิด Combinational Race Loop (สัญญาณวิ่งวนด้วยความเร็วแสงเพี้ยนมั่ว) D-FF ทำหน้าที่เป็น "ประตูรอจังหวะ Clock" ให้ Left Box คำนวณ Next State นิ่งก่อน แล้วค่อยอัปเดตพร้อมกันที่ขอบขาขึ้นของ <code>CLK</code></li>
+      <li><strong>การทำงานของขา CLRN:</strong> เป็น Active-LOW Asynchronous Reset แปลว่าเมื่อไหร่ก็ตามที่กดปุ่ม Reset (<code>RST_N = 0</code>) State <code>Q2Q1Q0</code> จะดีดกลับ <code>000 (S0)</code> ทันทีโดยไม่ต้องรอ Clock</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 8 ตอนนี้ Left Box ของเราทำงานถูกต้องแล้ว แต่ยังไม่มีความจำ ดังนั้นผมเลยเพิ่ม Middle Box คือ IC 74175 (D Flip-Flop) เข้ามาปิดวงจรเป็น Sequential Circuit ครับ
+
+ผมนำสาย D2, D1, D0 เข้าขา D ของ 74175 และนำขาออก Q2, Q1, Q0 วนกลับไปเป็น Input ของ Left Box โดยมีสัญญาณ CLK คอยคุมจังหวะอัปเดต และขา CLRN รับ RST_N เพื่อรีเซ็ตเฉพาะสถานะ FSM กลับ S0 ครับ
+
+พอลองจำลองใน Waveform คราวนี้เราไม่ไปบังคับค่า Q แล้ว แต่ป้อนแค่ X1X0 กับ CLK:
+- กด RST_N ลง 0 แป๊บเดียว → Q กลายเป็น 000 (S0) ทันที แม้ไม่มีขอบ Clock จากนั้นปล่อย RST_N กลับเป็น 1
+- ส่ง 10 (DASH) พอเจอขอบขาขึ้น CLK → Q เปลี่ยนเป็น 001 (S1)
+- คาบถัดไปส่ง 01 (DOT) → ขยับเป็น 010 (S2)
+- คาบถัดไปส่ง 11 (END) → กระโดดเข้า 110 (S6) แล้ว LED_N ก็ติดค้างขึ้นมาทันที! แสดงว่าลูป Sequential ของเราสมบูรณ์แล้วครับ”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s9" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 9 — ออกแบบและทดสอบ Right Box</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="9" onchange="toggleV14Done(9, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ใน Waveform ของ Right Box แสดง Clock, ปุ่มที่ผ่านวงจรปรับสัญญาณ, MORSE_PREV, PULSE, ตัวนับกด/พัก และ X1X0 ใช้ Cursor นับขอบขึ้นที่ปุ่มยังถูกกด ลองกดข้าม 2 ขอบกับอย่างน้อย 4 ขอบ แล้วเลื่อนจังหวะปล่อยปุ่มภายในคาบ</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>Right Box ต้องแปลงระยะกดเป็นสัญลักษณ์เดียว ผมใช้ 7474 จำระดับปุ่มที่ขอบ Clock ก่อนหน้า เมื่อวงจรเคยอ่านว่ากดและตอนนี้ปล่อยแล้ว PULSE จะขึ้นจนถึงขอบขึ้นถัดไป ความกว้างจึงขึ้นกับว่าผมปล่อยตรงไหนในคาบ ถ้ากดแล้วปล่อยระหว่างสองขอบโดยวงจรยังไม่เคยอ่านว่ากด ก็อาจไม่ได้สัญลักษณ์ครับ</p><p>ผมกดข้ามสองขอบแล้วปล่อย ให้ดู X1X0 เป็น 01 คราวนี้กดจนถึงขอบที่สี่ ตัวนับกดหยุดที่ 4 แม้ผมจะกดต่อ เมื่อปล่อยจึงได้ 10 พอพักต่อจนตัวนับพักถึง 8 มันจะค้างและให้ 11 ส่วน FSM รับค่านี้ที่ขอบขึ้นถัดไป บนบอร์ดใช้ Clock 4 Hz หนึ่งคาบประมาณ 250 มิลลิวินาทีครับ</p></div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s10" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 10 — อาจารย์ยกเลิกการทดสอบความถี่สูง</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="10" onchange="toggleV14Done(10, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>คงหมายเลขบทที่ 10 ในคลิปและ YouTube Chapters แสดงชื่อบทระหว่างกล่าวคำชี้แจง</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>Step 10 การทดสอบความถี่สูง อาจารย์ยกเลิกหัวข้อนี้ครับ ต่อไปเป็น Step 11 ผมจะป้อนรหัสมอร์สมาตรฐานและแสดงว่าไฟแต่ละดวงตอบสนองกับตัวอักษรใดครับ</p></div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s11" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 11 — ทดสอบรหัสมาตรฐานรายตัว A–Z และการค้างไฟ N/C</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="11" onchange="toggleV14Done(11, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ทดสอบทีละตัวจาก S0 ด้วยรหัสมอร์สมาตรฐาน A–Z ใส่ END ทุกตัว บันทึกตัวอักษร รหัส และค่าที่อ่านได้ของ LED_N/LED_C หลัง END ให้เห็นผลครบ 26 แถว แล้วซูม N และ C บนกราฟเดียวกันสำหรับการสาธิตค้างไฟ คำพูดด้านล่างใช้เมื่อกราฟตรงกับที่ชี้</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>ผมจะทดสอบรหัสที่เขียนถูกตามมอร์สทีละตัว โดยเริ่มแต่ละกรณีที่ S0 และอ่านไฟหลัง END ตามแบบ C ต้องให้ไฟ C ดวงเดียว N ต้องให้ไฟ N ดวงเดียว อีก 24 ตัวต้องดับทั้งคู่ ตารางนี้ให้เทียบค่าที่คาดกับค่าที่วัดได้ทีละแถวครับ</p><p>มาดูตัว N แบบขยายครับ เมื่อรับขีดแล้วรับจุด วงจรอยู่ S2 และไฟยังดับ พอรับ END จึงเข้า S6 เปิดไฟ N ผมปล่อยให้ผ่านไปอีกหลายขอบ ไฟยังค้างอยู่ ตอนนี้ผมกดปุ่มค้างเพื่อเริ่มขีดของ C ไฟ N ก็ยังติดครับ เมื่อผมปล่อยและวงจรรับ DASH ที่ขอบ Clock ถัดไป จึงดับไฟ N และไป S1 ขีดนี้นับเป็นตัวแรกของ C แล้ว ผมส่งจุด ขีด จุด และพักจนรับ END จึงเข้า S7 เปิดไฟ C</p><p>คราวนี้ผมเริ่มตัวใหม่ด้วยจุด พอวงจรรับ DOT ที่ขอบ Clock จะออกจาก S7 ไป S5 และไฟทั้งคู่ดับครับ</p></div>
+      
+      <details><summary>ตารางซ้อมเทียบผลรายตัว A–Z</summary>
+        <p>เริ่มแต่ละแถวที่ S0 หลังส่งรหัสให้เว้นช่วงจนวงจรรับ END แล้วจึงอ่านไฟสองดวง ค่าด้านล่างเป็นผลที่คาด ให้นำผลจากการรันของตนเองมาเทียบตอนอัด</p>
+        <table><thead><tr><th>ตัวอักษร</th><th>รหัสที่ป้อน</th><th>LED_N หลัง END</th><th>LED_C หลัง END</th></tr></thead><tbody>
+          <tr><td>A</td><td>• —</td><td>0</td><td>0</td></tr>
+          <tr><td>B</td><td>— • • •</td><td>0</td><td>0</td></tr>
+          <tr><td>C</td><td>— • — •</td><td>0</td><td>1</td></tr>
+          <tr><td>D</td><td>— • •</td><td>0</td><td>0</td></tr>
+          <tr><td>E</td><td>•</td><td>0</td><td>0</td></tr>
+          <tr><td>F</td><td>• • — •</td><td>0</td><td>0</td></tr>
+          <tr><td>G</td><td>— — •</td><td>0</td><td>0</td></tr>
+          <tr><td>H</td><td>• • • •</td><td>0</td><td>0</td></tr>
+          <tr><td>I</td><td>• •</td><td>0</td><td>0</td></tr>
+          <tr><td>J</td><td>• — — —</td><td>0</td><td>0</td></tr>
+          <tr><td>K</td><td>— • —</td><td>0</td><td>0</td></tr>
+          <tr><td>L</td><td>• — • •</td><td>0</td><td>0</td></tr>
+          <tr><td>M</td><td>— —</td><td>0</td><td>0</td></tr>
+          <tr><td>N</td><td>— •</td><td>1</td><td>0</td></tr>
+          <tr><td>O</td><td>— — —</td><td>0</td><td>0</td></tr>
+          <tr><td>P</td><td>• — — •</td><td>0</td><td>0</td></tr>
+          <tr><td>Q</td><td>— — • —</td><td>0</td><td>0</td></tr>
+          <tr><td>R</td><td>• — •</td><td>0</td><td>0</td></tr>
+          <tr><td>S</td><td>• • •</td><td>0</td><td>0</td></tr>
+          <tr><td>T</td><td>—</td><td>0</td><td>0</td></tr>
+          <tr><td>U</td><td>• • —</td><td>0</td><td>0</td></tr>
+          <tr><td>V</td><td>• • • —</td><td>0</td><td>0</td></tr>
+          <tr><td>W</td><td>• — —</td><td>0</td><td>0</td></tr>
+          <tr><td>X</td><td>— • • —</td><td>0</td><td>0</td></tr>
+          <tr><td>Y</td><td>— • — —</td><td>0</td><td>0</td></tr>
+          <tr><td>Z</td><td>— — • •</td><td>0</td><td>0</td></tr>
+        </tbody></table>
+      </details>
+    </div>
+
+    <div class="card v14-step-card" id="v14-s12" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;display:inline-block;">ทดสอบตัวอักษรผิด + เกินความยาว</span>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 12: ทดสอบตัวอักษรที่ผิดพลาด (Wrong Letter Test)</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="12" onchange="toggleV14Done(12, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px;padding:10px 14px;font-size:.92em;">
+        <strong>📌 กติกา/หัวใจสำคัญ:</strong> พิสูจน์ No False Positive ครบทุกกรณีความผิดพลาด: ผิดแต่ตัวแรก (E), สั้นกว่ากำหนด (T, K), และยาวเกินกำหนด (—•—••)
+      </div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-bottom:12px;">
+        <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">เคส 1 — ตัว E (•): Dot เดียว → S0 ไป S5 (TRAP) ทันที → END กลับ S0, LED=0</li><li style="margin-bottom:4px;">เคส 2 — ตัว T (—) & K (—•—): ถึง S1 หรือ S3 พอ END (11) → Auto-Clear กลับ S0, LED=0</li><li style="margin-bottom:4px;">เคส 3 — ยาวเกิน 4 ตัว (—•—••): ถึง S4 (เกือบเป็น C!) แล้วกด Dot เกิน → โยนลง S5 (TRAP) → END กลับ S0, LED_C=0</li></ul>
+      </div>
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+        <strong style="color:#065f46;display:block;margin-bottom:8px;">📖 คู่มือทำความเข้าใจเองแบบเจาะลึก (เหตุผลเชิงวิศวกรรม — ไว้อ่านให้เก็ต 100%):</strong>
+        <ul style="margin:0;padding-left:20px;line-height:1.72;color:#334155;">
+      <li><strong>ทำไมต้องเลือก 4 เคสนี้มาทดสอบ?:</strong> เพื่อพิสูจน์ความรัดกุมครบทั้ง 3 ทิศทาง:
+        <br>• <strong>E (•):</strong> พิสูจน์ว่าตัวที่ขึ้นต้นผิด (Dot) ถูกขังใน <code>TRAP</code> ทันทีไม่ไปปนกับสาย <code>S1..S4</code>
+        <br>• <strong>T (—) และ K (—•—):</strong> เป็น <em>Prefix ย่อยแท้</em> ของ N และ C (หยุดก่อนครบความยาว) พิสูจน์ว่าถ้าหยุดกลางคันแล้ว END ระบบจะไม่เผลอติดไฟ N/C
+        <br>• <strong>— • — • • (5 ตัว):</strong> เป็นตัว <em>Superset</em> ที่ผ่าน <code>S4 (C)</code> มาแล้วแต่กดเกินมาอีก 1 จุด พิสูจน์ว่าต้องตรวจสอบจบตัวด้วย <code>END (11)</code> ที่ <code>S4</code> เท่านั้นถึงจะอนุญาตให้ <code>LED_C</code> ติดได้!</li>
+    </ul>
+      </div>
+      <div class="script-box" style="background:#ffffff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px;">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px;">🎙️ บทพูดกระชับสำหรับอัดคลิปจริง (ภาษาพูดธรรมชาติ พูดตามได้คล่อง):</strong>
+        <div style="white-space:pre-line;line-height:1.72;color:#1e293b;font-size:.98em;">“Step 12 นอกจากกดถูกแล้วไฟต้องติด เรายังต้องพิสูจน์ว่าถ้ากด ‘ตัวหลอกที่ผิดหรือใกล้เคียงมากๆ’ ไฟต้องห้ามแอบติดเด็ดขาดครับ ผมจะทดสอบด้วย E, T, K และรหัสที่ยาวเกิน:
+
+1. ตัว E (•) — ผิดตั้งแต่เริ่ม: พอกด Dot จาก S0 ปุ๊บ วงจรโยนเข้า S5 (TRAP) ทันที พอจบ END ก็ Auto-Clear กลับ S0 ไฟดับสนิท
+2. ตัว T (—) และ K (— • —) — เป็นตัวสั้นกว่า N และ C: เดินไปค้างที่ S1 และ S3 แต่พอหยุด END (11) ระบบรู้ว่ายังไม่ครบตัว จึงดีดกลับ S0 โดยไม่ติดไฟทั้ง N และ C
+3. รหัสยาวเกิน (— • — • •) — กดครบตัว C แล้วแต่ดันแถม Dot อีกตัว: แม้จะเดินไปถึง S4 แล้ว แต่พอเจอ Dot แถมเข้ามาแทน END มันจะโดนโยนลง S5 TRAP ทันที ทำให้ไฟ LED_C ไม่ยอมติดมั่วครับ!
+
+สรุปคือไม่ว่าจะผิดต้น ผิดกลาง สั้นไป หรือยาวเกิน ผมจะเทียบ LED ทั้งสองดวงกับค่าที่คาดในแต่ละช่วงบนกราฟครับ”</div>
+      </div>
+      
+    </div>
+
+    <div class="card v14-step-card" id="v14-s13" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 13 — ป้อน A–Z ต่อเนื่อง</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="13" onchange="toggleV14Done(13, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>เปิดกราฟการทดสอบ A–Z ที่รันต่อเนื่องตามลำดับ ใส่ END คั่นแต่ละตัวและคง RST_N ไว้ที่ 1 ตลอดลำดับหลังเริ่มทดสอบ ชี้ผลรวมทั้ง 26 ตัว แล้วซูม B→C→D กับ M→N→O ตารางด้านล่างเป็นค่าคาดหมายสำหรับเทียบกราฟ</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>เมื่อกี้เราทดสอบแยกทีละตัว คราวนี้ผมส่ง A ถึง Z รวดเดียวครับ ผมจะชี้เส้น Reset ให้เห็นว่าไม่มีการรีเซ็ตคั่นระหว่างตัว ถ้าวงจรติดอยู่ในสถานะผิด มันจะพลาดตัวที่ถูกซึ่งตามมา</p><p>ดู B, C, D ครับ เมื่อจบ B สถานะผิดต้องออกจาก S5 กลับ S0 พอส่ง C ครบแล้วรับ END วงจรเข้า S7 ไฟ C ติดค้าง จนวงจรรับขีดแรกของ D จึงดับไฟ C และเริ่มที่ S1 อีกช่วงคือ M, N, O เมื่อจบ M ระบบต้องพร้อมรับ N เมื่อ N จบไฟ N ติด และเมื่อรับขีดแรกของ O ไฟ N จึงดับ ผมจะเทียบกราฟจริงกับตารางทั้ง 26 ตัวและชี้ช่วงที่ต่างออกไปหากพบครับ</p></div>
+      <details style="margin-top:12px;">
+      <summary style="cursor:pointer;font-weight:700;color:#1e293b;padding:8px 12px;background:#f1f5f9;border-radius:8px;">📋 คลิกเปิดตารางรหัสมอร์ส A–Z ทั้ง 26 ตัว (ค่าคาดหมายสำหรับเทียบ Waveform)</summary>
+      <div class="table-wrap" style="margin-top:8px;">
+        <table>
+          <thead><tr><th>ตัวอักษร</th><th>รหัส Morse</th><th>ลำดับ X1X0</th><th>เส้นทาง State จริงใน LAGUS3</th><th>ผลลัพธ์ LED</th></tr></thead>
+          <tbody><tr>
+    <td><strong>A</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• —</td>
+    <td><code>01, 10, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>B</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • • •</td>
+    <td><code>10, 01, 01, 01, 11</code></td>
+    <td><code>S0 → S1 → S2 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr style="background:rgba(16,185,129,.12);font-weight:600;">
+    <td><strong>C</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • — •</td>
+    <td><code>10, 01, 10, 01, 11</code></td>
+    <td><code>S0 → S1 → S2 → S3 → S4 → END เข้า S7</code></td>
+    <td>✅ LED_C ติดค้าง (Latch @S7)!</td>
+  </tr>
+<tr>
+    <td><strong>D</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • •</td>
+    <td><code>10, 01, 01, 11</code></td>
+    <td><code>S7 + 10→S1 (รีเอนทรี!) → S2 → S5 → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>E</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">•</td>
+    <td><code>01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>F</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• • — •</td>
+    <td><code>01, 01, 10, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>G</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— — •</td>
+    <td><code>10, 10, 01, 11</code></td>
+    <td><code>S0 → S1 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>H</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• • • •</td>
+    <td><code>01, 01, 01, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>I</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• •</td>
+    <td><code>01, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>J</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• — — —</td>
+    <td><code>01, 10, 10, 10, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>K</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • —</td>
+    <td><code>10, 01, 10, 11</code></td>
+    <td><code>S0 → S1 → S2 → S3 → END เข้า S0 (พลาดจุดท้าย)</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>L</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• — • •</td>
+    <td><code>01, 10, 01, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>M</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— —</td>
+    <td><code>10, 10, 11</code></td>
+    <td><code>S0 → S1 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr style="background:rgba(16,185,129,.12);font-weight:600;">
+    <td><strong>N</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— •</td>
+    <td><code>10, 01, 11</code></td>
+    <td><code>S0 → S1 → S2 → END เข้า S6</code></td>
+    <td>✅ LED_N ติดค้าง (Latch @S6)!</td>
+  </tr>
+<tr>
+    <td><strong>O</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— — —</td>
+    <td><code>10, 10, 10, 11</code></td>
+    <td><code>S6 + 10→S1 (รีเอนทรี!) → S5 → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>P</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• — — •</td>
+    <td><code>01, 10, 10, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>Q</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— — • —</td>
+    <td><code>10, 10, 01, 10, 11</code></td>
+    <td><code>S0 → S1 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>R</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• — •</td>
+    <td><code>01, 10, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>S</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• • •</td>
+    <td><code>01, 01, 01, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>T</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">—</td>
+    <td><code>10, 11</code></td>
+    <td><code>S0 → S1 → END กลับ S0 (Auto-Clear)</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>U</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• • —</td>
+    <td><code>01, 01, 10, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>V</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• • • —</td>
+    <td><code>01, 01, 01, 10, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>W</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">• — —</td>
+    <td><code>01, 10, 10, 11</code></td>
+    <td><code>S0 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>X</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • • —</td>
+    <td><code>10, 01, 01, 10, 11</code></td>
+    <td><code>S0 → S1 → S2 → S5 → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>Y</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— • — —</td>
+    <td><code>10, 01, 10, 10, 11</code></td>
+    <td><code>S0 → S1 → S2 → S3 → S5 → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr>
+<tr>
+    <td><strong>Z</strong></td>
+    <td style="font-family:monospace;font-size:1.05em;">— — • •</td>
+    <td><code>10, 10, 01, 01, 11</code></td>
+    <td><code>S0 → S1 → S5 (TRAP) → END กลับ S0</code></td>
+    <td>ดับ (0)</td>
+  </tr></tbody>
+        </table>
+      </div>
+    </details>
+    </div>
+
+    <div class="card v14-step-card" id="v14-s14" style="border-left:5px solid #2563eb;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 14 — ผลของสวิตช์เด้งและวิธีแก้</h3>
+        </div>
+        <label class="v14-done-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.9em;user-select:none;">
+          <input type="checkbox" data-step-check="14" onchange="toggleV14Done(14, this.checked)" style="width:16px;height:16px;cursor:pointer;">
+          <span>อ่านเข้าใจ / อัดแล้ว</span>
+        </label>
+      </div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ถ้าการเด้งทำให้วงจรอ่านสวิตช์ผิด ให้สาธิตจังหวะที่เกิดปัญหาและผลหลังกรอง หากยังไม่มีผลวัด ให้กำกับตัวอย่างว่าเป็นสถานการณ์จำลอง แสดง MORSE_RAW ที่หน้าสัมผัสบน L4, สัญญาณหลัง 74HCT14 สองชั้นที่ L1-U1 ขา 4 และ Clock บนแกนเวลาเดียวกัน ซูมช่วงมิลลิวินาทีให้เห็นรอยเด้ง แล้วซูมออกให้เห็นขอบที่วงจรอ่าน เปรียบเทียบก่อนและหลังกรองด้วยอินพุตเดิม ระบุบนภาพว่าเป็นผลวัดหรือผลจำลอง หากใช้ VWF ดิจิทัล ให้ระบุว่ากำหนดรูปพัลส์เพื่อทดสอบการอ่านค่า ส่วนผลของ RC ต้องใช้ผลวัดหรือแบบจำลองแอนะล็อก</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>สวิตช์จริงอาจแตะและปล่อยหลายครั้งก่อนหน้าสัมผัสจะนิ่งครับ ผมจะชี้รอยเด้งบนสัญญาณดิบ แล้วเทียบกับขอบ Clock ที่อ่านปุ่ม Clock 4 Hz มีขอบขึ้นห่างกัน 250 มิลลิวินาที ถ้ารอยเด้งเกิดและจบระหว่างสองขอบ FSM อาจอ่านค่าได้ตามเดิม แต่ถ้าปุ่มกำลังเด้งตรงขอบที่อ่าน วงจรอาจรับค่าผิดและตีความการกดหรือการปล่อยคลาดไปได้</p><p>ในผังของเรา R 10 กิโลโอห์มกับ C 100 นาโนฟารัดให้ค่าคงตัวเวลาประมาณ 1 มิลลิวินาที ส่วน 74HCT14 มีระดับสวิตช์ขาขึ้นกับขาลงต่างกัน ผมจะใช้ Cursor ชี้ระดับดิบ ระดับหลังปรับสัญญาณ และค่าที่วงจรอ่านที่ขอบเดียวกันครับ ลองวางรอยเด้งแบบเดิมสองตำแหน่ง ครั้งแรกให้อยู่ระหว่างขอบ ครั้งที่สองให้ช่วงที่หน้าสัมผัสเปิดชั่วคราวคร่อมขอบอ่าน แล้วเทียบ X1X0 และสถานะก่อนกับหลังกรอง หากขอบอ่านยังพบค่าผิด ให้รายงานตามนั้น ขอบคุณครับอาจารย์</p></div>
+      
+    </div>
+
+</section>
+  </main>
+
+  <footer class="site-footer">
+    Digital Circuit and Logic Design Mini Project • Morse Code Decoder with Latching LED Indicators (Pure Moore FSM) • Student ID <strong>**92</strong> (<code>92 mod 50 = 42</code>: <strong>N &amp; C</strong>) • D:\LAGUS3_Edit / LAGUS3 (56 Symbols, 11 Pins, 362 Wires, 79 Junctions, 10 ALMs, 12 Registers • Core 32/32)
+  </footer>
+
+  <script src="lagus3_data.js"></script>
+  <script src="signal_glossary.js"></script>
+  <script src="app.js"></script>
+  <script src="woner_ui.js"></script>
+  <script>
+    (function () {
+      function mountBreadboardIframeIfNeeded() {
+        const host = document.getElementById('bb-iframe-host');
+        if (!host || host.dataset.loaded) return;
+        host.dataset.loaded = '1';
+        host.innerHTML = '<iframe src="breadboard.html" style="width:100%; height:840px; border:2px solid #1e40af; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
+      }
+      const origSwitch = window.switchTab;
+      if (typeof origSwitch === 'function') {
+        window.switchTab = function (tabId) {
+          origSwitch(tabId);
+          if (tabId === 'tab-breadboard') mountBreadboardIframeIfNeeded();
+        };
+      }
+      const tab8Btn = document.querySelector('.tab-btn[data-tab="tab-breadboard"]');
+      if (tab8Btn) tab8Btn.addEventListener('click', mountBreadboardIframeIfNeeded);
+    })();
+  </script>
+
+  <script>
+    const V14_STORAGE_KEY = 'lagus3_v14_done_v2';
+    function getV14DoneMap() {
+      try { return JSON.parse(localStorage.getItem(V14_STORAGE_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveV14DoneMap(map) {
+      try { localStorage.setItem(V14_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function renderV14Progress() {
+      const map = getV14DoneMap();
+      let doneCount = 0;
+      for (let i = 1; i <= 14; i++) {
+        const isDone = !!map[String(i)];
+        if (isDone) doneCount++;
+        const cb = document.querySelector('[data-step-check="' + i + '"]');
+        if (cb) cb.checked = isDone;
+        const card = document.getElementById('v14-s' + i);
+        if (card) card.classList.toggle('is-done', isDone);
+        const pill = document.querySelector('[data-step-pill="' + i + '"]');
+        if (pill) pill.classList.toggle('is-done', isDone);
+      }
+      const pct = Math.round((doneCount / 14) * 100);
+      const txt = document.getElementById('v14-progress-text');
+      const fill = document.getElementById('v14-progress-fill');
+      if (txt) txt.textContent = doneCount + ' / 14 บท (' + pct + '%)';
+      if (fill) fill.style.width = pct + '%';
+    }
+    function toggleV14Done(stepId, checked) {
+      const map = getV14DoneMap();
+      map[String(stepId)] = !!checked;
+      saveV14DoneMap(map);
+      renderV14Progress();
+    }
+    function resetV14Progress() {
+      saveV14DoneMap({});
+      renderV14Progress();
+    }
+    function scrollToV14Step(ev, stepId) {
+      if (ev) ev.preventDefault();
+      const el = document.getElementById('v14-s' + stepId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function copyYtChapters() {
+      const box = document.getElementById('yt-chapters-box');
+      const btn = document.getElementById('copy-yt-btn');
+      if (!box) return;
+      const text = box.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (btn) { btn.textContent = '✅ คัดลอกแล้ว!'; setTimeout(function(){ btn.textContent = '📋 คัดลอก Chapters'; }, 1800); }
+        }).catch(function() {});
+      }
+    }
+    function openLinkedTab() {
+      const panel = document.getElementById(location.hash.slice(1));
+      if (panel && panel.classList.contains('tab-panel')) switchTab(panel.id);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderV14Progress();
+      openLinkedTab();
+    });
+    window.addEventListener('hashchange', openLinkedTab);
+  </script>
+</body>
+</html>
