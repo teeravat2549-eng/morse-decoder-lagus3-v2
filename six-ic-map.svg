@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="890" viewBox="0 0 1480 890" role="img" aria-labelledby="title"><title id="title">ผังไอซี 24 ตัวบนเบรดบอร์ด 6 แผ่น</title><rect width="1480" height="890" fill="#f6f8fa"/><g font-family="Segoe UI,Tahoma,sans-serif" fill="#172f3b"><text x="38" y="54" font-size="34" font-weight="700">ผังตำแหน่งไอซี · LAGUS3</text><text x="39" y="91" font-size="20">มองจากด้านบน · รอยบากอยู่ซ้าย · ขา 1 อยู่แถว f · คอลัมน์ของแต่ละแผ่นเริ่มนับใหม่</text>
+<rect x="32" y="116" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="50" y="151" font-size="25" font-weight="700">L1</text>
+<rect x="50" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="58" cy="224" r="3" fill="#ffc76d"/>
+<text x="125" y="215" font-size="18" fill="white" text-anchor="middle">74HC14N</text>
+<text x="50" y="261" font-size="18">L1-U1</text>
+<text x="50" y="288" font-size="16">ขา 1 · f3</text>
+<text x="50" y="319" font-size="14">Debounce</text>
+<rect x="215" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="223" cy="224" r="3" fill="#ffc76d"/>
+<text x="290" y="215" font-size="18" fill="white" text-anchor="middle">74LS74AN</text>
+<text x="215" y="261" font-size="18">L1-U2</text>
+<text x="215" y="288" font-size="16">ขา 1 · f15</text>
+<text x="215" y="319" font-size="14">RX_FF</text>
+<rect x="380" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="388" cy="224" r="3" fill="#ffc76d"/>
+<text x="455" y="215" font-size="18" fill="white" text-anchor="middle">74LS161AN</text>
+<text x="380" y="261" font-size="18">L1-U3</text>
+<text x="380" y="288" font-size="16">ขา 1 · f27</text>
+<text x="380" y="319" font-size="14">PRESS_CNT</text>
+<rect x="545" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="553" cy="224" r="3" fill="#ffc76d"/>
+<text x="620" y="215" font-size="18" fill="white" text-anchor="middle">74LS161AN</text>
+<text x="545" y="261" font-size="18">L1-U4</text>
+<text x="545" y="288" font-size="16">ขา 1 · f39</text>
+<text x="545" y="319" font-size="14">PAUSE_CNT</text>
+<rect x="32" y="364" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="50" y="399" font-size="25" font-weight="700">L2</text>
+<rect x="50" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="58" cy="472" r="3" fill="#ffc76d"/>
+<text x="125" y="463" font-size="18" fill="white" text-anchor="middle">74LS04N</text>
+<text x="50" y="509" font-size="18">L2-U1</text>
+<text x="50" y="536" font-size="16">ขา 1 · f3</text>
+<text x="50" y="567" font-size="14">S1_NOTs</text>
+<rect x="215" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="223" cy="472" r="3" fill="#ffc76d"/>
+<text x="290" y="463" font-size="18" fill="white" text-anchor="middle">74LS08N</text>
+<text x="215" y="509" font-size="18">L2-U2</text>
+<text x="215" y="536" font-size="16">ขา 1 · f15</text>
+<text x="215" y="567" font-size="14">PULSE_AND</text>
+<rect x="380" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="388" cy="472" r="3" fill="#ffc76d"/>
+<text x="455" y="463" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="380" y="509" font-size="18">L2-U3</text>
+<text x="380" y="536" font-size="16">ขา 1 · f27</text>
+<text x="380" y="567" font-size="14">X1_X0_OR</text>
+<rect x="545" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="553" cy="472" r="3" fill="#ffc76d"/>
+<text x="620" y="463" font-size="18" fill="white" text-anchor="middle">74LS08N</text>
+<text x="545" y="509" font-size="18">L2-U4</text>
+<text x="545" y="536" font-size="16">ขา 1 · f39</text>
+<text x="545" y="567" font-size="14">IN_DEC</text>
+<rect x="32" y="612" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="50" y="647" font-size="25" font-weight="700">L3</text>
+<rect x="50" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="58" cy="720" r="3" fill="#ffc76d"/>
+<text x="125" y="711" font-size="18" fill="white" text-anchor="middle">74LS175N</text>
+<text x="50" y="757" font-size="18">L3-U1</text>
+<text x="50" y="784" font-size="16">ขา 1 · f3</text>
+<text x="50" y="815" font-size="14">STATE_FF</text>
+<rect x="215" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="223" cy="720" r="3" fill="#ffc76d"/>
+<text x="290" y="711" font-size="18" fill="white" text-anchor="middle">74LS138N</text>
+<text x="215" y="757" font-size="18">L3-U2</text>
+<text x="215" y="784" font-size="16">ขา 1 · f15</text>
+<text x="215" y="815" font-size="14">DEC_3to8</text>
+<rect x="380" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="388" cy="720" r="3" fill="#ffc76d"/>
+<text x="455" y="711" font-size="18" fill="white" text-anchor="middle">74LS04N</text>
+<text x="380" y="757" font-size="18">L3-U3</text>
+<text x="380" y="784" font-size="16">ขา 1 · f27</text>
+<text x="380" y="815" font-size="14">S0..S5</text>
+<rect x="545" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="553" cy="720" r="3" fill="#ffc76d"/>
+<text x="620" y="711" font-size="18" fill="white" text-anchor="middle">74LS04N</text>
+<text x="545" y="757" font-size="18">L3-U4</text>
+<text x="545" y="784" font-size="16">ขา 1 · f39</text>
+<text x="545" y="815" font-size="14">S6,S7+LED</text>
+<rect x="756" y="116" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="774" y="151" font-size="25" font-weight="700">R1</text>
+<rect x="774" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="782" cy="224" r="3" fill="#ffc76d"/>
+<text x="849" y="215" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="774" y="261" font-size="18">R1-U1</text>
+<text x="774" y="288" font-size="16">ขา 1 · f3</text>
+<text x="774" y="319" font-size="14">D0_00+11</text>
+<rect x="939" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="947" cy="224" r="3" fill="#ffc76d"/>
+<text x="1014" y="215" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="939" y="261" font-size="18">R1-U2</text>
+<text x="939" y="288" font-size="16">ขา 1 · f15</text>
+<text x="939" y="319" font-size="14">D0_01_AB</text>
+<rect x="1104" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1112" cy="224" r="3" fill="#ffc76d"/>
+<text x="1179" y="215" font-size="18" fill="white" text-anchor="middle">74LS08N</text>
+<text x="1104" y="261" font-size="18">R1-U3</text>
+<text x="1104" y="288" font-size="16">ขา 1 · f27</text>
+<text x="1104" y="319" font-size="14">D0_AND</text>
+<rect x="1269" y="184" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1277" cy="224" r="3" fill="#ffc76d"/>
+<text x="1344" y="215" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="1269" y="261" font-size="18">R1-U4</text>
+<text x="1269" y="288" font-size="16">ขา 1 · f39</text>
+<text x="1269" y="319" font-size="14">D0_OR</text>
+<rect x="756" y="364" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="774" y="399" font-size="25" font-weight="700">R2</text>
+<rect x="774" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="782" cy="472" r="3" fill="#ffc76d"/>
+<text x="849" y="463" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="774" y="509" font-size="18">R2-U1</text>
+<text x="774" y="536" font-size="16">ขา 1 · f3</text>
+<text x="774" y="567" font-size="14">D1_00</text>
+<rect x="939" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="947" cy="472" r="3" fill="#ffc76d"/>
+<text x="1014" y="463" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="939" y="509" font-size="18">R2-U2</text>
+<text x="939" y="536" font-size="16">ขา 1 · f15</text>
+<text x="939" y="567" font-size="14">D1_11*</text>
+<rect x="1104" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1112" cy="472" r="3" fill="#ffc76d"/>
+<text x="1179" y="463" font-size="18" fill="white" text-anchor="middle">74LS08N</text>
+<text x="1104" y="509" font-size="18">R2-U3</text>
+<text x="1104" y="536" font-size="16">ขา 1 · f27</text>
+<text x="1104" y="567" font-size="14">D1_AND</text>
+<rect x="1269" y="432" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1277" cy="472" r="3" fill="#ffc76d"/>
+<text x="1344" y="463" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="1269" y="509" font-size="18">R2-U4</text>
+<text x="1269" y="536" font-size="16">ขา 1 · f39</text>
+<text x="1269" y="567" font-size="14">D1_OR</text>
+<rect x="756" y="612" width="695" height="225" rx="10" fill="#fff" stroke="#b8cbd3"/>
+<text x="774" y="647" font-size="25" font-weight="700">R3</text>
+<rect x="774" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="782" cy="720" r="3" fill="#ffc76d"/>
+<text x="849" y="711" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="774" y="757" font-size="18">R3-U1</text>
+<text x="774" y="784" font-size="16">ขา 1 · f3</text>
+<text x="774" y="815" font-size="14">D2_00</text>
+<rect x="939" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="947" cy="720" r="3" fill="#ffc76d"/>
+<text x="1014" y="711" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="939" y="757" font-size="18">R3-U2</text>
+<text x="939" y="784" font-size="16">ขา 1 · f15</text>
+<text x="939" y="815" font-size="14">D2_10</text>
+<rect x="1104" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1112" cy="720" r="3" fill="#ffc76d"/>
+<text x="1179" y="711" font-size="18" fill="white" text-anchor="middle">74LS08N</text>
+<text x="1104" y="757" font-size="18">R3-U3</text>
+<text x="1104" y="784" font-size="16">ขา 1 · f27</text>
+<text x="1104" y="815" font-size="14">D2_AND</text>
+<rect x="1269" y="680" width="150" height="49" rx="5" fill="#184553"/>
+<circle cx="1277" cy="720" r="3" fill="#ffc76d"/>
+<text x="1344" y="711" font-size="18" fill="white" text-anchor="middle">74LS32N</text>
+<text x="1269" y="757" font-size="18">R3-U4</text>
+<text x="1269" y="784" font-size="16">ขา 1 · f39</text>
+<text x="1269" y="815" font-size="14">D2_OR</text>
+<text x="38" y="875" font-size="16">STM32 อยู่ข้าง L1 · ปุ่ม MORSE และ RST บน L1 · ไฟ N และ C บน L3 · รูจริงทุกขาและสายทุกเส้นอยู่ในแท็บ 8</text></g></svg>

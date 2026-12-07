@@ -408,7 +408,7 @@
         hi: { 16: 'vcc', 8: 'gnd', 1: 'warn', 13: 'warn', 9: 'warn' }
       },
       {
-        name: '74HCT04 / 74HCT14', sub: 'Hex Inverter / Schmitt Trigger (14-Pin) — 13 เกต: S0–S7, MORSE/DASH/PAUSE/X1/X0_NOT',
+        name: '74LS04 / 74HC14', sub: 'Hex Inverter / Schmitt Trigger (14-Pin) — 13 เกต: S0–S7, MORSE/DASH/PAUSE/X1/X0_NOT',
         left: ['1A', '1Y', '2A', '2Y', '3A', '3Y', 'GND'],
         right: ['VCC (+5V)', '6A', '6Y', '5A', '5Y', '4A', '4Y'],
         hi: { 14: 'vcc', 7: 'gnd' }

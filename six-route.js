@@ -1,0 +1,401 @@
+/* Orthogonal breadboard wiring. Coordinates and clearances are in millimetres. */
+(() => {
+  'use strict';
+  const GAP = 1.35, BODY = 0.65, BASE = 0.8, RISE = 1.6, LEVELS = 14, EPS = 1e-6;
+  const WIRE_RADIUS = 0.65, LEAD_RADIUS = 0.26, LEAD_GAP = WIRE_RADIUS+LEAD_RADIUS;
+  const BRIDGE_LIMIT = 25.4;
+  const sq = n => n * n;
+  const rounded = n => Math.round(n * 1e5) / 1e5;
+  const intervalGap = (a, b, c, d) => Math.max(c - b, a - d, 0);
+  const layerY = h => rounded(BASE + RISE * h);
+  const allLevels = (1 << LEVELS) - 1;
+
+  function box(a, b) {
+    return [Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
+      Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[2], b[2])];
+  }
+  function distance2(a, b) {
+    return sq(intervalGap(a[0], a[1], b[0], b[1])) +
+      sq(intervalGap(a[2], a[3], b[2], b[3])) + sq(intervalGap(a[4], a[5], b[4], b[5]));
+  }
+  function planDistance2(a, body) {
+    return sq(intervalGap(a[0], a[1], body.x1, body.x2)) +
+      sq(intervalGap(a[4], a[5], body.z1, body.z2));
+  }
+
+  function sixLeadPath(part,pin) {
+    if (Array.isArray(pin.path)) return pin.path;
+    const clamp = (v,a,b) => Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
+    return [[pin.x,.06,pin.z],[pin.x,1,pin.z],
+      [clamp(pin.x,part.x1,part.x2),1,clamp(pin.z,part.z1,part.z2)]];
+  }
+  function leadGeometry(model) {
+    return (model.parts || []).flatMap(part => (part.pins || []).map(pin => {
+      const path = sixLeadPath(part,pin);
+      const segments = path.slice(1).map((b,i) => {
+        const a = path[i];
+        return {a,b,bounds:box(a,b),diagonal:[0,1,2].filter(k => Math.abs(a[k]-b[k])>EPS).length>1};
+      });
+      return {part,pin,segments};
+    }));
+  }
+  function ownExternal(wire,end,lead) {
+    const {pin,part} = lead;
+    return part.kind==='module' && part.id===wire[end+'Board'] && pin.hole===wire[end+'Label'] &&
+      pin.net===wire.net && Math.abs(wire[end][0]-pin.x)+Math.abs(wire[end][1]-pin.z)<EPS;
+  }
+  // Exact closest approach between arbitrary segments, including a diagonal
+  // component lead. The constrained minimum lies inside both or at an endpoint.
+  function segmentDistance2(a,b,c,d) {
+    const sub = (p,q) => p.map((v,i) => v-q[i]);
+    const dot = (p,q) => p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+    const u=sub(b,a),v=sub(d,c),w=sub(a,c);
+    const uu=dot(u,u),uv=dot(u,v),vv=dot(v,v),uw=dot(u,w),vw=dot(v,w);
+    const at = (s,t) => sq(w[0]+s*u[0]-t*v[0])+sq(w[1]+s*u[1]-t*v[1])+sq(w[2]+s*u[2]-t*v[2]);
+    const clamp = t => Math.max(0,Math.min(1,t));
+    let best=Math.min(at(0,vv?clamp(vw/vv):0),at(1,vv?clamp((vw+uv)/vv):0),
+      at(uu?clamp(-uw/uu):0,0),at(uu?clamp((uv-uw)/uu):0,1));
+    const det=uu*vv-uv*uv;
+    if(det>EPS*EPS) {
+      const s=(uv*vw-vv*uw)/det, t=(uu*vw-uv*uw)/det;
+      if(s>=0 && s<=1 && t>=0 && t<=1) best=Math.min(best,at(s,t));
+    }
+    return best;
+  }
+
+  // Report on the final exported polylines independently of the search graph.
+  function checkSixBoardRoutes(model, routes) {
+    const report = {wireCount:model.wires.length, routed:0, maxHeight:0, minClearance:null,
+      minBodyClearance:null, minLeadClearance:null, minRequiredLeadClearance:rounded(LEAD_GAP),
+      maxBridgeLength:0, elevatedLength:0, totalLength:0,
+      maxWireLength:0, errors:[], closestPair:null};
+    const segments = [];
+    const leads = leadGeometry(model);
+    report.checkedPins = leads.length;
+    let min2 = Infinity, bodyMin2 = Infinity, leadMin2 = Infinity;
+    if (routes.length !== model.wires.length) report.errors.push({issue:'route count mismatch'});
+    model.wires.forEach((wire, wi) => {
+      const path = routes[wi];
+      if (!Array.isArray(path) || path.length < 2) {
+        report.errors.push({wire:wire.id, issue:'unrouted'}); return;
+      }
+      if (!path.every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite))) {
+        report.errors.push({wire:wire.id, issue:'invalid point'}); return;
+      }
+      report.routed++;
+      const last = path.length - 1;
+      for (const [p, terminal] of [[path[0],wire.from], [path[last],wire.to]]) {
+        if (Math.abs(p[0]-terminal[0])+Math.abs(p[2]-terminal[1])+Math.abs(p[1]) > EPS)
+          report.errors.push({wire:wire.id, issue:'terminal mismatch'});
+      }
+      let wireLength = 0, bridge = 0;
+      for (let j = 1; j <= last; j++) {
+        const a = path[j-1], b = path[j], bounds = box(a,b);
+        const changes = [0,1,2].filter(axis => Math.abs(a[axis]-b[axis]) > EPS);
+        if (changes.length !== 1 || ((j === 1 || j === last) && changes[0] !== 1))
+          report.errors.push({wire:wire.id, segment:j, issue:'invalid bend or insertion'});
+        const length = Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+        wireLength += length;
+        report.maxHeight = Math.max(report.maxHeight,bounds[3]);
+        if (changes[0] !== 1 && bounds[2] > BASE+EPS) {
+          bridge += length; report.elevatedLength += length;
+          report.maxBridgeLength = Math.max(report.maxBridgeLength,bridge);
+        }
+        if (bounds[2] <= BASE+EPS) bridge = 0;
+        if (bounds[2] < -EPS || (changes[0] !== 1 && bounds[2] < BASE-EPS))
+          report.errors.push({wire:wire.id, segment:j, issue:'below routing plane'});
+        const envelope = model.routeBounds;
+        if (envelope && (bounds[0]<envelope.x1-EPS || bounds[1]>envelope.x2+EPS ||
+            bounds[4]<envelope.z1-EPS || bounds[5]>envelope.z2+EPS))
+          report.errors.push({wire:wire.id, segment:j, issue:'outside routing bounds'});
+        for (const obstacle of model.obstacles || []) {
+          const d = planDistance2(bounds,obstacle); bodyMin2 = Math.min(bodyMin2,d);
+          if (d < sq(BODY)-EPS) report.errors.push({wire:wire.id, segment:j,
+            issue:'component footprint', component:obstacle.id, clearance:Math.sqrt(d)});
+        }
+        for (const lead of leads) {
+          const terminal = j===1 ? 'from' : j===last ? 'to' : null;
+          if (terminal && changes[0]===1 && ownExternal(wire,terminal,lead)) continue;
+          for (const leg of lead.segments) {
+            const lower = distance2(bounds,leg.bounds);
+            if (lower>Math.max(leadMin2,sq(LEAD_GAP))+EPS) continue;
+            const d = leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
+            if (d<leadMin2) {
+              leadMin2 = d; report.closestLead = [wire.id,lead.part.id,lead.pin.label];
+            }
+            if (d<sq(LEAD_GAP)-EPS) report.errors.push({wire:wire.id, segment:j, issue:'component lead clearance',
+              component:lead.part.id,pin:lead.pin.label,clearance:Math.sqrt(d)});
+          }
+        }
+        segments.push({wi, bounds, j});
+      }
+      report.totalLength += wireLength;
+      report.maxWireLength = Math.max(report.maxWireLength,wireLength);
+    });
+    // Sort by x to prune distant pairs while retaining the exact global minimum.
+    segments.sort((a,b) => a.bounds[0]-b.bounds[0]);
+    for (let i = 0; i < segments.length; i++) {
+      const a = segments[i];
+      for (let j = i+1; j < segments.length; j++) {
+        const b = segments[j], dx = Math.max(0,b.bounds[0]-a.bounds[1]);
+        if (dx*dx > Math.max(min2,sq(GAP))+EPS) break;
+        if (a.wi === b.wi) {
+          if (Math.abs(a.j-b.j)>1 && distance2(a.bounds,b.bounds)<EPS*EPS)
+            report.errors.push({wire:model.wires[a.wi].id, segments:[a.j,b.j], issue:'self-intersection'});
+          continue;
+        }
+        const d = distance2(a.bounds,b.bounds);
+        if (d < min2) {
+          min2 = d; report.closestPair = [model.wires[a.wi].id,model.wires[b.wi].id];
+        }
+        if (d < sq(GAP)-EPS) report.errors.push({wire:model.wires[a.wi].id,
+          other:model.wires[b.wi].id, segments:[a.j,b.j], issue:'wire clearance', clearance:Math.sqrt(d)});
+      }
+    }
+    if (Number.isFinite(min2)) report.minClearance = rounded(Math.sqrt(min2));
+    if (Number.isFinite(bodyMin2)) report.minBodyClearance = rounded(Math.sqrt(bodyMin2));
+    if (Number.isFinite(leadMin2)) report.minLeadClearance = rounded(Math.sqrt(leadMin2));
+    for (const field of ['totalLength','elevatedLength','maxWireLength','maxBridgeLength'])
+      report[field] = rounded(report[field]);
+    report.ok = report.errors.length === 0 && report.routed === report.wireCount;
+    return report;
+  }
+
+  function axis(coords, low, high) {
+    const values = new Set(coords.map(rounded));
+    values.add(rounded(low)); values.add(rounded(high));
+    const step = 2.54;
+    for (let k = Math.ceil(low/step); k*step<=high+EPS; k++) values.add(rounded(k*step));
+    return [...values].sort((a,b) => a-b);
+  }
+  function lowerBound(list,value) {
+    let l = 0, r = list.length;
+    while (l < r) {
+      const m = (l+r) >> 1;
+      if (list[m] < value) l = m+1; else r = m;
+    }
+    return l;
+  }
+
+  // Every edge is represented once, by its lower-coordinate node. Its bit mask
+  // records the heights where a traversing segment would violate clearance.
+  function makeGrid(model) {
+    const ends = model.wires.flatMap(w => [w.from,w.to]);
+    const xCoords = ends.map(p => p[0]), zCoords = ends.map(p => p[1]);
+    const bounds = model.routeBounds || {x1:Math.min(...xCoords)-5.08, x2:Math.max(...xCoords)+5.08,
+      z1:Math.min(...zCoords)-5.08, z2:Math.max(...zCoords)+5.08};
+    const x = axis(xCoords,bounds.x1,bounds.x2), z = axis(zCoords,bounds.z1,bounds.z2);
+    const nx = x.length, nz = z.length, area = nx*nz;
+    const masks = Array.from({length:3}, () => new Uint16Array(area));
+    const occupation = Array.from({length:3}, () => new Uint16Array(area*LEVELS));
+    const pins = Array.from({length:3}, () => new Uint16Array(area));
+    const index = p => lowerBound(z,rounded(p[1]))*nx+lowerBound(x,rounded(p[0]));
+    function visitEdges(x1,x2,z1,z2, radius,visit) {
+      const ix0 = Math.max(0,lowerBound(x,x1-radius)-1), ix1 = Math.min(nx-1,lowerBound(x,x2+radius));
+      const iz0 = Math.max(0,lowerBound(z,z1-radius)-1), iz1 = Math.min(nz-1,lowerBound(z,z2+radius));
+      for (let iz = iz0; iz <= iz1; iz++) {
+        const pointZ = sq(intervalGap(z[iz],z[iz],z1,z2));
+        const edgeZ = iz+1<nz ? sq(intervalGap(z[iz],z[iz+1],z1,z2)) : Infinity;
+        for (let ix = ix0; ix <= ix1; ix++) {
+          const n = iz*nx+ix, pointX = sq(intervalGap(x[ix],x[ix],x1,x2));
+          const edgeX = ix+1<nx ? sq(intervalGap(x[ix],x[ix+1],x1,x2)) : Infinity;
+          const ds = [edgeX+pointZ,pointX+edgeZ,pointX+pointZ];
+          for (let dir = 0; dir<3; dir++) if (ds[dir] < radius*radius-EPS) visit(n,dir,ds[dir]);
+        }
+      }
+    }
+    for (const o of model.obstacles || [])
+      visitEdges(o.x1,o.x2,o.z1,o.z2,BODY,(n,dir) => { masks[dir][n] = allLevels; });
+    const bodies = masks.map(mask => mask.slice());
+    function terminal(p,delta) {
+      visitEdges(p[0],p[0],p[1],p[1],GAP,(n,dir) => { pins[dir][n] += delta; });
+    }
+    function occupy(a,b,delta,gap=GAP,onlyColumn=-1,diagonal=false) {
+      const s = box(a,b);
+      const low = Math.max(0,Math.floor((s[2]-gap-BASE)/RISE)-1);
+      const high = Math.min(LEVELS-1,Math.ceil((s[3]+gap-BASE)/RISE));
+      visitEdges(s[0],s[1],s[4],s[5],gap,(n,dir,d2) => {
+        if (onlyColumn>=0 && (n!==onlyColumn || dir!==2)) return;
+        for (let h=low; h<=high; h++) {
+          const y0 = layerY(h), y1 = dir === 2 ? layerY(h+1) : y0;
+          if (d2 + sq(intervalGap(y0,y1,s[2],s[3])) >= sq(gap)-EPS) continue;
+          if (diagonal) {
+            const ix=n%nx, iz=Math.floor(n/nx), c=[x[ix],y0,z[iz]];
+            const d=[x[ix+(dir===0?1:0)],y1,z[iz+(dir===1?1:0)]];
+            if (segmentDistance2(a,b,c,d)>=sq(gap)-EPS) continue;
+          }
+          const count = occupation[dir][n*LEVELS+h] += delta;
+          if (count) masks[dir][n] |= 1 << h;
+          else if (!bodies[dir][n]) masks[dir][n] &= ~(1 << h);
+        }
+      });
+    }
+    const leads=leadGeometry(model);
+    for (const lead of leads) for (const leg of lead.segments) occupy(leg.a,leg.b,1,LEAD_GAP,-1,leg.diagonal);
+    function externalContact(wire,delta) {
+      for (const end of ['from','to']) for (const lead of leads) if (ownExternal(wire,end,lead))
+        for (const leg of lead.segments) occupy(leg.a,leg.b,delta,LEAD_GAP,index(wire[end]),leg.diagonal);
+    }
+    for (const p of ends) terminal(p,1);
+    return {x,z,nx,nz,area,index,masks,pins,terminal,occupy,externalContact};
+  }
+
+  class MinHeap {
+    constructor() { this.nodes = []; this.cost = []; }
+    push(node,priority) {
+      const ns = this.nodes, ps = this.cost; let i = ns.length;
+      ns.push(node); ps.push(priority);
+      while (i) {
+        const p = (i-1)>>1;
+        if (ps[p] <= priority) break;
+        ns[i] = ns[p]; ps[i] = ps[p]; i = p;
+      }
+      ns[i] = node; ps[i] = priority;
+    }
+    pop() {
+      const ns = this.nodes, ps = this.cost, result = ns[0];
+      const node = ns.pop(), priority = ps.pop(), count = ns.length;
+      if (!count) return result;
+      let i = 0;
+      while (i*2+1 < count) {
+        let c = i*2+1;
+        if (c+1 < count && ps[c+1] < ps[c]) c++;
+        if (ps[c] >= priority) break;
+        ns[i] = ns[c]; ps[i] = ps[c]; i = c;
+      }
+      ns[i] = node; ps[i] = priority; return result;
+    }
+  }
+
+  function simplify(points) {
+    const path = [];
+    for (const p of points) {
+      if (path.length >= 2) {
+        const a = path[path.length-2], b = path[path.length-1];
+        const axis = [0,1,2].find(i => a[i]!==b[i]);
+        if (axis !== undefined && [0,1,2].every(i => i===axis || b[i]===p[i]) &&
+          (b[axis]-a[axis])*(p[axis]-b[axis])>0) path.pop();
+      }
+      path.push(p);
+    }
+    return path;
+  }
+
+  function makeSearch(grid) {
+    const {x,z,nx,nz,area,index,masks,pins} = grid;
+    const size = area*LEVELS*3;
+    const g = new Float64Array(size), parent = new Int32Array(size);
+    const seen = new Uint32Array(size), closed = new Uint32Array(size);
+    const bridgeSpan = new Float64Array(size);
+    let run = 0;
+    return function find(wire,guardLevels,bridgeLimit = Infinity) {
+      run++;
+      const from = index(wire.from), to = index(wire.to), heap = new MinHeap();
+      const start = from*3+2, tx = x[to%nx], tz = z[Math.floor(to/nx)];
+      parent[start] = -1; seen[start] = run; g[start] = 0; bridgeSpan[start] = 0; heap.push(start,0);
+      while (heap.nodes.length) {
+        const state = heap.pop();
+        if (closed[state] === run) continue;
+        closed[state] = run;
+        const pos = Math.floor(state/3), dir = state%3, n = pos%area, h = Math.floor(pos/area);
+        const ix = n%nx, iz = Math.floor(n/nx);
+        if (n === to && h === 0) {
+          const points = [[tx,0,tz]]; let s = state;
+          while (s >= 0) {
+            const i = Math.floor(s/3), v = i%area;
+            points.push([x[v%nx],layerY(Math.floor(i/area)),z[Math.floor(v/nx)]]);
+            s = parent[s];
+          }
+          points.push([wire.from[0],0,wire.from[1]]);
+          return simplify(points.reverse());
+        }
+        function move(next, nh, direction, edgeNode, level, length) {
+          // Leave access to the pending terminals until their own wire is routed.
+          if ((masks[direction][edgeNode] & (1<<level)) || (level<guardLevels && pins[direction][edgeNode])) return;
+          const child = (nh*area+next)*3+direction;
+          if (closed[child] === run) return;
+          // A down-and-back spur cannot split a bridge into two physical spans.
+          if (parent[state]>=0 && Math.floor(parent[state]/3)===Math.floor(child/3)) return;
+          const span = nh===0 ? 0 : bridgeSpan[state]+(direction===2 ? 0 : length);
+          if (span > bridgeLimit+EPS) return;
+          const weight = direction === 2 ? 1.25 : 1+h*2.8;
+          const bend = dir !== direction ? (dir === 2 || direction === 2 ? 2.4 : 1.7) : 0;
+          const ng = g[state]+weight*length+bend;
+          if (seen[child] === run && ng >= g[child]-EPS) return;
+          seen[child] = run; g[child] = ng; parent[child] = state; bridgeSpan[child] = span;
+          const remaining = Math.abs(tx-x[next%nx])+Math.abs(tz-z[Math.floor(next/nx)])+nh*RISE;
+          heap.push(child,ng+1.17*remaining);
+        }
+        if (ix+1<nx) move(n+1,h,0,n,h,x[ix+1]-x[ix]);
+        if (ix>0) move(n-1,h,0,n-1,h,x[ix]-x[ix-1]);
+        if (iz+1<nz) move(n+nx,h,1,n,h,z[iz+1]-z[iz]);
+        if (iz>0) move(n-nx,h,1,n-nx,h,z[iz]-z[iz-1]);
+        if (h+1<LEVELS) move(n,h+1,2,n,h,RISE);
+        if (h>0) move(n,h-1,2,n,h-1,RISE);
+      }
+      return null;
+    };
+  }
+
+  function wireCost(path) {
+    let cost = 1.7*path.length;
+    for (let j=1; j<path.length; j++) {
+      const a = path[j-1], b = path[j];
+      const h = Math.max(0,(a[1]-BASE)/RISE);
+      cost += (Math.abs(b[0]-a[0])+Math.abs(b[2]-a[2]))*(1+2.8*h)+1.25*Math.abs(b[1]-a[1]);
+    }
+    return cost;
+  }
+
+  function routeSixBoard(model) {
+    if (!model.wires.length) {
+      const routes = []; routes.report = checkSixBoardRoutes(model,routes); return routes;
+    }
+    const routes = Array(model.wires.length).fill(null);
+    const length = w => Math.abs(w.from[0]-w.to[0])+Math.abs(w.from[1]-w.to[1]);
+    const order = model.wires.map((wire,i) => ({wire,i}))
+      .sort((a,b) => length(a.wire)-length(b.wire) || a.i-b.i);
+    for (const guardLevels of [3,LEVELS-3]) {
+      const grid = makeGrid(model), find = makeSearch(grid);
+      const use = (p,delta) => {
+        for (let j=1; j<p.length; j++) grid.occupy(p[j-1],p[j],delta);
+      };
+      routes.fill(null);
+      for (const {wire,i} of order) {
+        grid.terminal(wire.from,-1); grid.terminal(wire.to,-1);
+        grid.externalContact(wire,-1);
+        const path = find(wire,guardLevels,BRIDGE_LIMIT) || find(wire,guardLevels);
+        grid.externalContact(wire,1);
+        if (path) {
+          routes[i] = path;
+          use(path,1);
+        } else {
+          grid.terminal(wire.from,1); grid.terminal(wire.to,1);
+        }
+      }
+      if (routes.some(p => p === null)) continue;
+      // Revisit the expensive routes after all insertion columns have been released.
+      // Other wires remain in the occupancy grid throughout each replacement.
+      const byCost = order.map(({wire,i}) => ({wire,i,score:wireCost(routes[i])}))
+        .sort((a,b) => b.score-a.score);
+      for (const {wire,i,score} of byCost) {
+        use(routes[i],-1);
+        grid.externalContact(wire,-1);
+        const alternate = find(wire,0,BRIDGE_LIMIT);
+        grid.externalContact(wire,1);
+        if (alternate && wireCost(alternate) < score-EPS) routes[i] = alternate;
+        use(routes[i],1);
+      }
+      break;
+    }
+    routes.report = checkSixBoardRoutes(model,routes);
+    return routes;
+  }
+
+  const target = typeof window === 'undefined' ? globalThis : window;
+  target.SIX_WIRE_RADIUS = WIRE_RADIUS;
+  target.SIX_LEAD_RADIUS = LEAD_RADIUS;
+  target.sixLeadPath = sixLeadPath;
+  target.routeSixBoard = routeSixBoard;
+  target.checkSixBoardRoutes = checkSixBoardRoutes;
+})();

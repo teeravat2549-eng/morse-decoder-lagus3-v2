@@ -1,0 +1,655 @@
+/* Physical coordinates in millimetres. X runs along columns, Y is height and Z runs from row a toward j. */
+(() => {
+  'use strict';
+
+  const WIDTH = 165, DEPTH = 55, EPS = 0.00001;
+  const endAllowance = board => board==='STM32'?2:board==='USB'?5:6;
+  const palette = { local: '#146556', cross: '#b14310', external: '#7746a3', power: '#bb2342', ground: '#314c9b' };
+  const partColors = { ic: '#263343', led: '#ce364b', resistor: '#ce9d61', cap: '#d9932e', button: '#62677b', board: '#367765', sleeve:'#4c5260' };
+  const bandColors = {brown:'#74432a', black:'#202122',orange:'#df7227',green:'#228653',red:'#b93833',gold:'#b69b51'};
+  function resistorBands(part) {
+    const value=String(part.label).replace(/\s+/g,'').toLowerCase();
+    const bands=value==='10kω'?['brown','black','orange','gold']:value==='1.5kω'?['brown','green','red','gold']:[];
+    return bands.map(name=>bandColors[name]);
+  }
+  const labels = { local: 'สัญญาณในบอร์ด', cross: 'สายข้ามเบรดบอร์ด', external: 'สายโมดูลภายนอก', power: 'ไฟเลี้ยงในบอร์ด', ground: 'กราวด์ในบอร์ด' };
+  const laneRows = [['a',12.7],['b',15.24],['c',17.78],['d',20.32],['e',22.86],['f',30.48],['g',33.02],['h',35.56],['i',38.1],['j',40.64]];
+  const railRows = [['+',2.54],['−',5.08],['+',48.26],['−',50.8]];
+  const mm = v => Number(v.toFixed(3)).toString();
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const px = n => Number(n.toFixed(2));
+  const between = (v, min, max) => Math.min(max, Math.max(min,v));
+  const length = (a,b) => Math.hypot(...a.map((v,i) => v-b[i]));
+
+  function profile(wire, path) {
+    if (!Array.isArray(path) || path.length < 2 || path.some(p => !Array.isArray(p) || p.length !== 3 || p.some(v => !Number.isFinite(v)))) {
+      throw Error('ไม่มีพิกัดทางเดินสายครบสำหรับ '+wire.id);
+    }
+    const sections = [];
+    const directions = [['ซ้าย −X','ขวา +X'],['ลง −Y','ขึ้น +Y'],['ไปแถว a −Z','ไปแถว j +Z']];
+    const allowanceA=endAllowance(wire.fromBoard),allowanceB=endAllowance(wire.toBoard);
+    // Extend the end leg along its own axis, including horizontal exits on external connectors.
+    function cutEnd(point,neighbour,extra) {
+      const span=length(point,neighbour);
+      return point.map((v,i)=>v+(v-neighbour[i])*extra/span);
+    }
+    const start=path[0],end=path[path.length-1];
+    const next=path.find(p=>length(p,start)>EPS),prev=path.findLast(p=>length(p,end)>EPS);
+    if(!next || !prev) throw Error('ทางเดินสายไม่มีความยาว '+wire.id);
+    const stock=[cutEnd(start,next,allowanceA),...path,cutEnd(end,prev,allowanceB)];
+    let cut = 0;
+    for (let i=1; i<stock.length; i++) {
+      const a = stock[i-1], b = stock[i], d = b.map((v,j) => v-a[j]), n = length(a,b);
+      if (n < EPS) continue;
+      const axes = [0,1,2].filter(j => Math.abs(d[j]) > EPS);
+      const direction = axes.map(j => directions[j][Number(d[j] > 0)]).join(' / ');
+      const prev = sections[sections.length-1];
+      if (prev && prev.direction === direction) prev.n += n;
+      else sections.push({ direction, n, axis: axes.length === 1 ? axes[0] : -1 });
+      cut += n;
+    }
+    const square = sections.every((s,i) => s.axis>=0 && (!i || sections[i-1].axis!==s.axis));
+    const cross = String(wire.fromBoard) !== String(wire.toBoard);
+    const category = cross ? 'cross' : /^(?:VCC|VDD|\+?5V)/i.test(wire.net) ? 'power' : /^(?:GND|VSS|0V)/i.test(wire.net) ? 'ground' : 'local';
+    let distance=0;
+    const marks=sections.slice(0,-1).map(s=>mm(distance+=s.n)).join(' · ');
+    return {wire,path,sections,run:cut-allowanceA-allowanceB,cut,marks,allowanceA,allowanceB,maxY:Math.max(...path.map(p=>p[1])),square,category,
+      instructions:sections.map(s=>s.direction+' '+mm(s.n)).join(' → ')};
+  }
+
+  function partType(part) {
+    const name = String(part.kind || part.label).toLowerCase();
+    if (name==='sleeve') return 'sleeve';
+    if (/resist|ตัวต้าน/.test(name)) return 'resistor';
+    if (/capac|cap|ตัวเก็บ/.test(name)) return 'cap';
+    if (/button|switch|ปุ่ม/.test(name)) return 'button';
+    if (/led|diode/.test(name)) return 'led';
+    if (/module|breakout|header|terminal|mcu|supply|power|connector/.test(name)) return 'board';
+    return 'ic';
+  }
+
+  function boardTexture(holes) {
+    const scale = 10, c = document.createElement('canvas');
+    c.width = WIDTH*scale; c.height = DEPTH*scale;
+    const ctx = c.getContext('2d');
+    ctx.scale(scale,scale);
+    ctx.fillStyle = '#f7f7ee'; ctx.fillRect(0,0,WIDTH,DEPTH);
+    ctx.fillStyle = '#d7d9d1'; ctx.fillRect(1.3,25.15,WIDTH-2.6,3.57);
+    ctx.strokeStyle = '#bbbfb4'; ctx.lineWidth = 0.23; ctx.strokeRect(.2,.2,WIDTH-.4,DEPTH-.4);
+    function drawHole(x,z) {
+      ctx.fillStyle = '#b3b7ad'; ctx.fillRect(x-.72,z-.72,1.44,1.44);
+      ctx.fillStyle = '#485249'; ctx.fillRect(x-.44,z-.44,.88,.88);
+    }
+    function boardText(t,x,z,size,color) {
+      ctx.textAlign = 'center'; ctx.fillStyle = color; ctx.font = '600 '+size+'px monospace'; ctx.fillText(t,x,z);
+    }
+    for (const [s,z] of railRows) {
+      const lineZ = z + (s==='+' ? -1.25 : 1.25), color = s==='+'?'#bd3852':'#4667a7';
+      ctx.fillStyle = color;
+      for (const start of [4.6,85]) ctx.fillRect(start,lineZ,74,.25);
+      for (const x of [1.6,162.7]) boardText(s,x,z+.52,1.8,color);
+    }
+    for (const [s,z] of laneRows) for (const x of [1.6,162.7]) boardText(s,x,z+.55,1.6,'#465046');
+    for (let col=1;col<=63;col++) {
+      const x=5.08+(col-1)*2.54;
+      if (col===1 || col===63 || col%5===0) {
+        for (const z of [10.7,43.55]) boardText(col,x,z,1.6,'#465046');
+      }
+      if (!holes) {
+        for (const [,z] of laneRows) drawHole(x,z);
+        if (col>=3 && col<=61 && (col-3)%6<5) for(const [,z] of railRows) drawHole(x,z);
+      }
+    }
+    if (holes) holes.forEach(p=>drawHole(p[0],p[1]));
+    return c;
+  }
+
+  function block(x1,z1,x2,z2,bottom,top) {
+    return [[x1,top,z1],[x2,top,z1],[x2,top,z2],[x1,top,z2],
+            [x1,bottom,z1],[x2,bottom,z1],[x2,bottom,z2],[x1,bottom,z2]];
+  }
+
+  const styles = `
+    #six-planner{color:#24302d;font:15px/1.52 system-ui,sans-serif;min-width:0;margin:1rem 0}
+    #six-planner *{box-sizing:border-box}
+    #six-planner h2,#six-planner h3,#six-planner p{margin:0}
+    #six-planner .sx-shell,#six-planner .sx-list{background:white;border:1px solid #bdcdc5;border-radius:14px;overflow:hidden;margin:14px 0}
+    #six-planner .sx-head,#six-planner .sx-controls,#six-planner .sx-foot,#six-planner .sx-meta,#six-planner .sx-list summary,#six-planner .sx-listtools{padding:12px 18px}
+    #six-planner .sx-head{background:#183e37;color:white;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    #six-planner h2{color:inherit;font-size:clamp(1.15rem,2.7vw,1.55rem);line-height:1.35}
+    #six-planner .sx-stats{font-size:.85rem;color:#d7eee4}
+    #six-planner .sx-controls,#six-planner .sx-listtools,#six-planner .sx-views,#six-planner .sx-actions,#six-planner .sx-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #six-planner .sx-controls{border-bottom:1px solid #d4ded8;align-items:end}
+    #six-planner label.sx-field{display:grid;gap:3px;font-size:12px;font-weight:650;color:#486059}
+    #six-planner input[type=search],#six-planner select,#six-planner button{border:1px solid #acbeb5;border-radius:6px;background:#fff;color:#26443a;padding:6px 9px;font:inherit;font-size:14px;line-height:1.45;min-height:35px;max-width:100%}
+    #six-planner button{cursor:pointer;font-weight:600}
+    #six-planner button:focus-visible,#six-planner select:focus-visible,#six-planner input:focus-visible,#six-planner summary:focus-visible{outline:3px solid #137659;outline-offset:2px}
+    #six-planner button[aria-pressed=true]{background:#245448;border-color:#245448;color:#fff}
+    #six-planner button:disabled{opacity:.45;cursor:default}
+    #six-planner select.sx-wire{max-width:min(100%,22rem)}
+    #six-planner .sx-controls>label{max-width:100%}
+    #six-planner .sx-views{justify-content:space-between;padding:9px 14px;background:#f3f6f2}
+    #six-planner .sx-stage{position:relative;isolation:isolate;width:100%;height:clamp(330px,56vh,650px);background:#e5ebe6;overflow:hidden;touch-action:none;user-select:none}
+    #six-planner .sx-stage svg,#six-planner .sx-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #six-planner .sx-stage svg{cursor:grab;touch-action:none}
+    #six-planner .sx-stage svg:active{cursor:grabbing}
+    #six-planner .sx-stage text{font-family:system-ui,sans-serif;pointer-events:none}
+    #six-planner .sx-foot{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;border-bottom:1px solid #d9e2dc;font-size:.78rem;color:#4a6259}
+    #six-planner .sx-legend span{white-space:nowrap}
+    #six-planner .sx-legend i{display:inline-block;width:14px;height:3px;margin:0 4px 3px 0}
+    #six-planner .sx-meta{background:#fbfcfa;overflow-wrap:anywhere;font-size:.9rem}
+    #six-planner .sx-meta h3{font-size:1rem;color:#193e34}
+    #six-planner .sx-note{color:#50635a;font-size:.84rem}
+    #six-planner .sx-list summary{cursor:pointer;font-size:1.12rem;font-weight:700;color:#24483d}
+    #six-planner .sx-listtools{border-block:1px solid #d4ded8;justify-content:space-between;background:#f5f7f4}
+    #six-planner .sx-table{max-height:520px;overflow:auto}
+    #six-planner table{border-collapse:collapse;font-size:13px;width:100%;min-width:840px}
+    #six-planner th,#six-planner td{text-align:left;padding:7px 9px;border-bottom:1px solid #d8e0da;vertical-align:top;color:#24302d}
+    #six-planner thead th{position:sticky;top:0;background:#e7eee7;z-index:1;white-space:nowrap}
+    #six-planner tbody tr[aria-current=true]{background:#edf6ec}
+    #six-planner .sx-table button{min-height:27px;padding:2px 6px;font-size:13px}
+    #six-planner .sx-steps{margin:4px 0 0;line-height:1.7}
+    #six-planner .sx-meter{font-variant-numeric:tabular-nums}
+    @media(max-width:620px){#six-planner .sx-controls,#six-planner .sx-head,#six-planner .sx-foot,#six-planner .sx-meta{padding:10px}#six-planner .sx-stage{height:360px}#six-planner .sx-controls input,#six-planner .sx-controls select{width:100%}#six-planner .sx-field{flex:1 1 130px}#six-planner .sx-field.sx-wide{flex-basis:200px}}
+  `;
+
+  function renderSixPlanner(model, paths) {
+    const host = document.getElementById('six-planner');
+    if (!host) throw Error('Missing #six-planner');
+    if (host.sixDispose) host.sixDispose();
+    const boards = model.boards, parts = model.parts || [];
+    const wireRadius=window.SIX_WIRE_RADIUS,leadRadius=window.SIX_LEAD_RADIUS;
+    const records = model.wires.map((wire,i) => profile(wire,paths[i]));
+    const byId = new Map(records.map(r=>[String(r.wire.id),r]));
+    const boardFor = p => boards.find(b=>p[0]>=b.x-EPS && p[0]<=b.x+WIDTH+EPS && p[1]>=b.z-EPS && p[1]<=b.z+DEPTH+EPS)?.id;
+    const pinDevices = new Map(), stripDevices=new Map(), boardIds=new Set(boards.map(b=>b.id));
+    for (const p of parts) for (const pin of p.pins || []) {
+      const key = boardFor([pin.x,pin.z])+'|'+mm(pin.x)+'|'+mm(pin.z);
+      const contact = [...new Set([p.id,p.label])].filter(Boolean).concat('ขา '+pin.label).join(' ');
+      pinDevices.set(key, contact);
+      if (pin.strip) {
+        if(!stripDevices.has(pin.strip)) stripDevices.set(pin.strip,[]);
+        stripDevices.get(pin.strip).push(contact);
+      }
+    }
+    for (const r of records) {
+      const w=r.wire;
+      r.fromBoard = w.fromBoard ?? boardFor(w.from);
+      r.toBoard = w.toBoard ?? boardFor(w.to);
+      r.span=!boardIds.has(r.fromBoard)||!boardIds.has(r.toBoard)?'external':r.fromBoard!==r.toBoard?'cross':'local';
+      if(r.span!=='local') r.category=r.span;
+      const pairing = [[r.fromBoard,w.from,w.fromStrip],[r.toBoard,w.to,w.toStrip]];
+      r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
+      r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
+    }
+    const printedNotes = 'หน่วยเป็นมิลลิเมตร วัดจากปลายสาย A ไป B ดัด 90° เมื่อจบแต่ละช่วงก่อนขึ้นช่วงถัดไป +X ตามเลขคอลัมน์ที่เพิ่มขึ้น +Z จากแถว a ไป j และ +Y ขึ้นจากผิวบอร์ด ระยะแรกและระยะท้ายรวมส่วนเข้าหัวตามปลายจริง ปลายเสียบเบรดบอร์ด 6 มม. ปลอกย้ำ STM32 เผื่อปอก 2 มม. และขั้วสกรูหรือจุดบัดกรี USB เผื่อ 5 มม. วัดขั้วที่เลือกและทาบตามแนวแกนกลางก่อนตัด';
+    const base = 'แบบเดิม 8 บอร์ด · 281 เส้นรวมจัมเปอร์และสาย breakout · ข้ามระหว่างเบรดบอร์ด 84 เส้น · แนวสายสูงสุด 10.225 มม.';
+    const total = records.reduce((s,r)=>s+r.cut,0);
+    const crossCount = records.filter(r=>r.span==='cross').length;
+    const peak = Math.max(...records.map(r=>r.maxY));
+    const options = boards.map((b,i)=>'<option value="'+i+'">'+esc(b.id)+'</option>').join('');
+    host.innerHTML = `<style>${styles}</style><div class="sx-shell">
+      <div class="sx-head"><h2>ผังเดินสาย ${boards.length} บอร์ด</h2><span class="sx-stats">${records.length} เส้น · ข้ามระหว่างเบรดบอร์ด ${crossCount} เส้น · แกนสายสูงสุด ${mm(peak)} มม. · ผิวฉนวนสูงสุด ${mm(peak+wireRadius)} มม. · ความยาวตัดรวม ${mm(total/1000)} ม.</span></div>
+      <div class="sx-controls"><label class="sx-field">ค้นหาสาย เน็ต หรืออุปกรณ์<input data-el="search" type="search" placeholder="เช่น W12, U4, GND" autocomplete="off"></label>
+      <label class="sx-field">บอร์ดที่เกี่ยวข้อง<select data-el="board"><option value="">ทุกบอร์ด</option>${options}</select></label>
+      <label class="sx-field">เส้นทาง<select data-el="span"><option value="">ทุกสาย</option><option value="cross">ข้ามระหว่างเบรดบอร์ด</option><option value="local">ภายในเบรดบอร์ด</option><option value="external">ต่อโมดูลภายนอก</option></select></label>
+      <label class="sx-field sx-wide">เลือกสาย<select data-el="wire" class="sx-wire"></select></label>
+      <button type="button" data-act="isolate" aria-pressed="false">แสดงเฉพาะสายที่เลือก</button></div>
+      <div class="sx-views"><div class="sx-actions" role="group" aria-label="มุมมอง"><button type="button" data-mode="top" aria-pressed="true">2D ด้านบน</button>
+      <button type="button" data-mode="orbit" aria-pressed="false">3D หมุนได้</button><button type="button" data-mode="side" aria-pressed="false">ด้านข้าง X–Y</button>
+      <button type="button" data-mode="end" aria-pressed="false">ด้านข้าง Z–Y</button></div>
+      <div class="sx-actions"><button type="button" data-act="minus" aria-label="ซูมออก">−</button><button type="button" data-act="plus" aria-label="ซูมเข้า">+</button>
+      <button type="button" data-act="focus">ขยายสายที่เลือก</button><button type="button" data-act="reset">พอดีกรอบ</button></div></div>
+      <div class="sx-stage" data-el="stage"><svg data-el="scene" role="img" aria-label="ผังอุปกรณ์ จุดเสียบ และแนวเดินสายตามพิกัดจริง"></svg></div>
+      <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
+      <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
+      <details class="sx-list" open><summary>รายการตัดและดัดสาย · ${records.length} เส้น</summary>
+      <div class="sx-meta"><p>${base}</p><p class="sx-note">${printedNotes}</p></div>
+      <div class="sx-listtools"><span data-el="count" class="sx-meter"></span><div class="sx-actions"><button type="button" data-act="csv">ดาวน์โหลด CSV ทุกสาย</button>
+      <button type="button" data-act="print">พิมพ์รายการทุกสาย</button></div></div>
+      <div class="sx-table"><table><thead><tr><th>ต่อแล้ว</th><th>สาย / เน็ต</th><th>ต้นทาง → ปลายทาง</th><th>ตัด (มม.)</th><th>ช่วงดัดจากต้นทาง (มม.)</th></tr></thead><tbody data-el="rows"></tbody></table></div></details>`;
+    const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
+    const action = key => host.querySelector('[data-act="'+key+'"]');
+    const storageKey='lagus3-six-physical-completed-v1';
+    let done = new Set();
+    try {done = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id=>byId.has(id)));} catch {}
+    let mode='top', selected='', matches=records, visible=new Set(records), isolate=false;
+    let yaw=-.39, pitch=.76, magnification=1, panX=0, panY=0, frame=0, web=null, disposed=false;
+    let basis, viewW, viewH, fitScale, scale, center, minX,maxX,minV,maxV;
+    const textures = new Map();
+    const boardGeometry = boards.map((b,i)=>{
+      const physical = Array.isArray(model.holes) ? model.holes.filter(h=>h.board===b.id && Number.isFinite(h.x) && Number.isFinite(h.z)) : [];
+      const holes = physical.length===830 ? physical.map(h=>[h.x-b.x,h.z-b.z]) : null;
+      // A board can share the same texture when its full socket grid is identical.
+      const key = holes ? JSON.stringify(holes.map(p=>p.map(v=>px(v)))) : 'standard-830';
+      if (!textures.has(key)) {const canvas=boardTexture(holes);textures.set(key,{canvas,url:canvas.toDataURL(),i:textures.size});}
+      return {...b, tex:textures.get(key), corners:block(b.x,b.z,b.x+WIDTH,b.z+DEPTH,-4,0), i};
+    });
+    const sleeves=(model.obstacles||[]).filter(o=>String(o.id).startsWith('socket-')).map(o=>({...o,kind:'sleeve',label:o.id.slice(7)}));
+    const partGeometry = [...parts,...sleeves].map(p=>{
+      const x1=Math.min(p.x1,p.x2),x2=Math.max(p.x1,p.x2),z1=Math.min(p.z1,p.z2),z2=Math.max(p.z1,p.z2),h=p.height ?? 4;
+      const type=partType(p),color=partColors[type],corners=block(x1,z1,x2,z2,.3,h);
+      const pins=(p.pins||[]).filter(pin=>Number.isFinite(pin.x)&&Number.isFinite(pin.z)).map(pin=>({
+        ...pin, path:window.sixLeadPath(p,pin)
+      }));
+      return {...p,type,color,corners,pins,x1,x2,z1,z2,h};
+    });
+    const fixedPoints = [...boardGeometry.flatMap(b=>b.corners),...partGeometry.flatMap(p=>[...p.corners,...p.pins.map(pin=>pin.path[0])]),...records.flatMap(r=>r.path)];
+    const extrema = [0,1,2].map(j=>[Math.min(...fixedPoints.map(p=>p[j])),Math.max(...fixedPoints.map(p=>p[j]))]);
+    center=extrema.map(([a,b])=>(a+b)/2);
+
+    function axes() {
+      const angle=mode==='orbit'?yaw:mode==='end'?Math.PI/2:0;
+      const elevation=mode==='orbit'?pitch:mode==='top'?Math.PI/2:0;
+      const c=Math.cos(angle),s=Math.sin(angle),u=Math.cos(elevation),v=Math.sin(elevation);
+      return [[c,0,s],[-s*v,-u,c*v],[-s*u,v,c*u]];
+    }
+    const dot=(point,axis)=>point[0]*axis[0]+point[1]*axis[1]+point[2]*axis[2];
+    function project(p) {return [viewW/2+panX+(dot(p,basis[0])-(minX+maxX)/2)*scale,viewH/2+panY+(dot(p,basis[1])-(minV+maxV)/2)*scale];}
+    const depth=p=>dot(p,basis[2]);
+    function calibrate() {
+      viewW=Math.max(el.stage.clientWidth,1);viewH=Math.max(el.stage.clientHeight,1);basis=axes();
+      const bounds = [];
+      for(const x of extrema[0]) for(const y of extrema[1]) for(const z of extrema[2]) bounds.push([x,y,z]);
+      const uu=bounds.map(p=>dot(p,basis[0])), vv=bounds.map(p=>dot(p,basis[1]));
+      minX=Math.min(...uu);maxX=Math.max(...uu);minV=Math.min(...vv);maxV=Math.max(...vv);
+      fitScale=Math.min((viewW-34)/Math.max(maxX-minX,1),(viewH-40)/Math.max(maxV-minV,1));scale=fitScale*magnification;
+    }
+    const pts=arr=>arr.map(p=>project(p).map(px).join(',')).join(' ');
+    const pathD=arr=>arr.map((p,i)=>(i?'L':'M')+project(p).map(px).join(' ')).join('');
+    const dotAt=(p,r,fill,stroke='none')=>{const [x,y]=project(p);return '<circle cx="'+px(x)+'" cy="'+px(y)+'" r="'+px(r)+'" fill="'+fill+'" stroke="'+stroke+'"/>';};
+    function labelAt(p,s,size,fill,halo,anchor='middle',dy=0) {
+      const [x,y]=project(p);
+      return '<text x="'+px(x)+'" y="'+px(y+dy)+'" text-anchor="'+anchor+'" font-size="'+px(size)+'" font-weight="700" fill="'+fill+'" stroke="'+halo+'" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">'+esc(s)+'</text>';
+    }
+    const defs='<defs>'+[...textures.values()].map(t=>'<image id="sx-board-tex-'+t.i+'" href="'+t.url+'" width="165" height="55"/>').join('')+'</defs>';
+    el.scene.innerHTML=defs+'<g data-drawing=""></g><g data-live-markers="" pointer-events="none"></g>';
+    const drawing=el.scene.querySelector('[data-drawing]'),liveLayer=el.scene.lastElementChild;
+    const lightSpecs=[['LED-N','ledN','#43eb95'],['LED-C','ledC','#51d5ff'],['STM32','clk','#ffdc52'],['MORSE','morse','#ffaf5b'],['RST','reset','#f6a9da']];
+    const liveMarkers=lightSpecs.flatMap(([id,key,color])=>{
+      const p=partGeometry.find(part=>part.id===id);
+      if(!p)return [];
+      const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('data-signal',key);circle.setAttribute('stroke','#24372c');circle.setAttribute('stroke-width','1');
+      liveLayer.appendChild(circle);
+      return [{circle,key,color,pos:[id==='STM32'?p.x2-3:(p.x1+p.x2)/2,p.h+.25,(p.z1+p.z2)/2],radius:id==='STM32'?1:1.35}];
+    });
+    let bench=null;
+    function refreshLive() {
+      liveLayer.setAttribute('visibility',bench?'visible':'hidden');
+      if(!bench)return;
+      for(const marker of liveMarkers) {
+        const active=Boolean(bench[marker.key]);
+        marker.circle.setAttribute('data-on',String(active));marker.circle.setAttribute('fill',active?marker.color:'#626b65');
+      }
+      const readings=['CLK '+Number(bench.clk),'MORSE '+Number(bench.morse),'RST_N '+Number(!bench.reset),'LED_N '+Number(bench.ledN),'LED_C '+Number(bench.ledC)];
+      if(Number.isInteger(bench.state))readings.push('S'+bench.state);
+      const msg='วงจรจำลอง · '+readings.join('   ·   ');
+      if(el.live.textContent!==msg)el.live.textContent=msg;
+      el.live.hidden=false;
+    }
+    window.update3DLeds=(n,c,clk,key)=>{
+      bench={...bench,ledN:n,ledC:c,clk,morse:key};refreshLive();
+    };
+    window.update3DLiveFlow=snap=>{
+      bench={...snap,reset:!snap.resetN};refreshLive();
+    };
+    if(typeof window.benchSignals==='function') window.update3DLiveFlow(window.benchSignals());
+    function boxFaces(corners,topColor,sideColor) {
+      const faces=[];
+      for (let i=0;i<4;i++) {
+        const j=(i+1)%4;
+        const indices=[i,j,j+4,i+4];
+        faces.push({depth:indices.reduce((v,k)=>v+depth(corners[k]),0)/4,svg:'<polygon points="'+pts(indices.map(k=>corners[k]))+'" fill="'+sideColor+'" stroke="#5e6b63" stroke-width=".45"/>'});
+      }
+      faces.sort((a,b)=>a.depth-b.depth);
+      return faces.map(f=>f.svg).join('')+'<polygon points="'+pts(corners.slice(0,4))+'" fill="'+topColor+'" stroke="#536058" stroke-width=".55"/>';
+    }
+    function drawBoard(b) {
+      const o=project(b.corners[0]),x=project(b.corners[1]),z=project(b.corners[3]);
+      const matrix=[(x[0]-o[0])/WIDTH,(x[1]-o[1])/WIDTH,(z[0]-o[0])/DEPTH,(z[1]-o[1])/DEPTH,...o].map(v=>v.toFixed(5)).join(' ');
+      return boxFaces(b.corners,'#f5f5ec','#c2c7bd')+((mode==='side'||mode==='end')?'':'<use href="#sx-board-tex-'+b.tex.i+'" transform="matrix('+matrix+')"/>');
+    }
+    function partDetails(p) {
+      const out=[], h=p.h+.04, dx=p.x2-p.x1, dz=p.z2-p.z1;
+      if (p.type==='resistor') {
+        for (const [i,c] of resistorBands(p).entries()) {
+          const t=.24+i*.15, x=p.x1+dx*t,z=p.z1+dz*t;
+          const endpoints=dx>dz?[[x,h,p.z1],[x,h,p.z2]]:[[p.x1,h,z],[p.x2,h,z]];
+          out.push('<path d="'+pathD(endpoints)+'" fill="none" stroke="'+c+'" stroke-width="'+px(Math.max(.6,scale*.3))+'"/>');
+        }
+      } else if (p.type==='ic' && dx>4 && dz>2) {
+        out.push(dotAt([p.x1+1.25,h,p.z2-1.15],Math.max(.9,scale*.46),'#c5c9bd'));
+      }
+      return out.join('');
+    }
+    function drawPart(p) {
+      const pins=p.pins.map(pin=>'<path d="'+pathD(pin.path)+'" fill="none" stroke="#747c76" stroke-width="'+px(Math.max(.5,scale*2*leadRadius))+'"/>').join('');
+      return pins+boxFaces(p.corners,p.color,'#49534c')+partDetails(p);
+    }
+    function wireSvg(r,active,context) {
+      const color=active?'#ed800d':palette[r.category], width=Math.max(active?2.7:.75,scale*2*wireRadius);
+      return '<path data-w="'+esc(r.wire.id)+'" d="'+pathD(r.path)+'" fill="none" stroke="'+color+'" stroke-width="'+px(width)+'" stroke-opacity="'+(context?.14:.88)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    function selectedOverlay(r) {
+      const a=r.path[0],b=r.path[r.path.length-1], out=[];
+      for(const [p,tag] of [[a,'A'],[b,'B']]) {
+        out.push(dotAt(p,4.2,tag==='A'?'#145b47':'#9d311a','white'));
+        out.push(labelAt(p,tag,12,tag==='A'?'#124e3b':'#8e321d','white','middle',-7));
+      }
+      return out.join('');
+    }
+    function diagramLabels() {
+      const out=[];
+      for(const b of boardGeometry) out.push(labelAt([b.x+2.4,.03,b.z+27.8],b.id,between(scale*2.3,9,16),'#123b2e','#f3f5e9','start'));
+      if (mode==='side'||mode==='end') return out.join('');
+      for(const p of partGeometry) {
+        const c=[(p.x1+p.x2)/2,p.h+.16,(p.z1+p.z2)/2];
+        if (p.type==='ic' || p.type==='board' || scale>3) {
+          out.push(labelAt(c,p.type==='sleeve'?p.label:p.id || p.label,between(scale*1.75,6.5,14),'#fff','#253c34','middle',2));
+        }
+        if (scale>=8) for(const pin of p.pins) {
+          const t=pin.label ?? ''; if (!t) continue;
+          out.push(labelAt([pin.x,.15,pin.z],t,between(scale*.85,7,11),'#2e4036','#fff','middle',-3));
+        }
+      }
+      return out.join('');
+    }
+    function startWebGL() {
+      if (web!==null || !window.THREE) return;
+      const T=window.THREE;
+      let renderer;
+      try { renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'}); } catch { web=false;return; }
+      const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,6000),resources=new Set();
+      const materials=new Map(),boardMaps=new Map(),meshes=new Map();
+      function material(color) {
+        if (!materials.has(color)) {
+          const m=new T.MeshBasicMaterial({color});materials.set(color,m);resources.add(m);
+        }
+        return materials.get(color);
+      }
+      function mesh(g,m,x=0,y=0,z=0) {
+        resources.add(g);const o=new T.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o;
+      }
+      function cube(x1,y1,z1,x2,y2,z2,m) {
+        return mesh(new T.BoxGeometry(Math.max(.1,x2-x1),Math.max(.1,y2-y1),Math.max(.1,z2-z1)),m,(x1+x2)/2,(y1+y2)/2,(z1+z2)/2);
+      }
+      // Merge each wire's axis-aligned cylinders into one draw call per physical wire.
+      function tubeGeometry(path,radius) {
+        const pos=[],segments=8;
+        for (let i=1;i<path.length;i++) {
+          const a=new T.Vector3(...path[i-1]),b=new T.Vector3(...path[i]);
+          const axis=new T.Vector3().subVectors(b,a);
+          if (axis.lengthSq()<EPS*EPS) continue;
+          axis.normalize();
+          const u=new T.Vector3().crossVectors(axis,Math.abs(axis.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize();
+          const v=new T.Vector3().crossVectors(axis,u);
+          const ring=[];
+          for(let j=0;j<segments;j++) {
+            const ang=j*2*Math.PI/segments;
+            ring.push(u.clone().multiplyScalar(Math.cos(ang)*radius).addScaledVector(v,Math.sin(ang)*radius));
+          }
+          for(let j=0;j<segments;j++) {
+            const k=(j+1)%segments;
+            const aj=a.clone().add(ring[j]),ak=a.clone().add(ring[k]),bj=b.clone().add(ring[j]),bk=b.clone().add(ring[k]);
+            for(const q of [aj,ak,bk, aj,bk,bj, a,ak,aj, b,bj,bk]) pos.push(q.x,q.y,q.z);
+          }
+        }
+        const geom=new T.BufferGeometry();
+        geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));return geom;
+      }
+      for(const b of boardGeometry) {
+        cube(b.x,-4,b.z,b.x+WIDTH,-.03,b.z+DEPTH,material('#b6bfb7'));
+        if (!boardMaps.has(b.tex)) {
+          const map=new T.CanvasTexture(b.tex.canvas);map.colorSpace=T.SRGBColorSpace;
+          map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());resources.add(map);
+          const m=new T.MeshBasicMaterial({map});resources.add(m);boardMaps.set(b.tex,m);
+        }
+        const face=mesh(new T.PlaneGeometry(WIDTH,DEPTH),boardMaps.get(b.tex),b.x+WIDTH/2,0,b.z+DEPTH/2);
+        face.rotation.x=-Math.PI/2;
+      }
+      for(const p of partGeometry) {
+        const side=material('#49534c'),top=material(p.color);
+        cube(p.x1,.3,p.z1,p.x2,p.h,p.z2,[side,side,top,side,side,side]);
+        for(const pin of p.pins) mesh(tubeGeometry(pin.path,leadRadius),material('#858e87'));
+        if (p.type==='ic' && p.x2-p.x1>4 && p.z2-p.z1>2) {
+          const disk=mesh(new T.CircleGeometry(.46,12),material('#d5d9c9'),p.x1+1.25,p.h+.04,p.z2-1.15);
+          disk.rotation.x=-Math.PI/2;
+        }
+        if (p.type==='resistor') {
+          const dx=p.x2-p.x1,dz=p.z2-p.z1;
+          resistorBands(p).forEach((col,i)=>{
+            const t=.24+i*.15,x=p.x1+t*dx,z=p.z1+t*dz;
+            if(dx>dz) cube(x-.13,p.h,p.z1,x+.13,p.h+.04,p.z2,material(col));
+            else cube(p.x1,p.h,z-.13,p.x2,p.h+.04,z+.13,material(col));
+          });
+        }
+      }
+      Object.values(palette).concat(['#c5cfc2','#ed800d']).forEach(material);
+      for(const r of records) meshes.set(r,mesh(tubeGeometry(r.path,wireRadius),material(palette[r.category])));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.domElement.setAttribute('aria-hidden','true');
+      el.stage.insertBefore(renderer.domElement,el.scene);
+      web={renderer,scene,camera,resources,meshes,materials,width:0,height:0};
+      renderer.domElement.addEventListener('webglcontextlost',event=>{
+        event.preventDefault();releaseWebGL();web=false;schedule();
+      },{once:true});
+    }
+    function releaseWebGL() {
+      if (!web) return;
+      for(const obj of web.resources) obj.dispose();
+      web.renderer.dispose();web.renderer.domElement.remove();web=null;
+    }
+    function paintWebGL() {
+      if (mode==='orbit') startWebGL();
+      if (!web) return false;
+      web.renderer.domElement.hidden=mode!=='orbit';web.renderer.domElement.style.display=mode==='orbit'?'block':'none';
+      if(mode!=='orbit') return false;
+      const {renderer,camera,scene,meshes,materials}=web;
+      if(web.width!==viewW || web.height!==viewH) {renderer.setSize(viewW,viewH,false);web.width=viewW;web.height=viewH;}
+      const hw=viewW/(2*scale), hh=viewH/(2*scale);
+      camera.left=-hw;camera.right=hw;camera.top=hh;camera.bottom=-hh;
+      const aim=center.map((v,j)=>v-basis[0][j]*panX/scale-basis[1][j]*panY/scale);
+      camera.position.set(...aim.map((v,j)=>v+basis[2][j]*1200));camera.up.set(...basis[1].map(v=>-v));
+      camera.lookAt(...aim);camera.updateProjectionMatrix();
+      for(const [r,m] of meshes) {
+        const active=String(r.wire.id)===selected;
+        m.visible=visible.has(r)&&(!isolate||active);
+        m.material=materials.get(active?'#ed800d':selected?'#c5cfc2':palette[r.category]);
+      }
+      renderer.render(scene,camera);return true;
+    }
+    function paint() {
+      frame=0;if(disposed || !el.stage.isConnected) return;
+      calibrate();el.scene.setAttribute('viewBox','0 0 '+viewW+' '+viewH);
+      const gl=paintWebGL(), out=[];
+      if (!gl) {
+        for(const b of [...boardGeometry].sort((a,b)=>depth(a.corners[0])-depth(b.corners[0]))) out.push(drawBoard(b));
+        // Compare component and wire segment depths in each view. Each segment keeps its own physical height.
+        const layers=[];
+        for(const p of partGeometry) layers.push({d:depth([(p.x1+p.x2)/2,p.h,(p.z1+p.z2)/2]),markup:drawPart(p)});
+        for(const r of matches) {
+          const active=String(r.wire.id)===selected;
+          if (isolate&&!active || active) continue;
+          for(let i=1;i<r.path.length;i++) {
+            const p0=r.path[i-1],p1=r.path[i];
+            layers.push({d:(depth(p0)+depth(p1))/2,markup:wireSvg({...r,path:[p0,p1]},false,Boolean(selected))});
+          }
+        }
+        layers.sort((a,b)=>a.d-b.d);out.push(...layers.map(l=>l.markup));
+      }
+      out.push(diagramLabels());
+      const r=byId.get(selected);
+      if(r && visible.has(r)) out.push(wireSvg(r,true,false),selectedOverlay(r));
+      const gridLengths=[.5,1,2,5,10,20,50,100],scaleBar=gridLengths.filter(v=>v*scale<80).at(-1)||.5;
+      const x=15,y=viewH-15;
+      out.push('<path d="M'+x+' '+(y-3)+'v3h'+px(scaleBar*scale)+'v-3" stroke="#2e463a" stroke-width="1.5" fill="none"/><text x="'+x+'" y="'+(y-7)+'" fill="#294439" font-size="11" stroke="#edf1ec" stroke-width="3" paint-order="stroke">'+mm(scaleBar)+' มม.</text>');
+      drawing.innerHTML=out.join('');
+      for(const marker of liveMarkers) {
+        const [cx,cy]=project(marker.pos);
+        marker.circle.setAttribute('cx',px(cx));marker.circle.setAttribute('cy',px(cy));
+        marker.circle.setAttribute('r',px(between(marker.radius*scale,1.75,12)));
+      }
+      refreshLive();
+      el.hint.textContent=mode==='orbit'?'ลากเพื่อหมุน · Shift + ลากเพื่อเลื่อน · จีบสองนิ้วหรือหมุนล้อเพื่อซูม':'ลากเพื่อเลื่อน · จีบสองนิ้วหรือหมุนล้อเพื่อซูม · แตะสายเพื่อดูจุดเสียบ';
+    }
+    function schedule() {if(!frame && !disposed) frame=requestAnimationFrame(paint);}
+    function updateToolbar() {
+      const r=byId.get(selected);
+      action('isolate').disabled=!r; action('focus').disabled=!r;
+      action('isolate').setAttribute('aria-pressed',String(isolate));
+      host.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      el.info.innerHTML=r?'<h3>'+esc(r.wire.id)+' · '+esc(r.wire.net)+'</h3><p><b>A</b> '+esc(r.wire.fromLabel)+' → <b>B</b> '+esc(r.wire.toLabel)+'</p><p>ตัด <strong>'+mm(r.cut)+' มม.</strong> · แนวเดินสาย '+mm(r.run)+' มม. · สูงสุด '+mm(r.maxY)+' มม. · '+(r.square?'มุม 90° จำนวน '+Math.max(r.sections.length-1,0)+' จุด':'มีช่วงที่ไม่เป็นมุมฉาก')+'</p><p class="sx-steps">จากปลาย A (มม.) '+esc(r.instructions)+'</p><p class="sx-note">ทำเครื่องหมายจุดดัดจากปลาย A (มม.) '+esc(r.marks)+'</p>':'<p>เลือกสายจากผังหรือรายการเพื่อดูจุดเสียบ A และ B ความยาวตัด และลำดับการดัด</p>';
+      if(r) {
+        const ends=document.createElement('p');ends.className='sx-note';
+        ends.textContent='เผื่อเข้าหัวในความยาวตัดแล้ว · ปลาย A '+r.allowanceA+' มม. · ปลาย B '+r.allowanceB+' มม.';
+        el.info.appendChild(ends);
+      }
+      if(r && r.devices.some(Boolean)) {
+        const contacts=document.createElement('p');contacts.className='sx-note';
+        contacts.textContent=['A','B'].map((s,i)=>s+' · '+(r.devices[i]||'จุดพักสาย')).join(' | ');
+        el.info.appendChild(contacts);
+      }
+      el.count.textContent='แสดง '+matches.length+' / '+records.length+' เส้น · ต่อแล้ว '+done.size+' เส้น';
+    }
+    function markRows() {
+      for(const row of el.rows.rows) row.setAttribute('aria-current',String(row.dataset.id===selected));
+    }
+    function select(id) {
+      selected=String(id || '');
+      if (!byId.has(selected) || !visible.has(byId.get(selected))) selected='';
+      if(!selected) isolate=false;
+      el.wire.value=selected;markRows();updateToolbar();schedule();
+    }
+    function filter() {
+      const board=el.board.value===''?null:boards[Number(el.board.value)].id;
+      const queries=el.search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      matches=records.filter(r=>(board===null || r.fromBoard===board || r.toBoard===board) &&
+        (!el.span.value || el.span.value===r.span) && queries.every(q=>r.search.includes(q)));
+      visible=new Set(matches);
+      if(!visible.has(byId.get(selected))) {selected='';isolate=false;}
+      el.wire.innerHTML='<option value="">— ทุกสายที่ตรงกับตัวกรอง —</option>'+matches.map(({wire:w})=>'<option value="'+esc(w.id)+'">'+esc(w.id)+' · '+esc(w.net)+'</option>').join('');
+      el.wire.value=selected;
+      el.rows.innerHTML=matches.map(r=>{
+        const w=r.wire;
+        return '<tr data-id="'+esc(w.id)+'" aria-current="'+(String(w.id)===selected)+'"><td><input type="checkbox" aria-label="ต่อสาย '+esc(w.id)+' แล้ว" '+(done.has(String(w.id))?'checked':'')+'></td><td><button type="button" data-line="'+esc(w.id)+'">'+esc(w.id)+'</button><br>'+esc(w.net)+'</td><td>'+esc(w.fromLabel)+'<br>→ '+esc(w.toLabel)+'</td><td><b>'+mm(r.cut)+'</b></td><td>'+esc(r.instructions)+'</td></tr>';
+      }).join('');
+      updateToolbar();schedule();
+    }
+    function reset() {magnification=1;panX=panY=0;schedule();}
+    function zoom(factor,screenX,screenY) {
+      const previous=magnification;
+      magnification=between(previous*factor,.45,36);
+      const ratio=magnification/previous;
+      panX=(screenX-viewW/2)*(1-ratio)+panX*ratio;
+      panY=(screenY-viewH/2)*(1-ratio)+panY*ratio;schedule();
+    }
+    function focusWire() {
+      const r=byId.get(selected);if(!r) return;
+      focusPoints(r.path);
+    }
+    function focusPoints(points) {
+      calibrate();
+      const u=points.map(p=>dot(p,basis[0])),v=points.map(p=>dot(p,basis[1]));
+      const u1=Math.min(...u),u2=Math.max(...u),v1=Math.min(...v),v2=Math.max(...v);
+      magnification=between(Math.min((viewW-60)/Math.max(18,u2-u1),(viewH-60)/Math.max(18,v2-v1))/fitScale,.45,36);
+      panX=(minX+maxX-u1-u2)/2*fitScale*magnification;
+      panY=(minV+maxV-v1-v2)/2*fitScale*magnification;schedule();
+    }
+    function nearest(x,y) {
+      let dist=64, id='';
+      for (const r of matches) {
+        if(isolate && String(r.wire.id)!==selected) continue;
+        for(let i=1;i<r.path.length;i++) {
+          const a=project(r.path[i-1]),b=project(r.path[i]),dx=b[0]-a[0],dy=b[1]-a[1];
+          const t=between(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);
+          const d=(x-a[0]-t*dx)**2+(y-a[1]-t*dy)**2;
+          if(d<dist) {dist=d;id=String(r.wire.id);}
+        }
+      }
+      if(id) select(id);
+    }
+    const pointers=new Map();let origin=null,moved=false;
+    const point=e=>{const rect=el.scene.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];};
+    el.scene.addEventListener('pointerdown',e=>{
+      if(e.button!==0 && e.pointerType==='mouse') return;
+      const p=point(e);el.scene.setPointerCapture(e.pointerId);pointers.set(e.pointerId,p);
+      if(pointers.size===1) {origin=p;moved=false;} else moved=true;
+    });
+    el.scene.addEventListener('pointermove',e=>{
+      if(!pointers.has(e.pointerId)) return;
+      const previous=pointers.get(e.pointerId), p=point(e),dx=p[0]-previous[0],dy=p[1]-previous[1];
+      if(origin && Math.hypot(p[0]-origin[0],p[1]-origin[1])>4) moved=true;
+      if(pointers.size===2) {
+        const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+        const oldD=Math.hypot(other[0]-previous[0],other[1]-previous[1]),newD=Math.hypot(other[0]-p[0],other[1]-p[1]);
+        if(oldD>1 && newD>1) zoom(newD/oldD,(other[0]+previous[0])/2,(other[1]+previous[1])/2);
+        panX+=dx/2;panY+=dy/2;
+      } else if(mode==='orbit' && !e.shiftKey) {yaw+=dx*.008;pitch=between(pitch+dy*.008,.04,Math.PI/2-.01);}
+      else {panX+=dx;panY+=dy;}
+      pointers.set(e.pointerId,p);schedule();
+    });
+    function endPointer(e) {
+      if(!pointers.has(e.pointerId)) return;
+      if(e.type==='pointerup' && !moved && pointers.size===1) {
+        const id=e.target.closest?.('[data-w]')?.dataset.w;
+        if(id) select(id); else nearest(...point(e));
+      }
+      pointers.delete(e.pointerId);
+      if(!pointers.size) origin=null;
+    }
+    el.scene.addEventListener('pointerup',endPointer);el.scene.addEventListener('pointercancel',endPointer);
+    el.scene.addEventListener('wheel',e=>{
+      e.preventDefault();zoom(Math.exp(-between(e.deltaY,-320,320)*.0018),...point(e));
+    },{passive:false});
+    function csv() {
+      const cols=['สาย','เน็ต','ประเภท','บอร์ดต้น','จุดเสียบ A','บอร์ดปลาย','จุดเสียบ B','ระยะเดินสาย (มม.)','เผื่อปลาย A (มม.)','เผื่อปลาย B (มม.)','ตัด (มม.)','ความสูงสูงสุด (มม.)','ลำดับดัด X/Y/Z รวมปลายเข้าหัว (มม.)','ตำแหน่งดัดวัดจากปลาย A (มม.)','ต่อแล้ว'];
+      const rows=records.map(r=>[r.wire.id,r.wire.net,r.wire.kind,r.fromBoard,r.wire.fromLabel,r.toBoard,r.wire.toLabel,mm(r.run),r.allowanceA,r.allowanceB,mm(r.cut),mm(r.maxY),r.instructions,r.marks,done.has(String(r.wire.id))?'✓':'']);
+      const data=[cols,...rows].map(row=>row.map(s=>'"'+String(s??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+      const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download='LAGUS3-six-board-wire-cut-list.csv';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
+    function printList() {
+      let iframe=host.querySelector('iframe[data-sx-print]');if(iframe) iframe.remove();
+      iframe=document.createElement('iframe');iframe.dataset.sxPrint='';iframe.title='รายการตัดสายสำหรับพิมพ์';
+      iframe.style.cssText='position:fixed;width:1px;height:1px;bottom:0;left:-5px;border:0';host.append(iframe);
+      const doc=iframe.contentDocument;
+      doc.open();doc.write('<!doctype html><html lang="th"><meta charset="utf-8"><title>รายการตัดสาย LAGUS3</title><style>@page{size:A4 landscape;margin:10mm}body{font:10pt system-ui,sans-serif;color:#17251f}h1{font-size:16pt;margin:0}table{width:100%;border-collapse:collapse;font-size:8pt}th,td{padding:3px 5px;border:1px solid #91a093;text-align:left}thead{display:table-header-group}tr{break-inside:avoid}p{margin:.35em 0 .65em}</style><h1>รายการตัดและดัดสาย LAGUS3 · '+boards.length+' บอร์ด · '+records.length+' เส้น</h1><p>'+base+'<br>'+printedNotes+'</p><table><thead><tr><th>ต่อแล้ว</th><th>สาย</th><th>เน็ต</th><th>ต้นทาง A</th><th>ปลายทาง B</th><th>ตัด (มม.)</th><th>ลำดับช่วงดัด (มม.)</th></tr></thead><tbody>'+records.map(r=>'<tr><td>'+(done.has(String(r.wire.id))?'✓':'□')+'</td><td>'+esc(r.wire.id)+'</td><td>'+esc(r.wire.net)+'</td><td>'+esc(r.wire.fromLabel)+'</td><td>'+esc(r.wire.toLabel)+'</td><td>'+mm(r.cut)+'</td><td>'+esc(r.instructions)+'</td></tr>').join('')+'</tbody></table></html>');doc.close();
+      iframe.contentWindow.focus();iframe.contentWindow.print();
+    }
+    const handleClick=e=>{
+      const target=e.target.closest('button');if(!target) return;
+      if(target.dataset.mode) {mode=target.dataset.mode;updateToolbar();reset();return;}
+      if(target.dataset.line) {select(target.dataset.line);el.stage.scrollIntoView({block:'center'});return;}
+      switch(target.dataset.act) {
+        case 'isolate': isolate=!isolate;updateToolbar();schedule();break;
+        case 'focus': focusWire();break;
+        case 'reset': reset();break;
+        case 'plus': zoom(1.5,viewW/2,viewH/2);break;
+        case 'minus': zoom(1/1.5,viewW/2,viewH/2);break;
+        case 'csv': csv();break;
+        case 'print': printList();break;
+      }
+    };
+    host.addEventListener('click',handleClick);
+    el.search.addEventListener('input',filter);el.span.addEventListener('change',filter);
+    el.board.addEventListener('change',()=>{
+      filter();
+      if(el.board.value==='') reset();
+      else focusPoints(boardGeometry[Number(el.board.value)].corners);
+    });
+    el.wire.addEventListener('change',()=>select(el.wire.value));
+    el.rows.addEventListener('change',e=>{
+      if(!e.target.matches('input[type=checkbox]'))return;
+      const id=e.target.closest('tr').dataset.id;
+      if(e.target.checked) done.add(id);else done.delete(id);
+      try {localStorage.setItem(storageKey,JSON.stringify([...done]));}catch{}
+      updateToolbar();
+    });
+    const observer=new ResizeObserver(schedule);observer.observe(el.stage);
+    host.sixDispose=()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();host.removeEventListener('click',handleClick);delete window.update3DLeds;delete window.update3DLiveFlow;releaseWebGL();};
+    filter();
+  }
+  window.renderSixPlanner=renderSixPlanner;
+})();

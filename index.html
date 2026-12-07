@@ -109,7 +109,7 @@
       <button class="tab-btn" data-tab="tab-hw">5. ทางเลือก K-Map SOP, FBD &amp; Verilog</button>
       <button class="tab-btn" data-tab="tab-timing">6. ผลจำลอง ModelSim (VCD) และกราฟตารางสถานะ</button>
       <button class="tab-btn" data-tab="tab-present">7. ซ้อมสัมภาษณ์ 32 ข้อและเดโมสั้น</button>
-      <button class="tab-btn" data-tab="tab-breadboard">8. 🧩 Breadboard 8 แผ่น (4×2) &amp; ผัง IC 24 ตัว</button>
+      <button class="tab-btn" data-tab="tab-breadboard">8. 🧩 Breadboard 6 แผ่น (2×3) &amp; ผัง IC 24 ตัว</button>
       <button class="tab-btn" data-tab="tab-video14">9. 🎬 สคริปต์วิดีโอ 14 สเต็ป (Task 5)</button>
     </div>
   </nav>
@@ -1137,21 +1137,21 @@
         <p>ใช้ตำแหน่งขา PDIP ด้านล่างเทียบกับผังสายจริง ขา CLK ของฟลิปฟลอปและตัวนับทั้งสี่ตัวรับสัญญาณ 3.3 V จาก STM32 PA8 ส่วน IC ทำงานที่ 5 V โดยมีกราวด์ร่วมกัน</p>
         <div id="woner-pinout-grid" class="pinout-grid"></div>
 
-        <h3>รายการ IC สำหรับบอร์ด L1–L4 และ R1–R4</h3>
+        <h3>รายการ IC สำหรับบอร์ด L1–L3 และ R1–R3</h3>
         <div class="table-wrap" style="margin-bottom:1rem;">
           <table>
             <thead>
               <tr><th>เบอร์ IC แบบ PDIP</th><th>หน้าที่</th><th>ตำแหน่ง</th><th>จำนวน</th><th>VCC / GND</th></tr>
             </thead>
             <tbody>
-              <tr><td>74LS138</td><td>ถอดรหัสสถานะ S0–S7</td><td>L4-U1</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74LS138</td><td>ถอดรหัสสถานะ S0–S7</td><td>L3-U2</td><td>1</td><td>16 / 8</td></tr>
               <tr><td>74LS74A</td><td>เก็บระดับปุ่มจากขอบ Clock ก่อนหน้า</td><td>L1-U2</td><td>1</td><td>14 / 7</td></tr>
-              <tr><td>74LS161A</td><td>นับช่วงกดและช่วงพัก</td><td>L1-U3, L2-U1</td><td>2</td><td>16 / 8</td></tr>
-              <tr><td>74LS175</td><td>เก็บสถานะ FSM และรับ RST_N</td><td>L3-U3</td><td>1</td><td>16 / 8</td></tr>
-              <tr><td>74HCT04</td><td>กลับขั้วสัญญาณและขับ LED ผ่านตัวต้านทาน</td><td>L2-U2, L4-U2, L4-U3</td><td>3</td><td>14 / 7</td></tr>
-              <tr><td>74HCT08</td><td>เกต AND สองอินพุต</td><td>L2-U3, L3-U2, R1-U3, R3-U1, R4-U2</td><td>5</td><td>14 / 7</td></tr>
-              <tr><td>74HCT32</td><td>เกต OR สองอินพุต</td><td>L3-U1, R1-U1, R1-U2, R2-U1, R2-U2, R2-U3, R3-U2, R3-U3, R4-U1, R4-U3</td><td>10</td><td>14 / 7</td></tr>
-              <tr><td>74HCT14</td><td>Schmitt trigger สำหรับปุ่ม Morse</td><td>L1-U1</td><td>1</td><td>14 / 7</td></tr>
+              <tr><td>74LS161A</td><td>นับช่วงกดและช่วงพัก</td><td>L1-U3, L1-U4</td><td>2</td><td>16 / 8</td></tr>
+              <tr><td>74LS175</td><td>เก็บสถานะ FSM และรับ RST_N</td><td>L3-U1</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74LS04</td><td>กลับขั้วสัญญาณสำหรับลอจิก</td><td>L2-U1, L3-U3, L3-U4</td><td>3</td><td>14 / 7</td></tr>
+              <tr><td>74LS08</td><td>เกต AND สองอินพุต</td><td>L2-U2, L2-U4, R1-U3, R2-U3, R3-U3</td><td>5</td><td>14 / 7</td></tr>
+              <tr><td>74LS32</td><td>เกต OR สองอินพุต</td><td>L2-U3, R1-U1, R1-U2, R1-U4, R2-U1, R2-U2, R2-U4, R3-U1, R3-U2, R3-U4</td><td>10</td><td>14 / 7</td></tr>
+              <tr><td>74HC14</td><td>Schmitt trigger สำหรับปุ่ม Morse</td><td>L1-U1</td><td>1</td><td>14 / 7</td></tr>
             </tbody>
           </table>
         </div>
@@ -1181,7 +1181,7 @@
 
             <rect x="30" y="65" width="125" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
             <text x="92" y="92" text-anchor="middle" font-size="11.5" font-weight="700">Morse Key +</text>
-            <text x="92" y="109" text-anchor="middle" font-size="10.5" fill="#475569">74HCT14 Debounce</text>
+            <text x="92" y="109" text-anchor="middle" font-size="10.5" fill="#475569">74HC14 Debounce</text>
 
             <rect x="190" y="65" width="140" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
             <text x="260" y="90" text-anchor="middle" font-size="11.5" font-weight="700">PRESS_COUNT + RX_FF</text>
@@ -1269,8 +1269,8 @@
               <tbody>
                 <tr style="background:#f0fdf4;">
                   <td><strong>1. <code>74138 + OR–AND–OR</code></strong><br /><span class="badge badge-green">ใช้จริงใน LAGUS3</span></td>
-                  <td>74LS175 และ 74LS138 ร่วมกับเกต 74HCT04, 74HCT08 และ 74HCT32 รวมทั้งระบบ 24 IC ตามตารางในแท็บ 4</td>
-                  <td>ตรงกับลายมือหน้า 5–6, ไล่เช็ก 32 แถวตรงตัว, ใช้เฉพาะเกต 2/4 ขามาตรฐาน และดึง <code>S6/S7</code> ขับ LED ตรงๆ</td>
+                  <td>74LS175 และ 74LS138 ร่วมกับเกต 74LS04, 74LS08 และ 74LS32 รวมทั้งระบบ 24 IC ตามตารางในแท็บ 4</td>
+                  <td>ตรงกับลายมือหน้า 5–6, ไล่เช็ก 32 แถวตรงตัว, ใช้เฉพาะเกต 2/4 ขามาตรฐาน และใช้เอาต์พุต Y6N/Y7N ขับ LED แบบดึงกระแสบนบอร์ด</td>
                 </tr>
                 <tr>
                   <td><strong>2. K-Map SOP ลดรูป</strong></td>
@@ -1294,9 +1294,9 @@
           </div>
           <ul>
             <li><strong>รหัสสีสายไฟมาตรฐาน:</strong> แดง = <code>+5V (VCC)</code>, ดำ = <code>GND</code>, เหลือง = <code>CLK</code>, น้ำเงิน = <code>Q2..Q0</code>, เขียว = <code>X1..X0</code></li>
-            <li><strong>Reset</strong> ใช้ตัวต้านทาน 10 kΩ ดึง <code>RST_N</code> ขึ้น 5 V และปุ่มกดลง GND สาย W53 เข้าขา 1 ของ 74LS175 ส่วนขา 1 ของ 74LS74A ผูก HIGH ด้วย W54</li>
+            <li><strong>Reset</strong> ใช้ตัวต้านทาน 10 kΩ ดึง <code>RST_N</code> ขึ้น 5 V และปุ่มกดลง GND สาย RST_N เข้าขา 1 ของ 74LS175 ส่วนขา 1 ของ 74LS74A ผูก HIGH</li>
             <li><strong>ใส่ Decoupling Capacitor 0.1µF ทุก IC + จั๊มป์รอยขาดกลางรางไฟ MB-102:</strong> IC 14 ขา (VCC=14, GND=7), IC 16 ขา (VCC=16, GND=8) และเชื่อม Common GND ทุกแผงให้แน่น</li>
-            <li><strong>LED แบบ Active-HIGH</strong> สัญญาณ S6 และ S7 ออกจากขา 2 และ 4 ของ L4-U3 ตามลำดับ แต่ละขาต่อ R 1.5 kΩ อนุกรมกับขาบวก LED แล้วต่อขาลบลง GND</li>
+            <li><strong>ไฟ N และ C</strong> ต่อจาก +5 V ผ่าน R 1.5 kΩ เข้าขา A ของแต่ละดวง ขา K ต่อขา 9 (N) หรือ 7 (C) ของ 74LS138 ที่ L3-U2 เมื่อขานั้นลง LOW ไฟจึงติด</li>
           </ul>
         </div>
       </div>
@@ -1480,15 +1480,16 @@
       <div class="card" style="border-left:5px solid #1e40af; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#065f46 100%); color:#fff;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
           <div>
-            <h2 style="color:#fff; margin-bottom:6px;">8.1 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32</h2>
+            <h2 style="color:#fff; margin-bottom:6px;">8.1 ผังต่อ Breadboard 6 แผ่นและแหล่ง Clock STM32</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
-              <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · รายการสาย W1–W232</strong><br />
+              <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 4 IC ต่อแผ่น</strong><br />
               ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
             <a class="btn btn-primary" href="breadboard.html" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
-            <a class="btn" href="LAGUS3_IC_Master_Map.png" target="_blank" download="LAGUS3_IC_Master_Map.png" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดรูปผังสรุป IC (PNG)</a>
+            <a class="btn" href="LAGUS3-six-wire-cuts.csv" download style="background:white;color:#163945">ดาวน์โหลดใบตัดสาย 261 เส้น (CSV)</a>
+            <a class="btn" href="six-ic-map.svg" target="_blank" download="six-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
           </div>
         </div>
       </div>
@@ -1496,18 +1497,18 @@
       <div class="card" style="border-color:#059669;">
         <h2>8.2 ตำแหน่ง IC และเบอร์ที่ใช้ประกอบ</h2>
         <p style="margin-top:0; color:var(--text-muted);">
-          ผังแสดงเบอร์ IC และคอลัมน์ของขา 1 แยกตามบอร์ด อ่านรหัสตำแหน่งเดียวกับตารางสาย เช่น L4-U3 คือ IC ตัวที่สามบนบอร์ด L4
+          ผังแสดงเบอร์ IC และคอลัมน์ของขา 1 แยกตามบอร์ด อ่านรหัสตำแหน่งเดียวกับตารางสาย เช่น L3-U4 คือ IC ตัวที่สี่บนบอร์ด L3
         </p>
-        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('LAGUS3_IC_Master_Map.png','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 4×2) รุ่น STM32 PA8')">
-          <img src="LAGUS3_IC_Master_Map.png" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('six-ic-map.svg','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (6 บอร์ด 2×3) รุ่น STM32 PA8')">
+          <img src="six-ic-map.svg" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L3 และ R1–R3" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
           <div class="img-cap">คลิกเพื่อขยายผังตำแหน่ง IC และเส้นทาง Clock</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
           <strong>📌 สรุปข้อควรจำก่อนลงมือเสียบสายจริง:</strong>
           <ul style="margin:6px 0 0; padding-left:20px;">
-            <li>ตัวรับ Clock ใช้ตระกูล LS ส่วนเกตที่รับเอาต์พุตจาก LS ใช้ HCT ที่รองรับระดับ TTL ตรวจตัวอักษรบนตัวถังตามตารางก่อนเสียบ</li>
-            <li>ปิดไฟแล้ววัดความต่อเนื่องของราง 5 V และ GND ทุกแผ่น รวมถึงรางลบที่ขา K ของ LED ทั้งสองดวง ก่อนจ่ายไฟตรวจว่ารางบวกและลบไม่ลัดถึงกัน</li>
-            <li><strong>จัมเปอร์ข้ามกลางราง 19 จุดขึ้นกับบอร์ดจริง</strong> ถอดไฟแล้ววัดสองฝั่งของรอยแบ่งบนบอร์ดเปล่าทีละราง ใส่จัมเปอร์เฉพาะจุดที่แยกจากกัน ถ้ารางต่อถึงกันครบทั้ง 19 จุด จะใช้จัมเปอร์ราง 24 เส้น จากจำนวนสูงสุด 43 เส้น รายการ W1–W232 ยังคงมี 232 เส้น</li>
+            <li>ปุ่ม Morse ใช้ 74HC14 ตัวรับ Clock และเกตส่วนที่เหลือใช้ 74LS ตรวจเบอร์และทิศขา 1 ก่อนเสียบ</li>
+            <li>ปิดไฟแล้วตรวจราง 5 V และ GND ทุกแผ่น ขา K ของ LED ต้องถึงขา Y6N หรือ Y7N ของ 74LS138</li>
+            <li>ผังใช้รางแยกกลาง วัดความต่อเนื่องขณะถอดไฟ และดูรูต้นทาง–ปลายทางของจัมเปอร์แต่ละเส้นในใบตัดสายแท็บ 8</li>
           </ul>
         </div>
       </div>
@@ -2414,18 +2415,18 @@
       </div>
       <details class="v14-stage" open>
         <summary>ภาพที่ต้องแสดงและขั้นตอนการถ่าย</summary>
-      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ถ้าการเด้งทำให้วงจรอ่านสวิตช์ผิด ให้สาธิตจังหวะที่เกิดปัญหาและผลหลังกรอง หากยังไม่มีผลวัด ให้กำกับตัวอย่างว่าเป็นสถานการณ์จำลอง แสดง MORSE_RAW ที่หน้าสัมผัสบน L4, สัญญาณหลัง 74HCT14 สองชั้นที่ L1-U1 ขา 4 และ Clock บนแกนเวลาเดียวกัน ซูมช่วงมิลลิวินาทีให้เห็นรอยเด้ง แล้วซูมออกให้เห็นขอบที่วงจรอ่าน เปรียบเทียบก่อนและหลังกรองด้วยอินพุตเดิม ระบุบนภาพว่าเป็นผลวัดหรือผลจำลอง หากใช้ VWF ดิจิทัล ให้ระบุว่ากำหนดรูปพัลส์เพื่อทดสอบการอ่านค่า ส่วนผลของ RC ต้องใช้ผลวัดหรือแบบจำลองแอนะล็อก</p></div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ถ้าการเด้งทำให้วงจรอ่านสวิตช์ผิด ให้สาธิตจังหวะที่เกิดปัญหาและผลหลังกรอง หากยังไม่มีผลวัด ให้กำกับตัวอย่างว่าเป็นสถานการณ์จำลอง แสดง MORSE_RAW ที่หน้าสัมผัสบน L1, สัญญาณหลัง 74HC14 สองชั้นที่ L1-U1 ขา 4 และ Clock บนแกนเวลาเดียวกัน ซูมช่วงมิลลิวินาทีให้เห็นรอยเด้ง แล้วซูมออกให้เห็นขอบที่วงจรอ่าน เปรียบเทียบก่อนและหลังกรองด้วยอินพุตเดิม ระบุบนภาพว่าเป็นผลวัดหรือผลจำลอง หากใช้ VWF ดิจิทัล ให้ระบุว่ากำหนดรูปพัลส์เพื่อทดสอบการอ่านค่า ส่วนผลของ RC ต้องใช้ผลวัดหรือแบบจำลองแอนะล็อก</p></div>
       <details class="why-design">
         <summary>อ่านเอง · ทำไมถึงออกแบบแบบนี้</summary>
         <div class="why-body">
           <h4>จะรู้ได้อย่างไรว่ารอยเด้งที่เห็นมีผลกับการอ่านปุ่ม?</h4>
-          <p>วาง MORSE_RAW, สัญญาณหลัง 74HCT14 และ CLK บนแกนเวลาเดียวกัน วาง Cursor ที่ขอบขึ้น แล้วเทียบว่าค่าใดถูกส่งเข้า Right Box ขณะนั้น ลองจัดรอยเด้งแบบเดียวกันครั้งหนึ่งระหว่างขอบและอีกครั้งคร่อมขอบ จะเห็นว่าจำนวนรอยเด้งเพียงอย่างเดียวทำนายจำนวนสัญลักษณ์ที่วงจรรับไม่ได้</p>
+          <p>วาง MORSE_RAW, สัญญาณหลัง 74HC14 และ CLK บนแกนเวลาเดียวกัน วาง Cursor ที่ขอบขึ้น แล้วเทียบว่าค่าใดถูกส่งเข้า Right Box ขณะนั้น ลองจัดรอยเด้งแบบเดียวกันครั้งหนึ่งระหว่างขอบและอีกครั้งคร่อมขอบ จะเห็นว่าจำนวนรอยเด้งเพียงอย่างเดียวทำนายจำนวนสัญลักษณ์ที่วงจรรับไม่ได้</p>
           <p>R 10 kΩ กับ C 100 nF มีค่าคงตัวเวลาประมาณ 1 ms ช่วยลดการเปลี่ยนแรงดันสั้น ๆ ส่วน Schmitt trigger มีเกณฑ์สลับขาขึ้นกับขาลงคนละระดับ ช่วยให้สัญญาณเปลี่ยนเป็น 0 หรือ 1 ชัดขึ้น วงจรนี้ผ่านอินเวอร์เตอร์สองครั้งเพื่อให้กลับมาได้ขั้วปุ่มตามที่ Right Box ใช้</p>
           <p>ใน VWF เราเลือกตำแหน่งพัลส์ดิจิทัลเพื่อดูว่าจะอ่านผิดตรงขอบใดได้ ส่วนการบอกว่าชุด RC ลดรอยเด้งของปุ่มที่ประกอบได้เท่าไร ต้องเทียบแรงดันที่วัดก่อนและหลังกรองบนบอร์ด หรือแสดงผลจำลองแอนะล็อกพร้อมระบุที่มา</p>
         </div>
       </details>
       </details>
-      <div class="script-box"><strong>บทพูดซ้อม</strong><p>รอยหยักตรงสัญญาณปุ่มดิบเกิดได้ตอนหน้าสัมผัสแตะแล้วแยกกันหลายครั้งก่อนจะนิ่งครับ ผมวางเคอร์เซอร์ทับขอบขึ้นของ Clock แล้วไล่ดูตรงเวลาเดียวกันทั้งสัญญาณดิบ สัญญาณหลัง 74HCT14 และค่าปุ่มที่ Right Box อ่าน บนบอร์ด Clock 4 Hz มีขอบขึ้นห่างกัน 250 มิลลิวินาที</p><p>ผมลองวางรอยเด้งแบบเดียวกันไว้สองตำแหน่ง ครั้งแรกให้เด้งจบระหว่างสองขอบ วงจรอาจยังอ่านปุ่มได้ตามเดิม ครั้งที่สองให้หน้าสัมผัสเปิดชั่วคราวคร่อมขอบขึ้น ถ้าวงจรอ่านว่าปล่อยทั้งที่ยังกดอยู่ ค่าสัญลักษณ์อาจผิดไปได้ ผมเทียบ X1X0 กับสถานะของ FSM ก่อนและหลังกรองที่ขอบเดียวกัน ถ้ายังอ่านผิด ก็ระบุได้ว่าผิดที่ขอบไหนครับ</p><p>ในผังผมใช้ R 10 กิโลโอห์มกับ C 100 นาโนฟารัด ค่าคงตัวเวลาอยู่ที่ประมาณ 1 มิลลิวินาที ส่วน 74HCT14 มีระดับแรงดันที่ใช้สลับตอนขาขึ้นกับขาลงต่างกัน กราฟ VWF ใช้ลองได้ว่าถ้าพัลส์อยู่ตรงนี้ วงจรจะอ่านเป็นอะไร ส่วนผลว่า RC ลดรอยเด้งได้แค่ไหน ต้องดูแรงดันที่วัดบนบอร์ดหรือผลจำลองแอนะล็อกครับ ขอบคุณครับอาจารย์</p></div>
+      <div class="script-box"><strong>บทพูดซ้อม</strong><p>รอยหยักตรงสัญญาณปุ่มดิบเกิดได้ตอนหน้าสัมผัสแตะแล้วแยกกันหลายครั้งก่อนจะนิ่งครับ ผมวางเคอร์เซอร์ทับขอบขึ้นของ Clock แล้วไล่ดูตรงเวลาเดียวกันทั้งสัญญาณดิบ สัญญาณหลัง 74HC14 และค่าปุ่มที่ Right Box อ่าน บนบอร์ด Clock 4 Hz มีขอบขึ้นห่างกัน 250 มิลลิวินาที</p><p>ผมลองวางรอยเด้งแบบเดียวกันไว้สองตำแหน่ง ครั้งแรกให้เด้งจบระหว่างสองขอบ วงจรอาจยังอ่านปุ่มได้ตามเดิม ครั้งที่สองให้หน้าสัมผัสเปิดชั่วคราวคร่อมขอบขึ้น ถ้าวงจรอ่านว่าปล่อยทั้งที่ยังกดอยู่ ค่าสัญลักษณ์อาจผิดไปได้ ผมเทียบ X1X0 กับสถานะของ FSM ก่อนและหลังกรองที่ขอบเดียวกัน ถ้ายังอ่านผิด ก็ระบุได้ว่าผิดที่ขอบไหนครับ</p><p>ในผังผมใช้ R 10 กิโลโอห์มกับ C 100 นาโนฟารัด ค่าคงตัวเวลาอยู่ที่ประมาณ 1 มิลลิวินาที ส่วน 74HC14 มีระดับแรงดันที่ใช้สลับตอนขาขึ้นกับขาลงต่างกัน กราฟ VWF ใช้ลองได้ว่าถ้าพัลส์อยู่ตรงนี้ วงจรจะอ่านเป็นอะไร ส่วนผลว่า RC ลดรอยเด้งได้แค่ไหน ต้องดูแรงดันที่วัดบนบอร์ดหรือผลจำลองแอนะล็อกครับ ขอบคุณครับอาจารย์</p></div>
       
     </div>
 
@@ -2512,7 +2513,7 @@
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe src="breadboard.html" style="width:100%; height:840px; border:2px solid #1e40af; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe src="breadboard.html" style="width:100%; height:840px; border:2px solid #1e40af; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
