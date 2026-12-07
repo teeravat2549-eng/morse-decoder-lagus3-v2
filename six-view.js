@@ -1,9 +1,20 @@
-/* Physical coordinates in millimetres. X runs along columns, Y is height and Z runs from row a toward j. */
+/* Physical coordinates in millimetres. X runs along columns, Y is height and Z runs from row j toward a. */
 (() => {
   'use strict';
 
-  const WIDTH = 165, DEPTH = 55, EPS = 0.00001;
-  const endAllowance = board => board==='STM32'?2:board==='USB'?5:6;
+  const layout = window.SIX_MODEL.geometry;
+  const WIDTH = layout.width, DEPTH = layout.depth, EPS = 0.00001;
+  const settings = new URLSearchParams(location.search);
+  const numberSetting = (name, initial, min, max) => {
+    const text = settings.get(name);
+    const value = text?.trim() ? Number(text) : NaN;
+    return Number.isFinite(value) && value>=min && value<=max ? value : initial;
+  };
+  const boardLeg=numberSetting('leg',6,1,12);
+  const socketStrip=numberSetting('socket',2,1,10);
+  const usbStrip=numberSetting('usb',5,1,12);
+  const bendOffset=numberSetting('bend',0,-.5,.5);
+  const endAllowance = board => board==='STM32'?socketStrip:board==='USB'?usbStrip:boardLeg;
   const palette = { local: '#146556', cross: '#b14310', external: '#7746a3', power: '#bb2342', ground: '#314c9b' };
   const partColors = { ic: '#263343', led: '#ce364b', resistor: '#ce9d61', cap: '#d9932e', button: '#62677b', board: '#367765', sleeve:'#4c5260' };
   const bandColors = {brown:'#74432a', black:'#202122',orange:'#df7227',green:'#228653',red:'#b93833',gold:'#b69b51'};
@@ -13,8 +24,9 @@
     return bands.map(name=>bandColors[name]);
   }
   const labels = { local: 'สัญญาณในบอร์ด', cross: 'สายข้ามเบรดบอร์ด', external: 'สายโมดูลภายนอก', power: 'ไฟเลี้ยงในบอร์ด', ground: 'กราวด์ในบอร์ด' };
-  const laneRows = [['a',12.7],['b',15.24],['c',17.78],['d',20.32],['e',22.86],['f',30.48],['g',33.02],['h',35.56],['i',38.1],['j',40.64]];
-  const railRows = [['+',2.54],['−',5.08],['+',48.26],['−',50.8]];
+  const laneRows = Object.entries(layout.rows).filter(([name]) => name.length === 1);
+  const railRows = Object.entries(layout.rows).filter(([name]) => name.length > 1)
+    .map(([name,z]) => [name.endsWith('+') ? '+' : '−', z]);
   const mm = v => Number(v.toFixed(3)).toString();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const px = n => Number(n.toFixed(2));
@@ -26,7 +38,7 @@
       throw Error('ไม่มีพิกัดทางเดินสายครบสำหรับ '+wire.id);
     }
     const sections = [];
-    const directions = [['ซ้าย −X','ขวา +X'],['ลง −Y','ขึ้น +Y'],['ไปแถว a −Z','ไปแถว j +Z']];
+    const directions = [['ซ้าย −X','ขวา +X'],['ลง −Y','ขึ้น +Y'],['ไปแถว j −Z','ไปแถว a +Z']];
     const allowanceA=endAllowance(wire.fromBoard),allowanceB=endAllowance(wire.toBoard);
     // Extend the end leg along its own axis, including horizontal exits on external connectors.
     function cutEnd(point,neighbour,extra) {
@@ -48,12 +60,18 @@
       else sections.push({ direction, n, axis: axes.length === 1 ? axes[0] : -1 });
       cut += n;
     }
+    const run=cut-allowanceA-allowanceB;
+    // Divide the measured stock correction equally between the two sides of a bend.
+    sections.forEach((section,i)=>{
+      section.n+=bendOffset*((i>0?0.5:0)+(i+1<sections.length?0.5:0));
+    });
+    cut+=bendOffset*(sections.length-1);
     const square = sections.every((s,i) => s.axis>=0 && (!i || sections[i-1].axis!==s.axis));
     const cross = String(wire.fromBoard) !== String(wire.toBoard);
     const category = cross ? 'cross' : /^(?:VCC|VDD|\+?5V)/i.test(wire.net) ? 'power' : /^(?:GND|VSS|0V)/i.test(wire.net) ? 'ground' : 'local';
     let distance=0;
     const marks=sections.slice(0,-1).map(s=>mm(distance+=s.n)).join(' · ');
-    return {wire,path,sections,run:cut-allowanceA-allowanceB,cut,marks,allowanceA,allowanceB,maxY:Math.max(...path.map(p=>p[1])),square,category,
+    return {wire,path,sections,run,cut,marks,allowanceA,allowanceB,maxY:Math.max(...path.map(p=>p[1])),square,category,
       instructions:sections.map(s=>s.direction+' '+mm(s.n)).join(' → ')};
   }
 
@@ -84,20 +102,20 @@
       ctx.textAlign = 'center'; ctx.fillStyle = color; ctx.font = '600 '+size+'px monospace'; ctx.fillText(t,x,z);
     }
     for (const [s,z] of railRows) {
-      const lineZ = z + (s==='+' ? -1.25 : 1.25), color = s==='+'?'#bd3852':'#4667a7';
+      const lineZ = z + (s==='+' ? 1.25 : -1.25), color = s==='+'?'#bd3852':'#4667a7';
       ctx.fillStyle = color;
       for (const start of [4.6,85]) ctx.fillRect(start,lineZ,74,.25);
       for (const x of [1.6,162.7]) boardText(s,x,z+.52,1.8,color);
     }
     for (const [s,z] of laneRows) for (const x of [1.6,162.7]) boardText(s,x,z+.55,1.6,'#465046');
-    for (let col=1;col<=63;col++) {
-      const x=5.08+(col-1)*2.54;
+    for (let col=1;col<=layout.columns;col++) {
+      const x=layout.firstColumnX+(col-1)*layout.pitch;
       if (col===1 || col===63 || col%5===0) {
         for (const z of [10.7,43.55]) boardText(col,x,z,1.6,'#465046');
       }
       if (!holes) {
         for (const [,z] of laneRows) drawHole(x,z);
-        if (col>=3 && col<=61 && (col-3)%6<5) for(const [,z] of railRows) drawHole(x,z);
+        if (layout.railColumns.includes(col)) for(const [,z] of railRows) drawHole(x,z);
       }
     }
     if (holes) holes.forEach(p=>drawHole(p[0],p[1]));
@@ -117,6 +135,7 @@
     #six-planner .sx-head,#six-planner .sx-controls,#six-planner .sx-foot,#six-planner .sx-meta,#six-planner .sx-list summary,#six-planner .sx-listtools{padding:12px 18px}
     #six-planner .sx-head{background:#183e37;color:white;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
     #six-planner h2{color:inherit;font-size:clamp(1.15rem,2.7vw,1.55rem);line-height:1.35}
+    #six-planner .sx-cal{display:flex;flex-wrap:wrap;align-items:end;gap:10px} #six-planner .sx-cal input{width:5em}
     #six-planner .sx-stats{font-size:.85rem;color:#d7eee4}
     #six-planner .sx-controls,#six-planner .sx-listtools,#six-planner .sx-views,#six-planner .sx-actions,#six-planner .sx-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     #six-planner .sx-controls{border-bottom:1px solid #d4ded8;align-items:end}
@@ -182,8 +201,8 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const printedNotes = 'หน่วยเป็นมิลลิเมตร วัดจากปลายสาย A ไป B ดัด 90° เมื่อจบแต่ละช่วงก่อนขึ้นช่วงถัดไป +X ตามเลขคอลัมน์ที่เพิ่มขึ้น +Z จากแถว a ไป j และ +Y ขึ้นจากผิวบอร์ด ระยะแรกและระยะท้ายรวมส่วนเข้าหัวตามปลายจริง ปลายเสียบเบรดบอร์ด 6 มม. ปลอกย้ำ STM32 เผื่อปอก 2 มม. และขั้วสกรูหรือจุดบัดกรี USB เผื่อ 5 มม. วัดขั้วที่เลือกและทาบตามแนวแกนกลางก่อนตัด';
-    const base = 'แบบเดิม 8 บอร์ด · 281 เส้นรวมจัมเปอร์และสาย breakout · ข้ามระหว่างเบรดบอร์ด 84 เส้น · แนวสายสูงสุด 10.225 มม.';
+    const printedNotes = `วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
+    const base = 'ผังหกแผ่นรุ่นก่อนใช้ 261 เส้น ข้ามระหว่างแผ่น 57 เส้น รวมปลายเผื่อ 17.828 ม. แกนสูงสุด 4 มม. เปรียบเทียบเมื่อรางแยกกลางเหมือนกัน';
     const total = records.reduce((s,r)=>s+r.cut,0);
     const crossCount = records.filter(r=>r.span==='cross').length;
     const peak = Math.max(...records.map(r=>r.maxY));
@@ -205,13 +224,22 @@
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
       <details class="sx-list" open><summary>รายการตัดและดัดสาย · ${records.length} เส้น</summary>
       <div class="sx-meta"><p>${base}</p><p class="sx-note">${printedNotes}</p></div>
+      <details class="sx-meta"><summary>ลองดัด 3 เส้นและปรับใบตัดตามสายจริง</summary>
+      <p>เลือก <button type="button" data-sample="W9">W9 สะพานราง 3 ช่อง</button> <button type="button" data-sample="W193">W193 ออกจากข้างไอซี</button> <button type="button" data-sample="W75">W75 ข้ามรอยต่อ L1–R1</button> ดูรู A/B และจุดดัดของแต่ละเส้นด้านบน</p>
+      <p>เริ่มด้วยลวดแกนเดี่ยว 22 AWG วัดฉนวนรวม หากเกิน 1.30 มม. ให้ตรวจระยะเบียดใหม่ ลองเสียบขาให้สุดพอดีโดยฉนวนอยู่ใกล้ผิวบอร์ด วัดความลึกจริง และทาบสายกับรูทั้งสองโดยไม่ดึงปลาย</p>
+      <p>วัดความยาวลวดก่อนดัดตัวอย่างที่พอดี เทียบกับความยาวในแบบหลังใส่ค่าปลายจริง ส่วนต่างหารจำนวนมุมเป็นค่าชดเชยต่อมุม (+ เมื่อต้องใช้ลวดยาวขึ้น) ตรวจซ้ำกับทั้งสามเส้น ตัวเลขด้านล่างเริ่มจากค่าประมาณ รูปวงจรใช้พิกัดเดิม</p>
+      <form method="get" class="sx-cal"><label>ขาเสียบบอร์ด (มม.) <input type="number" name="leg" min="1" max="12" step="0.01" required value="${boardLeg}"></label>
+      <label>ปอกเข้า STM32 (มม.) <input type="number" name="socket" min="1" max="10" step="0.01" required value="${socketStrip}"></label>
+      <label>ปอกเข้า USB (มม.) <input type="number" name="usb" min="1" max="12" step="0.01" required value="${usbStrip}"></label>
+      <label>ชดเชยต่อมุม (มม.) <input type="number" name="bend" min="-0.5" max="0.5" step="0.01" required value="${bendOffset}"></label>
+      <button>คำนวณใบตัดและ CSV</button></form><p>CSV ที่ดาวน์โหลดจากรายการด้านล่างใช้ค่าที่เลือก ส่วนไฟล์ CSV สำเร็จรูปใช้ค่าเริ่มต้น</p></details>
       <div class="sx-listtools"><span data-el="count" class="sx-meter"></span><div class="sx-actions"><button type="button" data-act="csv">ดาวน์โหลด CSV ทุกสาย</button>
       <button type="button" data-act="print">พิมพ์รายการทุกสาย</button></div></div>
       <div class="sx-table"><table><thead><tr><th>ต่อแล้ว</th><th>สาย / เน็ต</th><th>ต้นทาง → ปลายทาง</th><th>ตัด (มม.)</th><th>ช่วงดัดจากต้นทาง (มม.)</th></tr></thead><tbody data-el="rows"></tbody></table></div></details>`;
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey='lagus3-six-physical-centered-v2';
+    const storageKey='lagus3-six-physical-photo22-v3';
     let done = new Set();
     try {done = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id=>byId.has(id)));} catch {}
     let mode='top', selected='', matches=records, visible=new Set(records), isolate=false;
@@ -621,6 +649,11 @@
     }
     const handleClick=e=>{
       const target=e.target.closest('button');if(!target) return;
+      if(target.dataset.sample) {
+        el.search.value=''; el.span.value=''; el.board.value='';
+        filter(); select(target.dataset.sample); focusWire();
+        el.info.scrollIntoView({block:'center'}); return;
+      }
       if(target.dataset.mode) {mode=target.dataset.mode;updateToolbar();reset();return;}
       if(target.dataset.line) {select(target.dataset.line);el.stage.scrollIntoView({block:'center'});return;}
       switch(target.dataset.act) {

@@ -292,8 +292,19 @@ def check_contacts(model):
     graph, used, tags = Groups(), {}, defaultdict(set)
     boards = {b["id"]:(b["x"],b["z"]) for b in model["boards"]}
     parts = {p["id"]:p for p in model["parts"]}
-    rows = dict(zip("abcdefghij",[5,6,7,8,9,12,13,14,15,16]))
-    rows.update({"top+":1,"top-":2,"bot+":19,"bot-":20})
+    rows = dict(zip("jihgfedcba",[5,6,7,8,9,12,13,14,15,16]))
+    rows.update({"top-":1,"top+":2,"bot-":19,"bot+":20})
+    for part in parts.values():
+        if part["kind"]=="ic":
+            pins=part["pins"]
+            size=len(pins)
+            require(re.fullmatch(r"[LR][123] e\d+",pins[0]["hole"]) and
+                    pins[0]["x"]==pins[-1]["x"] and pins[0]["z"]>pins[-1]["z"]
+                    and pins[size//2-1]["x"]>pins[0]["x"],f"Notch / pin 1 on {part['id']}")
+    for wire in model["wires"]:
+        dx=wire["from"][0]-wire["to"][0]
+        dz=wire["from"][1]-wire["to"][1]
+        require(dx*dx+dz*dz>=7.62**2-1e-6,f"Short socket span on {wire['id']}")
     def terminal(hole, strip, coords, net, owner, reserve=True):
         board,name = hole.split()
         if board in boards:
@@ -418,7 +429,19 @@ def check_sequences(logic):
     ticks(0,1)
     require(state[0]==6,"END sampled on edge 9")
     require(logic.advance(state,0,0,0,False)[0]==0,"Asynchronous reset without clock")
-    return {"sequence_trials":7,"press_boundary_codes":check,"pause_assert_edge":8,"state_accept_edge":9}
+    codes = ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..".split()
+    for continuous in (False, True):
+        state=(0,0,0,0)
+        for letter,code in zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", codes):
+            if not continuous:
+                state=(0,0,0,0)
+            for i,mark in enumerate(code):
+                ticks(1,4 if mark=="-" else 2)
+                if i+1<len(code):
+                    ticks(0,2)
+            ticks(0,10)
+            require(state[3]==8 and state[0]=={"N":6,"C":7}.get(letter,0), f"{letter} {continuous} {state}")
+    return {"sequence_trials":7,"alphabet_individual":26,"alphabet_continuous":26,"press_boundary_codes":check,"pause_assert_edge":8,"state_accept_edge":9}
 
 
 def main():

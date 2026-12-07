@@ -257,7 +257,7 @@
   function axis(coords, low, high) {
     const values = new Set(coords.map(rounded));
     values.add(rounded(low)); values.add(rounded(high));
-    const step = 2.54/3;
+    const step = 2.54;
     for (let k = Math.ceil(low/step); k*step<=high+EPS; k++) values.add(rounded(k*step));
     return [...values].sort((a,b) => a-b);
   }
@@ -417,21 +417,24 @@
     const g = new Float64Array(size), parent = new Int32Array(size);
     const seen = new Uint32Array(size), closed = new Uint32Array(size);
     const bridgeSpan = new Float64Array(size);
+    const straight = new Float64Array(size);
+    const modelBoard = id => /^[LR][1-3]$/.test(id);
     let run = 0;
     return function find(wire,guardLevels,bridgeLimit,reverse=false) {
       run++;
       const support=grid.supportFor(wire);
       const origin=reverse?wire.to:wire.from, dest=reverse?wire.from:wire.to;
+      const minRun = modelBoard(wire.fromBoard) && modelBoard(wire.toBoard) ? 2.54 : 0;
       const from = index(origin), to = index(dest), heap = new MinHeap();
       const start = from*3+2, tx = x[to%nx], tz = z[Math.floor(to/nx)];
-      parent[start] = -1; seen[start] = run; g[start] = 0; bridgeSpan[start] = 0; heap.push(start,0);
+      parent[start] = -1; seen[start] = run; g[start] = 0; straight[start] = 0; bridgeSpan[start] = 0; heap.push(start,0);
       while (heap.nodes.length) {
         const state = heap.pop();
         if (closed[state] === run) continue;
         closed[state] = run;
         const pos = Math.floor(state/3), dir = state%3, n = pos%area, h = Math.floor(pos/area);
         const ix = n%nx, iz = Math.floor(n/nx);
-        if (n === to && h === 0) {
+        if (n === to && h === 0 && (dir===2 || straight[state]>=minRun-EPS)) {
           const points = [[tx,0,tz]]; let s = state;
           while (s >= 0) {
             const i = Math.floor(s/3), v = i%area;
@@ -451,13 +454,14 @@
           if (closed[child] === run) return;
           // A down-and-back spur cannot split a bridge into two physical spans.
           if (parent[state]>=0 && Math.floor(parent[state]/3)===Math.floor(child/3)) return;
+          if (dir !== 2 && dir !== direction && straight[state]<minRun-EPS) return;
           const span = nh===0 ? 0 : bridgeSpan[state]+(direction===2 ? 0 : length);
           if (span > bridgeLimit+EPS) return;
-          const weight = direction === 2 ? 1.25 : 1+h*2.8;
-          const bend = dir !== direction ? (dir === 2 || direction === 2 ? 2.4 : 1.7) : 0;
+          const weight = direction === 2 ? 1.25 : 1+h*0.8;
+          const bend = dir !== direction ? 16 : 0;
           const ng = g[state]+weight*length+bend;
           if (seen[child] === run && ng >= g[child]-EPS) return;
-          seen[child] = run; g[child] = ng; parent[child] = state; bridgeSpan[child] = span;
+          seen[child] = run; g[child] = ng; parent[child] = state; bridgeSpan[child] = span; straight[child] = (dir===direction ? straight[state] : 0) + length;
           const remaining = Math.abs(tx-x[next%nx])+Math.abs(tz-z[Math.floor(next/nx)])+nh*RISE;
           heap.push(child,ng+1.17*remaining);
         }
@@ -473,7 +477,7 @@
   }
 
   function wireCost(path) {
-    let cost = 1.7*path.length;
+    let cost = 20*path.length;
     for (let j=1; j<path.length; j++) {
       const a = path[j-1], b = path[j];
       const h = Math.max(0,(a[1]-BASE)/RISE);
@@ -488,12 +492,14 @@
     }
     const routes = Array(model.wires.length).fill(null);
     const length = w => Math.abs(w.from[0]-w.to[0])+Math.abs(w.from[1]-w.to[1]);
-    const order = model.wires.map((wire,i) => ({wire,i}))
-      .sort((a,b) => length(a.wire)-length(b.wire) || a.i-b.i);
+    // Reserve long routes before local links occupy their approach lanes.
+    const routeOrder=(a,b)=>(length(b.wire)>110)-(length(a.wire)>110) ||
+      length(a.wire)-length(b.wire) || a.i-b.i;
+    const order=model.wires.map((wire,i)=>({wire,i}));
     const failures=new Map();
     for (let trial=0;trial<40;trial++) {
       const guardLevels=LEVELS;
-      order.sort((a,b)=>(failures.get(b.i)||0)-(failures.get(a.i)||0) || length(a.wire)-length(b.wire) || a.i-b.i);
+      order.sort((a,b)=>(failures.get(b.i)||0)-(failures.get(a.i)||0) || routeOrder(a,b));
       const grid = makeGrid(model), find = makeSearch(grid);
       const use = (p,delta) => {
         for (let j=1; j<p.length; j++) grid.occupy(p[j-1],p[j],delta);
@@ -517,15 +523,23 @@
       }
       // Revisit the expensive routes after all insertion columns have been released.
       // Other wires remain in the occupancy grid throughout each replacement.
-      const byCost = order.map(({wire,i}) => ({wire,i,score:wireCost(routes[i])}))
-        .sort((a,b) => b.score-a.score);
-      for (const {wire,i,score} of byCost) {
-        use(routes[i],-1);
-        grid.externalContact(wire,-1);
-        const alternate = find(wire,0,BRIDGE_LIMIT);
-        grid.externalContact(wire,1);
-        if (alternate && wireCost(alternate) < score-EPS) routes[i] = alternate;
-        use(routes[i],1);
+      for (let pass=0; pass<4; pass++) {
+        let improved=false;
+        const byCost=order.slice().sort((a,b)=>wireCost(routes[b.i])-wireCost(routes[a.i]));
+        for (const {wire,i} of byCost) {
+          use(routes[i],-1);
+          grid.externalContact(wire,-1);
+          for (const reverse of [false,true]) {
+            const alternate=find(wire,0,BRIDGE_LIMIT,reverse);
+            if (alternate && wireCost(alternate)<wireCost(routes[i])-EPS) {
+              routes[i]=alternate;
+              improved=true;
+            }
+          }
+          grid.externalContact(wire,1);
+          use(routes[i],1);
+        }
+        if (!improved) break;
       }
       break;
     }

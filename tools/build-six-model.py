@@ -8,8 +8,8 @@ import math
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT/"dist" if (ROOT/"dist").is_dir() else ROOT
 PITCH = 2.54
-ROWS = dict(zip("abcdefghij", [5,6,7,8,9,12,13,14,15,16]))
-ROWS.update({"top+":1, "top-":2, "bot+":19, "bot-":20})
+ROWS = dict(zip("jihgfedcba", [5,6,7,8,9,12,13,14,15,16]))
+ROWS.update({"top-":1, "top+":2, "bot-":19, "bot+":20})
 RAIL = [3+g*6+i for g in range(10) for i in range(5)]
 boards = [{"id":f"{side}{r+1}","x":c*165.1,"z":round(r*55.88,2)}
           for c,side in enumerate("LR") for r in range(3)]
@@ -82,7 +82,7 @@ for idx,(old,role,part,netlist) in enumerate(records):
     half=len(netlist)//2
     pins=[]
     for n,net in enumerate(netlist,1):
-        row='f' if n<=half else 'e'
+        row='e' if n<=half else 'f'
         h=hole(board,row,col+(n-1 if n<=half else 2*half-n))
         pins.append(pin(n,h,net))
     fam='74HC' if part=='7414' else '74LS'
@@ -90,8 +90,8 @@ for idx,(old,role,part,netlist) in enumerate(records):
     a,b=pins[0],pins[half-1]
     body(ident,board,label,"ic",pins,[a['x']-2.25,a['z']-7.2,b['x']+2.25,a['z']-.42],4,part=part,legacyId=old,fam=fam,role=role)
     # VCC terminal strip to the nearest ground rail. Choose 100-nF ceramic
-    # with formed leads to match the listed sockets (~7.62 mm).
-    c=pin('VCC',hole(board,'a',col),'VCC')
+    # with formed leads to match the listed sockets (10.16 mm centre to centre).
+    c=pin('VCC',hole(board,'j',col),'VCC')
     g=pin('GND',hole(board,'top-',col),'GND')
     pair_body("C-"+ident,board,"100 nF","capacitor",[c,g])
 
@@ -99,15 +99,15 @@ board='L1'
 for ident,col,nets_ab in [('MORSE',50,('VCC','MORSE_RAW')),('RST',57,('GND','RST_N'))]:
     pp=[]
     for dc,net in enumerate(nets_ab):
-        pair=[pin(f"{dc+1}{r}",hole(board,r,col+dc*2),net) for r in ('e','f')]
+        pair=[pin(f"{dc+1}{r}",hole(board,r,col+dc*2),net) for r in ('f','e')]
         pp.extend(pair)
         fixed_links.append([p['strip'] for p in pair])
     body(ident,board,ident,'button',pp,[pp[0]['x']-.6,pp[0]['z']+.8,pp[-1]['x']+.6,pp[-1]['z']-.8],4)
 for ident,col,net,rail,power in [('R-M',52,'MORSE_RAW','top-','GND'),('R-RST',59,'RST_N','top+','VCC')]:
     dest=min(RAIL,key=lambda c:abs(c-col) if hole(board,rail,c)['hole'] not in used else 999)
-    pp=[pin(1,hole(board,'a',col),net),pin(2,hole(board,rail,dest),power)]
+    pp=[pin(1,hole(board,'j',col),net),pin(2,hole(board,rail,dest),power)]
     pair_body(ident,board,'10 kΩ','resistor',pp)
-pp=[pin(1,hole(board,'j',52),'MORSE_RAW'),pin(2,hole(board,'bot-',52),'GND')]
+pp=[pin(1,hole(board,'a',52),'MORSE_RAW'),pin(2,hole(board,'bot-',52),'GND')]
 pair_body('C-M',board,'100 nF','capacitor',pp)
 pp=[pin('+',hole(board,'top+',6),'VCC'),pin('−',hole(board,'top-',6),'GND')]
 pair_body('C-IN',board,'100 µF','capacitor',pp,1.9)
@@ -115,9 +115,9 @@ pair_body('C-IN',board,'100 µF','capacitor',pp,1.9)
 for letter,col,net in [('N',52,'Y6N'),('C',58,'Y7N')]:
     ident='LED-'+letter
     middle='ANODE_'+letter
-    r=[pin(1,hole('L3','top+',col),'VCC'),pin(2,hole('L3','a',col),middle)]
+    r=[pin(1,hole('L3','top+',col),'VCC'),pin(2,hole('L3','j',col),middle)]
     pair_body('R-'+letter,'L3','1.5 kΩ','resistor',r)
-    led=[pin('A',hole('L3','c',col),middle),pin('K',hole('L3','c',col+1),net)]
+    led=[pin('A',hole('L3','h',col),middle),pin('K',hole('L3','h',col+1),net)]
     pair_body(ident,'L3',ident,'led',led,2.25)
 
 # Terminations at the Blue Pill and the USB power breakout. Header row is
@@ -191,7 +191,8 @@ for net,ss in sorted(nets.items(),key=lambda item:(item[0] not in ('VCC','GND'),
         join(a,b,net)
         merge(a['strip'],b['strip'])
         a=holes[f'USB {lab}2']; rail='top-' if net=='GND' else 'top+'
-        b=hole('L1',rail,4 if net=='GND' else 3)
+        target=hole('L1',rail,4 if net=='GND' else 3)
+        b=min(free[target['strip']],key=lambda h:abs(h['x']-target['x']))
         join(a,b,net)
         merge(a['strip'],b['strip'])
     # Candidate edges use real free sockets; preference for short same-board links.
@@ -199,8 +200,13 @@ for net,ss in sorted(nets.items(),key=lambda item:(item[0] not in ('VCC','GND'),
     for a,b in combinations(sorted(ss),2):
         for h in free[a]:
             for j in free[b]:
-                d=abs(h['x']-j['x'])+abs(h['z']-j['z'])+(8 if h['board']!=j['board'] else 0)
-                edges.append((round(d,2),h['hole'],j['hole']))
+                d=abs(h['x']-j['x'])+abs(h['z']-j['z'])+(45 if h['board']!=j['board'] else 0)
+                span=math.hypot(h['x']-j['x'],h['z']-j['z'])
+                # Use a longer socket on the same copper strip before accepting tight folds.
+                tight=900 if span < 2*PITCH-.01 else 90 if span < 3*PITCH-.01 else 0
+                turns=0 if h['x']==j['x'] or h['z']==j['z'] else 4
+                clearance=sum(3 for pad in (h,j) if pad.get('row') in ('g','d'))
+                edges.append((round(d+tight+turns+clearance,2),h['hole'],j['hole']))
     for _,u,v in sorted(edges):
         a,b=holes[u],holes[v]
         if root(a['strip'])==root(b['strip']) or a not in free[a['strip']] or b not in free[b['strip']]:continue
@@ -209,6 +215,6 @@ for net,ss in sorted(nets.items(),key=lambda item:(item[0] not in ('VCC','GND'),
     assert len({root(s) for s in ss})==1,(net,[s for s in ss if not free[s]])
 # Check electrical copper reuse independently of geometric path planning.
 assert len({str(pt) for w in wires for pt in [w['from'],w['to']]})==2*len(wires)
-model=dict(boards=boards,parts=parts,links=fixed_links,obstacles=obstacles,wires=wires,routeBounds=dict(x1=-69,z1=-5,x2=332,z2=168))
+model=dict(geometry=dict(pitch=PITCH,width=165,depth=55,firstColumnX=2*PITCH,columns=63,railColumns=RAIL,rows={k:round(v*PITCH,2) for k,v in ROWS.items()}),boards=boards,parts=parts,links=fixed_links,obstacles=obstacles,wires=wires,routeBounds=dict(x1=-69,z1=-5,x2=332,z2=168))
 (DIST/'six-model.js').write_text('window.SIX_MODEL = '+json.dumps(model,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 print('wires',len(wires),'cross-board',sum(w['fromBoard'] in origins and w['toBoard'] in origins and w['fromBoard']!=w['toBoard'] for w in wires))
