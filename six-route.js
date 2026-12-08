@@ -1,4 +1,4 @@
-/* Orthogonal breadboard wiring. Coordinates and clearances are in millimetres. */
+/* Breadboard wire routing. Coordinates and clearances are in millimetres. */
 (() => {
   'use strict';
   const GAP = 1.35, BODY = 0.65, BASE = 0.8, RISE = 1.6, LEVELS = 3, EPS = 1e-6;
@@ -9,6 +9,8 @@
   const intervalGap = (a, b, c, d) => Math.max(c - b, a - d, 0);
   const layerY = h => rounded(BASE + RISE * h);
   const allLevels = (1 << LEVELS) - 1;
+  const flatDiagonal=(a,b)=>Math.abs(a[1]-b[1])<=EPS &&
+    Math.abs(a[0]-b[0])>EPS && Math.abs(a[2]-b[2])>EPS;
 
   function box(a, b) {
     return [Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
@@ -21,6 +23,12 @@
   function planDistance2(a, body) {
     return sq(intervalGap(a[0], a[1], body.x1, body.x2)) +
       sq(intervalGap(a[4], a[5], body.z1, body.z2));
+  }
+  function diagonalBodyDistance2(a,b,body) {
+    if (inRegion(body,a[0],a[2]) || inRegion(body,b[0],b[2])) return 0;
+    const {x1,x2,z1,z2}=body, y=a[1];
+    const corners=[[x1,y,z1],[x2,y,z1],[x2,y,z2],[x1,y,z2]];
+    return Math.min(...corners.map((c,i)=>segmentDistance2(a,b,c,corners[(i+1)%4])));
   }
 
   function sixLeadPath(part,pin) {
@@ -117,6 +125,12 @@
   // Check the complete projected segment, including intervals between vertices.
   // A bend or height change in the open seam has no supporting board.
   function supportedSegment(policy,a,b) {
+    if (flatDiagonal(a,b)) {
+      // A single board is convex. Two points inside its insulated boundary
+      // keep the entire straight shelf on that same board.
+      return !policy.external && policy.regions.length===1 && policy.regions[0].axis===-1 &&
+        [a,b].every(p=>inRegion(policy.regions[0],p[0],p[2]));
+    }
     const axis=a[0]!==b[0]?0:a[2]!==b[2]?1:2;
     if (axis===2) return policy.regions.some(r=>permits(r,2,0) && inRegion(r,a[0],a[2]));
     const k=axis===0?0:2, sign=Math.sign(b[k]-a[k]);
@@ -174,9 +188,12 @@
       for (let j = 1; j <= last; j++) {
         const a = path[j-1], b = path[j], bounds = box(a,b);
         const changes = [0,1,2].filter(axis => Math.abs(a[axis]-b[axis]) > EPS);
-        if (changes.length !== 1 || ((j === 1 || j === last) && changes[0] !== 1))
+        const diagonal=flatDiagonal(a,b);
+        const directShelf=diagonal && last===3 && j===2 && wire.fromBoard===wire.toBoard &&
+          policy && supportedSegment(policy,a,b);
+        if ((changes.length !== 1 && !directShelf) || ((j === 1 || j === last) && changes[0] !== 1))
           report.errors.push({wire:wire.id, segment:j, issue:'invalid bend or insertion'});
-        const length = Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+        const length = Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
         wireLength += length;
         report.maxHeight = Math.max(report.maxHeight,bounds[3]);
         if (changes[0] !== 1 && bounds[2] > BASE+EPS) {
@@ -198,7 +215,8 @@
             bounds[4]<envelope.z1-EPS || bounds[5]>envelope.z2+EPS))
           report.errors.push({wire:wire.id, segment:j, issue:'outside routing bounds'});
         for (const obstacle of model.obstacles || []) {
-          const d = planDistance2(bounds,obstacle); bodyMin2 = Math.min(bodyMin2,d);
+          const d = diagonal ? diagonalBodyDistance2(a,b,obstacle) : planDistance2(bounds,obstacle);
+          bodyMin2 = Math.min(bodyMin2,d);
           if (d < sq(BODY)-EPS) report.errors.push({wire:wire.id, segment:j,
             issue:'component footprint', component:obstacle.id, clearance:Math.sqrt(d)});
         }
@@ -208,7 +226,7 @@
           for (const leg of lead.segments) {
             const lower = distance2(bounds,leg.bounds);
             if (lower>Math.max(leadMin2,sq(LEAD_GAP))+EPS) continue;
-            const d = leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
+            const d = diagonal || leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
             if (d<leadMin2) {
               leadMin2 = d; report.closestLead = [wire.id,lead.part.id,lead.pin.label];
             }
@@ -216,7 +234,7 @@
               component:lead.part.id,pin:lead.pin.label,clearance:Math.sqrt(d)});
           }
         }
-        segments.push({wi, bounds, j});
+        segments.push({wi,bounds,j,a,b,diagonal});
       }
       report.boardCrossings+=crossings;
       if (policy && crossings!==policy.expected)
@@ -231,12 +249,12 @@
       for (let j = i+1; j < segments.length; j++) {
         const b = segments[j], dx = Math.max(0,b.bounds[0]-a.bounds[1]);
         if (dx*dx > Math.max(min2,sq(GAP))+EPS) break;
+        const d = a.diagonal || b.diagonal ? segmentDistance2(a.a,a.b,b.a,b.b) : distance2(a.bounds,b.bounds);
         if (a.wi === b.wi) {
-          if (Math.abs(a.j-b.j)>1 && distance2(a.bounds,b.bounds)<EPS*EPS)
+          if (Math.abs(a.j-b.j)>1 && d<EPS*EPS)
             report.errors.push({wire:model.wires[a.wi].id, segments:[a.j,b.j], issue:'self-intersection'});
           continue;
         }
-        const d = distance2(a.bounds,b.bounds);
         if (d < min2) {
           min2 = d; report.closestPair = [model.wires[a.wi].id,model.wires[b.wi].id];
         }
@@ -389,6 +407,7 @@
   function simplify(points) {
     const path = [];
     for (const p of points) {
+      if (path.length && p.every((v,i)=>v===path[path.length-1][i])) continue;
       if (path.length >= 2) {
         const a = path[path.length-2], b = path[path.length-1];
         const axis = [0,1,2].find(i => a[i]!==b[i]);
@@ -420,11 +439,11 @@
     const straight = new Float64Array(size);
     const modelBoard = id => /^[LR][1-3]$/.test(id);
     let run = 0;
-    return function find(wire,guardLevels,bridgeLimit,reverse=false) {
+    return function find(wire,guardLevels,bridgeLimit,reverse=false,minimumRun,bendCost=16,soft=null) {
       run++;
       const support=grid.supportFor(wire);
       const origin=reverse?wire.to:wire.from, dest=reverse?wire.from:wire.to;
-      const minRun = modelBoard(wire.fromBoard) && modelBoard(wire.toBoard) ? 2.54 : 0;
+      const minRun = minimumRun ?? (modelBoard(wire.fromBoard) && modelBoard(wire.toBoard) ? 2.54 : 0);
       const from = index(origin), to = index(dest), heap = new MinHeap();
       const start = from*3+2, tx = x[to%nx], tz = z[Math.floor(to/nx)];
       parent[start] = -1; seen[start] = run; g[start] = 0; straight[start] = 0; bridgeSpan[start] = 0; heap.push(start,0);
@@ -447,9 +466,23 @@
           continue;
         }
         function move(next, nh, direction, edgeNode, level, length) {
-          if (support && !(support[direction][edgeNode] & ((next>=n)!==reverse?1:2))) return;
-          // Leave access to the pending terminals until their own wire is routed.
-          if ((masks[direction][edgeNode] & (1<<level)) || (level<guardLevels && pins[direction][edgeNode])) return;
+          const sign=next>=n?1:-1, bits=(sign>0)!==reverse?1:2;
+          let congestion=0;
+          // Start a turn with the entire minimum straight run. Otherwise a
+          // cheaper but too-short arrival at the same cell can hide a legal turn.
+          for (;;) {
+            if (support && !(support[direction][edgeNode]&bits)) return;
+            const blocked=masks[direction][edgeNode] & (1<<level);
+            if ((blocked && (!soft || soft.fixed[direction][edgeNode] & (1<<level))) ||
+                (level<guardLevels && pins[direction][edgeNode])) return;
+            if(blocked) congestion+=soft.penalty;
+            if (minimumRun===undefined || dir===direction || direction===2 || length>=minRun-EPS) break;
+            const coords=direction===0?x:z, idx=direction===0?next%nx:Math.floor(next/nx);
+            if (idx+sign<0 || idx+sign>=coords.length) return;
+            const step=direction===0?sign:sign*nx;
+            edgeNode=Math.min(next,next+step); next+=step;
+            length+=Math.abs(coords[idx+sign]-coords[idx]);
+          }
           const child = (nh*area+next)*3+direction;
           if (closed[child] === run) return;
           // A down-and-back spur cannot split a bridge into two physical spans.
@@ -458,8 +491,8 @@
           const span = nh===0 ? 0 : bridgeSpan[state]+(direction===2 ? 0 : length);
           if (span > bridgeLimit+EPS) return;
           const weight = direction === 2 ? 1.25 : 1+h*0.8;
-          const bend = dir !== direction ? 16 : 0;
-          const ng = g[state]+weight*length+bend;
+          const bend = dir !== direction ? bendCost : 0;
+          const ng = g[state]+weight*length+bend+congestion;
           if (seen[child] === run && ng >= g[child]-EPS) return;
           seen[child] = run; g[child] = ng; parent[child] = state; bridgeSpan[child] = span; straight[child] = (dir===direction ? straight[state] : 0) + length;
           const remaining = Math.abs(tx-x[next%nx])+Math.abs(tz-z[Math.floor(next/nx)])+nh*RISE;
@@ -484,6 +517,83 @@
       cost += (Math.abs(b[0]-a[0])+Math.abs(b[2]-a[2]))*(1+2.8*h)+1.25*Math.abs(b[1]-a[1]);
     }
     return cost;
+  }
+
+  // Move complete runs in their plane, or replace a dogleg with a shortest
+  // orthogonal connection. A moved corner must still clear the occupied grid.
+  function polishRoute(grid,wire,initial,cost,accept=()=>true) {
+    const support=grid.supportFor(wire), cache=new Map();
+    const axes=[grid.x,[0,BASE,layerY(1),layerY(2)],grid.z];
+    function clear(a,b) {
+      const key=a.join(',')+'>'+b.join(',');
+      if (cache.has(key)) return cache.get(key);
+      const k=a.findIndex((v,i)=>v!==b[i]);
+      if (k<0 || a.some((v,i)=>i!==k && v!==b[i])) return false;
+      const dir=k===0?0:k===1?2:1, sign=Math.sign(b[k]-a[k]);
+      const bits=sign>0?1:2;
+      const start=sign>0?a:b, end=sign>0?b:a;
+      let n=grid.index([start[0],start[2]]), h=Math.max(0,Math.round((start[1]-BASE)/RISE));
+      let ok=true;
+      const values=axes[k], step=k===0?1:grid.nx;
+      for (let i=lowerBound(values,start[k]);values[i]<end[k]-EPS;i++) {
+        if (k===1 && values[i]===0) continue;
+        if ((support && !(support[dir][n]&bits)) || (grid.masks[dir][n]&(1<<h))) {ok=false;break;}
+        if (k===1) h++;
+        else n+=step;
+      }
+      cache.set(key,ok);
+      return ok;
+    }
+    let path=initial, bestCost=cost(path);
+    for (let pass=0;pass<12;pass++) {
+      const source=path, last=source.length-1;
+      function tryPath(points) {
+        const candidate=simplify(points), final=candidate.length-1;
+        if (final<3 || candidate[1][1]===0 || candidate[final-1][1]===0) return;
+        const value=cost(candidate);
+        if (value>=bestCost-EPS) return;
+        let bridge=0;
+        for (let j=1;j<=final;j++) {
+          const a=candidate[j-1],b=candidate[j];
+          if ((j===1 || j===final) && (a[0]!==b[0] || a[2]!==b[2])) return;
+          if (j>1 && j<final && (a[1]===0 || b[1]===0)) return;
+          if (!clear(a,b)) return;
+          if (Math.min(a[1],b[1])<=BASE+EPS) bridge=0;
+          else bridge+=Math.abs(a[0]-b[0])+Math.abs(a[2]-b[2]);
+          if (bridge>BRIDGE_LIMIT+EPS) return;
+        }
+        if (!continuousWire(candidate) || !accept(candidate)) return;
+        path=candidate; bestCost=value;
+      }
+      for(let i=1;i<last;i++) {
+        for(let j=i+2;j<last;j++) {
+          const a=source[i],b=source[j], moves=[0,1,2].filter(k=>a[k]!==b[k]);
+          const prefix=source.slice(0,i+1), suffix=source.slice(j);
+          function join(p,left,via) {
+            if (left.length<2) {tryPath([...prefix,...via,...suffix]);return;}
+            for (const k of left) {
+              const corner=p.slice(); corner[k]=b[k];
+              join(corner,left.filter(axis=>axis!==k),[...via,corner]);
+            }
+          }
+          join(a,moves,[]);
+        }
+        const k=source[i].findIndex((v,axis)=>v!==source[i-1][axis]);
+        let end=i;
+        while (end<last && source[end+1][k]===source[i][k]) end++;
+        if (end===last || end===i) continue;
+        const v=source[i][k], values=axes[k], index=lowerBound(values,v);
+        const options=new Set([source[i-1][k],source[end+1][k],...values.slice(Math.max(0,index-4),index+5)]);
+        for (const dest of options) {
+          if (dest===v || (k===1 && dest===0)) continue;
+          const points=source.slice();
+          for (let j=i;j<=end;j++) {points[j]=source[j].slice();points[j][k]=dest;}
+          tryPath(points);
+        }
+      }
+      if (source===path) break;
+    }
+    return path;
   }
 
   function routeSixBoard(model) {
@@ -547,10 +657,134 @@
     return routes;
   }
 
+  // Keep the sockets fixed. A positive congestion penalty also searches through
+  // occupied lanes, then attempts to relocate the displaced wires as one group.
+  function refineSixBoardRoutes(model,seed,{
+    minimumRun=5.08,bendCost=38,passes=4,congestionPenalty=0,shortPenalty=650,lengthWeight=0
+  }={}) {
+    const initial=checkSixBoardRoutes(model,seed);
+    if (!initial.ok) throw new Error('The seed routes must pass the geometry check.');
+    const grid=makeGrid(model), find=makeSearch(grid), routes=seed.slice();
+    const occupy=(path,delta)=>{
+      for (let j=1;j<path.length;j++) grid.occupy(path[j-1],path[j],delta,GAP,-1,flatDiagonal(path[j-1],path[j]));
+    };
+    function cost(path) {
+      let value=wireCost(path)+42*(path.length-2)+90*Math.max(0,path.length-18);
+      let total=0;
+      for(let j=1;j<path.length;j++) total+=Math.abs(path[j][0]-path[j-1][0])+
+        Math.abs(path[j][1]-path[j-1][1])+Math.abs(path[j][2]-path[j-1][2]);
+      value+=lengthWeight*total+4*Math.max(0,total-320)+12*Math.max(0,total-440);
+      for (let j=2;j<path.length-1;j++) {
+        const a=path[j-1], b=path[j];
+        const rise=Math.abs(a[1]-b[1]);
+        if (rise) value+=rise<2?55:20;
+        else {
+          const length=Math.abs(a[0]-b[0])+Math.abs(a[2]-b[2]);
+          if (length<=2.54+EPS) value+=shortPenalty;
+          else if (length<5.08-EPS) value+=120;
+        }
+      }
+      return value;
+    }
+    const fixed=grid.masks.map(mask=>mask.slice());
+    const emptyGrid={...grid,masks:fixed};
+    routes.forEach(path=>occupy(path,1));
+    const segmentBoxes=path=>path.slice(1).map((p,j)=>box(p,path[j]));
+    const bounds=routes.map(segmentBoxes);
+    // The grid searches orthogonal moves. Leave validated direct diagonal
+    // jumpers fixed as obstacles on every refinement pass.
+    const fixedRoutes=routes.map(path=>path.length===4 && flatDiagonal(path[1],path[2]));
+    function negotiate(i,candidate) {
+      const boxes=segmentBoxes(candidate);
+      const blocked=[];
+      for(let j=0;j<routes.length;j++) if (j!==i && bounds[j].some(b=>boxes.some(c=>distance2(b,c)<GAP*GAP-EPS))) {
+        if (fixedRoutes[j]) return false;
+        blocked.push(j);
+        if (blocked.length>7) return false;
+      }
+      blocked.sort((a,b)=>routes[b].length-routes[a].length);
+      for(const j of blocked) occupy(routes[j],-1);
+      occupy(candidate,1);
+      const replacements=[];
+      let delta=cost(candidate)-cost(routes[i]);
+      for(const j of blocked) {
+        const wire=model.wires[j];
+        grid.externalContact(wire,-1);
+        let next=null;
+        for(const reverse of [false,true]) {
+          const found=find(wire,0,BRIDGE_LIMIT,reverse,minimumRun,bendCost);
+          if(found && (!next || cost(found)<cost(next))) next=found;
+        }
+        if(!next) for(const reverse of [false,true]) {
+          next=find(wire,0,BRIDGE_LIMIT,reverse,2.54,bendCost);
+          if(next) break;
+        }
+        grid.externalContact(wire,1);
+        if(!next) break;
+        replacements.push(next); occupy(next,1);
+        delta+=cost(next)-cost(routes[j]);
+      }
+      const accept=replacements.length===blocked.length && delta<-EPS;
+      occupy(candidate,-1);
+      // The candidate is installed by the caller. Restore every displaced
+      // original if even one of the replacement paths failed.
+      blocked.forEach((j,k)=>{
+        if (accept) {
+          routes[j]=replacements[k];
+          bounds[j]=segmentBoxes(routes[j]);
+        } else {
+          if(replacements[k]) occupy(replacements[k],-1);
+          occupy(routes[j],1);
+        }
+      });
+      return accept;
+    }
+    for (let pass=0;pass<passes;pass++) {
+      let changed=false;
+      const order=routes.map((path,i)=>({i,value:cost(path)})).sort((a,b)=>b.value-a.value);
+      for (const {i} of order) {
+        if (fixedRoutes[i]) continue;
+        const wire=model.wires[i], original=routes[i];
+        occupy(original,-1);
+        grid.externalContact(wire,-1);
+        routes[i]=polishRoute(grid,wire,original,cost);
+        for (const reverse of [false,true]) {
+          const candidate=find(wire,0,BRIDGE_LIMIT,reverse,minimumRun,bendCost);
+          if (candidate && cost(candidate)<cost(routes[i])-EPS) routes[i]=candidate;
+        }
+        if(congestionPenalty) {
+          grid.terminal(wire.from,-1);grid.terminal(wire.to,-1);
+          for(const reverse of [false,true]) {
+            const candidate=find(wire,1,BRIDGE_LIMIT,reverse,minimumRun,bendCost,{fixed,penalty:congestionPenalty});
+            if(candidate && cost(candidate)<cost(routes[i])-EPS && negotiate(i,candidate)) routes[i]=candidate;
+          }
+          grid.terminal(wire.from,1);grid.terminal(wire.to,1);
+          const hasShort=routes[i].some((b,j)=>{
+            const a=routes[i][j-1];
+            return a && a[1]===b[1] && Math.abs(a[0]-b[0])+Math.abs(a[2]-b[2])<=2.54+EPS;
+          });
+          if(hasShort) polishRoute(emptyGrid,wire,routes[i],cost,candidate=>{
+            if(!negotiate(i,candidate)) return false;
+            routes[i]=candidate;
+            return true;
+          });
+        }
+        grid.externalContact(wire,1);
+        occupy(routes[i],1);
+        bounds[i]=segmentBoxes(routes[i]);
+        if (routes[i]!==original) changed=true;
+      }
+      if (!changed) break;
+    }
+    routes.report=checkSixBoardRoutes(model,routes);
+    return routes;
+  }
+
   const target = typeof window === 'undefined' ? globalThis : window;
   target.SIX_WIRE_RADIUS = WIRE_RADIUS;
   target.SIX_LEAD_RADIUS = LEAD_RADIUS;
   target.sixLeadPath = sixLeadPath;
   target.routeSixBoard = routeSixBoard;
+  target.refineSixBoardRoutes = refineSixBoardRoutes;
   target.checkSixBoardRoutes = checkSixBoardRoutes;
 })();

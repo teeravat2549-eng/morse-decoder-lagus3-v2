@@ -1488,9 +1488,9 @@
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <a class="btn btn-primary" href="breadboard.html?layout=photo22-v4" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
-            <a class="btn" href="LAGUS3-six-wire-cuts.csv?layout=photo22-v4" download style="background:white;color:#163945">ดาวน์โหลดใบตัดสาย 261 เส้น (CSV)</a>
-            <a class="btn" href="six-ic-map.svg?layout=photo22-v4" target="_blank" download="six-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
+            <a class="btn btn-primary" href="breadboard.html?layout=wire22-v5" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn" href="LAGUS3-six-wire-cuts.csv?layout=wire22-v5" download style="background:white;color:#163945">ดาวน์โหลดใบตัดสาย 261 เส้น (CSV)</a>
+            <a class="btn" href="six-ic-map.svg?layout=wire22-v5" target="_blank" download="six-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
           </div>
         </div>
       </div>
@@ -1501,8 +1501,8 @@
         <p style="margin-top:0; color:var(--text-muted);">
           ผังแสดงเบอร์ IC และคอลัมน์ของขา 1 แยกตามบอร์ด อ่านรหัสตำแหน่งเดียวกับตารางสาย เช่น L3-U4 คือ IC ตัวที่สี่บนบอร์ด L3
         </p>
-        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('six-ic-map.svg?layout=photo22-v4','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (6 บอร์ด 2×3) รุ่น STM32 PA8')">
-          <img src="six-ic-map.svg?layout=photo22-v4" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L3 และ R1–R3" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('six-ic-map.svg?layout=wire22-v5','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (6 บอร์ด 2×3) รุ่น STM32 PA8')">
+          <img src="six-ic-map.svg?layout=wire22-v5" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L3 และ R1–R3" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
           <div class="img-cap">คลิกเพื่อขยายผังตำแหน่ง IC และเส้นทาง Clock</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
@@ -1520,10 +1520,10 @@
           <div>
             <h2 style="margin:0;color:#1e40af;">8.3 ผังสาย 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
             <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
-              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html?layout=photo22-v4#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
+              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html?layout=wire22-v5#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
             </p>
           </div>
-          <a class="btn btn-primary no-print" href="breadboard.html?layout=photo22-v4" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+          <a class="btn btn-primary no-print" href="breadboard.html?layout=wire22-v5" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
         </div>
         <div id="bb-iframe-host">
           <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
@@ -2143,7 +2143,7 @@
           <p>ถ้าดูปุ่มตอนปล่อยจะอ่านได้ 0 ทั้งตอนที่เพิ่งปล่อยและตอนที่วางมือไว้นานแล้ว 7474 จึงเก็บระดับที่เคยอ่านไว้เป็น MORSE_PREV เมื่อค่านี้เป็น 1 แต่ปุ่มปัจจุบันเป็น 0 จะได้ <code>PULSE = MORSE_PREV · ¬Morse_In</code> ช่วงนี้เริ่มตอนปล่อยและจบเมื่อขอบถัดไปอ่านว่าปล่อย ถ้าแตะแล้วปล่อยระหว่างขอบจนไม่เคยอ่านว่ากด ก็อาจไม่มี PULSE</p>
           <p>ขณะที่กด PRESS_COUNT นับขอบขึ้น ถ้านับได้ 1–3 ขอบแล้วปล่อยจึงส่ง DOT ถ้าถึง 4 ให้เก็บผลว่าเป็น DASH และหยุดนับ เพื่อไม่ให้การกดนานทำให้ตัวนับวนกลับมาเป็นค่าของจุด เมื่อปล่อยจึงใช้ PULSE ส่งผลเพียงครั้งเดียว ตัวนับพักวัดอีกเรื่องหนึ่ง คือช่วงที่ไม่มีสัญลักษณ์ถัดมา จึงมี PAUSE_COUNT แยกจากตัวนับกด</p>
           <p>ลองส่ง N ด้วย Clock 4 Hz หนึ่งคาบเท่ากับ 250 ms กดขีด 4 คาบ ปล่อยคั่น 2 คาบ กดจุด 2 คาบ แล้วปล่อย 10 คาบ ตรวจที่ขอบที่ 8 หลังปล่อยจุด ตัวนับพักแตะ 8 และหยุด ทำให้ X=11 ขณะที่ Q ยังเป็น S2 ขอบที่ 9 รับ END จึงเข้า S6 เปิดไฟ N ขอบที่ 10 ยังเห็นตัวนับเป็น 8 และไฟยังติด</p>
-          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="breadboard.html?layout=photo22-v4#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
+          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="breadboard.html?layout=wire22-v5#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2618,7 +2618,7 @@
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe src="breadboard.html?layout=photo22-v4" style="width:100%; height:840px; border:2px solid #1e40af; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe src="breadboard.html?layout=wire22-v5" style="width:100%; height:840px; border:2px solid #1e40af; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
