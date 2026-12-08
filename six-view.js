@@ -23,6 +23,7 @@
     const bands=value==='10kω'?['brown','black','orange','gold']:value==='1.5kω'?['brown','green','red','gold']:[];
     return bands.map(name=>bandColors[name]);
   }
+  const capacitorLabels = {'C-M':'C-M · 100 nF กรองปุ่ม Morse','C-IN':'C-IN · 100 µF ไฟเข้า'};
   const labels = { local: 'สัญญาณในบอร์ด', cross: 'สายข้ามเบรดบอร์ด', external: 'สายโมดูลภายนอก', power: 'ไฟเลี้ยงในบอร์ด', ground: 'กราวด์ในบอร์ด' };
   const laneRows = Object.entries(layout.rows).filter(([name]) => name.length === 1);
   const railRows = Object.entries(layout.rows).filter(([name]) => name.length > 1)
@@ -375,7 +376,8 @@
       for(const p of partGeometry) {
         const c=[(p.x1+p.x2)/2,p.h+.16,(p.z1+p.z2)/2];
         if (p.type==='ic' || p.type==='board' || scale>3) {
-          out.push(labelAt(c,p.type==='sleeve'?p.label:p.id || p.label,between(scale*1.75,6.5,14),'#fff','#253c34','middle',2));
+          const label = p.type==='cap' && scale>=8 ? capacitorLabels[p.id] : null;
+          out.push(labelAt(c,label || (p.type==='sleeve'?p.label:p.id || p.label),between(scale*1.75,6.5,14),'#fff','#253c34','middle',2));
         }
         if (scale>=8) for(const pin of p.pins) {
           const t=pin.label ?? ''; if (!t) continue;

@@ -2,6 +2,7 @@
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
+import csv
 import json
 import math
 
@@ -89,11 +90,6 @@ for idx,(old,role,part,netlist) in enumerate(records):
     label=fam+part[2:]+('A' if part in ('74161','7474') else '')+'N'
     a,b=pins[0],pins[half-1]
     body(ident,board,label,"ic",pins,[a['x']-2.25,a['z']-7.2,b['x']+2.25,a['z']-.42],4,part=part,legacyId=old,fam=fam,role=role)
-    # VCC terminal strip to the nearest ground rail. Choose 100-nF ceramic
-    # with formed leads to match the listed sockets (10.16 mm centre to centre).
-    c=pin('VCC',hole(board,'j',col),'VCC')
-    g=pin('GND',hole(board,'top-',col),'GND')
-    pair_body("C-"+ident,board,"100 nF","capacitor",[c,g])
 
 board='L1'
 for ident,col,nets_ab in [('MORSE',50,('VCC','MORSE_RAW')),('RST',57,('GND','RST_N'))]:
@@ -175,44 +171,57 @@ def join(a,b,net):
     wires.append(dict(id=f'W{len(wires)+1}',net=net,kind=kind,fromLabel=a['hole'],toLabel=b['hole'],fromStrip=a['strip'],toStrip=b['strip'],fromBoard=a['board'],toBoard=b['board'],**{'from':[a['x'],a['z']],'to':[b['x'],b['z']]}))
     for h in (a,b): free[h['strip']].remove(h)
 
-for net,ss in sorted(nets.items(),key=lambda item:(item[0] not in ('VCC','GND'),item[0])):
-    parent={s:s for s in ss}
-    def root(s):
-        while s!=parent[s]:
-            parent[s]=parent[parent[s]]
-            s=parent[s]
-        return s
-    def merge(a,b):parent[root(a)]=root(b)
-    for a,b in fixed_links:
-        if a in ss:merge(a,b)
-    if net in ('GND','VCC'):
-        lab='GND' if net=='GND' else 'VBUS'
-        a=holes[f'USB {lab}1']; b=holes['STM32 '+('GND' if net=='GND' else '5V')]
-        join(a,b,net)
-        merge(a['strip'],b['strip'])
-        a=holes[f'USB {lab}2']; rail='top-' if net=='GND' else 'top+'
-        target=hole('L1',rail,4 if net=='GND' else 3)
-        b=min(free[target['strip']],key=lambda h:abs(h['x']-target['x']))
-        join(a,b,net)
-        merge(a['strip'],b['strip'])
-    # Candidate edges use real free sockets; preference for short same-board links.
-    edges=[]
-    for a,b in combinations(sorted(ss),2):
-        for h in free[a]:
-            for j in free[b]:
-                d=abs(h['x']-j['x'])+abs(h['z']-j['z'])+(45 if h['board']!=j['board'] else 0)
-                span=math.hypot(h['x']-j['x'],h['z']-j['z'])
-                # Use a longer socket on the same copper strip before accepting tight folds.
-                tight=900 if span < 2*PITCH-.01 else 90 if span < 3*PITCH-.01 else 0
-                turns=0 if h['x']==j['x'] or h['z']==j['z'] else 4
-                clearance=sum(3 for pad in (h,j) if pad.get('row') in ('g','d'))
-                edges.append((round(d+tight+turns+clearance,2),h['hole'],j['hole']))
-    for _,u,v in sorted(edges):
-        a,b=holes[u],holes[v]
-        if root(a['strip'])==root(b['strip']) or a not in free[a['strip']] or b not in free[b['strip']]:continue
-        join(a,b,net)
-        merge(a['strip'],b['strip'])
-    assert len({root(s) for s in ss})==1,(net,[s for s in ss if not free[s]])
+# Reuse the approved socket pairs when rebuilding an assembly with a cut list.
+# Fresh layouts without a cut list still use the socket allocator below.
+cut_list = DIST / 'LAGUS3-six-wire-cuts.csv'
+if cut_list.exists():
+    with cut_list.open(encoding='utf-8-sig', newline='') as source:
+        for record in csv.DictReader(source):
+            net = record['เน็ต']
+            a = holes[record['จุดเสียบ A']]
+            b = holes[record['จุดเสียบ B']]
+            assert a['strip'] in nets[net] and b['strip'] in nets[net], record['สาย']
+            join(a,b,net)
+            assert wires[-1]['id'] == record['สาย'], record['สาย']
+else:
+    for net,ss in sorted(nets.items(),key=lambda item:(item[0] not in ('VCC','GND'),item[0])):
+        parent={s:s for s in ss}
+        def root(s):
+            while s!=parent[s]:
+                parent[s]=parent[parent[s]]
+                s=parent[s]
+            return s
+        def merge(a,b):parent[root(a)]=root(b)
+        for a,b in fixed_links:
+            if a in ss:merge(a,b)
+        if net in ('GND','VCC'):
+            lab='GND' if net=='GND' else 'VBUS'
+            a=holes[f'USB {lab}1']; b=holes['STM32 '+('GND' if net=='GND' else '5V')]
+            join(a,b,net)
+            merge(a['strip'],b['strip'])
+            a=holes[f'USB {lab}2']; rail='top-' if net=='GND' else 'top+'
+            target=hole('L1',rail,4 if net=='GND' else 3)
+            b=min(free[target['strip']],key=lambda h:abs(h['x']-target['x']))
+            join(a,b,net)
+            merge(a['strip'],b['strip'])
+        # Candidate edges use real free sockets; preference for short same-board links.
+        edges=[]
+        for a,b in combinations(sorted(ss),2):
+            for h in free[a]:
+                for j in free[b]:
+                    d=abs(h['x']-j['x'])+abs(h['z']-j['z'])+(45 if h['board']!=j['board'] else 0)
+                    span=math.hypot(h['x']-j['x'],h['z']-j['z'])
+                    # Use a longer socket on the same copper strip before accepting tight folds.
+                    tight=900 if span < 2*PITCH-.01 else 90 if span < 3*PITCH-.01 else 0
+                    turns=0 if h['x']==j['x'] or h['z']==j['z'] else 4
+                    clearance=sum(3 for pad in (h,j) if pad.get('row') in ('g','d'))
+                    edges.append((round(d+tight+turns+clearance,2),h['hole'],j['hole']))
+        for _,u,v in sorted(edges):
+            a,b=holes[u],holes[v]
+            if root(a['strip'])==root(b['strip']) or a not in free[a['strip']] or b not in free[b['strip']]:continue
+            join(a,b,net)
+            merge(a['strip'],b['strip'])
+        assert len({root(s) for s in ss})==1,(net,[s for s in ss if not free[s]])
 # Check electrical copper reuse independently of geometric path planning.
 assert len({str(pt) for w in wires for pt in [w['from'],w['to']]})==2*len(wires)
 model=dict(geometry=dict(pitch=PITCH,width=165,depth=55,firstColumnX=2*PITCH,columns=63,railColumns=RAIL,rows={k:round(v*PITCH,2) for k,v in ROWS.items()}),boards=boards,parts=parts,links=fixed_links,obstacles=obstacles,wires=wires,routeBounds=dict(x1=-69,z1=-5,x2=332,z2=168))

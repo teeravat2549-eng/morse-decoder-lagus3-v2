@@ -356,12 +356,14 @@ def check_contacts(model):
     for letter, output in [("N","Y6N"),("C","Y7N")]:
         check_pins("R-"+letter, {"1":"VCC","2":"ANODE_"+letter},"1.5 kΩ")
         check_pins("LED-"+letter, {"A":"ANODE_"+letter,"K":output})
+    require({p["id"] for p in parts.values() if p["kind"]=="capacitor"} == {"C-M","C-IN"}, "Capacitor inventory")
     for p in parts.values():
         if p["kind"] == "ic":
-            cap = "C-"+p["id"]
-            check_pins(cap,{"VCC":"VCC","GND":"GND"},"100 nF")
-            vcc = next(pin for pin in p["pins"] if int(pin["label"])==len(p["pins"]))
-            require(vcc["strip"]==parts[cap]["pins"][0]["strip"], f"{cap} VCC local placement")
+            pin_count = len(p["pins"])
+            for number, net, source in [(pin_count,"VCC","USB VBUS2"),(pin_count//2,"GND","USB GND2")]:
+                pad = next(pin for pin in p["pins"] if pin["label"] == str(number))
+                require(pad["net"] == net and graph.root(pad["strip"]) == graph.root(source),
+                        f"{p['id']} pin {number} must reach {source}")
     return {"wires":len(model["wires"]),"occupied_holes_and_module_pads":len(used),"nets_including_supply_and_passives":sum(not n.split(".")[-1].isdigit() for n in expected)}
 
 
