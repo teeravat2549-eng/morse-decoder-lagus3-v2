@@ -55,33 +55,32 @@
       const a = stock[i-1], b = stock[i], d = b.map((v,j) => v-a[j]), n = length(a,b);
       if (n < EPS) continue;
       const axes = [0,1,2].filter(j => Math.abs(d[j]) > EPS);
-      const flatDiagonal = axes.length===2 && !axes.includes(1);
-      const signed = v => (v>0?'+':'')+mm(v);
-      const direction = flatDiagonal
-        ? `เฉียงในระนาบ XZ (ΔX ${signed(d[0])}, ΔZ ${signed(d[2])}) ยาว`
-        : axes.map(j => directions[j][Number(d[j] > 0)]).join(' / ');
+      if (axes.length!==1) throw Error('สาย '+wire.id+' มีช่วงที่ไม่ขนานกับกริด');
+      const axis = axes[0];
+      const direction = directions[axis][Number(d[axis]>0)];
       const prev = sections[sections.length-1];
       if (prev && prev.direction === direction) prev.n += n;
-      else sections.push({ direction, n, axis: axes.length === 1 ? axes[0] : -1, flatDiagonal, unit:d.map(v=>v/n) });
+      else sections.push({ direction, n, axis });
       cut += n;
     }
     const run=cut-allowanceA-allowanceB;
     const betweenBends = sections.slice(1,-1);
-    const flatRuns = betweenBends.filter(s=>s.axis===0 || s.axis===2 || s.flatDiagonal);
+    const flatRuns = betweenBends.filter(s=>s.axis===0 || s.axis===2);
     const shortestFlat = flatRuns.length ? Math.min(...flatRuns.map(s=>s.n)) : null;
     const shortFlats = flatRuns.filter(s=>s.n<=layout.pitch+EPS).length;
+    const planTurns = flatRuns.slice(1).filter((s,i)=>s.direction!==flatRuns[i].direction).length;
     const shortRises = betweenBends.filter(s=>s.axis===1 && s.n<=layout.pitch+EPS).length;
     // Divide the measured stock correction equally between the two sides of a bend.
     sections.forEach((section,i)=>{
       section.n+=bendOffset*((i>0?0.5:0)+(i+1<sections.length?0.5:0));
     });
     cut+=bendOffset*(sections.length-1);
-    const square = sections.every((s,i) => !i || Math.abs(s.unit.reduce((sum,v,k)=>sum+v*sections[i-1].unit[k],0))<EPS);
+    const square = sections.every((s,i) => !i || sections[i-1].axis!==s.axis);
     const cross = String(wire.fromBoard) !== String(wire.toBoard);
     const category = cross ? 'cross' : /^(?:VCC|VDD|\+?5V)/i.test(wire.net) ? 'power' : /^(?:GND|VSS|0V)/i.test(wire.net) ? 'ground' : 'local';
     let distance=0;
     const marks=sections.slice(0,-1).map(s=>mm(distance+=s.n)).join(' · ');
-    return {wire,path,sections,run,cut,marks,shortestFlat,shortFlats,shortRises,allowanceA,allowanceB,maxY:Math.max(...path.map(p=>p[1])),square,category,
+    return {wire,path,sections,run,cut,marks,shortestFlat,shortFlats,shortRises,planTurns,allowanceA,allowanceB,maxY:Math.max(...path.map(p=>p[1])),square,category,
       instructions:sections.map(s=>s.direction+' '+mm(s.n)).join(' → ')};
   }
 
@@ -215,10 +214,9 @@
     const tight = records.filter(r=>r.shortFlats);
     const bendCount = records.reduce((sum,r)=>sum+r.sections.length-1,0);
     const mostBends = [...records].sort((a,b)=>b.sections.length-a.sections.length).slice(0,3);
-    const base = `รุ่นก่อนมีช่วงราบไม่เกิน 1 ช่องในสาย 146 เส้น รวม 1,634 มุมทั้งชุด รุ่นนี้มีช่วงราบไม่เกิน 1 ช่องในสาย ${tight.length} เส้น และมีมุมรวม ${bendCount.toLocaleString('en-US')} มุม นับรวมมุมขาเสียบ`;
+    const base = `เดินตามแนวแถวและคอลัมน์ รวม ${bendCount.toLocaleString('en-US')} มุมทั้งชุดเมื่อนับขาเสียบ ตรวจช่วงยกสายได้จากมุมด้านข้าง`;
     const shortest = records.filter(r=>r.shortestFlat!==null).sort((a,b)=>a.shortestFlat-b.shortestFlat)[0];
     const lowSteps = records.filter(r=>r.shortRises);
-    const diagonalJumpers = records.filter(r=>r.sections.some(s=>s.flatDiagonal));
     const total = records.reduce((s,r)=>s+r.cut,0);
     const crossCount = records.filter(r=>r.span==='cross').length;
     const peak = Math.max(...records.map(r=>r.maxY));
@@ -239,9 +237,8 @@
       <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
       <details class="sx-list" open><summary>รายการตัดและดัดสาย · ${records.length} เส้น</summary>
-      <div class="sx-meta"><p>${base}</p><p class="sx-note">${printedNotes}</p></div>
+      <div class="sx-meta"><p>${base}</p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p><p class="sx-note">${printedNotes}</p></div>
       <details class="sx-meta"><summary>สายที่ควรทาบก่อนตัด</summary>
-      ${diagonalJumpers.length ? `<p>จัมเปอร์ช่วงราบตรงเฉียง ดัดเฉพาะขาเสียบสองด้าน ${diagonalJumpers.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${mm(r.shortestFlat)} มม.</button>`).join(' ')}</p>` : ''}
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
       ${tight.length ? `<p>มีช่วงราบระหว่างมุมยาวไม่เกิน 2.54 มม. ${tight.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p>` : ''}
       ${shortest ? `<p>ช่วงราบสั้นที่สุด <button type="button" data-sample="${shortest.wire.id}">${shortest.wire.id} · ${mm(shortest.shortestFlat)} มม.</button></p>` : ''}
@@ -262,7 +259,7 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey='lagus3-six-physical-wire22-v5';
+    const storageKey='lagus3-six-physical-wire22-v6';
     let done = new Set();
     try {done = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id=>byId.has(id)));} catch {}
     let mode='top', selected='', matches=records, visible=new Set(records), isolate=false;
@@ -557,16 +554,17 @@
         const ends=document.createElement('p');ends.className='sx-note';
         if(r.shortestFlat!==null) {
           const spacing = document.createElement('p');
-          spacing.textContent='ช่วงราบสั้นสุดระหว่างมุม '+mm(r.shortestFlat)+' มม.'+
+          spacing.textContent=(r.planTurns===0?'แนวตรงเมื่อมองจากด้านบน':'เลี้ยวในมุมบน '+r.planTurns+' ครั้ง')+' · ช่วงราบสั้นสุดระหว่างมุม '+mm(r.shortestFlat)+' มม.'+
             (r.shortRises?' · มีช่วงขึ้นหรือลงสั้นไม่เกิน 2.54 มม. '+r.shortRises+' ช่วง ดูมุมด้านข้างก่อนดัด':'');
           el.info.appendChild(spacing);
         }
         ends.textContent='เผื่อเข้าหัวในความยาวตัดแล้ว · ปลาย A '+r.allowanceA+' มม. · ปลาย B '+r.allowanceB+' มม.';
         el.info.appendChild(ends);
       }
-      if(r && r.devices.some(Boolean)) {
+      if(r) {
         const contacts=document.createElement('p');contacts.className='sx-note';
-        contacts.textContent=['A','B'].map((s,i)=>s+' · '+(r.devices[i]||'จุดพักสาย')).join(' | ');
+        const strips=[r.wire.fromStrip,r.wire.toStrip];
+        contacts.textContent=['A','B'].map((s,i)=>s+' · '+strips[i]+(r.devices[i]?' → '+r.devices[i]:'')).join(' | ');
         el.info.appendChild(contacts);
       }
       el.count.textContent='แสดง '+matches.length+' / '+records.length+' เส้น · ต่อแล้ว '+done.size+' เส้น';

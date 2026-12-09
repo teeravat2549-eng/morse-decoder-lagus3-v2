@@ -9,8 +9,6 @@
   const intervalGap = (a, b, c, d) => Math.max(c - b, a - d, 0);
   const layerY = h => rounded(BASE + RISE * h);
   const allLevels = (1 << LEVELS) - 1;
-  const flatDiagonal=(a,b)=>Math.abs(a[1]-b[1])<=EPS &&
-    Math.abs(a[0]-b[0])>EPS && Math.abs(a[2]-b[2])>EPS;
 
   function box(a, b) {
     return [Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
@@ -24,13 +22,6 @@
     return sq(intervalGap(a[0], a[1], body.x1, body.x2)) +
       sq(intervalGap(a[4], a[5], body.z1, body.z2));
   }
-  function diagonalBodyDistance2(a,b,body) {
-    if (inRegion(body,a[0],a[2]) || inRegion(body,b[0],b[2])) return 0;
-    const {x1,x2,z1,z2}=body, y=a[1];
-    const corners=[[x1,y,z1],[x2,y,z1],[x2,y,z2],[x1,y,z2]];
-    return Math.min(...corners.map((c,i)=>segmentDistance2(a,b,c,corners[(i+1)%4])));
-  }
-
   function sixLeadPath(part,pin) {
     if (Array.isArray(pin.path)) return pin.path;
     const clamp = (v,a,b) => Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
@@ -125,12 +116,6 @@
   // Check the complete projected segment, including intervals between vertices.
   // A bend or height change in the open seam has no supporting board.
   function supportedSegment(policy,a,b) {
-    if (flatDiagonal(a,b)) {
-      // A single board is convex. Two points inside its insulated boundary
-      // keep the entire straight shelf on that same board.
-      return !policy.external && policy.regions.length===1 && policy.regions[0].axis===-1 &&
-        [a,b].every(p=>inRegion(policy.regions[0],p[0],p[2]));
-    }
     const axis=a[0]!==b[0]?0:a[2]!==b[2]?1:2;
     if (axis===2) return policy.regions.some(r=>permits(r,2,0) && inRegion(r,a[0],a[2]));
     const k=axis===0?0:2, sign=Math.sign(b[k]-a[k]);
@@ -188,12 +173,9 @@
       for (let j = 1; j <= last; j++) {
         const a = path[j-1], b = path[j], bounds = box(a,b);
         const changes = [0,1,2].filter(axis => Math.abs(a[axis]-b[axis]) > EPS);
-        const diagonal=flatDiagonal(a,b);
-        const directShelf=diagonal && last===3 && j===2 && wire.fromBoard===wire.toBoard &&
-          policy && supportedSegment(policy,a,b);
-        if ((changes.length !== 1 && !directShelf) || ((j === 1 || j === last) && changes[0] !== 1))
+        if (changes.length !== 1 || ((j === 1 || j === last) && changes[0] !== 1))
           report.errors.push({wire:wire.id, segment:j, issue:'invalid bend or insertion'});
-        const length = Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+        const length = Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
         wireLength += length;
         report.maxHeight = Math.max(report.maxHeight,bounds[3]);
         if (changes[0] !== 1 && bounds[2] > BASE+EPS) {
@@ -215,8 +197,7 @@
             bounds[4]<envelope.z1-EPS || bounds[5]>envelope.z2+EPS))
           report.errors.push({wire:wire.id, segment:j, issue:'outside routing bounds'});
         for (const obstacle of model.obstacles || []) {
-          const d = diagonal ? diagonalBodyDistance2(a,b,obstacle) : planDistance2(bounds,obstacle);
-          bodyMin2 = Math.min(bodyMin2,d);
+          const d = planDistance2(bounds,obstacle); bodyMin2 = Math.min(bodyMin2,d);
           if (d < sq(BODY)-EPS) report.errors.push({wire:wire.id, segment:j,
             issue:'component footprint', component:obstacle.id, clearance:Math.sqrt(d)});
         }
@@ -226,7 +207,7 @@
           for (const leg of lead.segments) {
             const lower = distance2(bounds,leg.bounds);
             if (lower>Math.max(leadMin2,sq(LEAD_GAP))+EPS) continue;
-            const d = diagonal || leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
+            const d = leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
             if (d<leadMin2) {
               leadMin2 = d; report.closestLead = [wire.id,lead.part.id,lead.pin.label];
             }
@@ -234,7 +215,7 @@
               component:lead.part.id,pin:lead.pin.label,clearance:Math.sqrt(d)});
           }
         }
-        segments.push({wi,bounds,j,a,b,diagonal});
+        segments.push({wi, bounds, j});
       }
       report.boardCrossings+=crossings;
       if (policy && crossings!==policy.expected)
@@ -249,12 +230,12 @@
       for (let j = i+1; j < segments.length; j++) {
         const b = segments[j], dx = Math.max(0,b.bounds[0]-a.bounds[1]);
         if (dx*dx > Math.max(min2,sq(GAP))+EPS) break;
-        const d = a.diagonal || b.diagonal ? segmentDistance2(a.a,a.b,b.a,b.b) : distance2(a.bounds,b.bounds);
         if (a.wi === b.wi) {
-          if (Math.abs(a.j-b.j)>1 && d<EPS*EPS)
+          if (Math.abs(a.j-b.j)>1 && distance2(a.bounds,b.bounds)<EPS*EPS)
             report.errors.push({wire:model.wires[a.wi].id, segments:[a.j,b.j], issue:'self-intersection'});
           continue;
         }
+        const d = distance2(a.bounds,b.bounds);
         if (d < min2) {
           min2 = d; report.closestPair = [model.wires[a.wi].id,model.wires[b.wi].id];
         }
@@ -666,7 +647,7 @@
     if (!initial.ok) throw new Error('The seed routes must pass the geometry check.');
     const grid=makeGrid(model), find=makeSearch(grid), routes=seed.slice();
     const occupy=(path,delta)=>{
-      for (let j=1;j<path.length;j++) grid.occupy(path[j-1],path[j],delta,GAP,-1,flatDiagonal(path[j-1],path[j]));
+      for (let j=1;j<path.length;j++) grid.occupy(path[j-1],path[j],delta);
     };
     function cost(path) {
       let value=wireCost(path)+42*(path.length-2)+90*Math.max(0,path.length-18);
@@ -691,14 +672,10 @@
     routes.forEach(path=>occupy(path,1));
     const segmentBoxes=path=>path.slice(1).map((p,j)=>box(p,path[j]));
     const bounds=routes.map(segmentBoxes);
-    // The grid searches orthogonal moves. Leave validated direct diagonal
-    // jumpers fixed as obstacles on every refinement pass.
-    const fixedRoutes=routes.map(path=>path.length===4 && flatDiagonal(path[1],path[2]));
     function negotiate(i,candidate) {
       const boxes=segmentBoxes(candidate);
       const blocked=[];
       for(let j=0;j<routes.length;j++) if (j!==i && bounds[j].some(b=>boxes.some(c=>distance2(b,c)<GAP*GAP-EPS))) {
-        if (fixedRoutes[j]) return false;
         blocked.push(j);
         if (blocked.length>7) return false;
       }
@@ -743,7 +720,6 @@
       let changed=false;
       const order=routes.map((path,i)=>({i,value:cost(path)})).sort((a,b)=>b.value-a.value);
       for (const {i} of order) {
-        if (fixedRoutes[i]) continue;
         const wire=model.wires[i], original=routes[i];
         occupy(original,-1);
         grid.externalContact(wire,-1);
