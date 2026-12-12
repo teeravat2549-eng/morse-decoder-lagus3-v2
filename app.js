@@ -22,16 +22,7 @@ const SYMBOLS = [
 ];
 
 // Ground-truth Transition Table (Core 32/32)
-const NEXT_STATE = [
-  [0, 5, 1, 0], // S0
-  [1, 2, 5, 0], // S1
-  [2, 5, 3, 6], // S2
-  [3, 4, 5, 0], // S3
-  [4, 5, 5, 7], // S4
-  [5, 5, 5, 0], // S5 (TRAP)
-  [6, 5, 1, 6], // S6 (LED_N = 1)
-  [7, 5, 1, 7]  // S7 (LED_C = 1)
-];
+const NEXT_STATE = Lab.next;
 
 // Verified Quine-McCluskey Minimized Equations (Patterns over Q2,Q1,Q0,X1,X0)
 const KMAP_FUNCS = {
@@ -205,6 +196,7 @@ function updateSimUI() {
   if (activeNode) activeNode.classList.add('active');
 
   drawLiveWaveform();
+  window.dispatchEvent(new Event('lagus-state'));
 }
 
 function appendLog(msg) {
@@ -226,7 +218,7 @@ function recordMissedTap() {
   const st = STATES[curState];
   history.push({ clk: clkCount, x: 0, state: curState, rx: 0, label: 'TAP*' });
   if (history.length > 22) history.shift();
-  appendLog(`[CLK ${clkCount}] <strong style="color:#0284c7;">แตะสั้นระหว่างขอบ Clock (20,170–20,190 ns)</strong> : ไม่ถูกจับที่ขอบ Clock → ไม่มี <code>PULSE</code> → คงอยู่ <strong>${st.name}</strong> | LED_N=${st.ledN}, LED_C=${st.ledC} (ไฟเดิมยังติดค้าง!)`);
+  appendLog(`[CLK ${clkCount}] <strong style="color:#0284c7;">แตะสั้นระหว่างขอบ Clock (20,170–20,190 ns)</strong> : ไม่ถูกจับที่ขอบ Clock → ไม่มี <code>PULSE</code> → คงอยู่ <strong>${st.name}</strong> | LED_N=${st.ledN}, LED_C=${st.ledC} (ไฟคงค่าเดิม)`);
   updateSimUI();
 }
 
@@ -553,6 +545,7 @@ function renderTruthTable(filterState = 'all') {
       else note = `ก้าวต่อในเส้นทางหลัก → ${nst.name} (${nst.seq})`;
 
       const tr = document.createElement('tr');
+      tr.dataset.min=4*s+x;
       tr.innerHTML = `
         <td class="center mono">${rowNum}</td>
         <td><strong>${st.name}</strong></td>
