@@ -87,7 +87,7 @@
    if(target){
      const link=document.createElement('a');
      link.target='_blank';link.rel='noopener';link.className='pin-bridge';
-     link.href='breadboard.html?layout=wire22-v6#'+encodeURIComponent(target);
+     link.href='breadboard.html?layout=wire22-v7#'+encodeURIComponent(target);
      link.textContent='ดูจุดอ้างอิง '+target.replace(' ',' ขา ')+' ↗';
      box.prepend(link);
    }

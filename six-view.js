@@ -218,7 +218,7 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const printedNotes = `วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
+    const printedNotes = `wire22-v7 · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = records.filter(r=>r.shortFlats);
     const bendCount = records.reduce((sum,r)=>sum+r.sections.length-1,0);
     const mostBends = [...records].sort((a,b)=>b.sections.length-a.sections.length).slice(0,3);
@@ -245,7 +245,7 @@
       <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
       <details class="sx-list" open><summary>รายการตัดและดัดสาย · ${records.length} เส้น</summary>
-      <div class="sx-meta"><p>${base}</p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p><p class="sx-note">${printedNotes}</p></div>
+      <div class="sx-meta"><p>${base}</p><p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · หลบ LED</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p><p class="sx-note">${printedNotes}</p></div>
       <details class="sx-meta"><summary>สายที่ควรทาบก่อนตัด</summary>
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
       ${tight.length ? `<p>มีช่วงราบระหว่างมุมยาวไม่เกิน 2.54 มม. ${tight.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p>` : ''}
@@ -267,9 +267,20 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey='lagus3-six-physical-wire22-v6';
-    let done = new Set();
-    try {done = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]').filter(id=>byId.has(id)));} catch {}
+    const storageKey='lagus3-six-physical-wire22-v7';
+    // Retain the old list, but ask for a fresh check where the cut or bends changed.
+    const previousKey='lagus3-six-physical-wire22-v6';
+    const revised=new Set(window.SIX_REVISED_WIRES);
+    let done = new Set(), review=[];
+    try {
+      const current=localStorage.getItem(storageKey);
+      const marks=JSON.parse(current ?? localStorage.getItem(previousKey) ?? '[]');
+      for(const id of marks) {
+        if(!byId.has(id)) continue;
+        if(current===null && revised.has(id)) review.push(id);
+        else done.add(id);
+      }
+    } catch {}
     let mode='top', selected='', matches=records, visible=new Set(records), isolate=false;
     let yaw=-.39, pitch=.76, magnification=1, panX=0, panY=0, frame=0, web=null, disposed=false;
     let basis, viewW, viewH, fitScale, scale, center, minX,maxX,minV,maxV;
@@ -711,14 +722,41 @@
     el.scene.addEventListener('wheel',e=>{
       e.preventDefault();zoom(Math.exp(-between(e.deltaY,-320,320)*.0018),...point(e));
     },{passive:false});
-    function csv() {
+    function csv(included=records) {
       const cols=['สาย','เน็ต','ประเภท','บอร์ดต้น','จุดเสียบ A','บอร์ดปลาย','จุดเสียบ B','ระยะเดินสาย (มม.)','เผื่อปลาย A (มม.)','เผื่อปลาย B (มม.)','ตัด (มม.)','ความสูงสูงสุด (มม.)','ลำดับดัด X/Y/Z รวมปลายเข้าหัว (มม.)','ตำแหน่งดัดวัดจากปลาย A (มม.)','ต่อแล้ว'];
-      const rows=records.map(r=>[r.wire.id,r.wire.net,r.wire.kind,r.fromBoard,r.wire.fromLabel,r.toBoard,r.wire.toLabel,mm(r.run),r.allowanceA,r.allowanceB,mm(r.cut),mm(r.maxY),r.instructions,r.marks,done.has(String(r.wire.id))?'✓':'']);
+      const rows=included.map(r=>[r.wire.id,r.wire.net,r.wire.kind,r.fromBoard,r.wire.fromLabel,r.toBoard,r.wire.toLabel,mm(r.run),r.allowanceA,r.allowanceB,mm(r.cut),mm(r.maxY),r.instructions,r.marks,done.has(String(r.wire.id))?'✓':'']);
       const data=[cols,...rows].map(row=>row.map(s=>'"'+String(s??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
       const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
-      const a=document.createElement('a');a.href=url;a.download='LAGUS3-six-board-wire-cut-list.csv';a.click();
+      const a=document.createElement('a');a.href=url;a.download='LAGUS3-wire22-v7-'+included.length+'-cuts.csv';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),30000);
     }
+    // Only middle bridges are optional. The full drawing and full CSV always retain them.
+    const checks=document.getElementById('rail-checks');
+    const bridges=records.filter(r=>r.wire.kind==='rail' && r.fromBoard===r.toBoard);
+    for (const {wire:w} of bridges) {
+      const label=document.createElement('label');
+      const box=document.createElement('input');
+      box.type='checkbox';
+      box.value=w.id;
+      box.autocomplete='off';
+      label.append(box, ' '+w.fromBoard+' '+(w.net==='GND'?'− GND':'+ 5V')+' · '+w.id);
+      checks.append(label);
+    }
+    function measuredCuts() {
+      const skip=new Set([...checks.querySelectorAll('input:checked')].map(input=>input.value));
+      const cuts=records.filter(r=>!skip.has(r.wire.id));
+      const length=cuts.reduce((sum,r)=>sum+r.cut,0);
+      document.getElementById('rail-total').textContent=cuts.length+' เส้น · '+mm(length/1000)+' ม.'+
+        (skip.size?' · เว้น '+[...skip].join(', '):' · รวมสะพานรางทั้ง 12 เส้น');
+      return cuts;
+    }
+    checks.onchange=measuredCuts;
+    document.getElementById('rail-export').onclick=()=>csv(measuredCuts());
+    document.getElementById('rail-reset').onclick=()=>{
+      checks.querySelectorAll('input').forEach(input=>input.checked=false);
+      measuredCuts();
+    };
+    measuredCuts();
     function printList() {
       let iframe=host.querySelector('iframe[data-sx-print]');if(iframe) iframe.remove();
       iframe=document.createElement('iframe');iframe.dataset.sxPrint='';iframe.title='รายการตัดสายสำหรับพิมพ์';
@@ -732,7 +770,7 @@
       if(target.dataset.sample) {
         el.search.value=''; el.span.value=''; el.board.value='';
         filter(); select(target.dataset.sample); focusWire();
-        el.info.scrollIntoView({block:'center'}); return;
+        host.scrollIntoView({block:'start'}); return;
       }
       if(target.dataset.mode) {
         cancelFlight();
@@ -796,7 +834,7 @@
       };
       animate(start);
     }
-    studio=window.createStudio({host,el,model,records,done,storageKey,filter,select,fly,esc,
+    studio=window.createStudio({host,el,model,records,done,storageKey,previousKey,revised,review,filter,select,fly,esc,
       mode(v){cancelFlight();mode=v;updateToolbar();reset()},
       pin(p){pinSpot=p;schedule()},
       show(s,nets=[]){

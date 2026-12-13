@@ -42,7 +42,7 @@ window.createStudio = api => {
   shell.insertAdjacentHTML('afterbegin',`<div class="studio-bar">
     <strong>${logo} LAGUS3 <span>08 / Breadboard</span></strong>
     <nav>${['overview','wire','sim'].map((v,i)=>`<button data-studio="${v}">${['ภาพรวม','เดินสาย','จำลอง'][i]}</button>`).join('')}</nav>
-    <div class="studio-options"><small>wire22-v6</small><button id="quiet">ลด Motion</button><button id="expand" title="เต็มจอ" aria-label="เต็มจอ">⛶</button></div>
+    <div class="studio-options"><small>wire22-v7</small><button id="quiet">ลด Motion</button><button id="expand" title="เต็มจอ" aria-label="เต็มจอ">⛶</button></div>
   </div>
   <div class="studio-tools"><div id="angles"></div>
     <div class="finder"><input type="search" id="lookup" placeholder="ค้นหาสาย รู เน็ต หรือ IC" aria-label="ค้นหาสาย รู เน็ต หรือ IC"><div id="find-list" hidden></div></div>
@@ -80,6 +80,10 @@ window.createStudio = api => {
     try{if(document.fullscreenElement)await document.exitFullscreen();else await host.requestFullscreen()}
     catch{window.open(location.href,'_blank','noopener')}
   };
+  function showReview(ids){
+    if(ids.length)$('#notice').textContent='ตรวจแนวดัดใหม่ก่อนติ๊กซ้ำจาก v6 · '+ids.join(', ');
+  }
+  showReview(api.review);
   const chosen=()=>ordered.filter(r=>($('#group').value===''||phase(r)===+$('#group').value)&&(!$('#todo').checked||!done.has(r.wire.id)));
   function progress(){
     $('#completed').value=done.size;$('#total').textContent=`ต่อแล้ว ${done.size} / 261`;
@@ -93,15 +97,21 @@ window.createStudio = api => {
   $('#backup').onclick=()=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify({layout:storageKey,wires:[...done]})],{type:'application/json'}));
-    a.download='wire22-v6-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    a.download='wire22-v7-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   $('#recover').onclick=()=>$('#progress-file').click();
   $('#progress-file').onchange=async e=>{
     try{
       const data=JSON.parse(await e.target.files[0].text());
-      if(data.layout!==storageKey||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
-      data.wires.forEach(id=>done.add(id)); save();$('#notice').textContent='รวมรายการแล้ว';
-    }catch{$('#notice').textContent='ไฟล์ไม่ตรงกับผัง wire22-v6'}
+      const old=data.layout===api.previousKey;
+      if((!old && data.layout!==storageKey)||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
+      const review=[];
+      for(const id of data.wires){
+        if(old && api.revised.has(id) && !done.has(id))review.push(id);
+        else done.add(id);
+      }
+      save();$('#notice').textContent='รวมรายการแล้ว';showReview(review);
+    }catch{$('#notice').textContent='ใช้ไฟล์ความคืบหน้า wire22-v6 หรือ wire22-v7'}
     e.target.value='';
   };
   function move(dir){
@@ -143,6 +153,11 @@ window.createStudio = api => {
       <div id="cross-note"></div>
       <details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`;
     const note=$('#cross-note');
+    if(api.revised.has(r.wire.id)){
+      const hint=document.createElement('p');
+      hint.textContent='v7 · ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย';
+      note.append(hint);
+    }
     if(r.thread)note.append('สอดสายร่วมกันก่อนกดขาทั้งสองด้านลงสุด ตรวจมุมด้านข้างประกอบ');
     if(r.under.size){
       const below=document.createElement('details');
@@ -289,6 +304,16 @@ window.createStudio = api => {
     const [id,num]=val.split(' '),part=model.parts.find(t=>t.id===id);
     const pin=part?.pins.find(p=>String(p.label)===num);
     if(pin)inspect(part,pin);
+  }
+  // The guide is below the planner. Re-select even when its link is already the current hash.
+  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"]')){
+    link.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      history.replaceState(null,'',link.hash);
+      pick(link.hash.slice(1));
+      shell.scrollIntoView({block:'start',behavior:'instant'});
+    };
   }
   window.addEventListener('hashchange',route);
   return {

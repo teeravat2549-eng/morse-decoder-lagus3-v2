@@ -373,10 +373,10 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="breadboard.html?layout=wire22-v6#W210">PULSE · W210</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v6#W209">PULSE · W209</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v6#W175">DOT_VALID · W175</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v6#sim">กด N ทีละขอบ</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7#W210">PULSE · W210</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7#W209">PULSE · W209</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7#W175">DOT_VALID · W175</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7#sim">กด N ทีละขอบ</a>
     </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L2-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{
