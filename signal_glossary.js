@@ -1,7 +1,7 @@
 // ============================================================================
 // SIGNAL & PORT GLOSSARY FOR LAGUS3 (D:\LAGUS3_Edit — Pure Moore FSM)
-// Covers 100% of every Port (50), every Net (69), all 11 Project Pins,
-// and all 16 Unconnected Output Pins across 56 Symbols in LAGUS3.bdf.
+// Covers 100% of every Port (50), every Net (67), all 11 Project Pins,
+// and all 16 Unconnected Output Pins across 55 Symbols in LAGUS3.bdf.
 // ============================================================================
 (function () {
   const STATE_MEANINGS = {
@@ -195,7 +195,7 @@
     },
     IN_10: {
       full: 'Input Decode 10 — DASH (ขีดยาว —)',
-      desc: 'เป็น 1 เมื่อ X1X0 = 10 (เพิ่งปล่อยปุ่มหลังกดยาว ≥4 รอบ) สั่งให้ FSM เดินตามเส้นทาง DASH (หากค้างอยู่ S6/S7 จะดับไฟและย้ายไป S1 ที่ขอบ Clock)'
+      desc: 'เป็น 1 เมื่อ X1X0 = 10 (เพิ่งปล่อยปุ่มหลังกดยาว ≥4 รอบ) ส่งตรงเข้า D0_OR.IN3 และแยกไป D1_10N.IN2 กับ D2_10N.IN2 (หากค้างอยู่ S6/S7 จะดับไฟและย้ายไป S1 ที่ขอบ Clock)'
     },
     IN_11: {
       full: 'Input Decode 11 — END (จบตัวอักษร >2s)',
@@ -254,7 +254,7 @@
       return {
         alias: 'VCC (+5V)',
         full: 'Logic HIGH จากบล็อก LOGIC_HIGH',
-        desc: 'สายไฟลอจิก 1 (+5V) ต่อขาที่ต้องบังคับเป็น 1 ตลอด: G1 (74138), LDN (74161×2), 1PRN/1CLRN และขาฝั่ง 2 ที่ไม่ใช้ทั้งหมดของ RX_FF (2PRN/2D/2CLRN/2CLK) รวมถึง D0_10N.IN1'
+        desc: 'สายไฟลอจิก 1 (+5V) ต่อขาที่ต้องบังคับเป็น 1 ตลอด: G1 (74138), LDN (74161×2), 1PRN/1CLRN และขาฝั่ง 2 ที่ไม่ใช้ทั้งหมดของ RX_FF (2PRN/2D/2CLRN/2CLK)'
       };
     }
     if (net === 'STATE_GND.1') {
@@ -388,7 +388,7 @@
       full: 'Logic 1 (+5V Power Supply)',
       cat: 'main',
       focus: 'LOGIC_HIGH',
-      desc: 'สายไฟเลี้ยงลอจิก 1 (+5V) ต่อขาที่ต้องบังคับเป็น 1 ตลอด: G1 (74138), LDN (74161×2), 1PRN/1CLRN และขาฝั่ง 2 ที่ไม่ใช้ทั้งหมดของ RX_FF (2PRN/2D/2CLRN/2CLK) รวมถึง D0_10N.IN1'
+      desc: 'สายไฟเลี้ยงลอจิก 1 (+5V) ต่อขาที่ต้องบังคับเป็น 1 ตลอด: G1 (74138), LDN (74161×2), 1PRN/1CLRN และขาฝั่ง 2 ที่ไม่ใช้ทั้งหมดของ RX_FF (2PRN/2D/2CLRN/2CLK)'
     },
     {
       name: 'STATE_GND.1 / TIMING_GND.1 (GND)',
@@ -411,7 +411,7 @@
       full: '2-to-4 Decoded Input Control Lines',
       cat: 'fsm',
       focus: 'IN_01_GATE',
-      desc: 'สายควบคุมแยก 4 กรณี (ทีละเส้นเป็น 1): IN_00=WAIT, IN_01=DOT, IN_10=DASH, IN_11=END ส่งเข้าแถวเกต AND คำนวณ D0, D1, D2'
+      desc: 'สายควบคุมแยก 4 กรณี (ทีละเส้นเป็น 1): IN_00=WAIT, IN_01=DOT, IN_10=DASH, IN_11=END ใช้คำนวณ D0, D1, D2 โดย IN_10 ต่อเข้า D0_OR.IN3 โดยตรง'
     },
     {
       name: 'Q2, Q1, Q0',
@@ -518,7 +518,7 @@
   ];
 
   // ==========================================================================
-  // 5. FULL AUTO-INDEXER: ALL 11 PROJECT PINS + ALL 69 NETS & 16 UNCONNECTED OUTPUTS
+  // 5. FULL AUTO-INDEXER: ALL 11 PROJECT PINS + ALL 67 NETS & 16 UNCONNECTED OUTPUTS
   // ==========================================================================
   const OUTPUT_PORT_RE = /^(OUT|1|QA|QB|QC|QD|RCO|[1-4]QN?|Y[0-7]N)$/;
 

@@ -117,7 +117,7 @@
         const {OUT,...ins}=g.conns;
         if(OUT in nets)continue;
         if(fault===1&&g.inst==='D1_01N')ins.IN1='S2';
-        if(fault===2&&g.inst==='D0_10N')ins.IN2='IN_00';
+        if(fault===2&&g.inst==='D0_OR')ins.IN3='IN_00';
         const values=Object.values(ins).map(n=>nets[n]);
         if(values.includes(undefined))continue;
         nets[OUT]=g.type==='NOT'?+!values[0]:g.type.startsWith('AND')?+values.every(Boolean):+values.some(Boolean);
@@ -131,13 +131,14 @@
   add(4,'ตามสัญญาณและฝึกหาสายผิด',`
     <div class="study-actions">${group([['stage1','Right Box'],['ff','Middle · FF'],['stage2','Left Box'],['full','ทั้งระบบ']],'region')}
     <select id="fault" aria-label="ทดลองจุดผิด"><option value="0">วงจรปกติ</option><option value="1">จุดผิด 1 · S1 → S2</option><option value="2">จุดผิด 2 · IN_10 → IN_00</option></select></div>
+    <p><strong>กิ่ง DASH ของ D0</strong> · <button type="button" data-gate="IN_10_GATE">ดูเส้น IN_10 → D0_OR.IN3</button> ทุกแถวที่ X=10 ได้ D0=1 จึงต่อเข้า OR โดยตรง</p>
     <div id="fault-result"></div><p>เลือกเกตเพื่อดูขาต่อใน BDF ด้านล่าง · ทดลองบนแบบจำลองหน้าเว็บเท่านั้น</p>
     <div class="study-actions" id="gate-trace"></div>`);
   function trace(){
     const fault=+$('#fault').value,q=fault===2?0:1,x=fault===2?2:1;
     const original=circuit(q,x),altered=circuit(q,x,fault),key=fault===2?'D0':'D1';
-    $('#fault-result').innerHTML=follow(q,x)+`<p>Q = ${bits(q)}　 X = ${bits(x,2)}　 D ปกติ <b>${readD(original)}</b>　 D ที่ทดลอง <b>${readD(altered)}</b></p>`;
-    const gates=fault===2?['IN_10_GATE','D0_10N','D0_OR']:['IN_01_GATE','D1_01N','D1_OR'];
+    $('#fault-result').innerHTML=follow(q,x)+`<p>Q = ${bits(q)}　 X = ${bits(x,2)}　 D ปกติ <b>${readD(original)}</b>　 D ที่ทดลอง <b>${readD(altered)}</b>${fault===2?" · ในแบบทดลอง D0_OR.IN3 รับ IN_00 แทน IN_10":""}</p>`;
+    const gates=fault===2?['IN_10_GATE','D0_OR']:['IN_01_GATE','D1_01N','D1_OR'];
     $('#gate-trace').innerHTML=group(gates.map(g=>[g,g+' = '+altered[symbols.find(s=>s.inst===g).conns.OUT]]),'gate')+` → ${key} → L3-U1 ขา ${fault===2?4:5}`;
   }
   $('#fault').onchange=trace;trace();
@@ -255,7 +256,7 @@
     [3,'D0 ของ DASH เท่ากับ 1 ทั้ง 8 แถว','อธิบายว่าพจน์มาจากช่องไหนก่อนเขียนสมการ'],
     [4,'D2 ของ DOT ใช้ Y1N ของ 74138','ใช้ Decoder ได้ ห้ามใช้ MUX และ DEMUX'],
     [4,'LAGUS3.bdf · ดูชื่อเกตและพิน','แสดงการลงมือวางเกตและเดินสายจริงใน Quartus'],
-    [4,'D1_01N และ D0_10N · ทดลองสองจุด','เก็บกราฟก่อนเปลี่ยน หลังผิด และหลังคืนสายบนสำเนา'],
+    [4,'D1_01N.IN1 และ D0_OR.IN3 · ทดลองสองจุด','เก็บกราฟก่อนเปลี่ยน หลังผิด และหลังคืนสายบนสำเนา'],
     [8,'L3-U1 · 74LS175 ขา 1, 9','RST_N เคลียร์ Q ถ้ายังกด Morse ภาคนับเดิมทำงานต่อได้'],
     [8,'L2-U2 ขา 8 PULSE · ขา 3 DOT_VALID','0 ขอบไม่ส่ง DOT/DASH แตะผ่านกรองอาจเริ่มนับพักใหม่ · แยกขอบที่ 8 และ 9'],
     [0,'อาจารย์ยกเลิก','คง Chapter 10 ไว้แล้วข้ามการทดลอง'],
@@ -373,10 +374,10 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="breadboard.html?layout=wire22-v7#W210">PULSE · W210</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7#W209">PULSE · W209</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7#W175">DOT_VALID · W175</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7#sim">กด N ทีละขอบ</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W210">PULSE · W210</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W209">PULSE · W209</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W175">DOT_VALID · W175</a>
+    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#sim">กด N ทีละขอบ</a>
     </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L2-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{

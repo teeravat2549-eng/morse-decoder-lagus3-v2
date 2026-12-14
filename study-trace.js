@@ -69,7 +69,7 @@
    STATE_DECODER:'L3-U2 1',RELEASE_PULSE:'L2-U2 8',DOT_PULSE:'L2-U2 3',DASH_PULSE:'L2-U2 6',
    CODE_X0:'L2-U3 8',CODE_X1:'L2-U3 6',PRESS_CLEAR:'L2-U3 3',MORSE_NOT:'L1-U1 2',
    DASH_NOT:'L2-U1 2',PAUSE_NOT:'L2-U1 4',X1_NOT:'L2-U1 6',X0_NOT:'L2-U1 8',
-   D0_OR:'R1-U4 11',D1_OR:'R2-U4 8',D2_OR:'R3-U4 8',D0_10N:'L2-U4 8',
+   D0_OR:'R1-U4 11',D1_OR:'R2-U4 8',D2_OR:'R3-U4 8',
    D0_00N:'R1-U3 3',D0_01N:'R1-U3 6',D0_11N:'R1-U3 8'
  };
  for(const [i,key] of ['00','01','10','11'].entries()){
@@ -87,9 +87,15 @@
    if(target){
      const link=document.createElement('a');
      link.target='_blank';link.rel='noopener';link.className='pin-bridge';
-     link.href='breadboard.html?layout=wire22-v7#'+encodeURIComponent(target);
+     link.href='breadboard.html?layout=wire22-v7&rev=direct10#'+encodeURIComponent(target);
      link.textContent='ดูจุดอ้างอิง '+target.replace(' ',' ขา ')+' ↗';
      box.prepend(link);
+     if(name==='D0_OR'||name==='IN_10_GATE'){
+       const via=link.cloneNode(false);
+       via.href='breadboard.html?layout=wire22-v7&rev=direct10#W183';
+       via.textContent='IN_10 → R1-U4 ขา 9 · W183 ↗';
+       link.after(via);
+     }
    }
    const nets=Object.values(source.conns).filter(n=>!['LOGIC_HIGH.1','STATE_GND.1','TIMING_GND.1','CLK','UNCONNECTED'].includes(n));
    const neighbors=LAGUS3_DATA.symbols.filter(s=>Object.values(s.conns).some(n=>nets.includes(n)));

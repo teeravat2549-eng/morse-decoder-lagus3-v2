@@ -121,9 +121,9 @@
     <section id="tab-overview" class="tab-panel active">
       <p><a href="project-guide-th.md" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
       <div class="card" id="digi-evidence-review" style="border-left:5px solid #059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
-        <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (56 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
+        <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (55 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
         <p style="margin:6px 0;">
-          <strong>ผังวงจร Quartus จริงล่าสุด (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม):</strong>
+          <strong>ผังวงจร Quartus จริงล่าสุด (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม):</strong>
           ใช้โครงสร้าง <strong>Pure Moore FSM แท้</strong> — ต่อเอาต์พุตตรงจากตัวถอดรหัสสถานะ <strong><code>LED_N = S6</code></strong> และ <strong><code>LED_C = S7</code></strong> โดยไม่มีเกตกั้นเพิ่มเติม, จัดเรียงสายฝั่งกล่องขวา (Stage 1) ใหม่ให้แยกแกนแนวตั้งชัดเจนไม่พันกัน (รวม <code>PAUSE_NOT</code> ชื่อล่าสุด) และผูกขาอินพุตฝั่งที่ 2 ที่ไม่ได้ใช้ของ <code>RX_FF (7474)</code> (<code>2PRN, 2D, 2CLRN, 2CLK</code>) เข้า <code>LOGIC_HIGH (VCC)</code> ไม่ปล่อยขาลอย • ผัง Breadboard รุ่นประกอบใช้ IC 24 ตัว และบอร์ด STM32F103C8T6 สร้าง Clock 4 Hz ที่ขา PA8
         </p>
         <p style="margin:6px 0;">
@@ -137,7 +137,7 @@
           <button class="btn" type="button" onclick="switchTab('tab-sim');">🧭 อ่านวิเคราะห์ State Diagram &amp; ทุก State</button>
           <button class="btn" type="button" onclick="switchTab('tab-timing'); document.getElementById('digi-current-wave').scrollIntoView();">📊 ดูผลซิม 11 สัญญาณ (21,200 ns)</button>
           <button class="btn" type="button" onclick="switchTab('tab-present');">🎤 ซ้อมสัมภาษณ์ 32 ข้อและเดโมสั้น</button>
-          <a class="btn" href="LAGUS3_Quartus.zip" download="LAGUS3_Quartus.zip">📦 โหลด LAGUS3_Quartus.zip</a>
+          <a class="btn" href="LAGUS3_Quartus.zip?rev=direct10" download="LAGUS3_Quartus.zip">📦 โหลด LAGUS3_Quartus.zip</a>
         </div>
       </div>
 
@@ -256,7 +256,7 @@
             <strong>✅ จุดแข็งของการต่อ Pure Moore ตรงจาก <code>S6 / S7</code>:</strong>
             <ul style="margin:6px 0 0; padding-left:18px;">
               <li><strong>Pure Moore FSM แท้ตามตำรา 100%:</strong> เอาต์พุตขึ้นอยู่กับ <em>Present State</em> (<code>Q2, Q1, Q0</code>) เท่านั้น ไม่ปนสัญญาณอินพุตหรือ Asynchronous Preset ระหว่างรอบ Clock</li>
-              <li><strong>ลดอุปกรณ์และลดความซับซ้อนจริง:</strong> เหลือ <strong>56 สัญลักษณ์</strong> (362 ช่วงสาย, 79 จุดเชื่อม), ตัด <code>74LS11 (AND3)</code> ออกทั้งตัว, ลด <code>74LS08</code> และ <code>74LS04</code>, ใช้ <code>RX_FF</code> แค่ฝั่งเดียว และบน Cyclone V ใช้เพียง <strong><code>10 ALMs</code> / <code>12 registers</code></strong></li>
+              <li><strong>ลดอุปกรณ์และลดความซับซ้อนจริง:</strong> เหลือ <strong>55 สัญลักษณ์</strong> (358 ช่วงสาย, 78 จุดเชื่อม), ตัด <code>74LS11 (AND3)</code> ออกทั้งตัว, ลด <code>74LS08</code> และ <code>74LS04</code>, ใช้ <code>RX_FF</code> แค่ฝั่งเดียว และบน Cyclone V ใช้เพียง <strong><code>10 ALMs</code> / <code>12 registers</code></strong></li>
               <li><strong>Verilog ในแท็บ 5 จำลอง Core FSM:</strong> รับ <code>X1X0</code> ที่จำแนกแล้ว ใช้สมการ <code>led_n = q2 &amp; q1 &amp; ~q0</code> และ <code>led_c = q2 &amp; q1 &amp; q0</code> เช่นเดียวกับเอาต์พุตของผัง Quartus ส่วนการวัดปุ่มกดและช่วงว่างอยู่ใน Stage 1 ของ <code>LAGUS3.bdf</code></li>
             </ul>
           </div>
@@ -305,7 +305,7 @@
                 <div class="lbl">แถวที่ D2, D1, D0 และ LED_N, LED_C ตรงกับตาราง</div>
               </div>
               <div class="audit-stat">
-                <div class="val">56 Syms</div>
+                <div class="val">55 Syms</div>
                 <div class="lbl">Pure Moore BDF</div>
               </div>
               <div class="audit-stat">
@@ -349,7 +349,7 @@
           <li><strong>ความยากของคู่นี้คืออะไร?</strong> <code>N</code> เป็นส่วนต้น (Shared Prefix) ของ <code>C</code> → ที่สถานะ <code>S2 (— •)</code> จึง <strong>ห้ามเปิดไฟ N ทันที</strong> ต้องรอ <code>END (11)</code> เท่านั้นถึงค่อยเข้า <code>S6 (LED_N = 1)</code></li>
           <li><strong>ทำไมแยกเป็น 2 Stage?</strong> Stage 1 (<code>7474 + 74161×2</code>) วัดความกว้างปุ่ม (<code>QC=4</code> แยก DOT/DASH) และช่วงว่าง (<code>QD=8</code> สร้าง END) แปลงเป็น 2 บิต <code>X1, X0</code> ทำให้ Stage 2 (Pure Moore FSM) เหลือแค่ 8 สถานะ (ใช้ D-FF 3 ตัวพอดี <code>2<sup>3</sup>=8</code>)</li>
           <li><strong>Pure Moore Auto-Clear ทำงานอย่างไร?</strong> ต่อ <code>LED_N = S6</code> และ <code>LED_C = S7</code> ตรงๆ — ขณะไฟค้างที่ <code>S6/S7</code> เมื่อปล่อยปุ่มรับ DOT หรือ DASH แรกของตัวใหม่ ขอบขาขึ้น Clock แรกที่ FSM รับสัญลักษณ์จะย้ายไป <code>S1</code> (DASH) หรือ <code>S5</code> (DOT) และ<strong>ดับไฟเดิมพร้อมกันทันที</strong> (<code>LED_C</code> ดับ <code>3,150 ns</code>, <code>LED_N</code> ดับ <code>5,050 ns</code>) โดยไม่เสียสัญลักษณ์แรก!</li>
-          <li><strong>สเปกไฟล์ Quartus ล่าสุด (<code>D:\LAGUS3_Edit</code>):</strong> <strong>56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม</strong> (บน FPGA Cyclone V ใช้ <strong><code>10 ALMs</code>, <code>12 registers</code></strong>; ใช้ IC <strong>24 ตัว</strong> บนเบรดบอร์ด และแยกภาค Clock ไว้ที่ STM32) ผ่าน ModelSim ครบ 11 สัญญาณถึง <code>21,200 ns</code> และแตะสั้น <code>20,170–20,190 ns</code> ไฟเดิมยังคงติดค้าง!</li>
+          <li><strong>สเปกไฟล์ Quartus ล่าสุด (<code>D:\LAGUS3_Edit</code>):</strong> <strong>55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม</strong> (บน FPGA Cyclone V ใช้ <strong><code>10 ALMs</code>, <code>12 registers</code></strong>; ใช้ IC <strong>24 ตัว</strong> บนเบรดบอร์ด และแยกภาค Clock ไว้ที่ STM32) ผ่าน ModelSim ครบ 11 สัญญาณถึง <code>21,200 ns</code> และแตะสั้น <code>20,170–20,190 ns</code> ไฟเดิมยังคงติดค้าง!</li>
         </ul>
       </div>
     </section>
@@ -880,15 +880,15 @@
         </p>
         <div class="callout purple" style="margin-top:0;">
           <strong>สมการจริงใน <code>LAGUS3.bdf</code> เรียงตาม <code>WAIT (IN_00), DOT (IN_01), DASH (IN_10), END (IN_11)</code>:</strong><br />
-          • <code>D0</code> = <code>(S1 + S3 + S5 + S7)</code>·IN_00 + <code>((S0 + S2 + S4 + S5) + (S6 + S7))</code>·IN_01 + <strong><code>(1 · IN_10)</code></strong> + <code>(S4 + S7)</code>·IN_11<br />
+          • <code>D0</code> = <code>(S1 + S3 + S5 + S7)</code>·IN_00 + <code>((S0 + S2 + S4 + S5) + (S6 + S7))</code>·IN_01 + <strong><code>IN_10</code></strong> + <code>(S4 + S7)</code>·IN_11<br />
           • <code>D1</code> = <code>(S2 + S3 + S6 + S7)</code>·IN_00 + <code>S1</code>·IN_01 + <code>S2</code>·IN_10 + <code>(S2 + S4 + S6 + S7)</code>·IN_11<br />
           • <code>D2</code> = <code>(S4 + S5 + S6 + S7)</code>·IN_00 + <strong><code>S1_NOT</code></strong>·IN_01 + <code>(S1 + S3 + S4 + S5)</code>·IN_10 + <code>(S2 + S4 + S6 + S7)</code>·IN_11<br />
           • <code>LED_N</code> = <code>S6</code> (ต่อตรงจาก <code>S6_N.OUT</code>) &nbsp;•&nbsp; <code>LED_C</code> = <code>S7</code> (ต่อตรงจาก <code>S7_N.OUT</code>)
         </div>
         <div class="study-qa-grid">
           <div class="study-qa-card" style="border-left-color:#059669;">
-            <h4>💡 ทริกลดเกตจุดที่ 1: ทำไม <code>D0_10N = LOGIC_HIGH · IN_10</code>?</h4>
-            <p>เปิดดูคอลัมน์ <code>10 (DASH)</code> ใน State Table: ไม่ว่าจะอยู่สถานะไหนตั้งแต่ S0 ถึง S7 พอรับ <code>DASH (10)</code> สถานะถัดไปจะเป็น <code>S1 (001)</code>, <code>S3 (011)</code> หรือ <code>S5 (101)</code> เท่านั้น ซึ่งทุกตัวมีบิต <strong><code>D0 = 1</code> ครบ 8/8 สถานะ!</strong> ดังนั้น <code>(S0+S1+...+S7) = 1</code> จึงเอา <code>LOGIC_HIGH (1)</code> มา AND กับ <code>IN_10</code> ได้เลย ประหยัดเกต OR ไปถึง 7 ตัว!</p>
+            <h4>ทำไมลาก <code>IN_10</code> เข้า <code>D0_OR.IN3</code> ได้เลย?</h4>
+            <p>ดูคอลัมน์ DASH (10) ทั้ง 8 แถว ปลายทางมีแค่ S1 (001), S3 (011) หรือ S5 (101) บิตขวาสุดจึงเป็น 1 ทุกแถว ตัวถอดรหัสเลือกทีละสถานะ ทำให้ <code>S0 + … + S7 = 1</code> พจน์นี้เลยลดเป็น <code>1 · IN_10 = IN_10</code> ตัวที่เป็น 1 เสมอคือผลรวมสถานะ ส่วน <code>IN_10</code> เป็น 1 เฉพาะตอนรับขีด</p>
           </div>
           <div class="study-qa-card" style="border-left-color:#059669;">
             <h4>💡 ทริกลดเกตจุดที่ 2: ทำไม <code>D2_01N = S1_NOT · IN_01</code>?</h4>
@@ -903,9 +903,9 @@
     <!-- ================================================================== -->
     <section id="tab-woner" class="tab-panel">
       <div class="card">
-        <h2>🔬 4.1 ผังวงจร Quartus จริงแบบอินเทอร์แอกทีฟ — <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (56 สัญลักษณ์, 11 พิน — Pure Moore)</h2>
+        <h2>🔬 4.1 ผังวงจร Quartus จริงแบบอินเทอร์แอกทีฟ — <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (55 สัญลักษณ์, 11 พิน — Pure Moore)</h2>
         <p id="active-edition-meta" style="margin:0.4rem 0 0.7rem; font-size:0.88rem; color:#334155;">
-          <strong>กำลังแสดงผังจริงรุ่นล่าสุด:</strong> <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (<strong>56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม, 10 ALMs, 12 Registers</strong> — กล่องซ้าย Core Pure Moore FSM <code>LED_N=S6, LED_C=S7</code> + กล่องขวา Stage 1 จัดสายใหม่พร้อม <code>PAUSE_NOT</code> และผูกขา <code>RX_FF</code> ฝั่ง 2 เข้า <code>LOGIC_HIGH</code>)
+          <strong>กำลังแสดงผังจริงรุ่นล่าสุด:</strong> <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (<strong>55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม, 10 ALMs, 12 Registers</strong> — กล่องซ้าย Core Pure Moore FSM <code>LED_N=S6, LED_C=S7</code> + กล่องขวา Stage 1 จัดสายใหม่พร้อม <code>PAUSE_NOT</code> และผูกขา <code>RX_FF</code> ฝั่ง 2 เข้า <code>LOGIC_HIGH</code>)
         </p>
 
         <div class="woner-toolbar">
@@ -935,10 +935,10 @@
         </div>
 
         <div style="margin-top:1rem; padding:10px 12px; background:#f0fdf4; border:1px solid #86efac; border-radius:10px;">
-          <div style="font-weight:700; font-size:0.85rem; color:#065f46; margin-bottom:6px;">📦 ชุดดาวน์โหลดรุ่นล่าสุด — <code>D:\LAGUS3_Edit</code> (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม, 10 ALMs)</div>
+          <div style="font-weight:700; font-size:0.85rem; color:#065f46; margin-bottom:6px;">📦 ชุดดาวน์โหลดรุ่นล่าสุด — <code>D:\LAGUS3_Edit</code> (55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม, 10 ALMs)</div>
           <div class="download-bar" style="margin:0;">
-            <a class="dl-btn primary" href="LAGUS3_Quartus.zip" download="LAGUS3_Quartus.zip">📦 โหลดทั้งโปรเจกต์ LAGUS3_Quartus.zip (พร้อมเปิด Quartus)</a>
-            <a class="dl-btn" href="LAGUS3.bdf" download="LAGUS3.bdf">⬇ โหลด LAGUS3.bdf (56 สัญลักษณ์ 11 พิน)</a>
+            <a class="dl-btn primary" href="LAGUS3_Quartus.zip?rev=direct10" download="LAGUS3_Quartus.zip">📦 โหลดทั้งโปรเจกต์ LAGUS3_Quartus.zip (พร้อมเปิด Quartus)</a>
+            <a class="dl-btn" href="LAGUS3.bdf?rev=direct10" download="LAGUS3.bdf">⬇ โหลด LAGUS3.bdf (55 สัญลักษณ์ 11 พิน)</a>
             <a class="dl-btn blue" href="Waveform.vwf" download="Waveform.vwf">⬇ โหลด Waveform.vwf (11 สัญญาณ, 21,200 ns)</a>
             <a class="dl-btn" href="LAGUS3.msim.vcd" download="LAGUS3.msim.vcd">⬇ โหลด LAGUS3.msim.vcd (ผลซิม ModelSim จริง)</a>
           </div>
@@ -993,7 +993,7 @@
         </div>
       </div>
 
-      <!-- NEW SECTION 4.3: END-TO-END SIGNAL FLOW + ALL 56 SYMBOLS MASTER TABLE -->
+      <!-- NEW SECTION 4.3: END-TO-END SIGNAL FLOW + ALL 55 SYMBOLS MASTER TABLE -->
       <div class="card">
         <h2>🔗 4.3 ไล่เส้นทางสัญญาณทั้งวงจรทีละสาย (ตั้งแต่กดปุ่มจนหลอดไฟติด — 7 ขั้นตอน)</h2>
         <div class="flow-step">
@@ -1026,7 +1026,7 @@
         </div>
 
         <details style="margin-top:12px;">
-          <summary style="cursor:pointer; font-weight:700; color:var(--primary); padding:8px 0;">📋 คลิกเพื่อเปิดตารางวิเคราะห์ครบทุกชิ้นส่วนทั้ง 56 สัญลักษณ์ใน <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (พร้อมขาต่อจริงทุกเส้น)</summary>
+          <summary style="cursor:pointer; font-weight:700; color:var(--primary); padding:8px 0;">📋 คลิกเพื่อเปิดตารางวิเคราะห์ครบทุกชิ้นส่วนทั้ง 55 สัญลักษณ์ใน <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (พร้อมขาต่อจริงทุกเส้น)</summary>
           <div class="table-wrap" style="max-height:460px; overflow-y:auto; margin-top:8px;">
             <table>
               <thead>
@@ -1048,7 +1048,7 @@
       <div class="card" id="signal-glossary-card">
         <h2>📖 4.4 พจนานุกรมสายสัญญาณ (Net) &amp; ชื่อขา IC (Port) ครบทุกเส้นใน <code>LAGUS3</code></h2>
         <p style="margin-top:0.25rem; font-size:0.88rem; color:#334155;">
-          สรุปคำเต็มและหน้าที่ของ<strong>ทุกสายสัญญาณ (69 Nets)</strong>, <strong>ชื่อขา IC (50 Ports)</strong>, <strong>พินโครงการทั้ง 11 ขา</strong> และ<strong>ขาเอาต์พุตเว้นว่างทั้ง 16 ขา</strong> ในผัง <code>D:\LAGUS3_Edit\LAGUS3.bdf</code>
+          สรุปคำเต็มและหน้าที่ของ<strong>ทุกสายสัญญาณ (67 Nets)</strong>, <strong>ชื่อขา IC (50 Ports)</strong>, <strong>พินโครงการทั้ง 11 ขา</strong> และ<strong>ขาเอาต์พุตเว้นว่างทั้ง 16 ขา</strong> ในผัง <code>D:\LAGUS3_Edit\LAGUS3.bdf</code>
         </p>
 
         <div class="glossary-rules-grid">
@@ -1067,7 +1067,7 @@
         </div>
 
         <div class="glossary-controls">
-          <input type="text" id="signal-glossary-search" class="glossary-search" placeholder="🔍 ค้นได้ครบทุกสาย/พิน/ต้นทาง-ปลายทาง เช่น PULSE, PAUSE_NOT, S1_NOT, LED_N, D0_10N, DASH_NOT, PIN:LED_C ..." oninput="filterSignalGlossary()" />
+          <input type="text" id="signal-glossary-search" class="glossary-search" placeholder="🔍 ค้นได้ครบทุกสาย/พิน/ต้นทาง-ปลายทาง เช่น PULSE, PAUSE_NOT, S1_NOT, LED_N, IN_10, DASH_NOT, PIN:LED_C ..." oninput="filterSignalGlossary()" />
           <div class="glossary-cat-bar">
             <button type="button" class="glossary-cat-btn active" data-cat="core" onclick="setGlossaryCat('core')">⭐ รายการหลัก (28)</button>
             <button type="button" class="glossary-cat-btn" data-cat="main" onclick="setGlossaryCat('main')">⏱️ สัญญาณหลัก &amp; Stage 1</button>
@@ -1096,11 +1096,11 @@
 
       <!-- 4.5 IMAGES GALLERY -->
       <div class="card" id="woner-notes-gallery">
-        <h2>🖼️ 4.5 ภาพผังจริง <code>LAGUS3 (D:\LAGUS3_Edit — 56 สัญลักษณ์ 11 พิน)</code> และภาพลายมือหน้า 4–7 (คลิกขยายเต็มจอ)</h2>
+        <h2>🖼️ 4.5 ภาพผังจริง <code>LAGUS3 (D:\LAGUS3_Edit — 55 สัญลักษณ์ 11 พิน)</code> และภาพลายมือหน้า 4–7 (คลิกขยายเต็มจอ)</h2>
         <div class="compare-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom:0.95rem;">
-          <div class="img-card" style="border-color:#059669; background:#f0fdf4;" onclick="openImgLightbox('lagus3-schematic.png','ผังเต็ม LAGUS3.bdf ล่าสุด (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม — Pure Moore FSM)')">
-            <img src="lagus3-schematic.png" alt="ผังเต็ม LAGUS3.bdf รุ่นล่าสุด 56 สัญลักษณ์ 11 พิน" loading="lazy" />
-            <div class="cap" style="color:#065f46;">🆕 <strong>ผังเต็ม <code>LAGUS3.bdf</code> (56 สัญลักษณ์, 11 พิน, 362 ช่วงสาย, 79 จุดเชื่อม)</strong>: Pure Moore ครบทั้งแผ่น</div>
+          <div class="img-card" style="border-color:#059669; background:#f0fdf4;" onclick="openImgLightbox('lagus3-schematic.png?rev=direct10','ผังเต็ม LAGUS3.bdf ล่าสุด (55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม — Pure Moore FSM)')">
+            <img src="lagus3-schematic.png?rev=direct10" alt="ผังเต็ม LAGUS3.bdf รุ่นล่าสุด 55 สัญลักษณ์ 11 พิน" loading="lazy" />
+            <div class="cap" style="color:#065f46;">🆕 <strong>ผังเต็ม <code>LAGUS3.bdf</code> (55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม)</strong>: Pure Moore ครบทั้งแผ่น</div>
           </div>
           <div class="img-card" style="border-color:#0284c7; background:#f0f9ff;" onclick="openImgLightbox('lagus3-right-box.png','ภาพขยายกล่องขวา Stage 1 ที่จัดสายใหม่ (RX_FF ฝั่ง 2 ผูก VCC, PAUSE_NOT, แยกแกนสายชัด)')">
             <img src="lagus3-right-box.png" alt="ภาพขยายกล่องขวา Stage 1 ของ LAGUS3.bdf" loading="lazy" />
@@ -1165,7 +1165,7 @@
     ================================================================= -->
     <section id="tab-hw" class="tab-panel">
       <div class="callout blue" style="margin-bottom:14px;">
-        <strong>🧭 วิธีอ่านแท็บ 4 เทียบกับแท็บ 5:</strong> <strong>แท็บ 4</strong> คือผัง Quartus จริงรุ่นส่งงาน (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 56 สัญลักษณ์ 11 พิน แบบ <code>74138 + OR–AND–OR</code>) • ส่วน <strong>แท็บ 5 นี้</strong> แสดงภาพรวมระบบ (FBD), การตั้งค่าความถี่ Clock, ทางเลือกการต่อด้วย K-Map SOP, คู่มือ Breadboard และโค้ด <strong>Verilog HDL สำหรับ Core FSM ที่รับสัญลักษณ์ X1X0 จาก Stage 1</strong>
+        <strong>🧭 วิธีอ่านแท็บ 4 เทียบกับแท็บ 5:</strong> <strong>แท็บ 4</strong> คือผัง Quartus จริงรุ่นส่งงาน (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 55 สัญลักษณ์ 11 พิน แบบ <code>74138 + OR–AND–OR</code>) • ส่วน <strong>แท็บ 5 นี้</strong> แสดงภาพรวมระบบ (FBD), การตั้งค่าความถี่ Clock, ทางเลือกการต่อด้วย K-Map SOP, คู่มือ Breadboard และโค้ด <strong>Verilog HDL สำหรับ Core FSM ที่รับสัญลักษณ์ X1X0 จาก Stage 1</strong>
       </div>
       <div class="card">
         <h2>🔌 5.1 Functional Block Diagram (FBD) — ระบบ 2 ขั้นตอน Pure Moore FSM</h2>
@@ -1485,13 +1485,15 @@
             <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 6 แผ่นและแหล่ง Clock STM32 · wire22-v7</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
               <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 4 IC ต่อแผ่น</strong><br />
+              กิ่ง DASH ของ D0 ใช้ IN_10 จาก L2-U4 ขา 8 ผ่าน W184 และ W183 เข้า OR ที่ R1-U4 ขา 9 โดยตรง<br />
               ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <a class="btn btn-primary" href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn btn-primary" href="breadboard.html?layout=wire22-v7&rev=direct10" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
             <a class="btn" href="LAGUS3-six-wire-cuts.csv?layout=wire22-v7" download style="background:white;color:#163945">ใบตัดครบ 261 เส้น (CSV)</a>
-            <a class="btn" href="breadboard.html?layout=wire22-v7#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
+            <a class="btn" href="breadboard.html?layout=wire22-v7&rev=direct10#W183" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W183</a>
+            <a class="btn" href="breadboard.html?layout=wire22-v7&rev=direct10#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
             <a class="btn" href="six-ic-map.svg?layout=wire22-v7" target="_blank" download="six-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
           </div>
         </div>
@@ -1522,10 +1524,10 @@
           <div>
             <h2 style="margin:0;color:#1e40af;">8.1 ผังสาย 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
             <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
-              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html?layout=wire22-v7#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
+              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html?layout=wire22-v7&rev=direct10#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
             </p>
           </div>
-          <a class="btn btn-primary no-print" href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+          <a class="btn btn-primary no-print" href="breadboard.html?layout=wire22-v7&rev=direct10" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
         </div>
         <div id="bb-iframe-host">
           <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
@@ -2014,7 +2016,7 @@
         <p>แถวนี้ผมเริ่มที่ S0 แล้วได้ขีด จึงต้องไป S1 ซึ่งเขียนเป็น 001 ครับ ถ้าผมอยากให้ D0 เป็นหนึ่งตามแถวนี้ ต้องตรงทั้ง S0 และขีด ผมเลยใช้ AND เชื่อมสองเงื่อนไข</p>
         <p>ทีนี้ยังมีแถวอื่นที่ให้ D0 เป็นหนึ่งได้อีก ขอแค่ตรงสักแถวก็พอ ผมเลยเอาพจน์ที่ได้มา OR กัน วิธีนี้คือ Sum of Products หรือ SOP ครับ ผมแยกพจน์ตามรหัสอินพุตสี่ค่า จะได้ใช้สาย IN_00 ถึง IN_11 และสายสถานะจาก 74138 ร่วมกัน</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>02</b> ไล่คอลัมน์ DASH ทั้งแปดวง เขียน D0_10 = (S0 + … + S7) · IN_10</header>
+        <section class="talk-beat"><header class="talk-cue"><b>02</b> ไล่คอลัมน์ DASH ทั้งแปดวง เขียน พจน์ DASH ของ D0 = (S0 + … + S7) · IN_10</header>
         <p>ลองดูเฉพาะตอนรับขีดครับ ไม่ว่าผมเริ่มจากวงไหน ปลายทางมีแค่ S1, S3 หรือ S5 เขียนเป็น 001, 011, 101 บิตขวาสุดเป็นหนึ่งทุกตัว</p>
         <p>ทีนี้ผมอยู่ได้ทีละสถานะ และใช้ครบทั้งแปดรหัสแล้ว พอเอา S0 ถึง S7 มา OR กันก็ได้หนึ่งเสมอ กิ่งนี้เลยเหลือแค่ IN_10 ครับ</p>
         </section>
@@ -2037,7 +2039,7 @@
         <summary>อ่านเอง · ทำไมถึงออกแบบแบบนี้</summary>
         <div class="why-body">
           <h4>จะเริ่มเขียนสมการจากตาราง 32 แถวโดยไม่เดาค่าเกตได้อย่างไร?</h4>
-          <p>เลือกเอาต์พุตหนึ่งบิตก่อน เช่น D0 เลือกคอลัมน์ DASH แล้วจดรหัสปลายทางของทั้ง 8 สถานะ ปลายทางที่พบคือ S1=001, S3=011 หรือ S5=101 ทุกตัวมีบิตขวาสุดเป็น 1 เมื่อ X=10 จึงรู้ค่า D0 ได้ทันที พจน์กิ่งนี้เหลือ <code>D0_10 = IN_10</code></p>
+          <p>เลือกเอาต์พุตหนึ่งบิตก่อน เช่น D0 เลือกคอลัมน์ DASH แล้วจดรหัสปลายทางของทั้ง 8 สถานะ ปลายทางที่พบคือ S1=001, S3=011 หรือ S5=101 ทุกตัวมีบิตขวาสุดเป็น 1 เมื่อ X=10 จึงรู้ค่า D0 ได้ทันที พจน์กิ่งนี้เหลือ <code>พจน์ DASH ของ D0 = IN_10</code></p>
           <p>ลองใช้วิธีเดียวกันกับ D2 เมื่อ X=01 พบข้อยกเว้นเพียง S1 เพราะ S1 + DOT ไป S2=010 จึงเขียน <code>D2_01 = ¬S1 · IN_01</code> สำหรับ END ทั้ง D1 และ D2 ต้องใช้กลุ่ม S2,S4,S6,S7 เหมือนกัน จึงสร้างพจน์กลุ่มครั้งเดียวแล้วส่งให้สองกิ่ง</p>
           <p>ทำซ้ำจนครบสี่อินพุตแล้ว OR กิ่งของแต่ละบิตเข้าด้วยกัน ส่วนสมการไฟให้กลับไปดูช่องเอาต์พุตของสถานะปัจจุบัน จะได้ LED_N=S6 และ LED_C=S7</p>
         </div>
@@ -2049,7 +2051,7 @@
       </div>
       <div class="v14-shot-list">
         <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
-        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">วงกลมเฉพาะแถวที่ D2=1, D1=1, D0=1 เพื่อเขียน Sum-of-Products (SOP)</li><li style="margin-bottom:4px;">แสดงวิธีจัดรูปแยกตามกรณีอินพุตทั้ง 4 (IN_00, IN_01, IN_10, IN_11) เพื่อแชร์สัญญาณ S0–S7 จาก 74138</li><li style="margin-bottom:4px;">พิสูจน์การลดรูป 3 จุดทองของวงจร: (1) D0_10 = 1·IN_10, (2) D2_01 = S1_NOT·IN_01, (3) แชร์วงจร (S2+S4+S6+S7) ใช้ร่วมกันระหว่าง D1_11 กับ D2_11!</li></ul>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">วงกลมเฉพาะแถวที่ D2=1, D1=1, D0=1 เพื่อเขียน Sum-of-Products (SOP)</li><li style="margin-bottom:4px;">แสดงวิธีจัดรูปแยกตามกรณีอินพุตทั้ง 4 (IN_00, IN_01, IN_10, IN_11) เพื่อแชร์สัญญาณ S0–S7 จาก 74138</li><li style="margin-bottom:4px;">พิสูจน์การลดรูป 3 จุดทองของวงจร: (1) พจน์ DASH ของ D0 = 1·IN_10 = IN_10, (2) D2_01 = S1_NOT·IN_01, (3) แชร์วงจร (S2+S4+S6+S7) ใช้ร่วมกันระหว่าง D1_11 กับ D2_11!</li></ul>
       </div>
         </details>
       </div>
@@ -2057,7 +2059,7 @@
       <div class="script-box v14-equations"><strong>📐 สมการจริงทั้งหมดใน <code>LAGUS3.bdf</code> (ตรง Tab 3 100%):</strong>
 <pre style="white-space:pre-wrap;margin:8px 0 0;font-size:.9em;">IN_00 = X1'·X0' | IN_01 = X1'·X0 | IN_10 = X1·X0' | IN_11 = X1·X0
 
-• D0 = (S1 + S3 + S5 + S7)·IN_00 + ((S0 + S2 + S4 + S5) + (S6 + S7))·IN_01 + (1 · IN_10) + (S4 + S7)·IN_11
+• D0 = (S1 + S3 + S5 + S7)·IN_00 + ((S0 + S2 + S4 + S5) + (S6 + S7))·IN_01 + IN_10 + (S4 + S7)·IN_11
 • D1 = (S2 + S3 + S6 + S7)·IN_00 + S1·IN_01 + S2·IN_10 + (S2 + S4 + S6 + S7)·IN_11
 • D2 = (S4 + S5 + S6 + S7)·IN_00 + S1_NOT·IN_01 + (S1 + S3 + S4 + S5)·IN_10 + (S2 + S4 + S6 + S7)·IN_11
 • LED_N = S6   |   LED_C = S7</pre></div>
@@ -2088,9 +2090,9 @@
         <p>ดู D1 ตอนรับจุดครับ จาก S1 ได้จุดจะไป S2 ซึ่งเป็น 010 ผมเลยลาก S1 ที่กลับขั้วแล้วกับ IN_01 เข้า AND แล้วส่งผลไปเข้า OR ของ D1 ครับ</p>
         <p>อีกสามกิ่งผมดูจากสมการที่วางข้างกัน ตอนรอที่สถานะเดิม ผม OR สถานะ S2, S3, S6 และ S7 แล้ว AND กับ IN_00 ตอนรับขีดใช้ S2 กับ IN_10 ส่วนตอนจบผม OR กลุ่ม S2, S4, S6, S7 แล้ว AND กับ IN_11 ครับ กิ่งสุดท้ายนี้แบ่งไปใช้กับ D2 ได้ด้วย</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>04</b> วาด D2, D0 และทางไฟให้ครบ · ชี้ D0_10N → D0_OR.IN3</header>
+        <section class="talk-beat"><header class="talk-cue"><b>04</b> วาด D2, D0 และทางไฟให้ครบ · ชี้ IN_10 → D0_OR.IN3</header>
         <p>พอเอาทั้งสี่กิ่งเข้า OR4 ก็ได้ D1 ครับ ผมรวมกิ่งของ D2 กับ D0 ตามสมการของแต่ละบิต แล้วแยก S6 กับ S7 ไปเป็นไฟ N กับ C</p>
-        <p>จำกิ่ง DASH ของ D0 ที่ผมยุบไว้ได้ไหมครับ ในรูปผมลาก IN_10 เข้า OR ได้เลย แต่เดี๋ยวใน Quartus จะเห็นเกต AND ชื่อ D0_10N คั่นอยู่ ขาหนึ่งผูกไว้ที่หนึ่ง ผลออกมาก็ยังเท่ากับ IN_10 เดี๋ยวผมจะต่อกิ่งนี้ให้ดูครับ</p>
+        <p>ทีนี้ดูขาที่สามของ OR ตัวนี้ครับ ตอนรับขีด D0 เป็นหนึ่งทุกแถว ผมเลยลาก IN_10 เข้าขานี้ได้เลย อีกสามขารับผลของ WAIT, DOT กับ END เดี๋ยวผมจะต่อกิ่งนี้ให้ดูใน Quartus ครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
         <details><summary>ถ้าไม่มี 74138 จะสร้างสายสถานะอย่างไร</summary><p>ผมกลับค่า Q แต่ละบิตด้วย NOT สามตัว แล้วใช้ AND สามอินพุตแปดตัวเลือกให้ตรงกับรหัสของแต่ละสถานะครับ</p></details>
@@ -2139,9 +2141,9 @@
         <p>ผมเปิดรูปที่วาดไว้เทียบข้างจอครับ ตรงนี้ผมสร้างโปรเจกต์แล้วเลือกไฟล์ Schematic นามสกุล BDF ผมจะวางสัญลักษณ์กับลากสายให้ดูทั้งทางเข้ากับทางออกของกิ่งเมื่อกี้ครับ</p>
         <p>ตอนนี้ยังทดสอบแค่ Left Box ผมเลยวางขาเข้า Q2, Q1, Q0 กับ X1, X0 ไว้ก่อนครับ ผมเปิด Symbol Tool วาง 74138 ผูกขา Enable ให้ถูก แล้วต่อ NOT ที่ขาออกที่ต้องการให้เป็นหนึ่งเมื่อเลือกสถานะนั้น</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>02</b> วาง NOT ที่ X0 และ AND กับ X1 ตั้งชื่อ IN_10 ทั้งสองปลาย · ต่อ LOGIC_HIGH และ D0_10N ไปถึง D0_OR</header>
-        <p>ผมกลับค่า X0 แล้ว AND กับ X1 ตรงนี้ครับ เส้นที่ได้คือ IN_10 ถ้าเกตปลายทางอยู่ไกล ผมตั้งชื่อสายสั้น ๆ ที่ขาเข้าของเกตให้ตรงกับชื่อต้นทางในผังเดียวกัน Quartus ก็เชื่อมเป็นเน็ตเดียวกันครับ</p>
-        <p>ที่ D0_10N ผมต่อขาหนึ่งเป็นหนึ่งคงที่ อีกขารับ IN_10 แล้วลากขาออกไปที่ขาที่สามของ D0_OR ครับ พอซูมออกยังตามสายกลับมาที่ชื่อเดิมได้</p>
+        <section class="talk-beat"><header class="talk-cue"><b>02</b> สร้าง IN_10 จาก X1 กับ NOT_X0 แล้วลากเข้า D0_OR.IN3</header>
+        <p>ผมกลับค่า X0 แล้วเอาไป AND กับ X1 ครับ เส้นที่ออกจาก IN_10_GATE ผมตั้งชื่อว่า IN_10 เส้นนี้เป็นหนึ่งเฉพาะตอน X1X0 เป็นหนึ่งศูนย์ ก็คือตอนรับขีดครับ</p>
+        <p>ผมลากเส้นนี้เข้าขาที่สามของ D0_OR เลยครับ เพราะทุกแถวในคอลัมน์ขีดได้ D0 เป็นหนึ่งอยู่แล้ว ส่วนกิ่งที่ไป D1 กับ D2 ยังต้องดูว่าอยู่สถานะไหน ผมเลยเก็บ AND สองตัวนั้นไว้ครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>03</b> ทำกิ่ง S1 · IN_01 ต่อถึง D1 · จัดสายแล้วแสดงผังเต็มก่อน Start Compilation</header>
         <p>ผมลองทำอีกกิ่งครับ คราวนี้ใช้ S1 กับ IN_01 ต่อเข้า AND แล้วส่งไป OR ของ D1 ผมจะเก็บชื่อสองเส้นนี้ไว้ใช้ตรวจตอนทดสอบครับ</p>
@@ -2158,7 +2160,7 @@
         <summary>อ่านเอง · ทำไมถึงออกแบบแบบนี้</summary>
         <div class="why-body">
           <h4>ทำไมควรวาดและตรวจทีละทางเดินสัญญาณใน Quartus?</h4>
-          <p>เริ่มจากกิ่งที่ตรวจย้อนกลับได้ด้วยแถวเดียว ในไฟล์ Schematic วางวงจรถอด X=10 ตั้งชื่อสาย IN_10 แล้วตามผ่านกิ่ง D0_10N ไปยัง OR ของ D0 ชี้ชื่อเส้นต้นทางกับขาปลายทางให้เห็นในเฟรมเดียว จากนั้นค่อยเพิ่มกิ่งของ WAIT, DOT และ END</p>
+          <p>เริ่มจากกิ่งที่ตรวจย้อนกลับได้ด้วยแถวเดียว ในไฟล์ Schematic วางวงจรถอด X=10 ตั้งชื่อสาย IN_10 แล้วลากตรงเข้า D0_OR.IN3 ชี้ชื่อเส้นต้นทางกับขาปลายทางให้เห็นในเฟรมเดียว จากนั้นค่อยเพิ่มกิ่งของ WAIT, DOT และ END</p>
           <p>การตั้งชื่อกิ่งตามอินพุตและบิตปลายทางช่วยให้เปิดผังกลับมาหาจุดเดิมได้ตอนกราฟผิด หลังคอมไพล์ให้ลอง Q=000,X=10 เทียบ D กับ 001 ตามตาราง เพราะ Quartus คอมไพล์สำเร็จได้แม้ลวดจะต่อถึงเกตคนละขากับที่ออกแบบไว้</p>
           <p>ก่อน Compile ให้ตรวจขา Enable ของ 74138 โดย G1 รับ 1 และ G2A, G2B รับ 0 จึงจะถอดรหัสได้ และตรวจว่าชื่อ Net ที่ปลายทั้งสองสะกดตรงกัน</p>
         </div>
@@ -2199,8 +2201,8 @@
         <p>ถ้าอ่านได้ 000 ผมเริ่มไล่จาก D1 ย้อนผ่าน OR มาที่ AND ครับ ต้นทาง S1 กับ IN_01 ควรเป็นหนึ่งทั้งคู่ แต่ตรงขาเข้าเกต ผมกลับรับ S2 ซึ่งเป็นศูนย์ เจอแล้วครับว่าผิดตรงปลายสาย ผมต่อ S1 คืนแล้วรันซ้ำ ตรงเวลาเดิมต้องกลับมาเป็น 010 ครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>03</b> จุดที่ 2 · คืนจุดแรกก่อน ตั้ง Q=000, X=10 เทียบ 001 → 000 → 001</header>
-        <p>คราวนี้ผมเริ่มที่ S0 แล้วรับขีด ควรไป S1 หรือ 001 ผมลองเปลี่ยนขา IN2 ของ D0_10N จาก IN_10 ไปเป็น IN_00 ส่วนอีกขายังเป็นหนึ่งเหมือนเดิมครับ ตอนนี้ IN_00 เป็นศูนย์ ผมจึงคาดว่า D0 จะตก เหลือ 000</p>
-        <p>ผมไล่จาก D0 ย้อนมาที่ขาที่สามของ D0_OR แล้วดูขาออกของ D0_10N ครับ ถ้าต้นทาง IN_10 เป็นหนึ่ง แต่ที่ขา IN2 อ่านได้ศูนย์ ผมก็ตรวจชื่อเน็ตตรงนี้แล้วต่อคืน จากนั้นผมเทียบกราฟก่อนเปลี่ยน ตอนต่อผิด และหลังแก้ที่ตำแหน่งเดิม ต้องกลับมาเป็น 001 ครับ</p>
+        <p>คราวนี้ผมเริ่มที่ S0 แล้วรับขีด ควรไป S1 หรือ 001 ครับ ในไฟล์ทดลองผมถอดสายออกเฉพาะขาที่สามของ D0_OR แล้วเอา IN_00 มาเข้าแทน ตอนนี้ IN_00 เป็นศูนย์ เลยคาดว่า D0 จะตก เหลือ 000 ครับ</p>
+        <p>ผมไล่จาก D0 ย้อนมาที่ขาที่สามของ D0_OR ครับ ตอนรับขีด ต้นทาง IN_10 เป็นหนึ่ง แต่ขานี้อ่านได้ศูนย์ ผมเลยตรวจว่าเอาสายไหนมาเข้า แล้วถอด IN_00 ออก ต่อ IN_10 คืน ลองป้อนค่าเดิมอีกครั้ง ต้องได้ 001 เหมือนตอนแรกครับ</p>
         <p>พอคืนสายครบผมจะตรวจซ้ำทั้ง 32 แถว อีกอย่างที่ยังไม่ได้ลองคือ ถ้าผมเลิกป้อน Q เอง วงจรจะจำสถานะแล้วเดินต่อได้ไหมครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
@@ -2215,7 +2217,7 @@
         <div class="why-body">
           <h4>จะเลือกอินพุตอย่างไรให้เห็นผลของสายผิดเพียงเส้นเดียว?</h4>
           <p>เลือกแถวที่กิ่งซึ่งจะทดสอบต้องเป็น 1 และกิ่งอื่นที่เข้า OR เดียวกันเป็น 0 มิฉะนั้นกิ่งอื่นอาจทำให้ OR ยังเป็น 1 แม้สายที่ต้องการตรวจจะผิด จุดแรกใช้ Q=001 และ X=01 จึงเลือกกิ่ง S1·IN_01 ของ D1 เปลี่ยน S1 เป็น S2 แล้วคาดว่า D จะเปลี่ยน 010 → 000 ต่อคืนแล้วต้องได้ 010</p>
-          <p>จุดที่สองใช้ Q=000 และ X=10 ค่าที่คาดคือ 001 ถ้าได้ 000 ให้ตามจากพิน D0 ย้อนผ่าน D0_OR.IN3 ถึง D0_10N.OUT แล้วเทียบ D0_10N.IN2 กับสาย IN_10 ตัวอย่างนี้จงใจเปลี่ยนเฉพาะขานั้นเป็น IN_00 เมื่อคืนสายให้รันที่ Q,X เดิม แล้วค่อยตรวจครบ 32 กรณี</p>
+          <p>จุดที่สองใช้ Q=000 และ X=10 ถ้าได้ 000 แทน 001 ให้เทียบ D0_OR.IN3 กับ IN_10_GATE.OUT ในสำเนาทดลองให้เปลี่ยนเฉพาะ IN3 ไปใช้ IN_00 อย่าต่อเอาต์พุตทั้งสองเข้าด้วยกัน เมื่อคืนสายแล้วให้รันที่ Q,X เดิม แล้วตรวจครบ 32 กรณี</p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2333,7 +2335,7 @@
           <p>ถ้าดูปุ่มตอนปล่อยจะอ่านได้ 0 ทั้งตอนที่เพิ่งปล่อยและตอนที่วางมือไว้นานแล้ว 7474 จึงเก็บระดับที่เคยอ่านไว้เป็น MORSE_PREV เมื่อค่านี้เป็น 1 แต่ปุ่มปัจจุบันเป็น 0 จะได้ <code>PULSE = MORSE_PREV · ¬Morse_In</code> ช่วงนี้เริ่มตอนปล่อยและจบเมื่อขอบถัดไปอ่านว่าปล่อย ถ้าแตะแล้วปล่อยระหว่างขอบจนไม่เคยอ่านว่ากด ก็อาจไม่มี PULSE</p>
           <p>ขณะที่กด PRESS_COUNT นับขอบขึ้น ถ้านับได้ 1–3 ขอบแล้วปล่อยจึงส่ง DOT ถ้าถึง 4 ให้เก็บผลว่าเป็น DASH และหยุดนับ เพื่อไม่ให้การกดนานทำให้ตัวนับวนกลับมาเป็นค่าของจุด เมื่อปล่อยจึงใช้ PULSE ส่งผลเพียงครั้งเดียว ตัวนับพักวัดอีกเรื่องหนึ่ง คือช่วงที่ไม่มีสัญลักษณ์ถัดมา จึงมี PAUSE_COUNT แยกจากตัวนับกด</p>
           <p>ลองส่ง N ด้วย Clock 4 Hz หนึ่งคาบเท่ากับ 250 ms กดขีด 4 คาบ ปล่อยคั่น 2 คาบ กดจุด 2 คาบ แล้วปล่อย 10 คาบ ตรวจที่ขอบที่ 8 หลังปล่อยจุด ตัวนับพักแตะ 8 และหยุด ทำให้ X=11 ขณะที่ Q ยังเป็น S2 ขอบที่ 9 รับ END จึงเข้า S6 เปิดไฟ N ขอบที่ 10 ยังเห็นตัวนับเป็น 8 และไฟยังติด</p>
-          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="breadboard.html?layout=wire22-v7#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
+          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="breadboard.html?layout=wire22-v7&rev=direct10#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2803,13 +2805,13 @@
   </main>
 
   <footer class="site-footer">
-    Digital Circuit and Logic Design Mini Project • Morse Code Decoder with Latching LED Indicators (Pure Moore FSM) • Student ID <strong>**92</strong> (<code>92 mod 50 = 42</code>: <strong>N &amp; C</strong>) • D:\LAGUS3_Edit / LAGUS3 (56 Symbols, 11 Pins, 362 Wires, 79 Junctions, 10 ALMs, 12 Registers • Core 32/32)
+    Digital Circuit and Logic Design Mini Project • Morse Code Decoder with Latching LED Indicators (Pure Moore FSM) • Student ID <strong>**92</strong> (<code>92 mod 50 = 42</code>: <strong>N &amp; C</strong>) • D:\LAGUS3_Edit / LAGUS3 (55 Symbols, 11 Pins, 358 Wires, 78 Junctions, 10 ALMs, 12 Registers • Core 32/32)
   </footer>
 
-  <script src="lagus3_data.js"></script>
-  <script src="signal_glossary.js"></script>
-  <script src="lab-core.js"></script><script src="app.js"></script>
-  <script src="woner_ui.js"></script>
+  <script src="lagus3_data.js?rev=direct10"></script>
+  <script src="signal_glossary.js?rev=direct10"></script>
+  <script src="lab-core.js"></script><script src="app.js?rev=direct10"></script>
+  <script src="woner_ui.js?rev=direct10"></script>
   <script>
     (function () {
       const navigation = document.querySelector('.tab-nav-wrap');
@@ -2882,7 +2884,7 @@
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe allowfullscreen src="breadboard.html?layout=wire22-v7" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe allowfullscreen src="breadboard.html?layout=wire22-v7&rev=direct10" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
@@ -2989,5 +2991,5 @@
     });
     window.addEventListener('hashchange', openLinkedTab);
   </script>
-<link rel="stylesheet" href="study.css"><script src="study.js?layout=wire22-v7"></script><script src="study-trace.js?layout=wire22-v7"></script></body>
+<link rel="stylesheet" href="study.css"><script src="study.js?layout=wire22-v7&rev=direct10"></script><script src="study-trace.js?layout=wire22-v7&rev=direct10"></script></body>
 </html>

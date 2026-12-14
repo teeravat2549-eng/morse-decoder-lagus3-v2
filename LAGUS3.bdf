@@ -2333,38 +2333,6 @@ https://fpgasoftware.intel.com/eula.
 	)
 )
 (symbol
-	(rect 1680 1520 1744 1568)
-	(text "AND2" (rect 1 0 25 10)(font "Arial" (font_size 6)))
-	(text "D0_10N" (rect 3 37 40 54)(font "Intel Clear" ))
-	(port
-		(pt 0 16)
-		(input)
-		(text "IN1" (rect 2 7 19 19)(font "Courier New" (bold))(invisible))
-		(text "IN1" (rect 2 7 19 19)(font "Courier New" (bold))(invisible))
-		(line (pt 0 16)(pt 14 16))
-	)
-	(port
-		(pt 0 32)
-		(input)
-		(text "IN2" (rect 2 23 19 35)(font "Courier New" (bold))(invisible))
-		(text "IN2" (rect 2 23 19 35)(font "Courier New" (bold))(invisible))
-		(line (pt 0 32)(pt 14 32))
-	)
-	(port
-		(pt 64 24)
-		(output)
-		(text "OUT" (rect 48 15 65 27)(font "Courier New" (bold))(invisible))
-		(text "OUT" (rect 48 15 65 27)(font "Courier New" (bold))(invisible))
-		(line (pt 42 24)(pt 64 24))
-	)
-	(drawing
-		(line (pt 14 12)(pt 30 12))
-		(line (pt 14 37)(pt 31 37))
-		(line (pt 14 12)(pt 14 37))
-		(arc (pt 31 37)(pt 30 12)(rect 18 12 43 37))
-	)
-)
-(symbol
 	(rect 1688 2496 1752 2544)
 	(text "AND2" (rect 1 0 25 10)(font "Arial" (font_size 6)))
 	(text "D2_11N" (rect 3 37 40 54)(font "Intel Clear" ))
@@ -3304,7 +3272,7 @@ https://fpgasoftware.intel.com/eula.
 (connector
 	(text "IN_10" (rect 1411 1538 1440 1550)(font "Arial" ))
 	(pt 1408 1552)
-	(pt 1680 1552)
+	(pt 1872 1552)
 )
 (connector
 	(pt 1392 1200)
@@ -3335,12 +3303,8 @@ https://fpgasoftware.intel.com/eula.
 	(pt 1688 2512)
 )
 (connector
-	(pt 1744 1544)
-	(pt 1872 1544)
-)
-(connector
 	(pt 1872 1472)
-	(pt 1872 1544)
+	(pt 1872 1552)
 )
 (connector
 	(pt 1872 1472)
@@ -3435,18 +3399,6 @@ https://fpgasoftware.intel.com/eula.
 (connector
 	(pt 760 2520)
 	(pt 1056 2520)
-)
-(connector
-	(pt 1672 1512)
-	(pt 1672 1536)
-)
-(connector
-	(pt 1672 1536)
-	(pt 1680 1536)
-)
-(connector
-	(pt 1664 1512)
-	(pt 1672 1512)
 )
 (connector
 	(text "Q2" (rect 656 562 670 574)(font "Arial" ))
@@ -3634,7 +3586,7 @@ https://fpgasoftware.intel.com/eula.
 	(pt 3680 1512)
 )
 (connector
-	(pt 1672 1512)
+	(pt 1664 1512)
 	(pt 3680 1512)
 )
 (connector
@@ -3976,7 +3928,6 @@ https://fpgasoftware.intel.com/eula.
 (junction (pt 1464 1120))
 (junction (pt 1472 1640))
 (junction (pt 1488 2072))
-(junction (pt 1672 1512))
 (junction (pt 2256 976))
 (junction (pt 2264 680))
 (junction (pt 2264 840))

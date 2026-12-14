@@ -34,7 +34,9 @@
     const pin = data.pins.find(p => p.name === pinName);
     const [left, , right, bottom] = gate.rect;
     const start = [(left + right) / 2, bottom].join(',');
-    const end = pin.apt.join(',');
+    // OR4 input 3 is 48 units below the top in this BDF.
+    const or = data.symbols.find(s => s.inst === 'D0_OR');
+    const end = pinName === null ? [or.rect[0], or.rect[1] + 48].join(',') : pin.apt.join(',');
     const neighbors = new Map();
     data.connectors.forEach(([x1, y1, x2, y2], index) => {
       const a = [x1, y1].join(','), b = [x2, y2].join(',');
@@ -90,14 +92,17 @@
     out.push(`<text x="352" y="2730" fill="#34d399" font-size="25" font-weight="800">✓ Pure Moore Output ต่อตรง: S6 → LED_N และ S7 → LED_C</text>`);
 
     // Wires
+    const dashTrace = ['IN_10_GATE','D0_OR'].includes(selectedInst) && currentView !== 'ledout'
+      ? outputTrace(data, 'IN_10_GATE', null) : null;
     for (const [index, c] of data.connectors.entries()) {
       const [x1, y1, x2, y2, lbl] = c;
       let col = lbl ? '#60a5fa' : '#475569';
       let sw = 2.8;
-      const isHighlightWire = (lbl === 'PULSE' || lbl === 'S6' || lbl === 'S7' || lbl === 'LED_N' || lbl === 'LED_C');
+      const isHighlightWire = (dashTrace?.has(index) || lbl === 'PULSE' || lbl === 'S6' || lbl === 'S7' || lbl === 'LED_N' || lbl === 'LED_C');
       if (lbl === 'PULSE') { col = '#fbbf24'; sw = 3.4; }
       else if (lbl === 'S6' || lbl === 'LED_N') { col = '#34d399'; sw = 3.2; }
       else if (lbl === 'S7' || lbl === 'LED_C') { col = '#38bdf8'; sw = 3.2; }
+      if (dashTrace?.has(index)) { col = '#fcd34d'; sw = 5; }
       if (traceN?.has(index)) { col = '#34d399'; sw = 9; }
       if (traceC?.has(index)) { col = '#38bdf8'; sw = 9; }
       out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${sw}"/>`);
@@ -162,6 +167,7 @@
       const height = Math.max(200, (bottom - top) * 2.2);
       focusedBox = [(left + right - width) / 2, (top + bottom - height) / 2, width, height].join(' ');
     }
+    if (focus && ['IN_10_GATE','D0_OR'].includes(instName)) focusedBox = '1280 1080 820 570';
     renderSchematic(focus ? 'focus' : null);
     const picker = document.getElementById('woner-symbol-picker');
     if (picker) picker.value = instName;
@@ -510,7 +516,7 @@
     }
 
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#64748b;padding:1rem;">ไม่พบชื่อสัญญาณหรือขาที่ค้นหา — ลองพิมพ์เช่น <code>PULSE</code>, <code>PAUSE_NOT</code>, <code>S1_NOT</code>, <code>LED_N</code>, <code>D0_10N</code>, <code>DASH_NOT</code> หรือ <code>PIN:LED_C</code></td></tr>';
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#64748b;padding:1rem;">ไม่พบชื่อสัญญาณหรือขาที่ค้นหา — ลองพิมพ์เช่น <code>PULSE</code>, <code>PAUSE_NOT</code>, <code>S1_NOT</code>, <code>LED_N</code>, <code>IN_10</code>, <code>DASH_NOT</code> หรือ <code>PIN:LED_C</code></td></tr>';
       return;
     }
 
@@ -528,7 +534,7 @@
   }
 
   // ==========================================================================
-  // COMPLETE 56-SYMBOL GATE & FLIP-FLOP MASTER TABLE IN TAB 4
+  // COMPLETE 55-SYMBOL GATE & FLIP-FLOP MASTER TABLE IN TAB 4
   // ==========================================================================
   function renderAllSymbolsTable() {
     const tbody = document.getElementById('all-symbols-tbody');

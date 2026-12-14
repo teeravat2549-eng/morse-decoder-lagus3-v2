@@ -30,7 +30,13 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  for(const [i,pat] of [[1,/010.*000/],[2,/001.*000/]]){
    await p.selectOption('#fault',String(i));assert.match(await p.innerText('#fault-result'),pat)
  }
- await click('[data-gate="D0_10N"]');assert.match(await p.innerText('#woner-inspector-body'),/D0_10N/);
+ await click('[data-gate="D0_OR"]');
+ assert.match(await p.innerText('#woner-inspector-body'),/IN3[\s\S]*IN_10/);
+ assert.equal(await p.locator('line[stroke="#fcd34d"][stroke-width="5"]').count(),5);
+ assert.ok(await p.locator('#woner-inspector-body a[href$="#W183"]').count());
+ await p.selectOption('#fault','0');
+ await click('[data-gate="IN_10_GATE"]');
+ assert.match(await p.innerText('#woner-inspector-body'),/D0_OR.IN3/);
  await tab(5);assert.match(await p.innerText('#compare-score'),/32 \/ 32/);
  await tab(6);
  for(const [t,expect] of [[2450,'S4'],[2550,'S7'],[3150,'S1'],[4250,'S6'],[5050,'S5'],[10050,'S0'],[12050,'S5'],[15000,'S0'],[20170,'S6']]){
@@ -40,6 +46,15 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  await tab(7);await click('#follow-up');assert.equal(await p.inputValue('#level'),'1');
  await tab(8);
  await p.frameLocator('#bb-iframe-host iframe').locator('[data-studio=wire]').waitFor();
+ const board=p.frameLocator('#bb-iframe-host iframe');
+ for(const [n,src,dst] of [[184,'L2-U4 ขา 8','R2-U3 ขา 10'],[183,'R2-U3 ขา 10','R1-U4 ขา 9'],
+   [144,'R1-U4 ขา 8','R1-U4 ขา 13'],[143,'R1-U4 ขา 6','R1-U4 ขา 12'],[130,'R1-U4 ขา 11','L3-U1 ขา 4']]){
+   const link=board.locator('#dash-d0 a[href="#W'+n+'"]');
+   await link.evaluate(a=>a.click());
+   const ends=await board.locator('button.point').allInnerTexts();
+   const holes=(await link.innerText()).split(' · ')[1].split(' → ');
+   for(const [i,part] of [src,dst].entries())assert.ok(ends.some(s=>s.includes(holes[i])&&s.includes(part)),'W'+n+' '+part);
+ }
  await tab(9);
  for(let i=1;i<=14;i++){
    await click('#v14-s'+i+' .read-out');

@@ -180,6 +180,16 @@
       .wire-table-wrap { max-height: none !important; overflow: visible !important; }
     }
   </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 6 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 3 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตำแหน่งขา</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-six-wire-cuts.csv?layout=wire22-v7" download>ใบตัดสาย 261 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง ขา 1 บน L2 และ R1–R3 อยู่ที่ e6, e21, e36, e51 ส่วน L1 เว้นด้านขวาให้ปุ่ม และ L3 เว้นให้ไฟ สายภายในอยู่บนแผ่นต้นทางตลอดแนว สายข้ามแผ่นผ่านรอยต่อโดยตรง จุดต่อภายนอกอยู่ที่ STM32 และ USB ทางซ้ายของ L1</p>
+<section class="card" id="dash-d0">
+  <h2>ตามสาย IN_10 จากตัวถอดรหัสไปยัง D0</h2>
+  <p>เมื่อรับขีด (X1X0 = 10) บิต D0 เป็น 1 ทุกสถานะ ใน Quartus จึงต่อ IN_10 เข้า D0_OR.IN3 โดยตรง บนบอร์ดใช้ OR สองอินพุตหลายตัวรวมกันแทน OR4</p>
+  <ol>
+    <li>L2-U4 (74LS08) ขา 8 สร้าง IN_10 จาก X1 กับ NOT_X0 เลือก <a href="#W184">W184 · L2 j57 → R2 i40</a> แล้วตามแถบเดียวกันไปที่ <a href="#W183">W183 · R2 j40 → R1 g56</a> ถึงขา 9 ของ R1-U4 (74LS32)</li>
+    <li>ขา 9 กับ 10 รวมกิ่ง DASH และ END ออกขา 8 ผ่าน <a href="#W144">W144 · R1 i57 → R1 i52</a> เข้าขา 13 อีกด้านหนึ่งขา 6 ส่งผลรวม WAIT และ DOT ผ่าน <a href="#W143">W143 · R1 c56 → R1 j53</a> เข้าขา 12</li>
+    <li>ขา 11 ส่ง D0 ผ่าน <a href="#W130">W130 · R1 g54 → L3 c6</a> ไปที่ L3-U1 ขา 4 เพื่อเก็บที่ขอบขึ้นถัดไป</li>
+  </ol>
+  <p>เก็บสาขาที่ R2-U3 ขา 10 และ <a href="#W182">W182 ไป R3-U3 ขา 10</a> ไว้สำหรับ D1 และ D2 ทั้งสองบิตยังขึ้นกับสถานะปัจจุบัน</p>
+</section>
 <section class="card" id="cut-choices">
 <h2>ก่อนตัดสายรุ่น wire22-v7</h2>
 <p>ใช้รูเดิมทั้ง 522 จุด เปลี่ยนแนวดัด 78 เส้น รวมระยะตัด 18.450 ม. เมื่อใช้ค่าเผื่อมาตรฐาน ก่อนใช้ใบตัดเก่าให้ทวนสายที่มีป้าย v7 อีกครั้ง สถานะที่ทำเสร็จแล้วใน v6 ยกมาเฉพาะสายที่ไม่ได้เปลี่ยนแบบ</p>
@@ -345,7 +355,7 @@ void loop() {
             <li>ต่อ VBUS และ GND เข้าจุดรับไฟตามสายชนิด supply ในผัง ตรวจขั้วก่อนเปิดหัวชาร์จ</li>
             <li>พอร์ต USB ของ Blue Pill ว่างตลอดการใช้งาน รุ่นอ้างอิงต่อขา 5V ถึง USB VBUS โดยตรง ถ้าขาไม่ตรงผังให้ตรวจสกรีนและคู่มือบอร์ดก่อนจ่ายไฟ ห้ามป้อน 5 V เข้าขา 3V3 หรือ GPIO</li>
             <li>จัมป์รางตามใบตัดสาย ตรวจความต่อเนื่องจาก L1 ไปถึงครึ่งรางที่ใช้งานและขาไฟ IC ทุกตัวบนทั้ง 6 แผ่น และตรวจว่า +5 V ไม่ลัดวงจรกับ GND ก่อนเสียบหัวชาร์จ วัดใกล้ IC ตัวไกลสุดให้แรงดันอยู่ในพิกัดของ IC</li>
-            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L1-U3 และ L1-U4 ขา 2 และ L3-U1 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="six-model.js?layout=wire22-v7"></script><script src="six-route.js?layout=wire22-v7"></script><script src="six-paths.js?layout=wire22-v7"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-v7"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-v7"></script><script src="six-view.js?layout=wire22-v7"></script><script>    const NEXT_ST = Lab.next;
+            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L1-U3 และ L1-U4 ขา 2 และ L3-U1 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="six-model.js?layout=wire22-v7"></script><script src="six-route.js?layout=wire22-v7"></script><script src="six-paths.js?layout=wire22-v7"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-v7"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-v7&rev=direct10"></script><script src="six-view.js?layout=wire22-v7"></script><script>    const NEXT_ST = Lab.next;
     let bMorse = 0, bPrev = 0, bPress = 0, bPause = 0, bState = 0;
     let bClkRunning = true, bClkPhase = 0, bTimer = null;
     let bResetN = 1;

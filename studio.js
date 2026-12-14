@@ -153,6 +153,11 @@ window.createStudio = api => {
       <div id="cross-note"></div>
       <details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`;
     const note=$('#cross-note');
+    if(['W184','W183'].includes(r.wire.id)){
+      const hint=document.createElement('p');
+      hint.textContent='IN_10 · L2-U4 ขา 8 → W184 → R2 แถบ f–j40 → W183 → R1-U4 ขา 9 ตรงกับ D0_OR.IN3 ใน Quartus';
+      note.append(hint);
+    }
     if(api.revised.has(r.wire.id)){
       const hint=document.createElement('p');
       hint.textContent='v7 · ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย';
@@ -306,7 +311,7 @@ window.createStudio = api => {
     if(pin)inspect(part,pin);
   }
   // The guide is below the planner. Re-select even when its link is already the current hash.
-  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"]')){
+  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"], #dash-d0 a[href^="#W"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
