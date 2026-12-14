@@ -33,7 +33,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  await click('[data-gate="D0_OR"]');
  assert.match(await p.innerText('#woner-inspector-body'),/IN3[\s\S]*IN_10/);
  assert.equal(await p.locator('line[stroke="#fcd34d"][stroke-width="5"]').count(),5);
- assert.ok(await p.locator('#woner-inspector-body a[href$="#W183"]').count());
+ assert.ok(await p.locator('#woner-inspector-body a[href$="#W193"]').count());
  await p.selectOption('#fault','0');
  await click('[data-gate="IN_10_GATE"]');
  assert.match(await p.innerText('#woner-inspector-body'),/D0_OR.IN3/);
@@ -47,8 +47,8 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  await tab(8);
  await p.frameLocator('#bb-iframe-host iframe').locator('[data-studio=wire]').waitFor();
  const board=p.frameLocator('#bb-iframe-host iframe');
- for(const [n,src,dst] of [[184,'L2-U4 ขา 8','R2-U3 ขา 10'],[183,'R2-U3 ขา 10','R1-U4 ขา 9'],
-   [144,'R1-U4 ขา 8','R1-U4 ขา 13'],[143,'R1-U4 ขา 6','R1-U4 ขา 12'],[130,'R1-U4 ขา 11','L3-U1 ขา 4']]){
+ for(const [n,src,dst] of [[192,"L2-U3 ขา 8","R2-U1 ขา 10"],[191,"R2-U1 ขา 10","R2-U2 ขา 10"],[193,"R2-U2 ขา 10","R1-U3 ขา 9"],
+   [153,"R1-U3 ขา 8","R1-U3 ขา 13"],[152,"R1-U3 ขา 6","R1-U3 ขา 12"],[139,"R1-U3 ขา 11","L1-U3 ขา 4"]]){
    const link=board.locator('#dash-d0 a[href="#W'+n+'"]');
    await link.evaluate(a=>a.click());
    const ends=await board.locator('button.point').allInnerTexts();
@@ -84,16 +84,16 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  await click('#alternate-speech');assert.match(await p.innerText('#reader article'),/ส่ง N ก่อน/);assert.doesNotMatch(await p.innerText('#reader article'),/5,050/);await click('#close-reader');
  await click('#vcd-speech');assert.match(await p.innerText('#reader article'),/5,050/);await click('#close-reader');
  console.log('Tabs, two fault cases, 32 equations, 9 VCD bookmarks and 14 chapters OK');
- await go('breadboard.html');
+ await go('eight.html');
  assert.equal(await p.locator('[data-studio]').count(),3);
  await p.click('[data-studio=wire]');
- assert.match(await p.innerText('#wire-inspector'),/b25[\s\S]*b6[\s\S]*61.86/);
+ assert.match(await p.innerText('#wire-inspector'),/j9[\s\S]*top\+9[\s\S]*21.22/);
  await click('#done');await p.reload({waitUntil:'domcontentloaded'});await click('[data-studio=wire]');
- assert.match(await p.innerText('#total'),/1 \/ 261/);
+ assert.match(await p.innerText('#total'),/1 \/ 270/);
  await click('#done');
- await p.fill('#lookup','L2-U2 pin 8');await p.press('#lookup','Enter');
+ await p.fill('#lookup','L3-U2 pin 8');await p.press('#lookup','Enter');
  assert.match(await p.innerText('#wire-inspector'),/PULSE/);
- await click('[data-wirelink=W209]');assert.match(await p.innerText('#wire-inspector'),/c21[\s\S]*c24/);
+ await click('[data-wirelink=W218]');assert.match(await p.innerText('#wire-inspector'),/b22[\s\S]*b25/);
  await click('#bend-step');assert.match(await p.innerText('#bend-text'),/ท่อน 1/);
  await p.click('[data-studio=sim]');
  assert.match(await p.innerText('#monitor'),/S2\s*→\s*S6/);

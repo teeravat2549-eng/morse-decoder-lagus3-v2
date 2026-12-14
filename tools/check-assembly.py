@@ -1,6 +1,7 @@
 """Audit the shipped assembly, or pass MODEL.json PATHS.json for a candidate.
 
 py -3 tools/check-assembly.py [MODEL PATHS] [--endpoints]
+py -3 tools/check-assembly.py --eight   # wire22-8a including CSV
 The optional JSON endpoint ledger names parts sharing each socket's metal strip.
 """
 import argparse
@@ -21,7 +22,7 @@ require = electric["require"]
 JACKET_RADIUS = 0.65
 PIN_RADIUS = 0.26
 PITCH = 2.54
-BOARD_IDS = ("L1", "L2", "L3", "R1", "R2", "R3")
+SIX_IDS = ("L1", "L2", "L3", "R1", "R2", "R3")
 ROW_PITCHES = dict(zip("jihgfedcba", [5, 6, 7, 8, 9, 12, 13, 14, 15, 16]))
 ROW_PITCHES.update({"top-": 1, "top+": 2, "bot-": 19, "bot+": 20})
 RAIL_COLUMNS = [c for c in range(3, 62) if c % 6 != 2]
@@ -42,7 +43,14 @@ def read_data(path, name):
     return json.loads(data)
 
 
+EIGHT_IDS = ("L1","L2","L3","L4","R1","R2","R3","R4")
+# Reference device indices from the shared, unchanged gate-to-DIP netlist.
+EIGHT_ORDER = (1,2,9, 4,5,8, 3,6,7, 12,10,11, 24,15,16, 23,19,20, 22,13,17, 21,18,14)
+
+
 def layout_check(model):
+    eight = len(model['boards']) == 8
+    board_ids, rows, per_board = (EIGHT_IDS,4,3) if eight else (SIX_IDS,3,4)
     geometry = model["geometry"]
     expected_rows = {k: round(v * PITCH, 2) for k, v in ROW_PITCHES.items()}
     require(geometry["rows"] == expected_rows and geometry["railColumns"] == RAIL_COLUMNS
@@ -50,16 +58,18 @@ def layout_check(model):
             and geometry["pitch"] == PITCH and geometry["width"] == 165
             and geometry["depth"] == 55, "Breadboard geometry differs from the assembly guide")
     origins = {b["id"]: (b["x"], b["z"]) for b in model["boards"]}
-    require(len(model["boards"]) == 6 and origins == {
-        board: ((i // 3) * 165.1, (i % 3) * 55.88)
-        for i, board in enumerate(BOARD_IDS)}, "Board origins differ")
+    require(len(model["boards"]) == len(board_ids) and origins == {
+        board: ((i // rows) * 165.1, round((i % rows) * 55.88,2))
+        for i, board in enumerate(board_ids)}, "Board origins differ")
     parts = {part["id"]: part for part in model["parts"]}
     require(len(parts) == len(model["parts"]), "Duplicate part ID")
     references = json.loads((ROOT / "tools/six-pins.json").read_text("utf-8"))
     require(len(references) == 24, "Expected 24 DIP assignments")
+    if eight:
+        references = [references[i-1] for i in EIGHT_ORDER]
     footprints = {}
     for i, (legacy, role, chip, nets) in enumerate(references):
-        board, slot = BOARD_IDS[i // 4], i % 4
+        board, slot = board_ids[i // per_board], i % per_board
         ident = f"{board}-U{slot+1}"
         part = parts[ident]
         prefix = "74HC" if chip == "7414" else "74LS"
@@ -68,6 +78,8 @@ def layout_check(model):
                  part["fam"], part["label"]) == (board, "ic", legacy, role, chip, prefix, label),
                 f"{ident}: package/BOM/role")
         start = ((3, 15, 27, 39) if board in ("L1", "L3") else (6, 21, 36, 51))[slot]
+        if eight:
+            start = ((9,22,36) if board in ('L1','L3') else (12,29,45) if board=='L2' else (13,29,45))[slot]
         half = len(nets) // 2
         pins = {p["label"]: p for p in part["pins"]}
         require(len(pins) == len(part["pins"]) == len(nets), f"{ident}: pin count")
@@ -134,7 +146,7 @@ def trace_endpoints(model, parts):
             hole, strip, net = w[end+"Label"], w[end+"Strip"], w["net"]
             board, row = hole.split()
             require(w[end+"Board"] == board, f"{w['id']}: board label disagrees with {hole}")
-            if board not in BOARD_IDS:
+            if board not in {b['id'] for b in model['boards']}:
                 require(hole in MODULE_PADS and strip == hole and tuple(w[end]) == MODULE_PADS[hole],
                         f"{w['id']}: nonexistent module pad {hole}")
             elif row.startswith(("top", "bot")):
@@ -179,7 +191,7 @@ def segment_box_distance(a, b, box):
     return best
 
 
-def check_paths(wires, paths, footprints):
+def check_paths(wires, paths, footprints, eight=False):
     require(len(paths) == len(wires), "Wire/path count")
     minimum, nearest = math.inf, None
     segments = 0
@@ -197,7 +209,8 @@ def check_paths(wires, paths, footprints):
             if axis != 1:
                 require(abs(b[axis] - a[axis]) > 2.54 + 1e-6,
                         f"{w['id']}: planar run of one pitch or less at segment {i}")
-            if w["id"] in {"W97", "W172", "W209"}:
+            if (not eight and w["id"] in {"W97","W172","W209"}) or (eight and
+                (w.get("supplyPin") or w["kind"]=="rail" and w["fromBoard"]==w["toBoard"] and w["from"][1]==w["to"][1])):
                 require(len(path) == 4 and path[1][1] == path[2][1] == 0.8,
                         f"{w['id']}: expected a flat, straight jumper")
             for ident, rect in footprints.items():
@@ -290,13 +303,31 @@ def main():
     cli.add_argument("paths", type=Path, nargs="?", default=DIST/"six-paths.js")
     cli.add_argument("--endpoints", action="store_true")
     cli.add_argument("--csv", type=Path, help="cut list to compare (automatic for release files)")
+    cli.add_argument('--eight', action='store_true', help='use eight-board files and check their CSV')
     args = cli.parse_args()
+    if args.eight:
+        args.model, args.paths = DIST/'eight-model.js', DIST/'eight-paths.js'
+        args.csv = args.csv or DIST/'LAGUS3-eight-wire-cuts.csv'
     model = read_data(args.model, "SIX_MODEL")
     paths = read_data(args.paths, "SIX_PATHS")
     parts, footprints = layout_check(model)
+    eight = len(model['boards']) == 8
+    if args.eight:
+        require(eight, 'Expected 8 boards')
+    if eight:
+        power = {w['supplyPin']: w for w in model['wires'] if w.get('supplyPin')}
+        require(len(power)==48, 'Each of 24 packages needs two direct supply wires')
+        for ident in footprints:
+            part = parts[ident]
+            for num,net,row in ((len(part['pins']),'VCC','top+'),(len(part['pins'])//2,'GND','bot-')):
+                pin = part['pins'][num-1]
+                w = power[ident+'.'+str(num)]
+                col = pin['hole'].split(' ')[1][1:]
+                require(w['fromStrip']==pin['strip'] and w['net']==net and
+                        w['toLabel']==part['board']+' '+row+col and w['from'][0]==w['to'][0],ident+' '+net)
     physical = electric["check_contacts"](model)
     ledger = trace_endpoints(model, parts)
-    plan = check_paths(model["wires"], paths, footprints)
+    plan = check_paths(model["wires"], paths, footprints, eight)
     logic, loads, drivers, nc = electric["logic_from_model"](model)
     ref = electric["read_bdf"](DIST/"LAGUS3.bdf")
     electric["exercise"](ref, logic)

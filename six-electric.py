@@ -298,7 +298,7 @@ def check_contacts(model):
         if part["kind"]=="ic":
             pins=part["pins"]
             size=len(pins)
-            require(re.fullmatch(r"[LR][123] e\d+",pins[0]["hole"]) and
+            require(re.fullmatch(r"[LR][1234] e\d+",pins[0]["hole"]) and
                     pins[0]["x"]==pins[-1]["x"] and pins[0]["z"]>pins[-1]["z"]
                     and pins[size//2-1]["x"]>pins[0]["x"],f"Notch / pin 1 on {part['id']}")
     for wire in model["wires"]:

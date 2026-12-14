@@ -63,20 +63,20 @@
    if(!now||now.label==='RST')svg.querySelectorAll('.event-path').forEach(n=>n.remove());
    else highlight(svg,history.at(-2)?.state??0,now.state);
  });
- // Bind BDF identifiers to physical v6 pins (a single chip contains multiple gates).
+ // Bind BDF identifiers to physical 8-board pins (a single chip contains multiple gates).
  const pins={
-   RX_FF:'L1-U2 5',PRESS_COUNT:'L1-U3 12',PAUSE_COUNT:'L1-U4 11',STATE_FF:'L3-U1 9',
-   STATE_DECODER:'L3-U2 1',RELEASE_PULSE:'L2-U2 8',DOT_PULSE:'L2-U2 3',DASH_PULSE:'L2-U2 6',
-   CODE_X0:'L2-U3 8',CODE_X1:'L2-U3 6',PRESS_CLEAR:'L2-U3 3',MORSE_NOT:'L1-U1 2',
-   DASH_NOT:'L2-U1 2',PAUSE_NOT:'L2-U1 4',X1_NOT:'L2-U1 6',X0_NOT:'L2-U1 8',
-   D0_OR:'R1-U4 11',D1_OR:'R2-U4 8',D2_OR:'R3-U4 8',
-   D0_00N:'R1-U3 3',D0_01N:'R1-U3 6',D0_11N:'R1-U3 8'
+   RX_FF:'L1-U2 5',PRESS_COUNT:'L3-U1 12',PAUSE_COUNT:'L2-U1 11',STATE_FF:'L1-U3 9',
+   STATE_DECODER:'L4-U2 1',RELEASE_PULSE:'L3-U2 8',DOT_PULSE:'L3-U2 3',DASH_PULSE:'L3-U2 6',
+   CODE_X0:'L3-U3 8',CODE_X1:'L3-U3 6',PRESS_CLEAR:'L3-U3 3',MORSE_NOT:'L1-U1 2',
+   DASH_NOT:'L2-U2 2',PAUSE_NOT:'L2-U2 4',X1_NOT:'L2-U2 6',X0_NOT:'L2-U2 8',
+   D0_OR:'R1-U3 11',D1_OR:'R2-U3 8',D2_OR:'R1-U1 8',
+   D0_00N:'R1-U2 3',D0_01N:'R1-U2 6',D0_11N:'R1-U2 8'
  };
  for(const [i,key] of ['00','01','10','11'].entries()){
-   pins['IN_'+key+'_GATE']='L2-U4 '+[3,6,8,11][i];
-   for(const j of [1,2])pins['D'+j+'_'+key+'N']='R'+(j+1)+'-U3 '+[3,6,8,11][i];
+   pins['IN_'+key+'_GATE']='L2-U3 '+[3,6,8,11][i];
+   for(const j of [1,2])pins['D'+j+'_'+key+'N']=(j===1?'R2-U2 ':'R2-U1 ')+[3,6,8,11][i];
  }
- for(let i=0;i<8;i++)pins['S'+i+'_N']='L3-U'+(i<6?3:4)+' '+[2,4,6,8,10,12][i%6];
+ for(let i=0;i<8;i++)pins['S'+i+'_N']='L4-U'+(i<6?3:1)+' '+[2,4,6,8,10,12][i%6];
  const original=window.selectWonerInst;
  window.selectWonerInst=(name,focus)=>{
    original(name,focus);
@@ -87,13 +87,13 @@
    if(target){
      const link=document.createElement('a');
      link.target='_blank';link.rel='noopener';link.className='pin-bridge';
-     link.href='breadboard.html?layout=wire22-v7&rev=direct10#'+encodeURIComponent(target);
+     link.href='eight.html?layout=wire22-8a#'+encodeURIComponent(target);
      link.textContent='ดูจุดอ้างอิง '+target.replace(' ',' ขา ')+' ↗';
      box.prepend(link);
      if(name==='D0_OR'||name==='IN_10_GATE'){
        const via=link.cloneNode(false);
-       via.href='breadboard.html?layout=wire22-v7&rev=direct10#W183';
-       via.textContent='IN_10 → R1-U4 ขา 9 · W183 ↗';
+       via.href='eight.html?layout=wire22-8a#W193';
+       via.textContent='IN_10 → R1-U3 ขา 9 · W193 ↗';
        link.after(via);
      }
    }

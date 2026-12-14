@@ -1083,8 +1083,8 @@ const QA_ITEMS = [
   {
     cat: 'hw',
     q: '29. ผังต่อจริงใช้ IC กี่ตัว และ STM32 ทำหน้าที่อะไร?',
-    short: 'ใช้ 24 IC บน 6 แผ่น ได้แก่ LS74A ×1, LS161A ×2, LS175 ×1, LS138 ×1, HC14 ×1, LS04 ×3, LS08 ×5 และ LS32 ×10 ส่วน STM32 สร้าง Clock 4 Hz',
-    deep: 'ดูเบอร์และตำแหน่ง L1–R3 ในแท็บ 8 ขา PA8 ส่ง Clock ให้ RX_FF, PRESS_COUNT, PAUSE_COUNT และ STATE_FF อุปกรณ์บน Breadboard รับผิดชอบการถอดรหัสทั้งหมด',
+    short: 'ใช้ 24 IC บน 8 แผ่น แผ่นละ 3 ตัว ได้แก่ LS74A ×1, LS161A ×2, LS175 ×1, LS138 ×1, HC14 ×1, LS04 ×3, LS08 ×5 และ LS32 ×10 ส่วน STM32 สร้าง Clock 4 Hz',
+    deep: 'ดูเบอร์และตำแหน่ง L1–R4 ในแท็บ 8 ขา PA8 ส่ง Clock ให้ RX_FF, PRESS_COUNT, PAUSE_COUNT และ STATE_FF อุปกรณ์บน Breadboard รับผิดชอบการถอดรหัสทั้งหมด',
     keys: '24 IC, STM32F103C8T6, PA8, 4 Hz'
   },
   {

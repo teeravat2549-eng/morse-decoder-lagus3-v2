@@ -218,7 +218,8 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const printedNotes = `wire22-v7 · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
+    const eight = boards.length===8, revision=eight?"wire22-8a":"wire22-v7";
+    const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = records.filter(r=>r.shortFlats);
     const bendCount = records.reduce((sum,r)=>sum+r.sections.length-1,0);
     const mostBends = [...records].sort((a,b)=>b.sections.length-a.sections.length).slice(0,3);
@@ -231,7 +232,7 @@
     const options = boards.map((b,i)=>'<option value="'+i+'">'+esc(b.id)+'</option>').join('');
     host.innerHTML = `<style>${styles}</style><div class="sx-shell">
       <div class="sx-head"><h2>ผังเดินสาย ${boards.length} บอร์ด</h2><span class="sx-stats">${records.length} เส้น · ข้ามระหว่างเบรดบอร์ด ${crossCount} เส้น · แกนสายสูงสุด ${mm(peak)} มม. · ผิวฉนวนสูงสุด ${mm(peak+wireRadius)} มม. · ความยาวตัดรวม ${mm(total/1000)} ม.</span></div>
-      <div class="sx-controls"><label class="sx-field">ค้นหาสาย เน็ต หรืออุปกรณ์<input data-el="search" type="search" placeholder="เช่น W12, U4, GND" autocomplete="off"></label>
+      <div class="sx-controls"><label class="sx-field">ค้นหาสาย เน็ต หรืออุปกรณ์<input data-el="search" type="search" placeholder="เช่น W12, U2, GND" autocomplete="off"></label>
       <label class="sx-field">บอร์ดที่เกี่ยวข้อง<select data-el="board"><option value="">ทุกบอร์ด</option>${options}</select></label>
       <label class="sx-field">เส้นทาง<select data-el="span"><option value="">ทุกสาย</option><option value="cross">ข้ามระหว่างเบรดบอร์ด</option><option value="local">ภายในเบรดบอร์ด</option><option value="external">ต่อโมดูลภายนอก</option></select></label>
       <label class="sx-field sx-wide">เลือกสาย<select data-el="wire" class="sx-wire"></select></label>
@@ -245,7 +246,7 @@
       <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
       <details class="sx-list" open><summary>รายการตัดและดัดสาย · ${records.length} เส้น</summary>
-      <div class="sx-meta"><p>${base}</p><p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · หลบ LED</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p><p class="sx-note">${printedNotes}</p></div>
+      <div class="sx-meta"><p>${base}</p>${eight?'<p>ตัวอย่างขาไฟ <button data-sample="W101">W101 · VCC</button> <button data-sample="W20">W20 · GND</button> และ <button data-sample="W193">W193 · IN_10 เข้า OR</button></p>':'<p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · หลบ LED</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p>'}<p class="sx-note">${printedNotes}</p></div>
       <details class="sx-meta"><summary>สายที่ควรทาบก่อนตัด</summary>
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
       ${tight.length ? `<p>มีช่วงราบระหว่างมุมยาวไม่เกิน 2.54 มม. ${tight.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p>` : ''}
@@ -253,7 +254,7 @@
       ${lowSteps.length ? `<details><summary>ช่วงยกสั้นไม่เกิน 2.54 มม. ใน ${lowSteps.length} เส้น</summary><p>${lowSteps.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p></details>` : ''}
       <p>เลือกสายแล้วเปิดมุมด้านข้างเพื่อดูจุดยกข้ามสาย ทาบลวดม้วนที่จะใช้กับรู A/B ก่อนดัด</p></details>
       <details class="sx-meta"><summary>ลองดัด 3 เส้นและปรับใบตัดตามสายจริง</summary>
-      <p>เลือก <button type="button" data-sample="W9">W9 สะพานราง 3 ช่อง</button> <button type="button" data-sample="W193">W193 ออกจากข้างไอซี</button> <button type="button" data-sample="W75">W75 ข้ามรอยต่อ L1–R1</button> ดูรู A/B และจุดดัดของแต่ละเส้นด้านบน</p>
+      ${eight?'<p>ลองทาบ <button data-sample="W3">W3 สะพานกลาง</button> <button data-sample="W101">W101 ข้าง IC</button> และ <button data-sample="W11">W11 ข้ามรอยต่อ</button>':'<p>เลือก <button type="button" data-sample="W9">W9 สะพานราง 3 ช่อง</button> <button type="button" data-sample="W193">W193 ออกจากข้างไอซี</button> <button type="button" data-sample="W75">W75 ข้ามรอยต่อ L1–R1</button> ดูรู A/B และจุดดัดของแต่ละเส้นด้านบน'}</p>
       <p>เริ่มด้วยลวดแกนเดี่ยว 22 AWG วัดฉนวนรวม หากเกิน 1.30 มม. ให้ตรวจระยะเบียดใหม่ ลองเสียบขาให้สุดพอดีโดยฉนวนอยู่ใกล้ผิวบอร์ด วัดความลึกจริง และทาบสายกับรูทั้งสองโดยไม่ดึงปลาย</p>
       <p>วัดความยาวลวดก่อนดัดตัวอย่างที่พอดี เทียบกับความยาวในแบบหลังใส่ค่าปลายจริง ส่วนต่างหารจำนวนมุมเป็นค่าชดเชยต่อมุม (+ เมื่อต้องใช้ลวดยาวขึ้น) ตรวจซ้ำกับทั้งสามเส้น ตัวเลขด้านล่างเริ่มจากค่าประมาณ รูปวงจรใช้พิกัดเดิม</p>
       <form method="get" class="sx-cal"><label>ขาเสียบบอร์ด (มม.) <input type="number" name="leg" min="1" max="12" step="0.01" required value="${boardLeg}"></label>
@@ -267,9 +268,9 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey='lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-wire22-8a':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
-    const previousKey='lagus3-six-physical-wire22-v6';
+    const previousKey=eight?storageKey:'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     let done = new Set(), review=[];
     try {
@@ -727,19 +728,19 @@
       const rows=included.map(r=>[r.wire.id,r.wire.net,r.wire.kind,r.fromBoard,r.wire.fromLabel,r.toBoard,r.wire.toLabel,mm(r.run),r.allowanceA,r.allowanceB,mm(r.cut),mm(r.maxY),r.instructions,r.marks,done.has(String(r.wire.id))?'✓':'']);
       const data=[cols,...rows].map(row=>row.map(s=>'"'+String(s??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
       const url=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));
-      const a=document.createElement('a');a.href=url;a.download='LAGUS3-wire22-v7-'+included.length+'-cuts.csv';a.click();
+      const a=document.createElement('a');a.href=url;a.download='LAGUS3-'+revision+'-'+included.length+'-cuts.csv';a.click();
       setTimeout(()=>URL.revokeObjectURL(url),30000);
     }
     // Only middle bridges are optional. The full drawing and full CSV always retain them.
     const checks=document.getElementById('rail-checks');
-    const bridges=records.filter(r=>r.wire.kind==='rail' && r.fromBoard===r.toBoard);
+    const bridges=records.filter(r=>r.wire.kind==='rail' && r.fromBoard===r.toBoard && r.wire.from[1]===r.wire.to[1]);
     for (const {wire:w} of bridges) {
       const label=document.createElement('label');
       const box=document.createElement('input');
       box.type='checkbox';
       box.value=w.id;
       box.autocomplete='off';
-      label.append(box, ' '+w.fromBoard+' '+(w.net==='GND'?'− GND':'+ 5V')+' · '+w.id);
+      label.append(box, ' '+w.fromBoard+(w.fromLabel.includes('top')?' บน ':' ล่าง ')+(w.net==='GND'?'− GND':'+ 5V')+' · '+w.id);
       checks.append(label);
     }
     function measuredCuts() {
@@ -747,7 +748,7 @@
       const cuts=records.filter(r=>!skip.has(r.wire.id));
       const length=cuts.reduce((sum,r)=>sum+r.cut,0);
       document.getElementById('rail-total').textContent=cuts.length+' เส้น · '+mm(length/1000)+' ม.'+
-        (skip.size?' · เว้น '+[...skip].join(', '):' · รวมสะพานรางทั้ง 12 เส้น');
+        (skip.size?' · เว้น '+[...skip].join(', '):' · รวมสะพานรางทั้ง '+bridges.length+' เส้น');
       return cuts;
     }
     checks.onchange=measuredCuts;

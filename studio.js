@@ -3,13 +3,15 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
+  const eight=model.boards.length===8, revision=eight?'wire22-8a':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     const w=r.wire;
-    if(/GND|VCC/.test(w.net))return w.fromLabel.includes('top')&&w.toLabel.includes('top')?1:2;
+    if(/GND|VCC/.test(w.net))return w.kind==='rail'||w.kind==='supply'?1:2;
     if(/MORSE_RAW|RST_N/.test(w.net))return 3;
     if(/CLK|DASH_QC|PAUSE_QD|NOT_Q/.test(w.net))return 4;
     if(/LED|ANODE|Y[67]N/.test(w.net))return 7;
+    if(eight)return /^(MORSE|PULSE|PRESS|DOT|DASH|X|NOT_X|PAUSE)/.test(w.net)?5:6;
     return [w.fromBoard,w.toBoard].some(b=>b.startsWith('R')||b==='L3')?6:5;
   };
   const steps=['วางบอร์ดและ IC','รางไฟ','ไฟเลี้ยง IC','ปุ่มและ RC','Clock และตัวนับ','Right Box','Middle และ Left Box','LED และทวนสาย'];
@@ -42,7 +44,7 @@ window.createStudio = api => {
   shell.insertAdjacentHTML('afterbegin',`<div class="studio-bar">
     <strong>${logo} LAGUS3 <span>08 / Breadboard</span></strong>
     <nav>${['overview','wire','sim'].map((v,i)=>`<button data-studio="${v}">${['ภาพรวม','เดินสาย','จำลอง'][i]}</button>`).join('')}</nav>
-    <div class="studio-options"><small>wire22-v7</small><button id="quiet">ลด Motion</button><button id="expand" title="เต็มจอ" aria-label="เต็มจอ">⛶</button></div>
+    <div class="studio-options"><small>${revision}</small><button id="quiet">ลด Motion</button><button id="expand" title="เต็มจอ" aria-label="เต็มจอ">⛶</button></div>
   </div>
   <div class="studio-tools"><div id="angles"></div>
     <div class="finder"><input type="search" id="lookup" placeholder="ค้นหาสาย รู เน็ต หรือ IC" aria-label="ค้นหาสาย รู เน็ต หรือ IC"><div id="find-list" hidden></div></div>
@@ -53,10 +55,10 @@ window.createStudio = api => {
     <aside id="wire-inspector"></aside><aside id="monitor"></aside>
   </div>
   <div id="player"></div>
-  <div class="studio-status"><strong>6 บอร์ด　24 IC　261 สาย</strong><span><i></i>VCC　<i></i>GND　<i></i>CLK　<i></i>Signal</span><output id="zoom"></output></div>
+  <div class="studio-status"><strong>${model.boards.length} บอร์ด　24 IC　${records.length} สาย</strong><span><i></i>VCC　<i></i>GND　<i></i>CLK　<i></i>Signal</span><output id="zoom"></output></div>
   <div id="assembly-tools">
     <select id="group" aria-label="กลุ่มสาย"><option value="">ทุกกลุ่ม · เรียงตามจุดไขว้</option>${steps.map((s,i)=>`<option value="${i}">${i+1} · ${s}</option>`).join('')}</select>
-    <label><input type="checkbox" id="todo"> เฉพาะที่เหลือ</label><progress id="completed" max="261"></progress><span id="total"></span>
+    <label><input type="checkbox" id="todo"> เฉพาะที่เหลือ</label><progress id="completed" max="${records.length}"></progress><span id="total"></span>
     <button id="backup">บันทึกไฟล์</button><button id="recover">นำเข้า</button><input id="progress-file" type="file" accept=".json" hidden>
     <span id="notice" role="status"></span>
   </div>`);
@@ -67,11 +69,19 @@ window.createStudio = api => {
   $('#angles').querySelectorAll('button').forEach((b,i)=>b.textContent=['2D','3D','ด้านข้าง','ด้านท้าย'][i]);
   $('[data-act=focus]').textContent='ดูสาย';
   $('#board-nav').innerHTML=model.boards.map(b=>`<button data-board="${b.id}">${b.id}</button>`).join('');
+  if(eight){
+    $('#group').add(new Option('เฉพาะขาไฟ IC · 48 เส้น','feed'));
+    const feeds=document.createElement('button');
+    feeds.textContent='ขาไฟ IC';
+    feeds.title='เลือกสาย VCC และ GND ทั้ง 24 ตัว';
+    feeds.onclick=()=>{switchTo('wire',false);clearFilter();$('#group').value='feed';$('#todo').checked=false;move(0)};
+    $('#angles').append(feeds);
+  }
   const extra=document.createElement('details');
   extra.innerHTML='<summary>ตัวกรองและรายละเอียดการตัดสาย</summary>';
   shell.append(extra);extra.append(controls,el.info);
   shell.after(document.querySelector('.assembly-nav'));
-  let current='overview', wire=record('W172');
+  let current='overview', wire=record(eight?'W101':'W172');
   const quiet=$('#quiet');
   host.classList.toggle('quiet',matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion=()=>quiet.setAttribute('aria-pressed',host.classList.contains('quiet'));
@@ -84,9 +94,9 @@ window.createStudio = api => {
     if(ids.length)$('#notice').textContent='ตรวจแนวดัดใหม่ก่อนติ๊กซ้ำจาก v6 · '+ids.join(', ');
   }
   showReview(api.review);
-  const chosen=()=>ordered.filter(r=>($('#group').value===''||phase(r)===+$('#group').value)&&(!$('#todo').checked||!done.has(r.wire.id)));
+  const chosen=()=>ordered.filter(r=>($('#group').value===''||phase(r)===+$('#group').value||($('#group').value==='feed'&&r.wire.supplyPin))&&(!$('#todo').checked||!done.has(r.wire.id)));
   function progress(){
-    $('#completed').value=done.size;$('#total').textContent=`ต่อแล้ว ${done.size} / 261`;
+    $('#completed').value=done.size;$('#total').textContent=`ต่อแล้ว ${done.size} / ${records.length}`;
     const ok=$('#done');
     if(ok)ok.textContent=done.has(wire.wire.id)?'✓ ต่อแล้ว · ย้อนกลับ':'✓ ต่อเสร็จแล้ว';
   }
@@ -97,13 +107,13 @@ window.createStudio = api => {
   $('#backup').onclick=()=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify({layout:storageKey,wires:[...done]})],{type:'application/json'}));
-    a.download='wire22-v7-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    a.download=revision+'-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   $('#recover').onclick=()=>$('#progress-file').click();
   $('#progress-file').onchange=async e=>{
     try{
       const data=JSON.parse(await e.target.files[0].text());
-      const old=data.layout===api.previousKey;
+      const old=!eight && data.layout===api.previousKey;
       if((!old && data.layout!==storageKey)||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
       const review=[];
       for(const id of data.wires){
@@ -111,7 +121,7 @@ window.createStudio = api => {
         else done.add(id);
       }
       save();$('#notice').textContent='รวมรายการแล้ว';showReview(review);
-    }catch{$('#notice').textContent='ใช้ไฟล์ความคืบหน้า wire22-v6 หรือ wire22-v7'}
+    }catch{$('#notice').textContent='ใช้ไฟล์ความคืบหน้าของ '+revision}
     e.target.value='';
   };
   function move(dir){
@@ -153,7 +163,11 @@ window.createStudio = api => {
       <div id="cross-note"></div>
       <details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`;
     const note=$('#cross-note');
-    if(['W184','W183'].includes(r.wire.id)){
+    if(eight && w.supplyPin){
+      note.textContent=w.supplyPin.replace('.', ' ขา ')+' · '+(w.net==='VCC'?'ขึ้นราง + ด้านบน':'ลงราง − ด้านล่าง')+' ตรงคอลัมน์เดียวกัน';
+    }else if(eight && w.net==='IN_10'){
+      note.textContent='DASH · L2-U3 ขา 8 → W192 → W191 → W193 → R1-U3 ขา 9 ตรงกับ D0_OR.IN3';
+    }else if(!eight && ['W184','W183'].includes(r.wire.id)){
       const hint=document.createElement('p');
       hint.textContent='IN_10 · L2-U4 ขา 8 → W184 → R2 แถบ f–j40 → W183 → R1-U4 ขา 9 ตรงกับ D0_OR.IN3 ใน Quartus';
       note.append(hint);
@@ -311,7 +325,7 @@ window.createStudio = api => {
     if(pin)inspect(part,pin);
   }
   // The guide is below the planner. Re-select even when its link is already the current hash.
-  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"], #dash-d0 a[href^="#W"]')){
+  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"], #dash-d0 a[href^="#W"], #assembly a[href^="#W"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();

@@ -109,7 +109,7 @@
       <button class="tab-btn" data-tab="tab-hw">5. ทางเลือก K-Map SOP, FBD &amp; Verilog</button>
       <button class="tab-btn" data-tab="tab-timing">6. ผลจำลอง ModelSim (VCD) และกราฟตารางสถานะ</button>
       <button class="tab-btn" data-tab="tab-present">7. ซ้อมสัมภาษณ์ 32 ข้อและเดโมสั้น</button>
-      <button class="tab-btn" data-tab="tab-breadboard">8. 🧩 Breadboard 6 แผ่น (2×3) &amp; ผัง IC 24 ตัว</button>
+      <button class="tab-btn" data-tab="tab-breadboard">8. 🧩 Breadboard 8 แผ่น (2×4) &amp; ผัง IC 24 ตัว</button>
       <button class="tab-btn" data-tab="tab-video14">9. 🎬 สคริปต์วิดีโอ 14 สเต็ป (Task 5)</button>
     </div>
   </nav>
@@ -1138,20 +1138,20 @@
         <p>ใช้ตำแหน่งขา PDIP ด้านล่างเทียบกับผังสายจริง ขา CLK ของฟลิปฟลอปและตัวนับทั้งสี่ตัวรับสัญญาณ 3.3 V จาก STM32 PA8 ส่วน IC ทำงานที่ 5 V โดยมีกราวด์ร่วมกัน</p>
         <div id="woner-pinout-grid" class="pinout-grid"></div>
 
-        <h3>รายการ IC สำหรับบอร์ด L1–L3 และ R1–R3</h3>
+        <h3>รายการ IC สำหรับบอร์ด L1–L4 และ R1–R4</h3>
         <div class="table-wrap" style="margin-bottom:1rem;">
           <table>
             <thead>
               <tr><th>เบอร์ IC แบบ PDIP</th><th>หน้าที่</th><th>ตำแหน่ง</th><th>จำนวน</th><th>VCC / GND</th></tr>
             </thead>
             <tbody>
-              <tr><td>74LS138</td><td>ถอดรหัสสถานะ S0–S7</td><td>L3-U2</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74LS138</td><td>ถอดรหัสสถานะ S0–S7</td><td>L4-U2</td><td>1</td><td>16 / 8</td></tr>
               <tr><td>74LS74A</td><td>เก็บระดับปุ่มจากขอบ Clock ก่อนหน้า</td><td>L1-U2</td><td>1</td><td>14 / 7</td></tr>
-              <tr><td>74LS161A</td><td>นับช่วงกดและช่วงพัก</td><td>L1-U3, L1-U4</td><td>2</td><td>16 / 8</td></tr>
-              <tr><td>74LS175</td><td>เก็บสถานะ FSM และรับ RST_N</td><td>L3-U1</td><td>1</td><td>16 / 8</td></tr>
-              <tr><td>74LS04</td><td>กลับขั้วสัญญาณสำหรับลอจิก</td><td>L2-U1, L3-U3, L3-U4</td><td>3</td><td>14 / 7</td></tr>
-              <tr><td>74LS08</td><td>เกต AND สองอินพุต</td><td>L2-U2, L2-U4, R1-U3, R2-U3, R3-U3</td><td>5</td><td>14 / 7</td></tr>
-              <tr><td>74LS32</td><td>เกต OR สองอินพุต</td><td>L2-U3, R1-U1, R1-U2, R1-U4, R2-U1, R2-U2, R2-U4, R3-U1, R3-U2, R3-U4</td><td>10</td><td>14 / 7</td></tr>
+              <tr><td>74LS161A</td><td>นับช่วงกดและช่วงพัก</td><td>L3-U1, L2-U1</td><td>2</td><td>16 / 8</td></tr>
+              <tr><td>74LS175</td><td>เก็บสถานะ FSM และรับ RST_N</td><td>L1-U3</td><td>1</td><td>16 / 8</td></tr>
+              <tr><td>74LS04</td><td>กลับขั้วสัญญาณสำหรับลอจิก</td><td>L2-U2, L4-U3, L4-U1</td><td>3</td><td>14 / 7</td></tr>
+              <tr><td>74LS08</td><td>เกต AND สองอินพุต</td><td>L3-U2, L2-U3, R1-U2, R2-U2, R2-U1</td><td>5</td><td>14 / 7</td></tr>
+              <tr><td>74LS32</td><td>เกต OR สองอินพุต</td><td>L3-U3, R3-U2, R4-U3, R1-U3, R3-U3, R4-U2, R2-U3, R4-U1, R3-U1, R1-U1</td><td>10</td><td>14 / 7</td></tr>
               <tr><td>74HC14</td><td>Schmitt trigger สำหรับปุ่ม Morse</td><td>L1-U1</td><td>1</td><td>14 / 7</td></tr>
             </tbody>
           </table>
@@ -1297,7 +1297,7 @@
             <li><strong>รหัสสีสายไฟมาตรฐาน:</strong> แดง = <code>+5V (VCC)</code>, ดำ = <code>GND</code>, เหลือง = <code>CLK</code>, น้ำเงิน = <code>Q2..Q0</code>, เขียว = <code>X1..X0</code></li>
             <li><strong>Reset</strong> ใช้ตัวต้านทาน 10 kΩ ดึง <code>RST_N</code> ขึ้น 5 V และปุ่มกดลง GND สาย RST_N เข้าขา 1 ของ 74LS175 ส่วนขา 1 ของ 74LS74A ผูก HIGH</li>
             <li><strong>ต่อไฟให้ IC ทั้ง 24 ตัวตามผังแท็บ 8</strong> รุ่นนี้เว้นตัวเก็บประจุข้างไอซี ใช้ C-M 100 nF ที่ปุ่ม Morse และ C-IN 100 µF ที่ไฟเข้า สำหรับ IC 14 ขา ต่อ VCC ที่ขา 14 และ GND ที่ขา 7 ส่วน IC 16 ขาใช้ขา 16 และ 8 ตามลำดับ ใช้กราวด์ร่วมทุกแผ่นและใส่จัมเปอร์เฉพาะรางที่วัดแล้วขาดกลาง</li>
-            <li><strong>ไฟ N และ C</strong> ต่อจาก +5 V ผ่าน R 1.5 kΩ เข้าขา A ของแต่ละดวง ขา K ต่อขา 9 (N) หรือ 7 (C) ของ 74LS138 ที่ L3-U2 เมื่อขานั้นลง LOW ไฟจึงติด</li>
+            <li><strong>ไฟ N และ C</strong> ต่อจาก +5 V ผ่าน R 1.5 kΩ เข้าขา A ของแต่ละดวง ขา K ต่อขา 9 (N) หรือ 7 (C) ของ 74LS138 ที่ L4-U2 เมื่อขานั้นลง LOW ไฟจึงติด</li>
           </ul>
         </div>
       </div>
@@ -1482,37 +1482,38 @@
       <div class="card" style="border-left:5px solid #1e40af; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#065f46 100%); color:#fff;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
           <div>
-            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 6 แผ่นและแหล่ง Clock STM32 · wire22-v7</h2>
+            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32 · wire22-8a</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
-              <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 4 IC ต่อแผ่น</strong><br />
-              กิ่ง DASH ของ D0 ใช้ IN_10 จาก L2-U4 ขา 8 ผ่าน W184 และ W183 เข้า OR ที่ R1-U4 ขา 9 โดยตรง<br />
+              <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 3 IC ต่อแผ่น</strong><br />
+              กิ่ง DASH ของ D0 ใช้ IN_10 จาก L2-U3 ขา 8 ผ่าน W192 → W191 → W193 เข้า OR ที่ R1-U3 ขา 9 โดยตรง<br />
               ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <a class="btn btn-primary" href="breadboard.html?layout=wire22-v7&rev=direct10" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
-            <a class="btn" href="LAGUS3-six-wire-cuts.csv?layout=wire22-v7" download style="background:white;color:#163945">ใบตัดครบ 261 เส้น (CSV)</a>
-            <a class="btn" href="breadboard.html?layout=wire22-v7&rev=direct10#W183" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W183</a>
-            <a class="btn" href="breadboard.html?layout=wire22-v7&rev=direct10#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
-            <a class="btn" href="six-ic-map.svg?layout=wire22-v7" target="_blank" download="six-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
+            <a class="btn btn-primary" href="eight.html?layout=wire22-8a" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn" href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8a" download style="background:white;color:#163945">ใบตัดครบ 270 เส้น (CSV)</a>
+            <a class="btn" href="eight.html?layout=wire22-8a#W193" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W193</a>
+            <a class="btn" href="eight.html?layout=wire22-8a#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
+            <a class="btn" href="eight-ic-map.svg?layout=wire22-8a" target="_blank" download="eight-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
+            <a class="btn" href="eight.html?layout=wire22-8a#assembly" target="_blank" rel="noopener" style="background:white;color:#163945">ขาไฟ 24 IC</a>
           </div>
         </div>
       </div>
 
       <div class="card" style="border-color:#059669;">
         <h2>8.3 ตำแหน่ง IC และเบอร์ที่ใช้ประกอบ</h2>
-        <p>หันรอยบากไปซ้าย ขา 1 อยู่ใต้ร่องกลางแถว e รางทั้งสองคู่เรียง − แล้ว + จากบนลงล่าง ขา 1 ของ U1–U4 อยู่ที่ e6, e21, e36 และ e51 บน L2, R1, R2 และ R3 ส่วน L1 และ L3 ใช้ e3, e15, e27 และ e39 เพื่อเว้นที่ด้านขวาให้ปุ่มและไฟ</p>
+        <p>หันรอยบากซ้าย ขา 1 อยู่แถว e ใต้ร่องกลาง เรียง U1–U3 จากซ้ายไปขวา บน L1 กับ L3 เริ่มที่ e9, e22, e36 บน L2 เริ่มที่ e12, e29, e45 ส่วน L4 และ R1–R4 เริ่มที่ e13, e29, e45</p>
         <p style="margin-top:0; color:var(--text-muted);">
-          ผังแสดงเบอร์ IC และคอลัมน์ของขา 1 แยกตามบอร์ด อ่านรหัสตำแหน่งเดียวกับตารางสาย เช่น L3-U4 คือ IC ตัวที่สี่บนบอร์ด L3
+          สาย VCC ทั้ง 24 ตัวขึ้นราง + ด้านบนจากแถว j และ GND ลงราง − ด้านล่างจากแถว a ตรงคอลัมน์ขาไฟแต่ละตัว เลือก “ขาไฟ IC” เพื่อดูทีละเส้น ทั้งสองด้านยาว 3 ช่องเท่ากัน
         </p>
-        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('six-ic-map.svg?layout=wire22-v7','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (6 บอร์ด 2×3) รุ่น STM32 PA8')">
-          <img src="six-ic-map.svg?layout=wire22-v7" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L3 และ R1–R3" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
-          <div class="img-cap">คลิกเพื่อขยายผังตำแหน่ง IC และเส้นทาง Clock</div>
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('eight-ic-map.svg?layout=wire22-8a','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 2×4) รุ่น STM32 PA8')">
+          <img src="eight-ic-map.svg?layout=wire22-8a" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+          <div class="img-cap">คลิกเพื่อขยายตำแหน่ง IC ขาไฟ และขาที่รับ Clock</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
           <strong>📌 สรุปข้อควรจำก่อนลงมือเสียบสายจริง:</strong>
           <ul style="margin:6px 0 0; padding-left:20px;">
-            <li>ป้อนจุดและขีดด้วยปุ่ม Morse ผ่าน 74HC14 ส่วนปุ่ม RST แยกไปล้าง Q ที่ L3-U1 ขา 1 ผ่าน W214 ตัวรับ Clock และเกตส่วนที่เหลือใช้ 74LS ตรวจเบอร์และทิศขา 1 ก่อนเสียบ</li>
+            <li>ป้อนจุดและขีดด้วยปุ่ม Morse ผ่าน 74HC14 ส่วนปุ่ม RST แยกไปล้าง Q ที่ L1-U3 ขา 1 ผ่าน W223 ตัวรับ Clock และเกตส่วนที่เหลือใช้ 74LS ตรวจเบอร์และทิศขา 1 ก่อนเสียบ</li>
             <li>ปิดไฟแล้วตรวจราง 5 V และ GND ทุกแผ่น ขา K ของ LED ต้องถึงขา Y6N หรือ Y7N ของ 74LS138</li>
             <li>ผังใช้รางแยกกลาง วัดความต่อเนื่องขณะถอดไฟ และดูรูต้นทาง–ปลายทางของจัมเปอร์แต่ละเส้นในใบตัดสายแท็บ 8</li>
           </ul>
@@ -1522,12 +1523,12 @@
       <div class="card" style="border-color:#1e40af;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <div>
-            <h2 style="margin:0;color:#1e40af;">8.1 ผังสาย 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
+            <h2 style="margin:0;color:#1e40af;">8.1 ผัง 8 แผ่น · 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
             <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
-              เลือกบอร์ดและหมายเลขสายเพื่อดูตำแหน่งอุปกรณ์ หรือเปิด <a href="breadboard.html?layout=wire22-v7&rev=direct10#example-n" target="_blank" rel="noopener">ตัวอย่าง N พร้อมกราฟและตารางทีละขอบ Clock</a>
+              เลือก “ขาไฟ IC” เพื่อดูสายตรงทั้ง 48 เส้น · <a href="eight.html?layout=wire22-8a#assembly" target="_blank" rel="noopener">ตารางขาไฟ</a> · <a href="eight.html?layout=wire22-8a#example-n" target="_blank" rel="noopener">กด N ทีละ Clock</a> · <a href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener">ผังเดิม 6 แผ่น</a>
             </p>
           </div>
-          <a class="btn btn-primary no-print" href="breadboard.html?layout=wire22-v7&rev=direct10" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+          <a class="btn btn-primary no-print" href="eight.html?layout=wire22-8a" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
         </div>
         <div id="bb-iframe-host">
           <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
@@ -2339,7 +2340,7 @@
           <p>ถ้าดูปุ่มตอนปล่อยจะอ่านได้ 0 ทั้งตอนที่เพิ่งปล่อยและตอนที่วางมือไว้นานแล้ว 7474 จึงเก็บระดับที่เคยอ่านไว้เป็น MORSE_PREV เมื่อค่านี้เป็น 1 แต่ปุ่มปัจจุบันเป็น 0 จะได้ <code>PULSE = MORSE_PREV · ¬Morse_In</code> ช่วงนี้เริ่มตอนปล่อยและจบเมื่อขอบถัดไปอ่านว่าปล่อย ถ้าแตะแล้วปล่อยระหว่างขอบจนไม่เคยอ่านว่ากด ก็อาจไม่มี PULSE</p>
           <p>ขณะที่กด PRESS_COUNT นับขอบขึ้น ถ้านับได้ 1–3 ขอบแล้วปล่อยจึงส่ง DOT ถ้าถึง 4 ให้เก็บผลว่าเป็น DASH และหยุดนับ เพื่อไม่ให้การกดนานทำให้ตัวนับวนกลับมาเป็นค่าของจุด เมื่อปล่อยจึงใช้ PULSE ส่งผลเพียงครั้งเดียว ตัวนับพักวัดอีกเรื่องหนึ่ง คือช่วงที่ไม่มีสัญลักษณ์ถัดมา จึงมี PAUSE_COUNT แยกจากตัวนับกด</p>
           <p>ลองส่ง N ด้วย Clock 4 Hz หนึ่งคาบเท่ากับ 250 ms กดขีด 4 คาบ ปล่อยคั่น 2 คาบ กดจุด 2 คาบ แล้วปล่อย 10 คาบ ตรวจที่ขอบที่ 8 หลังปล่อยจุด ตัวนับพักแตะ 8 และหยุด ทำให้ X=11 ขณะที่ Q ยังเป็น S2 ขอบที่ 9 รับ END จึงเข้า S6 เปิดไฟ N ขอบที่ 10 ยังเห็นตัวนับเป็น 8 และไฟยังติด</p>
-          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="breadboard.html?layout=wire22-v7&rev=direct10#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
+          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="eight.html?layout=wire22-8a#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2814,7 +2815,7 @@
 
   <script src="lagus3_data.js?rev=direct10"></script>
   <script src="signal_glossary.js?rev=direct10"></script>
-  <script src="lab-core.js"></script><script src="app.js?rev=direct10"></script>
+  <script src="lab-core.js"></script><script src="app.js?rev=8a"></script>
   <script src="woner_ui.js?rev=direct10"></script>
   <script>
     (function () {
@@ -2888,7 +2889,7 @@
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe allowfullscreen src="breadboard.html?layout=wire22-v7&rev=direct10" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 6-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe allowfullscreen src="eight.html?layout=wire22-8a" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
@@ -2995,5 +2996,5 @@
     });
     window.addEventListener('hashchange', openLinkedTab);
   </script>
-<link rel="stylesheet" href="study.css"><script src="study.js?layout=wire22-v7&rev=script-dash"></script><script src="study-trace.js?layout=wire22-v7&rev=direct10"></script></body>
+<link rel="stylesheet" href="study.css"><script src="study.js?layout=wire22-8a&rev=8a"></script><script src="study-trace.js?layout=wire22-8a&rev=8a"></script></body>
 </html>

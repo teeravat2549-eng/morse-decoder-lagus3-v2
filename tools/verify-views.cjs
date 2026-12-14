@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
   const p=await browser.newPage({viewport:{width:1340,height:850},reducedMotion:'reduce'}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   if(offline)await p.route('**/three.min.js',r=>r.abort());
-  await p.goto(pathToFileURL(process.cwd()+'/breadboard.html').href);
+  await p.goto(pathToFileURL(process.cwd()+(process.argv.includes('--eight')?'/eight.html':'/breadboard.html')).href);
   await p.click('[data-studio=wire]');
   console.log('WebGL available',await p.evaluate(()=>!!window.THREE));
   const report=await p.evaluate(async(offline)=>{

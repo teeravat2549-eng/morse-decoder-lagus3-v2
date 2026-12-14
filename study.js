@@ -139,7 +139,7 @@
     const original=circuit(q,x),altered=circuit(q,x,fault),key=fault===2?'D0':'D1';
     $('#fault-result').innerHTML=follow(q,x)+`<p>Q = ${bits(q)}　 X = ${bits(x,2)}　 D ปกติ <b>${readD(original)}</b>　 D ที่ทดลอง <b>${readD(altered)}</b>${fault===2?" · ในแบบทดลอง D0_OR.IN3 รับ IN_00 แทน IN_10":""}</p>`;
     const gates=fault===2?['IN_10_GATE','D0_OR']:['IN_01_GATE','D1_01N','D1_OR'];
-    $('#gate-trace').innerHTML=group(gates.map(g=>[g,g+' = '+altered[symbols.find(s=>s.inst===g).conns.OUT]]),'gate')+` → ${key} → L3-U1 ขา ${fault===2?4:5}`;
+    $('#gate-trace').innerHTML=group(gates.map(g=>[g,g+' = '+altered[symbols.find(s=>s.inst===g).conns.OUT]]),'gate')+` → ${key} → L1-U3 ขา ${fault===2?4:5}`;
   }
   $('#fault').onchange=trace;trace();
   function focusBdf(g){
@@ -226,7 +226,7 @@
     [['ทำไมมีปุ่มเดียวแต่ FSM ใช้สองบิต','เราต้องแยกสี่เหตุการณ์ WAIT, DOT, DASH, END จึงเลือกสองบิต'],['ทำไมต้องรอ END หลังขีดจุด','N เป็นส่วนต้นของ C ถ้ายืนยันตอนนี้ C จะเปิดไฟ N ผิดจังหวะ'],['ถ้ากดต่อจาก S2 ด้วยขีดจะได้อะไร','X=10 เตรียม D=011 เมื่อรับแล้ว Q เป็น S3 ไฟยังดับ']],
     [['ทำไมใช้ Counter สองตัว','ต้องวัดช่วงกดและช่วงปล่อยด้วยจุดหยุดคนละค่า'],['ทำไมเลือก QC และ QD','QC ขึ้นครั้งแรกที่ 4 ส่วน QD ที่ 8 แล้วใช้สัญญาณกลับคุม Enable'],['QC เป็น 0 แล้วได้ DOT เสมอไหม','ต้องมี PULSE ด้วย การแตะ 0 ขอบส่งสัญลักษณ์ไม่ได้ แต่อาจล้างตัวนับพัก']],
     [['ทำไมไฟค้างระหว่างกด','ต้องรู้ก่อนว่ากดนานเท่าไร จึงจำแนกตอนปล่อย'],['ไฟ C ดับที่เวลาใดใน VCD','ปล่อยที่ 3,100 ns รับ DASH ที่ 3,150 ns ทำให้ไป S1'],['ทำไม Reset ขณะกดขีดค้างจึงอาจยังไป S1','RST_N ล้างเฉพาะ Q ถ้าปล่อย RST ก่อนปล่อย Morse ภาคจับเวลายังส่งขีดได้']],
-    [['จะหาจุดวัด PULSE ได้อย่างไร','ไล่จากขา 8 ของ L2-U2 ผ่าน W210 และ W209 ไปขา 4 และ 1'],['ถ้าต้องการวัด DOT_VALID ล่ะ','วัด L2-U2 ขา 3 แล้วตาม W175 ไป L2-U3 ขา 9'],['ทำไม LED_N ในกราฟเป็น 1 แต่ขา 9 ของ L3-U2 ต่ำ','ไฟจริงใช้ Y6N แบบ active-low ดึงกระแส ส่วนกราฟแสดงสถานะไฟติด']]
+    [['จะหาจุดวัด PULSE ได้อย่างไร','ไล่จากขา 8 ของ L3-U2 ผ่าน W219 และ W218 ไปขา 4 และ 1'],['ถ้าต้องการวัด DOT_VALID ล่ะ','วัด L3-U2 ขา 3 แล้วตาม W184 ไป L3-U3 ขา 9'],['ทำไม LED_N ในกราฟเป็น 1 แต่ขา 9 ของ L4-U2 ต่ำ','ไฟจริงใช้ Y6N แบบ active-low ดึงกระแส ส่วนกราฟแสดงสถานะไฟติด']]
   ];
   add(7,'ซ้อมตอบคำถามต่อเนื่อง',`<div class="study-actions"><select id="level">${['พื้นฐาน','ปานกลาง','เจาะลึก'].map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
     ${button('random-topic','สุ่มหัวข้อ')}${button('random-bank','สุ่มจาก 32 ข้อ')}${button('follow-up','ถามต่อ →')}</div><div id="drill"></div>`);
@@ -257,8 +257,8 @@
     [4,'D2 ของ DOT ใช้ Y1N ของ 74138','ใช้ Decoder ได้ ห้ามใช้ MUX และ DEMUX · กิ่ง DASH ของ D0 ลาก IN_10 เข้า OR โดยตรง'],
     [4,'LAGUS3.bdf · IN_10_GATE.OUT → D0_OR.IN3','วางเกตและเดินสายจริงใน Quartus · จุดตัดกับ VCC ไม่มีจุดเชื่อม'],
     [4,'D1_01N.IN1 และ D0_OR.IN3 · ทดลองสองจุด','ทดลองทีละจุดในสำเนา · จุดที่ 2 เปลี่ยน IN3 จาก IN_10 เป็น IN_00 แล้วต่อคืน เทียบกราฟ 001 → 000 → 001'],
-    [8,'L3-U1 · 74LS175 ขา 1, 9','RST_N เคลียร์ Q ถ้ายังกด Morse ภาคนับเดิมทำงานต่อได้'],
-    [8,'L2-U2 ขา 8 PULSE · ขา 3 DOT_VALID','0 ขอบไม่ส่ง DOT/DASH แตะผ่านกรองอาจเริ่มนับพักใหม่ · แยกขอบที่ 8 และ 9'],
+    [8,'L1-U3 · 74LS175 ขา 1, 9','RST_N เคลียร์ Q ถ้ายังกด Morse ภาคนับเดิมทำงานต่อได้'],
+    [8,'L3-U2 ขา 8 PULSE · ขา 3 DOT_VALID','0 ขอบไม่ส่ง DOT/DASH แตะผ่านกรองอาจเริ่มนับพักใหม่ · แยกขอบที่ 8 และ 9'],
     [0,'อาจารย์ยกเลิก','คง Chapter 10 ไว้แล้วข้ามการทดลอง'],
     [6,'2,550 → 3,150 → 4,250 → 5,050 ns','เปิดกราฟให้ตรงกับลำดับที่พูด และแสดงผลรายตัว A–Z แยกต่างหาก'],
     [6,'K รับขีดที่ 9,250 ns · END ที่ 9,950 ns · รับ 10,050 ns','K อยู่ S3 ก่อนจบ ส่วน C เกินหนึ่งจุดเข้า S5 ที่ 12,050 ns กลับ S0 ที่ 12,850 ns'],
@@ -374,11 +374,11 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W210">PULSE · W210</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W209">PULSE · W209</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#W175">DOT_VALID · W175</a>
-    <a target="_blank" href="breadboard.html?layout=wire22-v7&rev=direct10#sim">กด N ทีละขอบ</a>
-    </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L2-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
+    <a target="_blank" href="eight.html?layout=wire22-8a#W219">PULSE · W219</a>
+    <a target="_blank" href="eight.html?layout=wire22-8a#W218">PULSE · W218</a>
+    <a target="_blank" href="eight.html?layout=wire22-8a#W184">DOT_VALID · W184</a>
+    <a target="_blank" href="eight.html?layout=wire22-8a#sim">กด N ทีละขอบ</a>
+    </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L3-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{
     const {jump,trace}=e.target.dataset;

@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LAGUS3 · ผังประกอบ 8 แผ่น</title><style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e40af;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Thai', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    code, pre, .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 65%, #047857 100%);
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 4px solid #34d399;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 60px; }
+    header h1 { margin: 0; font-size: 1.45rem; }
+    header p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.068);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--primary); }
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .board-grid { grid-template-columns: 1fr; } }
+    /* ===== 3D viewer: touch-friendly, responsive ===== */
+    #three-container {
+      width: 100%; height: 500px; border-radius: 10px; overflow: hidden;
+      background: #0b1120; border: 1px solid #334155; position: relative;
+      cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    #three-container canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+    @media (max-width: 1024px) { #three-container { height: min(70vh, 560px); } }
+    @media (max-width: 600px)  { #three-container { height: min(65vh, 480px); min-height: 320px; } }
+    #three-container.is-fs, #three-container:fullscreen, #three-container:-webkit-full-screen {
+      position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+      border-radius: 0; border: 0; z-index: 9999;
+    }
+    body.three-fs-lock { overflow: hidden; }
+    .three-ctrl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 6; }
+    .three-ctrl button {
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,23,42,0.85); color: #f8fafc; font-size: 1.25rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+      touch-action: manipulation;
+    }
+    .three-ctrl button:hover { background: rgba(30,64,175,0.9); }
+    .three-ctrl button:active { transform: scale(0.94); }
+    .three-hint {
+      position: absolute; bottom: 10px; left: 12px; right: 64px; width: fit-content; max-width: calc(100% - 76px);
+      background: rgba(15,23,42,0.85); color: #e2e8f0; padding: 6px 12px; border-radius: 8px;
+      font-size: 0.76rem; pointer-events: none; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .three-hint .hint-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      .three-hint .hint-mouse { display: none; }
+      .three-hint .hint-touch { display: inline; }
+    }
+    @media (max-width: 600px) { .three-hint { font-size: 0.68rem; padding: 5px 9px; } }
+    /* ===== General mobile / tablet layout ===== */
+    .two-col > * { min-width: 0; }
+    .card, .svg-wrap, .wire-table-wrap { max-width: 100%; }
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr !important; }
+      .wrap { padding: 12px 10px 48px; }
+      .card { padding: 14px 12px; }
+      header { padding: 16px 14px; }
+      header h1 { font-size: 1.18rem; }
+      .card h2 { font-size: 1rem; }
+    }
+    .b-tab {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .b-tab:hover { border-color: #3b82f6; background: #eff6ff; }
+    .b-tab.active { border-color: #059669; background: #ecfdf5; box-shadow: 0 2px 8px rgba(5,150,105,0.18); }
+    .b-tab .bt-title { font-weight: 800; font-size: 0.94rem; color: #0f172a; }
+    .b-tab .bt-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: #1e40af; color: #fff; border-color: #1e3a8a; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-green { background: #059669; color: #fff; border-color: #047857; }
+    .btn-green:hover { background: #047857; }
+    .step-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-banner .sb-main { font-size: 0.96rem; }
+    .step-banner .sb-main strong { color: #fde047; }
+    .svg-wrap {
+      overflow-x: auto;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #94a3b8;
+    }
+    #wire-route-overview { margin: 10px 0; }
+    #wire-route-overview figcaption { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    #wire-route-overview svg { display: block; width: min(100%, 370px); height: auto; }
+    .wire-table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; position: sticky; top: 0; z-index: 2; }
+    tr.wire-row { cursor: pointer; }
+    tr.wire-row:hover { background: #eff6ff; }
+    tr.wire-row.active-row { background: #fef9c3 !important; font-weight: 700; }
+    tr.wire-row.done-row { opacity: 0.55; text-decoration: line-through; }
+    .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #334155; vertical-align: middle; margin-right: 5px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-ok { background: #d1fae5; color: #065f46; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+    .fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .fam-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem;
+    }
+    .fam-item select { padding: 3px 6px; border-radius: 5px; border: 1px solid #94a3b8; font-weight: 700; }
+    .legend-bar { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+    @media print {
+      body { background: #fff !important; }
+      header { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #three-card, #bench-card, .no-print, .toolbar button, .toolbar select { display: none !important; }
+      .card { box-shadow: none !important; break-inside: avoid; border: 1px solid #94a3b8 !important; }
+      .wire-table-wrap { max-height: none !important; overflow: visible !important; }
+    }
+  </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 8 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 4 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตารางขาไฟ 24 IC</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-eight-wire-cuts.csv" download>ใบตัดสาย 270 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a><a href="breadboard.html">รุ่น 8 แผ่นเดิม</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง หันรอยบากซ้ายทุกตัว ขา 1 อยู่แถว e ใต้ร่องกลาง เปิด “ขาไฟ IC” เพื่อเดินสายตรงทีละเส้น หรือเลือกเลข W จากตารางด้านล่าง</p>
+<section class="card" id="dash-d0">
+<h2>ตามสัญญาณ DASH ไปยัง D0</h2>
+<p>เมื่อ X1X0 = 10 ทุกสถานะให้ D0 = 1 จึงต่อ IN_10 เข้า D0_OR.IN3 โดยตรง บนแผ่นจริงใช้ OR สองอินพุตหลายตัวแทน OR4</p>
+<ol><li>L2-U3 ขา 8 ส่ง IN_10 ผ่าน <a href="#W192">W192 · L2 j51 → R2 j17</a> ถึง R2-U1 ขา 10 ของ D2 ต่อผ่าน <a href="#W191">W191 · R2 h17 → R2 i33</a> ถึง R2-U2 ขา 10 ของ D1 แล้วผ่าน <a href="#W193">W193 · R2 j33 → R1 g50</a> ถึง R1-U3 ขา 9 ของ D0 ทั้งหมดอยู่เน็ตเดียวกัน</li>
+<li>R1-U3 รวม DASH และ END ที่ขา 9 กับ 10 ส่งผลจากขา 8 ไปขา 13 ผ่าน <a href="#W153">W153 · R1 j51 → R1 j46</a> ส่วน WAIT กับ DOT จากขา 6 ไปขา 12 ผ่าน <a href="#W152">W152 · R1 d50 → R1 h47</a></li>
+<li>ขา 11 ส่ง D0 ผ่าน <a href="#W139">W139 · R1 i48 → L1 d39</a> เข้าขา 4 ของ L1-U3</li></ol></section>
+
+<section class="card" id="cut-choices">
+<h2>ก่อนตัดสายรุ่น wire22-8a</h2>
+<p>วางชิดกัน 2 คอลัมน์ × 4 แถว บอร์ด 830 รู ใช้พื้นที่ประมาณ 33 × 22.3 ซม. เผื่อที่ด้านซ้ายสำหรับ STM32 และ USB คงปุ่ม Morse และ RST ที่ L1 กับไฟ N/C ที่ L3 เหมือนเดิม เลข W เป็นชุดใหม่ทั้งชุด</p>
+<p>จ่ายไฟจาก L1 ใช้รางบวกบนและรางลบล่างของทุกแผ่น รางลบบน L1 ใช้กับชุดรับไฟและปุ่มด้วย สาย <b>W16</b> เชื่อม GND บนกับล่างที่ L1 ต้องเก็บไว้แม้รางจะต่อถึงกันตลอดแนว ห้ามถือว่ารางที่เหลือมีไฟ</p>
+<p>ผังเต็ม 270 เส้น เผื่อปลายตามค่าตั้งต้นรวม 17.496 ม. สูงสุด 4 มม. ที่แกนสาย ลองทาบ <a href="#W3">W3</a> <a href="#W101">W101</a> และ <a href="#W11">W11</a> ก่อนตัดจริง ตรวจเส้นที่ต้องดัดหลายมุม เช่น <a href="#W138">W138 · Clock</a> ในมุมด้านข้าง</p>
+<h3>เลือกเฉพาะรางที่วัดแล้วว่าต่อถึงกัน</h3><p>วัดคร่อมคอลัมน์ 30 กับ 33 ของขั้วที่ระบุบนแผ่นเปล่า ถ้าต่อถึงกันครบทั้ง 17 ราง จะใช้ 253 เส้น</p>
+
+<p>ถอดไฟและวัดบนรางเปล่าก่อนติ๊กแต่ละช่อง ถ้ายังไม่ได้วัดให้ปล่อยว่าง ตัวเลือกนี้มีผลเฉพาะไฟล์ที่ดาวน์โหลดปุ่มด้านล่าง ผังและรายการหลักยังแสดงครบทุกเส้น เปลี่ยนหน้าหรือโหลดใหม่ให้เลือกอีกครั้ง</p>
+<div id="rail-checks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px"></div>
+<p><output id="rail-total" aria-live="polite"></output></p>
+<button type="button" class="btn btn-primary" id="rail-export">ดาวน์โหลด CSV ตามผลวัด</button>
+<button type="button" class="btn" id="rail-reset">กลับเป็นรางแยกทั้งหมด</button>
+</section><section class="card" id="assembly"><h2>ตำแหน่ง IC และสายไฟ 48 เส้น</h2>
+<p>U1 ถึง U3 เรียงซ้ายไปขวาในแต่ละแผ่น สายแดงเริ่มที่ j แถบเดียวกับขา VCC ไปที่ top+ สาย GND เริ่มที่ a แถบเดียวกับขา GND ไปที่ bot− ระยะรูถึงรู 7.62 มม. ทั้งสองขั้ว คลิก W เพื่อซูมสาย</p>
+<div class="six-tbl"><table style="white-space:nowrap"><thead><tr><th>ตำแหน่ง</th><th>เบอร์ IC</th><th>ขา 1</th><th style="color:#af173b">VCC ↑ บวกบน</th><th style="color:#2349af">GND ↓ ลบล่าง</th></tr></thead><tbody><tr><td>L1-U1</td><td>74HC14N</td><td>e9</td><td><a href="#W101">W101 · ขา 14 · j9 → top+9</a></td><td><a href="#W20">W20 · ขา 7 · a15 → bot-15</a></td></tr>
+<tr><td>L1-U2</td><td>74LS74AN</td><td>e22</td><td><a href="#W102">W102 · ขา 14 · j22 → top+22</a></td><td><a href="#W21">W21 · ขา 7 · a28 → bot-28</a></td></tr>
+<tr><td>L1-U3</td><td>74LS175N</td><td>e36</td><td><a href="#W103">W103 · ขา 16 · j36 → top+36</a></td><td><a href="#W22">W22 · ขา 8 · a43 → bot-43</a></td></tr>
+<tr><td>L2-U1</td><td>74LS161AN</td><td>e12</td><td><a href="#W104">W104 · ขา 16 · j12 → top+12</a></td><td><a href="#W23">W23 · ขา 8 · a19 → bot-19</a></td></tr>
+<tr><td>L2-U2</td><td>74LS04N</td><td>e29</td><td><a href="#W105">W105 · ขา 14 · j29 → top+29</a></td><td><a href="#W24">W24 · ขา 7 · a35 → bot-35</a></td></tr>
+<tr><td>L2-U3</td><td>74LS08N</td><td>e45</td><td><a href="#W106">W106 · ขา 14 · j45 → top+45</a></td><td><a href="#W25">W25 · ขา 7 · a51 → bot-51</a></td></tr>
+<tr><td>L3-U1</td><td>74LS161AN</td><td>e9</td><td><a href="#W107">W107 · ขา 16 · j9 → top+9</a></td><td><a href="#W26">W26 · ขา 8 · a16 → bot-16</a></td></tr>
+<tr><td>L3-U2</td><td>74LS08N</td><td>e22</td><td><a href="#W108">W108 · ขา 14 · j22 → top+22</a></td><td><a href="#W27">W27 · ขา 7 · a28 → bot-28</a></td></tr>
+<tr><td>L3-U3</td><td>74LS32N</td><td>e36</td><td><a href="#W109">W109 · ขา 14 · j36 → top+36</a></td><td><a href="#W28">W28 · ขา 7 · a42 → bot-42</a></td></tr>
+<tr><td>L4-U1</td><td>74LS04N</td><td>e13</td><td><a href="#W110">W110 · ขา 14 · j13 → top+13</a></td><td><a href="#W29">W29 · ขา 7 · a19 → bot-19</a></td></tr>
+<tr><td>L4-U2</td><td>74LS138N</td><td>e29</td><td><a href="#W111">W111 · ขา 16 · j29 → top+29</a></td><td><a href="#W30">W30 · ขา 8 · a36 → bot-36</a></td></tr>
+<tr><td>L4-U3</td><td>74LS04N</td><td>e45</td><td><a href="#W112">W112 · ขา 14 · j45 → top+45</a></td><td><a href="#W31">W31 · ขา 7 · a51 → bot-51</a></td></tr>
+<tr><td>R1-U1</td><td>74LS32N</td><td>e13</td><td><a href="#W113">W113 · ขา 14 · j13 → top+13</a></td><td><a href="#W32">W32 · ขา 7 · a19 → bot-19</a></td></tr>
+<tr><td>R1-U2</td><td>74LS08N</td><td>e29</td><td><a href="#W114">W114 · ขา 14 · j29 → top+29</a></td><td><a href="#W33">W33 · ขา 7 · a35 → bot-35</a></td></tr>
+<tr><td>R1-U3</td><td>74LS32N</td><td>e45</td><td><a href="#W115">W115 · ขา 14 · j45 → top+45</a></td><td><a href="#W34">W34 · ขา 7 · a51 → bot-51</a></td></tr>
+<tr><td>R2-U1</td><td>74LS08N</td><td>e13</td><td><a href="#W116">W116 · ขา 14 · j13 → top+13</a></td><td><a href="#W35">W35 · ขา 7 · a19 → bot-19</a></td></tr>
+<tr><td>R2-U2</td><td>74LS08N</td><td>e29</td><td><a href="#W117">W117 · ขา 14 · j29 → top+29</a></td><td><a href="#W36">W36 · ขา 7 · a35 → bot-35</a></td></tr>
+<tr><td>R2-U3</td><td>74LS32N</td><td>e45</td><td><a href="#W118">W118 · ขา 14 · j45 → top+45</a></td><td><a href="#W37">W37 · ขา 7 · a51 → bot-51</a></td></tr>
+<tr><td>R3-U1</td><td>74LS32N</td><td>e13</td><td><a href="#W119">W119 · ขา 14 · j13 → top+13</a></td><td><a href="#W38">W38 · ขา 7 · a19 → bot-19</a></td></tr>
+<tr><td>R3-U2</td><td>74LS32N</td><td>e29</td><td><a href="#W120">W120 · ขา 14 · j29 → top+29</a></td><td><a href="#W39">W39 · ขา 7 · a35 → bot-35</a></td></tr>
+<tr><td>R3-U3</td><td>74LS32N</td><td>e45</td><td><a href="#W121">W121 · ขา 14 · j45 → top+45</a></td><td><a href="#W40">W40 · ขา 7 · a51 → bot-51</a></td></tr>
+<tr><td>R4-U1</td><td>74LS32N</td><td>e13</td><td><a href="#W122">W122 · ขา 14 · j13 → top+13</a></td><td><a href="#W41">W41 · ขา 7 · a19 → bot-19</a></td></tr>
+<tr><td>R4-U2</td><td>74LS32N</td><td>e29</td><td><a href="#W123">W123 · ขา 14 · j29 → top+29</a></td><td><a href="#W42">W42 · ขา 7 · a35 → bot-35</a></td></tr>
+<tr><td>R4-U3</td><td>74LS32N</td><td>e45</td><td><a href="#W124">W124 · ขา 14 · j45 → top+45</a></td><td><a href="#W43">W43 · ขา 7 · a51 → bot-51</a></td></tr>
+</tbody></table></div><details open><summary id="shopping">รายการซื้อ LS / HC และอุปกรณ์ประกอบ</summary><p>Blue Pill อ้างอิง PCB 53 × 23 มม. ในผังใช้แถวพินตัวผู้แบบงอฉากหันออกข้างบอร์ดปลาย USB อยู่ทางซ้าย และปลอกตัวเมีย 2.54 มม. 3 ขั้วสำหรับ PA8, 5V และ GND สายทั้งสามนับอยู่ในใบตัดสาย วัดระยะจากท้ายปลอกก่อนตัด ถ้ามีหัวตัวผู้ตั้งตรงอยู่แล้ว ให้เข้าหัวตัวเมียจากด้านบนและทาบความยาวช่วงนอกเบรดบอร์ดกับชุดจริง</p><div class="six-tbl"><table><thead><tr><th>รายการซื้อ</th><th>จำนวน</th></tr></thead><tbody><tr><td>SN74HC14N · DIP-14 · Schmitt inverter</td><td>1</td></tr><tr><td>SN74LS74AN · DIP-14 · D flip-flop</td><td>1</td></tr><tr><td>SN74LS161AN · DIP-16 · ตัวนับเวลากดและปล่อย</td><td>2</td></tr><tr><td>SN74LS04N · DIP-14 · NOT</td><td>3</td></tr><tr><td>SN74LS08N · DIP-14 · AND</td><td>5</td></tr><tr><td>SN74LS32N · DIP-14 · OR</td><td>10</td></tr><tr><td>SN74LS175N · DIP-16 · รีจิสเตอร์สถานะ</td><td>1</td></tr><tr><td>SN74LS138N · DIP-16 · decoder</td><td>1</td></tr><tr><td>เบรดบอร์ด 830 รู 63 คอลัมน์</td><td>8 แผ่น</td></tr><tr><td>Blue Pill STM32F103C8T6</td><td>1 บอร์ด</td></tr><tr><td>หัวชาร์จ USB 5 V คงที่ พร้อมสาย USB ที่เข้ากับ breakout</td><td>1 ชุด</td></tr><tr><td>USB breakout มีจุดจ่าย VBUS และ GND อย่างละ 2 จุด รับสาย 22 AWG</td><td>1 บอร์ด</td></tr><tr><td>แถวพินตัวผู้งอฉาก 2.54 มม. สำหรับด้าน PA8 ของ Blue Pill</td><td>1 แถว 1×20</td></tr><tr><td>ขั้วตัวเมียเดี่ยว 2.54 มม. พร้อมหน้าสัมผัสสำหรับสายแกนเดียว 22 AWG (PA8, 5V, GND)</td><td>3 ชุด</td></tr><tr><td>ST-LINK/V2 พร้อมสาย USB ของโพรบและชุดสาย SWD สำหรับแฟลช (ยืมได้)</td><td>1 ชุด</td></tr><tr><td>สาย USB ที่ตรงกับพอร์ต Blue Pill สำหรับจ่ายไฟแยกขณะแฟลช</td><td>1 เส้น</td></tr><tr><td>แถวพินตัวผู้ SWD 1×4 ถ้าบอร์ดยังไม่ได้ติดตั้ง</td><td>1 แถว</td></tr><tr><td>ปุ่มกดชั่วขณะ 4 ขา หน้าสัมผัสปกติเปิด (Morse, RST) ตรวจระยะขากับผัง</td><td>2 ปุ่ม</td></tr><tr><td>LED 5 มม. ขอบฐานไม่เกิน 5.6 มม. สีเขียว N และสีฟ้า C</td><td>สีละ 1 ดวง</td></tr><tr><td>ตัวต้านทานแกน 10 kΩ ¼ W สำหรับปุ่ม</td><td>2 ตัว</td></tr><tr><td>ตัวต้านทานแกน 1.5 kΩ ¼ W สำหรับ LED</td><td>2 ตัว</td></tr><tr><td>เซรามิก 100 nF (C-M กรองปุ่ม Morse)</td><td>1 ตัว</td></tr><tr><td>อิเล็กโทรไลต์ 100 µF 10 V (C-IN ที่ไฟเข้า) Ø ไม่เกิน 5 มม. สูงไม่เกิน 12 มม.</td><td>1 ตัว</td></tr><tr><td>ลวดทองแดงแกนเดียว 22 AWG หุ้มฉนวน Ø รวมไม่เกิน 1.30 มม.</td><td>แนะนำซื้อรวม 25 ม. แบ่งสีได้</td></tr></tbody></table></div></details></section>
+<section class="card"><strong>เกณฑ์การอ่านปุ่มที่ 4 Hz</strong><p>0 ขอบไม่มี PULSE จึงไม่ส่งจุดหรือขีด แต่ถ้า MORSE_IN ขึ้นจริง ตัวนับพักจะเริ่มใหม่ เมื่อปล่อยหลังคร่อม 1–3 ขอบได้ DOT ตั้งแต่ 4 ขอบได้ DASH ขอบว่างที่ 8 สร้าง END ขอบที่ 9 รับ END ขอบที่ 10 ตัวนับยังอยู่ที่ 8</p><p>RST_N เคลียร์ Q ของ 74LS175 โดยตรง ถ้าปล่อย RST ก่อนปล่อย Morse ที่กดค้างครบ 4 ขอบ วงจรยังรับ DASH ไป S1 ได้ ถ้าต้องการยกเลิกที่กดค้าง ให้ปล่อย Morse ขณะยังค้าง RST รอให้ผ่านขอบขึ้นอย่างน้อยหนึ่งครั้งแล้วค่อยปล่อย RST</p>
+<p><strong>เมื่อป้อน N หรือ C</strong> ไฟเดิมยังติดระหว่างกด จนขอบขึ้นที่รับ DOT หรือ DASH หลังปล่อย การแตะที่ไม่คร่อมขอบจึงไม่ดับไฟ ในการสาธิตให้เว้น 10 ขอบก่อนกดตัวใหม่ ถ้าเริ่มกดก่อนขอบที่ 9 ตัวนับพักจะถูกล้างก่อนที่ FSM จะรับ END</p></section><section class="card" id="commission"><h2>ตรวจบอร์ดก่อนจ่ายไฟและทดสอบทีละส่วน</h2><ol>
+<li>ถอดหัวชาร์จและแยก Blue Pill ก่อนวัดความต่อเนื่อง เช็กรอยแบ่งกลางรางของแต่ละแผ่นตามรุ่นจริง ดูชุดสาย VCC และ GND ในตาราง วัดถึงขาไฟครบ 24 ตัว ตรวจว่ารางบวกกับกราวด์ไม่ลัดวงจร เว้นรูเดิมข้างไอซีให้ว่าง ใส่ C-M 100 nF ที่ปุ่ม Morse และ C-IN 100 µF ที่ไฟเข้า โดยต่อขา + กับ +5 V และขา − กับ GND</li>
+<li>หลังแฟลชให้ถอดคอมพิวเตอร์และ ST-LINK ใช้หัวชาร์จ 5 V เพียงแหล่งเดียว จ่ายให้วงจรและ Blue Pill ผ่าน breakout ไม่ต่อ 5 V เข้าขา PA8 วัดไฟบนแผ่นไกลสุดและที่หัวจ่ายให้ได้ 4.75–5.25 V ขณะมีโหลด ตรวจพิกัดกระแสของหัวชาร์จ สาย และ breakout</li>
+<li>ตรวจ CLK ที่ขา Clock ของไอซีทั้งสี่ด้วยเครื่องมือที่แยกจากคอมพิวเตอร์ ปล่อย Morse แล้วกด RST ค้างอย่างน้อย 9 ขอบขึ้นนับจากเมื่อ Clock เดินสม่ำเสมอ ให้ตรวจว่าขา 1 ของ 74LS175 เป็น LOW ขณะกด RST และ Q กลับ 000 แล้วจึงปล่อย RST เส้นนี้ล้างเฉพาะสถานะ ตัวนับพักที่เพิ่งเปิดเครื่องอาจค้างที่ค่า 8–15 ซึ่งให้ QD = 1 เหมือนกัน เมื่อกด Morse ครั้งแรกตัวนับพักจะกลับ 0</li>
+<li>ปุ่ม Morse ป้อนระดับ 0/5 V เข้า 74HC14 สองเกต ค่า 10 kΩ กับ 100 nF ให้ค่าคงเวลาช่วงปล่อยประมาณ 1 ms ตรวจทั้ง MORSE_RAW และ MORSE_IN เพื่อยืนยันกับปุ่มจริง เกต HC ที่รับสัญญาณปุ่มขับอินพุต LS ภาคถัดไป บัสจาก STM32 และเอาต์พุต LS เข้าขารับแบบ TTL</li>
+<li>ลองกด N/C และ RST ซ้ำบนบอร์ดจริงเพื่อตรวจความสม่ำเสมอของรุ่นที่เว้นตัวเก็บประจุข้างไอซี แล้วไล่จาก Q ไปถึง 74LS138 ที่ L4-U2 ขา 9 (Y6N) และ 7 (Y7N) ตามลำดับ ขา K ของ LED ต่อเอาต์พุต active-low และขา A รับ +5 V ผ่าน R 1.5 kΩ เมื่อเอาต์พุตต่ำจึงติด ใน Quartus เอาต์พุต LED_N/C แสดงการติดเป็นลอจิก 1</li></ol>
+<p>แกนสายสูงสุด 4 มม. หากฉนวนกว้าง 1.30 มม. ขอบบนสูงสุด 4.65 มม. ในใบตัดให้ตรวจสายที่ยกข้าม โดยเฉพาะ 20 เส้นที่ยังมีช่วงต่างระดับสั้นก่อนตัดจริง ผลจำลองต้องทวนกับอุปกรณ์จริง</p>
+<details id="electrical-results"><summary>ผลตรวจวงจรแปดแผ่นเทียบ Quartus และงบกระแส</summary><p>ผลเทียบนี้เป็นการตรวจลอจิกแบบดิจิทัลและพิกัดบนแบบ ต้องวัดขอบสัญญาณและแรงดันบนบอร์ดจริงอีกครั้ง</p><p>ตรวจพิน DIP กับ BDF ครบ 32 คู่สถานะ/สัญลักษณ์ และเทียบสัญญาณเอาต์พุตทั้งแปดกับ VCD 427 จุดเวลา ขาอินพุตทุกขามีแหล่งขับหรือผูกระดับ ขาเอาต์พุตที่ไม่ได้ใช้งานเปิดไว้ได้</p><p>บัส Clock ทั้งสี่ขามีกระแสรวมฝั่ง HIGH สูงสุด 0.12 mA และฝั่ง LOW 2.4 mA เน็ต S7 มีโหลดลอจิกมากสุด 6 ขา แต่ละขา Y6N/Y7N มีกระแสรวมกรณีเผื่อสูงสุด 4.09 mA รวมโหลดเกตและ R 1.5 kΩ ±5% ที่ 5.25 V อยู่ภายในพิกัดดึงลง 8 mA ของ 74LS138</p><p>ระยะและความสูงในผังอิงแผ่น 830 รู ระยะรู 2.54 มม. และหน้าตัดอุปกรณ์ตามภาพ เลือกสาย 22 AWG ที่เส้นผ่านศูนย์กลางรวมฉนวนไม่เกิน 1.30 มม. เลือก C-IN ไม่เกิน Ø5 × 12 มม. และ LED 5 มม. ที่ขอบฐานไม่เกิน 5.6 มม. ทาบตัวถัง คาปาซิเตอร์ และความหนาฉนวนสายกับรูจริงก่อนตัด</p></details></section>    <!-- SECTION 3: LIVE HARDWARE BENCH SIMULATOR (STM32 4Hz CLK + 74161 + OSCILLOSCOPE) -->
+    <div id="bench-card" class="card" style="border: 2px solid #059669;">
+      <h2 style="color:#065f46;">⚡ 3. จำลองการกดบนเบรดบอร์ด (STM32 PA8 4 Hz + ปุ่มกด HIGH/LOW + 2×74161 + กราฟสัญญาณจำลอง 10 ช่อง)</h2>
+      <p style="margin:0 0 12px; font-size:0.87rem; color:var(--muted);">
+        จำลองวงจร <strong><code>LAGUS3.bdf</code> บน Breadboard จริงแบบ Clock-by-Clock</strong>! กดปุ่ม <strong>Morse Key</strong> ค้าง (หรือกด <strong>Spacebar</strong>) ขณะที่ STM32 ปล่อยสัญญาณ <strong>Clock 4 Hz (250ms/รอบ)</strong> เพื่อดูว่าตัวนับ <code>74161</code> ทั้ง 2 ตัวนับยังไง, <code>PULSE</code> โผล่ตอนไหน, <code>X1 X0</code> ออกอะไร และคลื่นบน Oscilloscope จริงจะหน้าตาเป็นแบบไหน!
+      </p>
+
+      <!-- Wiring diagram of STM32 + Button + 7414 -->
+      <div class="svg-wrap" style="background:#fff; margin-bottom:14px;">
+        <svg viewBox="0 0 960 200" width="100%" style="min-width:680px; height:auto;">
+          <rect x="6" y="6" width="948" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="18" y="26" font-size="12" font-weight="800" fill="#1e40af">เส้นทางปุ่มกดผ่าน 7414 และเส้นทาง Clock จาก STM32 ไปยังขา CLK ของ IC ทั้ง 4 ตัว</text>
+
+          <!-- STM32 clock source -->
+          <rect x="20" y="42" width="155" height="112" rx="8" fill="#0f766e" stroke="#115e59" stroke-width="2" />
+          <text x="97" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">STM32F103C8T6</text>
+          <text x="97" y="84" text-anchor="middle" font-size="10" fill="#ccfbf1">Blue Pill · 4 Hz / 250 ms</text>
+          <rect x="34" y="96" width="128" height="22" rx="4" fill="#134e4a" /><text x="98" y="111" text-anchor="middle" font-size="10" fill="#fde047" class="mono">PA8 → CLK (3.3 V)</text>
+          <rect x="34" y="124" width="128" height="20" rx="4" fill="#0f172a" /><text x="98" y="138" text-anchor="middle" font-size="9.5" fill="#cbd5e1" class="mono">GND → GND ร่วม</text>
+
+          <!-- Push button with Pull-down + C -->
+          <rect x="205" y="42" width="215" height="112" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="312" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">ปุ่มกด Morse Key (HIGH/LOW)</text>
+          <text x="218" y="84" font-size="10" class="mono" fill="#dc2626">+5V ──[ปุ่มกด]──┬──→ L1-U1 Pin 1</text>
+          <text x="218" y="104" font-size="10" class="mono" fill="#0f172a">                ├──[R 10kΩ]── GND</text>
+          <text x="218" y="122" font-size="10" class="mono" fill="#0284c7">                └──[C 0.1µF]─ GND</text>
+          <text x="218" y="143" font-size="9.5" fill="#475569">ปล่อย = 0V (LOW) • กด = 5V (HIGH)</text>
+
+          <!-- 7414 Schmitt -->
+          <rect x="450" y="42" width="175" height="112" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+          <text x="537" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">L1-U1: 74HC14 (Schmitt)</text>
+          <text x="462" y="86" font-size="10" class="mono">Pin 1 → Pin 2: NOT_MORSE</text>
+          <text x="462" y="106" font-size="10" class="mono">Pin 2 → Pin 3 (จัมป์สั้น)</text>
+          <text x="462" y="126" font-size="10" class="mono" fill="#059669" font-weight="700">Pin 4 = Morse_In</text>
+          <text x="462" y="144" font-size="9.5" fill="#475569">RC 1 ms ร่วมกับ Schmitt trigger</text>
+
+          <!-- Counters -->
+          <rect x="655" y="42" width="285" height="112" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <text x="797" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">2×74161 Counters + 7474 (L1-U2, L3-U1, L2-U1)</text>
+          <text x="668" y="85" font-size="10" class="mono">PRESS_CNT: 1–3 CLK + PULSE → DOT</text>
+          <text x="668" y="104" font-size="10" class="mono">PRESS_CNT: กด ≥4 CLK → DASH (10)</text>
+          <text x="668" y="123" font-size="10" class="mono">PAUSE_CNT: ปล่อย ≥8 CLK → END (11)</text>
+          <text x="668" y="143" font-size="9.5" fill="#047857" font-weight="700">→ ส่ง X1,X0 เข้า Core FSM (74175+74138)</text>
+
+          <path d="M 97 154 V 175 H 797 V 155" fill="none" stroke="#a16207" stroke-width="2" />
+          <path d="M 793 160 L 797 154 L 801 160" fill="none" stroke="#a16207" stroke-width="2" />
+          <text x="430" y="190" text-anchor="middle" font-size="10" fill="#854d0e">บัส PA8 · L1-U2 P3 · L3-U1 P2 · L2-U1 P2 · L1-U3 P9</text>
+          <!-- Arrows -->
+          <line x1="420" y1="98" x2="448" y2="98" stroke="#ea580c" stroke-width="2.2" />
+          <line x1="625" y1="98" x2="653" y2="98" stroke="#2563eb" stroke-width="2.2" />
+        </svg>
+      </div>
+
+      <!-- Interactive Bench Controls -->
+      <h3 id="example-n">ทดลองส่ง N (ขีด–จุด) ด้วย Clock 4 Hz</h3>
+      <p>เริ่มที่ S0 ด้วยปุ่ม Reset แล้วปล่อย จากนั้นกด “ทดสอบกด N” เทียบสัญญาณสดกับตารางหลังกราฟ กดหยุด Clock ได้เมื่อต้องการอ่านค่า</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#0f172a; color:#fff; padding:14px 18px; border-radius:10px; margin-bottom:12px;">
+        <button id="bench-key-btn" class="btn btn-primary" style="padding:12px 22px; font-size:0.95rem; user-select:none;">🔘 กดปุ่ม Morse_In ค้าง (หรือ Spacebar)</button>
+        <button type="button" class="btn" id="bench-reset" style="touch-action:none;user-select:none;">กดค้างเพื่อ Reset (RST_N)</button>
+        <button class="btn" id="bench-clk-toggle" onclick="toggleBenchClock()">⏸️ หยุด Clock ชั่วคราว</button>
+        <button class="btn btn-green" onclick="autoPlayMorse('N')">▶ ทดสอบกด N (— •)</button>
+        <button class="btn btn-primary" onclick="autoPlayMorse('C')">▶ ทดสอบกด C (— • — •)</button>
+        <button class="btn" style="background:#dc2626;color:#fff;border-color:#991b1b;" onclick="autoPlayMorse('E')">▶ ทดสอบตัวผิด E (•)</button>
+        <div style="display:flex; gap:14px; align-items:center; margin-left:auto; flex-wrap:wrap;" class="mono">
+          <span>CLK(4Hz): <strong id="b-clk-led" style="color:#fde047;">●</strong></span>
+          <span>PRESS: <strong id="b-press" style="color:#38bdf8;">0</strong>/4</span>
+          <span>PAUSE: <strong id="b-pause" style="color:#fb923c;">0</strong>/8</span>
+          <span>END: <strong id="b-end">0</strong></span>
+          <span>State: <strong id="b-state" style="color:#fde047;">S0 (000)</strong></span>
+          <span style="padding:4px 10px; border-radius:6px; background:#1e293b;" id="b-led-n">LED_N: 0</span>
+          <span style="padding:4px 10px; border-radius:6px; background:#1e293b;" id="b-led-c">LED_C: 0</span>
+        </div>
+      </div>
+
+      <!-- 10-Channel Live Oscilloscope -->
+      <div class="svg-wrap" style="background:#0f172a; border-color:#334155;">
+        <canvas id="bench-scope" width="1260" height="310"></canvas>
+      </div>
+      <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+        กราฟ PAUSE(QD) แสดงบิตที่ทำให้ X1X0 = 11 หรือ END เมื่อตัวนับถึง 8 ตัวเลข PAUSE เหนือกราฟคือค่าตัวนับทั้งสี่บิตในฐานสิบ
+      </div>
+        <h3>อ่านสัญญาณ N (ขีด–จุด) ทีละขอบ Clock</h3>
+        <p>ตัวอย่างเริ่มที่ S0 และปล่อย Reset แล้ว ขอบขึ้นของ PA8 ที่ 4 Hz ห่างกัน 250 ms ส่วน Clock ในไฟล์ Waveform.vwf มีคาบจำลอง 100 ns ใช้จำนวนขอบขึ้นเดียวกันในการเทียบลำดับเหตุการณ์</p>
+        <div style="overflow-x:auto">
+          <table id="n-edge-trace">
+            <caption>ค่า PAUSE, END, State และ LED_N หลังขอบขึ้นแต่ละขอบ · Morse 1 = กด, 0 = ปล่อย</caption>
+            <thead><tr><th>ขอบ CLK ↑</th><th>Morse</th><th>PAUSE</th><th>END</th><th>State</th><th>LED_N</th><th>สิ่งที่วงจรอ่าน</th></tr></thead>
+            <tbody>
+              <tr><td>1–4</td><td>1</td><td>0</td><td>0</td><td>S0</td><td>0</td><td>กด 4 ขอบ สะสมขีด</td></tr>
+              <tr><td>5</td><td>0</td><td>1</td><td>0</td><td>S1</td><td>0</td><td>ปล่อยขอบแรก รับ DASH</td></tr>
+              <tr><td>6</td><td>0</td><td>2</td><td>0</td><td>S1</td><td>0</td><td>เว้นระหว่างสัญลักษณ์ครบ 2 ขอบ</td></tr>
+              <tr><td>7–8</td><td>1</td><td>0</td><td>0</td><td>S1</td><td>0</td><td>กด 2 ขอบ สะสมจุด</td></tr>
+              <tr><td>9</td><td>0</td><td>1</td><td>0</td><td>S2</td><td>0</td><td>ปล่อยขอบที่ 1 หลังจุด รับ DOT</td></tr>
+              <tr><td>10–15</td><td>0</td><td>2, 3, 4, 5, 6, 7</td><td>0</td><td>S2</td><td>0</td><td>ปล่อยขอบที่ 2–7 รอให้ครบตัวอักษร</td></tr>
+              <tr><td>16</td><td>0</td><td><strong>8</strong></td><td><strong>1</strong></td><td>S2</td><td>0</td><td>ปล่อยขอบที่ 8 ตัวนับหยุดที่ 8 ทำให้ END ขึ้นหลังขอบนี้</td></tr>
+              <tr><td>17</td><td>0</td><td>8</td><td>1</td><td><strong>S6</strong></td><td><strong>1</strong></td><td>ปล่อยขอบที่ 9 FSM อ่าน END แล้วเปิดไฟ N</td></tr>
+              <tr><td>18</td><td>0</td><td>8</td><td>1</td><td>S6</td><td>1</td><td>ปล่อยขอบที่ 10 ตัวนับและไฟค้างค่าเดิม</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </div>
+
+    <!-- SECTION 4: STM32 4 Hz CODE + COMPLETE BILL OF MATERIALS (BOM) -->
+    <div class="card" style="border:2px solid #0284c7;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h2 style="margin:0; color:#0369a1;">💻 4. STM32 Blue Pill · โปรแกรม Clock 4 Hz และไฟเลี้ยง 5 V + รายการอุปกรณ์ครบชุด (BOM)</h2>
+        <button class="btn" onclick="downloadClockCode()">ดาวน์โหลด morse_clock.ino</button>
+        <button class="btn btn-primary" id="btn-copy-ino" onclick="copyClockCode()">📋 คัดลอกโค้ด STM32 (.ino)</button>
+      </div>
+      <div class="two-col" style="display:grid; grid-template-columns:1.15fr 1fr; gap:14px;">
+        <div>
+          <div style="font-size:0.83rem; font-weight:700; color:#0f172a; margin-bottom:6px;">STM32F103C8T6 · ขา PA8 (สกรีน A8) ส่งสัญญาณ push-pull 0–3.3 V ขึ้นขอบบวกทุก 250 ms</div>
+          <pre id="clock-code-box" style="margin:0; background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:0.78rem; overflow-x:auto; line-height:1.45;">// Blue Pill STM32F103C8T6 | STM32duino
+// PA8: 3.3 V clock; PC13: onboard LED, active LOW.
+void setup() {
+  pinMode(PA8, OUTPUT);
+  digitalWrite(PA8, LOW);
+  pinMode(PC13, OUTPUT);
+  digitalWrite(PC13, HIGH);
+}
+
+void loop() {
+  digitalWrite(PA8, HIGH);
+  digitalWrite(PC13, LOW);
+  delay(125);
+  digitalWrite(PA8, LOW);
+  digitalWrite(PC13, HIGH);
+  delay(125);
+}</pre>
+          <h3>แฟลชเฉพาะ Blue Pill ก่อนประกอบ</h3>
+          <ol>
+            <li>ถอดสายทุกเส้นระหว่าง Blue Pill กับเบรดบอร์ดและถอดหัวชาร์จโครงงาน วางบอร์ดแยกบนโต๊ะ ตั้ง BOOT0 = 0</li>
+            <li>ติดตั้ง Arduino IDE 2, แพ็กเกจ <code>STM32 MCU based boards</code> ของ STMicroelectronics ตามคู่มือ STM32duino และ STM32CubeProgrammer เลือก <code>Generic STM32F1 series → BluePill F103C8</code> และ <code>STM32CubeProgrammer (SWD)</code></li>
+            <li>ต่อ ST-LINK/V2 ตามชื่อขา DIO ↔ SWDIO, CLK ↔ SWCLK และ GND ↔ GND สำหรับโพรบที่มี VTref ให้จ่ายไฟ Blue Pill เพียงทางเดียวทาง USB ขณะบอร์ดแยก แล้วต่อ VTref เข้าขา 3V3 เพื่ออ่านแรงดัน ถ้าใช้โพรบที่คู่มือระบุว่ามี 3.3 V OUT จ่ายให้บอร์ดได้ ให้ใช้ OUT → 3V3 เป็นไฟเพียงทางเดียวและปล่อย USB บน Blue Pill ว่าง</li>
+            <li>เปิด <code>morse_clock.ino</code> แล้วกด Upload เมื่อยืนยันการเขียนสำเร็จ ถอดไฟ สาย USB และสาย ST-LINK ทุกเส้นก่อนต่อเบรดบอร์ด</li>
+          </ol>
+          <p><a href="https://github.com/stm32duino/Arduino_Core_STM32/wiki/Getting-Started">คู่มือติดตั้ง STM32duino</a> · <a href="https://www.st.com/en/development-tools/stm32cubeprog.html">STM32CubeProgrammer</a> · <a href="https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill">ผังขา Blue Pill รุ่นอ้างอิง</a></p>
+        </div>
+        <div>
+          <h3>จ่ายไฟจากหัวชาร์จมือถือขณะใช้งาน</h3>
+          <p><strong>ห้ามต่อคอมพิวเตอร์กับวงจรที่ประกอบแล้ว</strong> รวมทั้ง ST-LINK และสาย USB เครื่องมือวัดที่ต่อกับคอมพิวเตอร์ ใช้หัวชาร์จ USB 5 V คงที่เพียงตัวเดียว พร้อมสายและ USB breakout สำหรับแยก VBUS/GND เลือกพิกัดกระแสให้พอกับ IC ทั้งชุดและ Blue Pill</p>
+          <ol>
+            <li>ต่อ VBUS และ GND เข้าจุดรับไฟตามสายชนิด supply ในผัง ตรวจขั้วก่อนเปิดหัวชาร์จ</li>
+            <li>พอร์ต USB ของ Blue Pill ว่างตลอดการใช้งาน รุ่นอ้างอิงต่อขา 5V ถึง USB VBUS โดยตรง ถ้าขาไม่ตรงผังให้ตรวจสกรีนและคู่มือบอร์ดก่อนจ่ายไฟ ห้ามป้อน 5 V เข้าขา 3V3 หรือ GPIO</li>
+            <li>จัมป์รางตามใบตัดสาย ตรวจความต่อเนื่องจาก L1 ไปถึงครึ่งรางที่ใช้งานและขาไฟ IC ทุกตัวบนทั้ง 8 แผ่น และตรวจว่า +5 V ไม่ลัดวงจรกับ GND ก่อนเสียบหัวชาร์จ วัดใกล้ IC ตัวไกลสุดให้แรงดันอยู่ในพิกัดของ IC</li>
+            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L3-U1 และ L2-U1 ขา 2 และ L1-U3 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="eight-model.js?layout=wire22-8a"></script><script src="six-route.js?layout=wire22-8a"></script><script src="eight-paths.js?layout=wire22-8a"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-8a"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-8a"></script><script src="six-view.js?layout=wire22-8a"></script><script>    const NEXT_ST = Lab.next;
+    let bMorse = 0, bPrev = 0, bPress = 0, bPause = 0, bState = 0;
+    let bClkRunning = true, bClkPhase = 0, bTimer = null;
+    let bResetN = 1;
+    const scopeHist = [];
+    const scopeWindowMs = 9000;
+
+    function benchSignals() {
+      const {x} = Lab.sample(bState,bPrev,bPress,bPause,bMorse,bResetN);
+      const dash = Number(bPress >= 4);
+      const pauseQd = Number(bPause >= 8);
+      const pulse = Number(bPrev && !bMorse);
+      return {
+        clk: bClkPhase, resetN: bResetN, morse: bMorse, prev: bPrev,
+        press: bPress, pause: bPause, dash, pauseQd, pulse, state: bState,
+        x1: x >> 1,
+        x0: x & 1,
+        ledN: Number(bState === 6), ledC: Number(bState === 7)
+      };
+    }
+
+    function recordBench() {
+      const snap = benchSignals();
+      const time = performance.now();
+      scopeHist.push({ ...snap, time });
+      while (scopeHist.length > 1 && scopeHist[1].time <= time - scopeWindowMs) scopeHist.shift();
+      updateBenchUI();
+      drawBenchScope();
+      if (window.update3DLiveFlow) window.update3DLiveFlow(snap);
+    }
+
+    function benchTick() {
+      bClkPhase = 1 - bClkPhase;
+      if (!bClkPhase && autoMorseEdges.length) {
+        setBenchKey(autoMorseEdges.shift(), autoMorseLetter);
+      }
+      document.getElementById('b-clk-led').style.color = bClkPhase ? '#fde047' : '#475569';
+      if (bClkPhase) {
+        const { x1, x0 } = benchSignals();
+        bState = bResetN ? NEXT_ST[bState][(x1 << 1) | x0] : 0;
+        bPrev = bMorse;
+        // After RX_FF samples the released key, PRESS_CLR_N clears the counter.
+        bPress = bMorse ? Math.min(4, bPress + 1) : 0;
+        bPause = bMorse ? 0 : Math.min(8, bPause + 1);
+      }
+      recordBench();
+    }
+
+    function setBenchMorse(value) {
+      if (bMorse === value) return;
+      bMorse = value;
+      if (bMorse) bPause = 0;
+      else if (!bPrev) bPress = 0;
+      recordBench();
+    }
+
+    function setBenchReset(pressed) {
+      const level = Number(!pressed);
+      if (level === bResetN) return;
+      bResetN = level;
+      if (pressed) bState = 0; // Only STATE_FF has its asynchronous clear on RST_N.
+      document.getElementById('bench-reset').textContent = pressed
+        ? 'RST_N = 0 (กำลัง Reset)' : 'กดค้างเพื่อ Reset (RST_N)';
+      recordBench();
+    }
+
+    function updateBenchUI() {
+      document.getElementById('b-press').textContent = Math.min(4, bPress);
+      document.getElementById('b-pause').textContent = Math.min(8, bPause);
+      document.getElementById('b-end').textContent = Number(bPause >= 8);
+      document.getElementById('b-state').textContent = `S${bState} (${bState.toString(2).padStart(3,'0')})`;
+      const elN = document.getElementById('b-led-n'), elC = document.getElementById('b-led-c');
+      elN.textContent = `LED_N: ${bState === 6 ? '1 (ON)' : '0'}`;
+      elN.style.background = bState === 6 ? '#059669' : '#1e293b';
+      elC.textContent = `LED_C: ${bState === 7 ? '1 (ON)' : '0'}`;
+      elC.style.background = bState === 7 ? '#0284c7' : '#1e293b';
+      if (window.update3DLeds) window.update3DLeds(bState === 6, bState === 7, bClkPhase === 1, bMorse === 1);
+    }
+
+    function drawBenchScope() {
+      const c = document.getElementById('bench-scope');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+      const chans = [
+        { name: 'CLK 4Hz', col: '#fde047', get: h => h.clk },
+        { name: 'RST_N', col: '#e879f9', get: h => h.resetN },
+        { name: 'Morse_In', col: '#f97316', get: h => h.morse },
+        { name: 'DASH(QC)', col: '#38bdf8', get: h => h.dash },
+        { name: 'PAUSE(QD)', col: '#fb923c', get: h => h.pauseQd },
+        { name: 'PULSE', col: '#facc15', get: h => h.pulse },
+        { name: 'X1', col: '#22c55e', get: h => h.x1 },
+        { name: 'X0', col: '#4ade80', get: h => h.x0 },
+        { name: 'LED_N', col: '#10b981', get: h => h.ledN },
+        { name: 'LED_C', col: '#0ea5e9', get: h => h.ledC }
+      ];
+      if (!scopeHist.length) return;
+      const left = 78, rowH = 28;
+      const end = scopeHist[scopeHist.length - 1].time;
+      const start = Math.max(scopeHist[0].time, end - scopeWindowMs);
+      const xAt = time => left + (Math.max(time, start) - start) * (W - left - 16) / scopeWindowMs;
+      ctx.font = '10px JetBrains Mono, monospace';
+      scopeHist.forEach((sample, i) => {
+        if (i && sample.state === scopeHist[i - 1].state) return;
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('S' + sample.state, xAt(sample.time), H - 5);
+      });
+      chans.forEach((ch, r) => {
+        const low = 26 + r * rowH;
+        ctx.fillStyle = ch.col; ctx.font = 'bold 10.5px JetBrains Mono, monospace';
+        ctx.fillText(ch.name, 8, low - 4);
+        ctx.strokeStyle = ch.col; ctx.lineWidth = 2; ctx.beginPath();
+        let previousY = low;
+        scopeHist.forEach((sample, i) => {
+          const x = xAt(sample.time);
+          const y = ch.get(sample) ? low - 16 : low;
+          if (i) ctx.lineTo(x, previousY);
+          else ctx.moveTo(x, y);
+          ctx.lineTo(x, y);
+          previousY = y;
+        });
+        ctx.stroke();
+      });
+    }
+
+    let autoMorseLetter = '';
+    let autoMorseEdges = [];
+
+    function setBenchKey(value, letter = '') {
+      setBenchMorse(value);
+      const btn = document.getElementById('bench-key-btn');
+      btn.style.background = value ? '#dc2626' : '#1e40af';
+      btn.textContent = '🔘 กดปุ่ม Morse_In ค้าง (หรือ Spacebar)';
+      if (value) btn.textContent = letter ? '🔴 กำลังกดอัตโนมัติ (' + letter + ')' : '🔴 กำลังกด Morse_In = HIGH (5V)';
+    }
+
+    function autoPlayMorse(letter) {
+      autoMorseLetter = letter;
+      autoMorseEdges = [];
+      const symbols = { N: [4, 2], C: [4, 2, 4, 2], E: [2] }[letter];
+      symbols.forEach((pressEdges, index) => {
+        autoMorseEdges.push(...Array(pressEdges).fill(1));
+        const releasedEdges = index === symbols.length - 1 ? 10 : 2;
+        autoMorseEdges.push(...Array(releasedEdges).fill(0));
+      });
+      if (!bClkRunning) toggleBenchClock();
+    }
+
+    function toggleBenchClock() {
+      bClkRunning = !bClkRunning;
+      document.getElementById('bench-clk-toggle').textContent = bClkRunning ? '⏸️ หยุด Clock ชั่วคราว' : '▶ เดิน Clock 4 Hz ต่อ';
+      if (bClkRunning) { bTimer = setInterval(benchTick, 125); }
+      else { clearInterval(bTimer); bTimer = null; }
+    }
+
+    function initBench() {
+      const btn = document.getElementById('bench-key-btn');
+      const down = () => { autoMorseEdges = []; setBenchKey(1); };
+      const up = () => { if (!autoMorseEdges.length) setBenchKey(0); };
+      btn.addEventListener('mousedown', down); btn.addEventListener('mouseup', up); btn.addEventListener('mouseleave', up);
+      btn.addEventListener('touchstart', e => { e.preventDefault(); down(); }); btn.addEventListener('touchend', e => { e.preventDefault(); up(); });
+      const reset = document.getElementById('bench-reset');
+      let resetPointer = null;
+      const resetKeys = new Set();
+      let spaceMorse = false;
+      const syncReset = () => setBenchReset(resetPointer !== null || resetKeys.size > 0);
+      reset.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || resetPointer !== null) return;
+        resetPointer = e.pointerId;
+        reset.setPointerCapture(e.pointerId);
+        syncReset();
+      });
+      const releasePointer = e => {
+        if (e.pointerId !== resetPointer) return;
+        resetPointer = null;
+        syncReset();
+      };
+      for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        reset.addEventListener(event, releasePointer);
+      }
+      // Assistive activation can generate a click without a pointer or key event.
+      reset.addEventListener('click', e => {
+        if (e.detail === 0 && bResetN) { setBenchReset(true); setBenchReset(false); }
+      });
+      window.addEventListener('keydown', e => {
+        if (e.repeat) return;
+        if (e.target === reset && (e.code === 'Space' || e.key === 'Enter')) {
+          e.preventDefault();
+          resetKeys.add(e.code);
+          syncReset();
+        } else if (e.code === 'Space' && !e.target.closest('input,select,textarea,button,a,summary,[contenteditable]')) {
+          e.preventDefault();
+          spaceMorse = true;
+          down();
+        }
+      });
+      window.addEventListener('keyup', e => {
+        if (resetKeys.delete(e.code)) { e.preventDefault(); syncReset(); }
+        if (e.code === 'Space' && spaceMorse) { spaceMorse = false; up(); }
+      });
+      window.addEventListener('blur', () => {
+        resetPointer = null;
+        resetKeys.clear();
+        syncReset();
+        if (spaceMorse) { spaceMorse = false; up(); }
+      });
+      bTimer = setInterval(benchTick, 125); // 125ms half-period = 250ms period = 4 Hz!
+      recordBench();
+    }
+
+    // =========================================================================
+    function downloadClockCode() {
+      const code = document.getElementById('clock-code-box').textContent;
+      const url = URL.createObjectURL(new Blob([code + '\n'], { type: 'text/plain;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'morse_clock.ino';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function copyClockCode() {
+      const box = document.getElementById('clock-code-box');
+      const btn = document.getElementById('btn-copy-ino');
+      try {
+        await navigator.clipboard.writeText(box.textContent);
+        btn.textContent = 'คัดลอกแล้ว';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        btn.textContent = 'เลือกโค้ดแล้ว กด Ctrl+C หรือใช้คำสั่งคัดลอก';
+      }
+      setTimeout(() => btn.textContent = '📋 คัดลอกโค้ด STM32 (.ino)', 3500);
+    }
+
+window.addEventListener('DOMContentLoaded',()=>{initBench();window.renderSixPlanner(window.SIX_MODEL,window.SIX_PATHS);});</script></body></html>
