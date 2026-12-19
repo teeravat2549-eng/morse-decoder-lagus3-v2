@@ -179,7 +179,15 @@
       .card { box-shadow: none !important; break-inside: avoid; border: 1px solid #94a3b8 !important; }
       .wire-table-wrap { max-height: none !important; overflow: visible !important; }
     }
-  </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 8 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 4 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#changes">4 เส้นที่เปลี่ยน</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตารางขาไฟ 24 IC</a><a href="#loose">สายลอย 5 เส้น</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8e" download>ใบตัดสายแข็ง 265 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a><a href="breadboard.html">รุ่น 6 แผ่นเดิม</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง หันรอยบากซ้ายทุกตัว ขา 1 อยู่แถว e ใต้ร่องกลาง เปิด “ขาไฟ IC” เพื่อเดินสายตรงทีละเส้น หรือเลือกเลข W จากตารางด้านล่าง</p>
+  </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}
+.compare-wires{max-height:26rem;border:1px solid #cad7e4;border-radius:8px}
+.compare-wires table{min-width:650px;font-variant-numeric:tabular-nums}
+.compare-wires th{position:sticky;top:0;background:#e8f2fa;color:#163945}
+.compare-wires tr:nth-child(even){background:#f5f9fc}
+.compare-wires td:first-child a{display:block;font-weight:700;padding:.3rem}
+#changes a{color:#075986;text-underline-offset:.16em}
+#changes :is(h3,p,li){line-height:1.65}
+@media print{.compare-wires{max-height:none}.compare-wires th{position:static}}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 8 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 4 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#r34">ดู R3 และ R4</a><a href="#changes">เทียบสาย 45 เส้น</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตารางขาไฟ 24 IC</a><a href="#loose">สายลอย 5 เส้น</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8f" download>ใบตัดสายแข็ง 265 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a><a href="breadboard.html">รุ่น 6 แผ่นเดิม</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง หันรอยบากซ้ายทุกตัว ขา 1 อยู่แถว e ใต้ร่องกลาง เปิด “ขาไฟ IC” เพื่อเดินสายตรงทีละเส้น หรือเลือกเลข W จากตารางด้านล่าง</p>
 <section class="card" id="dash-d0">
 <h2>ตามสัญญาณ DASH ไปยัง D0</h2>
 <p>เมื่อ X1X0 = 10 ทุกสถานะให้ D0 = 1 จึงต่อ IN_10 เข้า D0_OR.IN3 โดยตรง บนแผ่นจริงใช้ OR สองอินพุตหลายตัวแทน OR4</p>
@@ -188,16 +196,74 @@
 <li>ขา 11 ส่ง D0 ผ่าน <a href="#W139">W139 · R1 i48 → L1 d39</a> เข้าขา 4 ของ L1-U3</li></ol></section>
 
 <section class="card" id="cut-choices">
-<h2>ก่อนตัดสายรุ่น wire22-8e</h2>
+<h2>ก่อนตัดสายรุ่น wire22-8f</h2>
 <details id="changes" open>
-<summary>เทียบกับ 8d · ตรวจสายใหม่ 4 เส้น</summary>
-<p>ถอดไฟก่อนขยับสาย กดเลข W เพื่อดูรูและขั้นตอนดัด ตำแหน่งอุปกรณ์และสายไฟเลี้ยงตรงทั้ง 48 เส้นคงเดิม รุ่นนี้เปลี่ยนจุดรับกราวด์ของขาอินพุตที่ไม่ได้ใช้งาน 3 เส้น และย้ายสายสัญญาณ 1 เส้น</p>
-<div class="six-tbl"><table><thead><tr><th>สาย</th><th>รู A → B รุ่น 8e</th><th>เปลี่ยนจาก 8d</th></tr></thead><tbody>
-<tr><td><a href="#W63">W63</a> · GND</td><td>L3 j37 → j24</td><td>เดิม bot−24 → h24 ใช้กราวด์ร่วมกับ W64 ที่แถบ f–j37</td></tr>
-<tr><td><a href="#W72">W72</a> · GND</td><td>R4 bot−25 → j30</td><td>เดิม bot−15 → h15 ย้ายสายไปรางลบล่างคอลัมน์ 25 แล้วใช้แถบ f–j30 ร่วมกับ W78 และ W82</td></tr>
-<tr><td><a href="#W79">W79</a> · GND</td><td>R1 bot−23 → h31</td><td>เดิม c35 → h31 ย้ายต้นทางไปรางลบล่างคอลัมน์ 23 เพื่อเปิดทางให้ W149</td></tr>
-<tr><td><a href="#W149">W149</a> · D0_01_ST</td><td>R1 c32 → c47</td><td>เดิม a32 → a47 ย้ายทั้งสองปลายไปแถว c ยกที่ c38 เพื่อข้าม W151 และ W193</td></tr>
+<summary>เทียบกับ 8e · ตรวจสายที่เปลี่ยน 45 เส้น</summary>
+<p>เก็บตำแหน่ง IC ทั้ง 24 ตัวและสายไฟเลี้ยงตรงทั้ง 48 เส้นไว้ที่เดิม ถ้าต่อรุ่น 8e ไปแล้ว ให้ถอดไฟก่อนขยับสาย ตรวจทั้งรูและแนวดัดในตาราง แล้วทำเครื่องหมายอีกครั้งเฉพาะเส้นที่ตรวจแล้ว</p>
+<p class="assembly-nav"><a href="#r34">ดูรอยต่อ R3 และ R4</a><a href="#revised">ไล่ 45 เส้นจากล่างขึ้นบน</a><a href="#compare-wires">เทียบรูและมุมดัด</a><a href="#sim">ลองกด N ทีละขอบ</a></p>
+<h3>R3 และ R4 · เริ่มจากกราวด์ของอินพุตว่าง</h3>
+<p>วาง R3 ชิดเหนือ R4 วัดรางลบล่าง R3 ทั้งสองฝั่งให้ถึง GND ร่วมขณะถอดไฟ หากรางแยกกลางให้ใส่ <a href="#W9">W9</a> ก่อน สี่เส้นนี้เดินราบที่ระดับแกน 0.8 มม. ห้ามเสียบแทนสายกราวด์ขา 7 ของ IC</p>
+<div class="six-tbl"><table><thead><tr><th>สาย</th><th>รางลบล่าง R3</th><th>รู R4</th><th>ถึงขา</th><th>แนวดัดเมื่อมองจากด้านบน</th></tr></thead><tbody>
+<tr><td><a href="#W82">W82</a></td><td>bot−11</td><td>j14</td><td>R4-U1 ขา 13</td><td>ขวา 3 ช่อง แล้วลงตรงคอลัมน์ 14</td></tr>
+<tr><td><a href="#W78">W78</a></td><td>bot−15</td><td>j15</td><td>R4-U1 ขา 12</td><td>ตรงลง 8 ช่อง</td></tr>
+<tr><td><a href="#W72">W72</a></td><td>bot−18</td><td>i30</td><td>R4-U2 ขา 13</td><td>ลงถึงแนว i18 แล้วเลี้ยวขวา 12 ช่อง</td></tr>
+<tr><td><a href="#W80">W80</a></td><td>bot−36</td><td>i31</td><td>R4-U2 ขา 12</td><td>ลงถึงแนว i36 แล้วเลี้ยวซ้าย 5 ช่อง</td></tr>
 </tbody></table></div>
+<p>ที่ R3 คอลัมน์ 17 ให้ <a href="#W240">W240</a> ออกจาก b17 และ <a href="#W242">W242</a> ออกจาก a17 ทั้งสองอยู่แถบ S5 เดียวกัน บน R4 ใกล้ U1 ให้เรียง <a href="#W239">W239</a> → <a href="#W243">W243</a> → <a href="#W238">W238</a> → <a href="#W242">W242</a> ตามลำดับ W242 อยู่เหนือ W238 ช่วง c11–c13 ที่ระดับ 4 กับ 0.8 มม. จุดที่พาดผ่านเป็นแนวดัด เสียบเฉพาะปลาย A และ B</p>
+<p>ที่ R1 และ R2 ให้ตรวจรางลบล่าง R1 แล้วทาบ <a href="#W67">W67</a> และ <a href="#W68">W68</a> หลังวาง W148 กับ W154 ใต้แนวข้าม ส่วน L1 ใช้ <a href="#W223">W223</a> ตรงจาก c36 ไป c59 สำหรับ RST_N และ <a href="#W135">W135</a> จาก c24 ไป h43 สำหรับ Clock</p>
+<p>ทั้งชุดมีคู่สายต่างระดับที่ซ้อนขนานกันในมุมบน 12 คู่ จากเดิม 25 คู่ บน R3 ลดจาก 4 เป็น 0 คู่ และบน R4 จาก 9 เป็น 5 คู่ ตัวเลขนี้ไม่นับเส้นที่ตัดกันแค่จุดเดียว ตรวจมุมด้านข้างก่อนกดสายลงสุด</p>
+<h3 id="compare-wires">รูปลายสายและจำนวนมุมดัด</h3>
+<p>กดเลข W เพื่อดูสายจริงในผัง จำนวนมุมรวมปลายเสียบทั้งสองด้าน เมื่อต่อใหม่ทั้งชุดให้เลือก “ทุกกลุ่ม” เพื่อรวมสายเดิมที่ต้องวางไว้ข้างใต้ด้วย</p>
+<div class="six-tbl compare-wires" role="region" tabindex="0" aria-label="เปรียบเทียบสายรุ่น 8e และ 8f"><table><thead><tr><th>สาย</th><th>เน็ต</th><th>รู A → B รุ่น 8f</th><th>รูเดิมรุ่น 8e</th><th>มุม 8e → 8f</th></tr></thead><tbody>
+<tr><td><a href="#W66">W66</a></td><td>GND</td><td>R1 bot−9 → R1 h15</td><td>R1 bot−15 → R1 h15</td><td>7 → 6</td></tr>
+<tr><td><a href="#W67">W67</a></td><td>GND</td><td>R1 bot−49 → R2 i46</td><td>R2 bot−46 → R2 g46</td><td>4 → 4</td></tr>
+<tr><td><a href="#W68">W68</a></td><td>GND</td><td>R1 bot−47 → R2 j47</td><td>R2 bot−47 → R2 i47</td><td>7 → 2</td></tr>
+<tr><td><a href="#W69">W69</a></td><td>GND</td><td>R3 bot−10 → R3 h15</td><td>R3 bot−15 → R3 g15</td><td>7 → 3</td></tr>
+<tr><td><a href="#W70">W70</a></td><td>GND</td><td>R3 bot−43 → R3 g46</td><td>R3 bot−46 → R3 g46</td><td>4 → 3</td></tr>
+<tr><td><a href="#W71">W71</a></td><td>GND</td><td>R3 bot−55 → R3 i47</td><td>R3 bot−47 → R3 h47</td><td>5 → 3</td></tr>
+<tr><td><a href="#W72">W72</a></td><td>GND</td><td>R3 bot−18 → R4 i30</td><td>R4 bot−25 → R4 j30</td><td>7 → 3</td></tr>
+<tr><td><a href="#W78">W78</a></td><td>GND</td><td>R3 bot−15 → R4 j15</td><td>R4 i15 → R4 i30</td><td>4 → 2</td></tr>
+<tr><td><a href="#W80">W80</a></td><td>GND</td><td>R3 bot−36 → R4 i31</td><td>R4 c35 → R4 i31</td><td>4 → 3</td></tr>
+<tr><td><a href="#W82">W82</a></td><td>GND</td><td>R3 bot−11 → R4 j14</td><td>R4 i14 → R4 g30</td><td>6 → 3</td></tr>
+<tr><td><a href="#W83">W83</a></td><td>GND</td><td>R3 bot−9 → R3 i14</td><td>R3 d19 → R3 g14</td><td>4 → 3</td></tr>
+<tr><td><a href="#W135">W135</a></td><td>CLK_4HZ</td><td>L1 c24 → L1 h43</td><td>L1 c24 → L1 i43</td><td>5 → 4</td></tr>
+<tr><td><a href="#W156">W156</a></td><td>D1_00_P1</td><td>R3 d47 → R3 g50</td><td>R3 d47 → R3 i50</td><td>5 → 4</td></tr>
+<tr><td><a href="#W157">W157</a></td><td>D1_00_P2</td><td>R3 c50 → R3 h49</td><td>R3 d50 → R3 g49</td><td>4 → 4</td></tr>
+<tr><td><a href="#W160">W160</a></td><td>D1_10N</td><td>R2 d48 → R2 h35</td><td>เหมือน 8f</td><td>6 → 5</td></tr>
+<tr><td><a href="#W161">W161</a></td><td>D1_11N</td><td>R2 a49 → R2 h32</td><td>R2 d49 → R2 h32</td><td>9 → 9</td></tr>
+<tr><td><a href="#W170">W170</a></td><td>D2_00_P1</td><td>R4 d15 → R4 h18</td><td>R4 d15 → R4 g18</td><td>5 → 4</td></tr>
+<tr><td><a href="#W171">W171</a></td><td>D2_00_P2</td><td>R4 a18 → R4 g17</td><td>R4 d18 → R4 h17</td><td>5 → 7</td></tr>
+<tr><td><a href="#W172">W172</a></td><td>D2_00_ST</td><td>R2 a13 → R4 j19</td><td>เหมือน 8f</td><td>6 → 9</td></tr>
+<tr><td><a href="#W175">W175</a></td><td>D2_10_P1</td><td>R3 d15 → R3 g18</td><td>R3 c15 → R3 h18</td><td>4 → 4</td></tr>
+<tr><td><a href="#W176">W176</a></td><td>D2_10_P2</td><td>R3 d18 → R3 h17</td><td>R3 c18 → R3 g17</td><td>4 → 4</td></tr>
+<tr><td><a href="#W179">W179</a></td><td>D2_OR_P1</td><td>R1 c15 → R1 j18</td><td>R1 c15 → R1 h18</td><td>6 → 7</td></tr>
+<tr><td><a href="#W180">W180</a></td><td>D2_OR_P2</td><td>R1 d18 → R1 h17</td><td>เหมือน 8f</td><td>5 → 4</td></tr>
+<tr><td><a href="#W181">W181</a></td><td>DASH_QC</td><td>L3 a26 → L3 g13</td><td>เหมือน 8f</td><td>7 → 7</td></tr>
+<tr><td><a href="#W198">W198</a></td><td>MORSE_IN</td><td>L1 b23 → L3 a36</td><td>L1 b23 → L3 d36</td><td>6 → 6</td></tr>
+<tr><td><a href="#W201">W201</a></td><td>MORSE_RAW</td><td>L1 b52 → L1 c9</td><td>เหมือน 8f</td><td>6 → 8</td></tr>
+<tr><td><a href="#W221">W221</a></td><td>Q1</td><td>L1 a42 → L4 d30</td><td>เหมือน 8f</td><td>15 → 11</td></tr>
+<tr><td><a href="#W222">W222</a></td><td>Q2</td><td>L1 i42 → L4 b31</td><td>L1 h42 → L4 b31</td><td>13 → 6</td></tr>
+<tr><td><a href="#W223">W223</a></td><td>RST_N</td><td>L1 c36 → L1 c59</td><td>L1 a36 → L1 a59</td><td>5 → 2</td></tr>
+<tr><td><a href="#W225">W225</a></td><td>S1</td><td>R3 a13 → R3 a29</td><td>เหมือน 8f</td><td>4 → 4</td></tr>
+<tr><td><a href="#W227">W227</a></td><td>S1</td><td>L4 c48 → R3 c13</td><td>L4 c48 → R3 b13</td><td>9 → 8</td></tr>
+<tr><td><a href="#W229">W229</a></td><td>S2</td><td>R3 a45 → R4 d46</td><td>เหมือน 8f</td><td>6 → 6</td></tr>
+<tr><td><a href="#W231">W231</a></td><td>S2</td><td>R2 g34 → R3 d45</td><td>เหมือน 8f</td><td>6 → 6</td></tr>
+<tr><td><a href="#W232">W232</a></td><td>S3</td><td>R3 a14 → R3 a30</td><td>เหมือน 8f</td><td>7 → 7</td></tr>
+<tr><td><a href="#W235">W235</a></td><td>S4</td><td>R4 a13 → R4 a30</td><td>เหมือน 8f</td><td>7 → 9</td></tr>
+<tr><td><a href="#W237">W237</a></td><td>S4</td><td>R3 c16 → R3 i31</td><td>R3 c16 → R3 g31</td><td>6 → 6</td></tr>
+<tr><td><a href="#W238">W238</a></td><td>S4</td><td>R3 b16 → R4 c13</td><td>R3 a16 → R4 c13</td><td>7 → 7</td></tr>
+<tr><td><a href="#W240">W240</a></td><td>S5</td><td>R3 b17 → R3 a32</td><td>R3 a17 → R3 a32</td><td>7 → 6</td></tr>
+<tr><td><a href="#W241">W241</a></td><td>S5</td><td>R4 a14 → R4 a49</td><td>เหมือน 8f</td><td>10 → 5</td></tr>
+<tr><td><a href="#W242">W242</a></td><td>S5</td><td>R3 a17 → R4 c14</td><td>R3 b17 → R4 c14</td><td>6 → 6</td></tr>
+<tr><td><a href="#W243">W243</a></td><td>S5</td><td>L4 h47 → R4 d14</td><td>เหมือน 8f</td><td>8 → 8</td></tr>
+<tr><td><a href="#W246">W246</a></td><td>S6</td><td>R3 b48 → R4 i47</td><td>เหมือน 8f</td><td>5 → 4</td></tr>
+<tr><td><a href="#W249">W249</a></td><td>S7</td><td>R3 a33 → R3 c49</td><td>R3 a33 → R3 a49</td><td>9 → 7</td></tr>
+<tr><td><a href="#W251">W251</a></td><td>S7</td><td>R4 c33 → R4 g46</td><td>เหมือน 8f</td><td>6 → 4</td></tr>
+<tr><td><a href="#W252">W252</a></td><td>S7</td><td>R3 a49 → R4 j46</td><td>R3 b49 → R4 j46</td><td>5 → 5</td></tr>
+</tbody></table></div>
+<h3>จุดที่ยังต้องทาบสายจริง</h3>
+<p>สายที่อยู่ชิดกันที่สุดมีระยะแกน 1.60 มม. เมื่อฉนวนมีขนาด 1.30 มม. ระยะผิวถึงผิวตามแบบเหลือ 0.30 มม. โดยเฉพาะ <a href="#W65">W65</a> กับ <a href="#W268">W268</a> บน L4 วัดขนาดสายม้วนจริงและลองดัดก่อนตัดทั้งชุด</p>
+<a href="#W63">ดูสาย W63 ในผัง</a>
 <h3 id="w63-guide">L3 · ดัด W63 ตามแถว j</h3>
 <ol>
 <li>ต่อ <a href="#W64">W64</a> จาก bot−37 ไป h37 แล้ววัดว่ารู j37 ถึง GND ก่อนใส่ W63</li>
@@ -205,12 +271,10 @@
 <li>เริ่ม A ที่ j37 ให้แกนสายสูง 4 มม. ถึง j30 ลดลงเหลือ 0.8 มม. ถึง j28 ระยะราบตรงกลาง 5.08 มม. แล้วยกขึ้น 4 มม. วัดจากผิวบอร์ด ข้าม W200 และ W204 ก่อนลง B ที่ j24</li>
 <li>ตรวจด้านข้างตรง W200 ซึ่งสูง 2.4 มม. ที่ j27 เมื่อใช้ฉนวน Ø 1.30 มม. ช่องว่างตามแบบเหลือ 0.30 มม. ทาบก่อนตัดจริง ตรวจ j24 และ j37 ถึง GND และตรวจว่าไฟเลี้ยงกับกราวด์ไม่ลัดวงจรก่อนเปิดไฟ</li>
 </ol>
-<h3>R4 · จัดสายสามเส้นก่อนกดขาลงสุด</h3>
-<p>ที่ i25 วาง <a href="#W72">W72</a> เหนือ <a href="#W78">W78</a> ที่ g25 ให้ <a href="#W82">W82</a> อยู่เหนือ W72 และที่ i20 ให้ W78 อยู่เหนือ W82 ค่อย ๆ สอดปลายสายทีละด้าน ตรวจระดับทั้งสามจุดแล้วจึงเสียบให้สุด</p>
 </details>
 <p>วางชิดกัน 2 คอลัมน์ × 4 แถว บอร์ด 830 รู ใช้พื้นที่ประมาณ 33 × 22.3 ซม. เผื่อที่ด้านซ้ายสำหรับ STM32 และ USB คงปุ่ม Morse และ RST ที่ L1 ส่วนไฟ N/C อยู่บน L4 ด้านซ้ายของ U1 เว้นระยะศูนย์กลางไฟ 12.7 มม. ตรวจตำแหน่งตัวต้านทานและขั้ว LED ก่อนเสียบ</p>
 <p>จ่ายไฟจาก L1 ใช้รางบวกบนและรางลบล่างของทุกแผ่น รางลบบน L1 ใช้กับชุดรับไฟและปุ่มด้วย สาย <b>W16</b> เชื่อม GND บนกับล่างที่ L1 ต้องเก็บไว้แม้รางจะต่อถึงกันตลอดแนว ห้ามถือว่ารางที่เหลือมีไฟ</p>
-<p>รวม 270 เส้น แบ่งเป็นสายลอย 5 เส้น และสายแข็ง 265 เส้น เผื่อปลายสายแข็งตามค่าตั้งต้นรวม 16.654 ม. · ข้ามระหว่างแผ่น 67 เส้น สูงสุด 4 มม. ที่แกนสาย ลองทาบ <a href="#W3">W3</a> <a href="#W101">W101</a> และ <a href="#W11">W11</a> ก่อนตัดจริง ดูจุดยกข้ามของ <a href="#W65">W65</a> ในมุมด้านข้าง</p>
+<p>รวม 270 เส้น แบ่งเป็นสายลอย 5 เส้น และสายแข็ง 265 เส้น เมื่อเผื่อปลายเสียบข้างละ 6 มม. และชดเชยมุม 0 มม. ตัดรวมประมาณ 16.382 ม. · ข้ามระหว่างแผ่น 73 เส้น สูงสุด 4 มม. ที่แกนสาย ลองทาบ <a href="#W3">W3</a> <a href="#W101">W101</a> และ <a href="#W11">W11</a> ก่อนตัดจริง ดูจุดยกข้ามของ <a href="#W65">W65</a> ในมุมด้านข้าง</p>
 <h3>Right Box · ไฟ N และ C บน L4</h3>
 <p>หันเลขคอลัมน์เพิ่มไปทางขวา วางขา K ไว้ซ้าย ขา A ไว้ขวาทั้งคู่ ใช้ R 1.5 kΩ แยกดวงละตัว ขา K ต่อที่ฝั่งอินพุตของ 74LS04 (L4-U1) ซึ่งอยู่บนเน็ตเดียวกับขาออกของ Decoder</p>
 <div style="overflow:auto"><table><thead><tr><th>LED</th><th>K / A</th><th>R จาก +5 V</th><th>สาย K → L4-U1 → L4-U2</th></tr></thead><tbody>
@@ -258,11 +322,22 @@
 </tbody></table></div><details open><summary id="shopping">รายการซื้อ LS / HC และอุปกรณ์ประกอบ</summary><p>Blue Pill อ้างอิง PCB 53 × 23 มม. ในผังใช้แถวพินตัวผู้แบบงอฉากหันออกข้างบอร์ดปลาย USB อยู่ทางซ้าย และปลอกตัวเมีย 2.54 มม. 3 ขั้วสำหรับ PA8, 5V และ GND เลือกปลายสายลอยให้ตรงกับหัวของบอร์ดจริง ทั้ง 5 เส้นแยกจากใบตัดสายแข็ง ถ้ามีหัวตัวผู้ตั้งตรงอยู่แล้ว ให้เข้าหัวตัวเมียจากด้านบนและทาบความยาวช่วงนอกเบรดบอร์ดกับชุดจริง</p><div class="six-tbl"><table><thead><tr><th>รายการซื้อ</th><th>จำนวน</th></tr></thead><tbody><tr><td>SN74HC14N · DIP-14 · Schmitt inverter</td><td>1</td></tr><tr><td>SN74LS74AN · DIP-14 · D flip-flop</td><td>1</td></tr><tr><td>SN74LS161AN · DIP-16 · ตัวนับเวลากดและปล่อย</td><td>2</td></tr><tr><td>SN74LS04N · DIP-14 · NOT</td><td>3</td></tr><tr><td>SN74LS08N · DIP-14 · AND</td><td>5</td></tr><tr><td>SN74LS32N · DIP-14 · OR</td><td>10</td></tr><tr><td>SN74LS175N · DIP-16 · รีจิสเตอร์สถานะ</td><td>1</td></tr><tr><td>SN74LS138N · DIP-16 · decoder</td><td>1</td></tr><tr><td>เบรดบอร์ด 830 รู 63 คอลัมน์</td><td>8 แผ่น</td></tr><tr><td>Blue Pill STM32F103C8T6</td><td>1 บอร์ด</td></tr><tr><td>หัวชาร์จ USB 5 V คงที่ พร้อมสาย USB ที่เข้ากับ breakout</td><td>1 ชุด</td></tr><tr><td>USB breakout มีจุดจ่าย VBUS และ GND อย่างละ 2 จุด เลือกขั้วรับสายให้ตรงกับสายลอย</td><td>1 บอร์ด</td></tr><tr><td>แถวพินตัวผู้งอฉาก 2.54 มม. สำหรับด้าน PA8 ของ Blue Pill</td><td>1 แถว 1×20</td></tr><tr><td>สายจัมเปอร์อ่อนถอดได้ ปลายฝั่ง STM32 ตัวเมีย 2.54 มม. ฝั่งเบรดบอร์ดตัวผู้ ฝั่ง USB ให้ตรงกับ breakout ตรวจพิกัดกระแสของสายไฟ</td><td>5 เส้น · ไฟและกราวด์ 4 เส้น Clock 1 เส้น</td></tr><tr><td>ST-LINK/V2 พร้อมสาย USB ของโพรบและชุดสาย SWD สำหรับแฟลช (ยืมได้)</td><td>1 ชุด</td></tr><tr><td>สาย USB ที่ตรงกับพอร์ต Blue Pill สำหรับจ่ายไฟแยกขณะแฟลช</td><td>1 เส้น</td></tr><tr><td>แถวพินตัวผู้ SWD 1×4 ถ้าบอร์ดยังไม่ได้ติดตั้ง</td><td>1 แถว</td></tr><tr><td>ปุ่มกดชั่วขณะ 4 ขา หน้าสัมผัสปกติเปิด (Morse, RST) ตรวจระยะขากับผัง</td><td>2 ปุ่ม</td></tr><tr><td>LED 5 มม. ขอบฐานไม่เกิน 5.6 มม. สีเขียว N และสีฟ้า C</td><td>สีละ 1 ดวง</td></tr><tr><td>ตัวต้านทานแกน 10 kΩ ¼ W สำหรับปุ่ม</td><td>2 ตัว</td></tr><tr><td>ตัวต้านทานแกน 1.5 kΩ ¼ W สำหรับ LED</td><td>2 ตัว</td></tr><tr><td>เซรามิก 100 nF (C-M กรองปุ่ม Morse)</td><td>1 ตัว</td></tr><tr><td>อิเล็กโทรไลต์ 100 µF 10 V (C-IN ที่ไฟเข้า) Ø ไม่เกิน 5 มม. สูงไม่เกิน 12 มม.</td><td>1 ตัว</td></tr><tr><td>ลวดทองแดงแกนเดียว 22 AWG หุ้มฉนวน Ø รวมไม่เกิน 1.30 มม.</td><td>แนะนำซื้อรวม 25 ม. แบ่งสีได้</td></tr></tbody></table></div></details></section>
 <section class="card"><strong>Part 1 · จับเวลาและสร้าง X ที่ 4 Hz</strong><p>0 ขอบไม่มี PULSE จึงไม่ส่งจุดหรือขีด แต่ถ้า MORSE_IN ขึ้นจริง ตัวนับพักจะเริ่มใหม่ เมื่อปล่อยหลังคร่อม 1–3 ขอบได้ DOT ตั้งแต่ 4 ขอบได้ DASH ขอบว่างที่ 8 สร้าง END ขอบที่ 9 รับ END ขอบที่ 10 ตัวนับยังอยู่ที่ 8</p><p>RST_N เคลียร์ Q ของ 74LS175 โดยตรง ถ้าปล่อย RST ก่อนปล่อย Morse ที่กดค้างครบ 4 ขอบ วงจรยังรับ DASH ไป S1 ได้ ถ้าต้องการยกเลิกที่กดค้าง ให้ปล่อย Morse ขณะยังค้าง RST รอให้ผ่านขอบขึ้นอย่างน้อยหนึ่งครั้งแล้วค่อยปล่อย RST</p>
 <p><strong>Part 2 · FSM เมื่อป้อน N หรือ C</strong> ไฟเดิมยังติดระหว่างกด จนขอบขึ้นที่รับ DOT หรือ DASH หลังปล่อย การแตะที่ไม่คร่อมขอบจึงไม่ดับไฟ ในการสาธิตให้เว้น 10 ขอบก่อนกดตัวใหม่ ถ้าเริ่มกดก่อนขอบที่ 9 ตัวนับพักจะถูกล้างก่อนที่ FSM จะรับ END</p></section><section class="card" id="commission"><h2>ตรวจบอร์ดก่อนจ่ายไฟและทดสอบทีละส่วน</h2><ol>
-<li>ถอดหัวชาร์จและแยก Blue Pill ก่อนวัดความต่อเนื่อง เช็กรอยแบ่งกลางรางของแต่ละแผ่นตามรุ่นจริง ดูชุดสาย VCC และ GND ในตาราง วัดถึงขาไฟครบ 24 ตัว ตรวจว่ารางบวกกับกราวด์ไม่ลัดวงจร เว้นรูเดิมข้างไอซีให้ว่าง ใส่ C-M 100 nF ที่ปุ่ม Morse และ C-IN 100 µF ที่ไฟเข้า โดยต่อขา + กับ +5 V และขา − กับ GND</li>
+<li>ถอดหัวชาร์จและแยก Blue Pill ก่อนวัดความต่อเนื่อง เช็กรอยแบ่งกลางรางของแต่ละแผ่นตามรุ่นจริง ดูชุดสาย VCC และ GND ในตาราง วัดถึงขาไฟครบ 24 ตัว ตรวจว่ารางบวกกับกราวด์ไม่ลัดวงจร ใส่ C-M 100 nF ที่ปุ่ม Morse และ C-IN 100 µF ที่ไฟเข้า โดยต่อขา + กับ +5 V และขา − กับ GND</li>
+<li>ทาบปุ่มจริงกับร่องกลางก่อนเสียบ วัดขาที่ต่อถึงกันขณะปล่อยปุ่ม วางคู่ที่ถึงกันไว้คอลัมน์เดียวกัน ปุ่ม Morse ใช้ f50/e50 กับ f52/e52 ส่วน RST ใช้ f57/e57 กับ f59/e59 บน L1 ถ้าเป็นปุ่มคนละระยะ อย่าฝืนดัดขาหรือเดาคู่หน้าสัมผัส</li>
 <li>หลังแฟลชให้ถอดคอมพิวเตอร์และ ST-LINK ใช้หัวชาร์จ 5 V เพียงแหล่งเดียว จ่ายให้วงจรและ Blue Pill ผ่าน breakout ไม่ต่อ 5 V เข้าขา PA8 วัดไฟบนแผ่นไกลสุดและที่หัวจ่ายให้ได้ 4.75–5.25 V ขณะมีโหลด ตรวจพิกัดกระแสของหัวชาร์จ สาย และ breakout</li>
 <li>ตรวจ CLK ที่ขา Clock ของไอซีทั้งสี่ด้วยเครื่องมือที่แยกจากคอมพิวเตอร์ ปล่อย Morse แล้วกด RST ค้างอย่างน้อย 9 ขอบขึ้นนับจากเมื่อ Clock เดินสม่ำเสมอ ให้ตรวจว่าขา 1 ของ 74LS175 เป็น LOW ขณะกด RST และ Q กลับ 000 แล้วจึงปล่อย RST เส้นนี้ล้างเฉพาะสถานะ ตัวนับพักที่เพิ่งเปิดเครื่องอาจค้างที่ค่า 8–15 ซึ่งให้ QD = 1 เหมือนกัน เมื่อกด Morse ครั้งแรกตัวนับพักจะกลับ 0</li>
 <li>ปุ่ม Morse ป้อนระดับ 0/5 V เข้า 74HC14 สองเกต ค่า 10 kΩ กับ 100 nF ให้ค่าคงเวลาช่วงปล่อยประมาณ 1 ms ตรวจทั้ง MORSE_RAW และ MORSE_IN เพื่อยืนยันกับปุ่มจริง เกต HC ที่รับสัญญาณปุ่มขับอินพุต LS ภาคถัดไป บัสจาก STM32 และเอาต์พุต LS เข้าขารับแบบ TTL</li>
 <li>ลองกด N/C และ RST ซ้ำบนบอร์ดจริงเพื่อตรวจความสม่ำเสมอของรุ่นที่เว้นตัวเก็บประจุข้างไอซี แล้วไล่จาก Q ไปถึง 74LS138 ที่ L4-U2 ขา 9 (Y6N) และ 7 (Y7N) ตามลำดับ ขา K ของ LED ต่อเอาต์พุต active-low และขา A รับ +5 V ผ่าน R 1.5 kΩ เมื่อเอาต์พุตต่ำจึงติด ใน Quartus เอาต์พุต LED_N/C แสดงการติดเป็นลอจิก 1</li></ol>
+<p><strong>เรื่องที่ยังต้องวัด</strong> ผังนี้คง C-M 100 nF ที่ปุ่มกับ C-IN 100 µF ที่ไฟเข้าเท่านั้น C-M อยู่ที่สัญญาณปุ่ม จึงไม่ได้กรองไฟที่ขา VCC ของ L1-U1 โดยตรง <a href="https://www.ti.com/lit/ds/symlink/sn74hc14.pdf#page=13" target="_blank" rel="noopener">TI แนะนำตัวเก็บประจุ 100 nF ใกล้ขาไฟของ 74HC14</a> แบบจำลองลอจิกไม่ครอบคลุมไฟตก สัญญาณรบกวน หรือหน้าสัมผัสหลวม</p>
+<h3 id="test-results">ผลตรวจรุ่น 8f ในแบบจำลอง</h3>
+<p>เทียบการเชื่อมต่อ 86 เน็ตและปลายสาย 540 จุดกับผัง ตรวจวงจรจากขา IC เทียบกับ LAGUS3.bdf ครบ 32 คู่สถานะและอินพุต ทดสอบ A–Z แยกตัวและต่อเนื่อง ไฟ C กับ N ติดเฉพาะเมื่อจบตัวอักษรที่ตรงรหัส</p>
+<div class="six-tbl"><table><thead><tr><th>รหัสที่ป้อน</th><th>ปล่อยครบ 8 ขอบ</th><th>ขอบที่ 9</th><th>ขอบที่ 10</th></tr></thead><tbody>
+<tr><td>N · ขีด จุด</td><td>S2 สร้าง END</td><td>S6 ไฟ N ติด</td><td>S6 ไฟ N ค้าง</td></tr>
+<tr><td>C · ขีด จุด ขีด จุด</td><td>S4 สร้าง END</td><td>S7 ไฟ C ติด</td><td>S7 ไฟ C ค้าง</td></tr>
+<tr><td>E · จุด</td><td>S5 สร้าง END</td><td>S0 ดับทั้งคู่</td><td>S0 ดับทั้งคู่</td></tr>
+</tbody></table></div>
+<p><a href="#sim">เปิดตัวจำลอง</a> แล้วกด “ขยายไฟ N / C” เลือกก่อนหรือหลังขอบขึ้นเพื่อดูความต่าง ตัวนับพักค้างที่ 8 แม้ปล่อยถึง 10 ขอบ เมื่อกดตัวถัดไปไฟเดิมยังติดอยู่จนวงจรรับจุดหรือขีดแรกหลังปล่อย หากกด RST ระหว่างกด Morse ค้าง Q จะกลับ 000 แต่ตัวนับกดยังอยู่</p>
+<p>ผลจำลองแบบฟังก์ชันใช้ตรวจลำดับลอจิก ส่วน Timing Analyzer ของ FPGA ยังมีคำเตือนจากรอบที่ไม่มีไฟล์ SDC ดูรายละเอียดในแท็บ 6 ผลบนฮาร์ดแวร์ต้องวัดหลังประกอบ</p>
 <p>แกนสายแข็งสูงสุด 4 มม. หากฉนวนกว้าง 1.30 มม. ขอบบนสูงสุด 4.65 มม. ในใบตัดให้ตรวจสายที่ยกข้าม โดยเฉพาะช่วงต่างระดับสั้นก่อนตัดจริง ผลจำลองต้องทวนกับอุปกรณ์จริง</p>
 <details id="electrical-results"><summary>ผลตรวจวงจรแปดแผ่นเทียบ Quartus และงบกระแส</summary><p>ผลเทียบนี้เป็นการตรวจลอจิกแบบดิจิทัลและพิกัดบนแบบ ต้องวัดขอบสัญญาณและแรงดันบนบอร์ดจริงอีกครั้ง</p><p>ตรวจพิน DIP กับ BDF ครบ 32 คู่สถานะ/สัญลักษณ์ และเทียบสัญญาณเอาต์พุตทั้งแปดกับ VCD 427 จุดเวลา ขาอินพุตทุกขามีแหล่งขับหรือผูกระดับ ขาเอาต์พุตที่ไม่ได้ใช้งานเปิดไว้ได้</p><p>บัส Clock ทั้งสี่ขามีกระแสรวมฝั่ง HIGH สูงสุด 0.12 mA และฝั่ง LOW 2.4 mA เน็ต S7 มีโหลดลอจิกมากสุด 6 ขา แต่ละขา Y6N/Y7N มีกระแสรวมกรณีเผื่อสูงสุด 4.09 mA รวมโหลดเกตและ R 1.5 kΩ ±5% ที่ 5.25 V อยู่ภายในพิกัดดึงลง 8 mA ของ 74LS138</p><p>ระยะและความสูงในผังอิงแผ่น 830 รู ระยะรู 2.54 มม. และหน้าตัดอุปกรณ์ตามภาพ เลือกสาย 22 AWG ที่เส้นผ่านศูนย์กลางรวมฉนวนไม่เกิน 1.30 มม. เลือก C-IN ไม่เกิน Ø5 × 12 มม. และ LED 5 มม. ที่ขอบฐานไม่เกิน 5.6 มม. ทาบตัวถัง คาปาซิเตอร์ และความหนาฉนวนสายกับรูจริงก่อนตัด</p></details></section>    <!-- SECTION 3: LIVE HARDWARE BENCH SIMULATOR (STM32 4Hz CLK + 74161 + OSCILLOSCOPE) -->
     <div id="bench-card" class="card" style="border: 2px solid #059669;">
@@ -409,7 +484,7 @@ void loop() {
             <li>ต่อ VBUS และ GND เข้าจุดรับไฟตามสายชนิด supply ในผัง ตรวจขั้วก่อนเปิดหัวชาร์จ</li>
             <li>พอร์ต USB ของ Blue Pill ว่างตลอดการใช้งาน รุ่นอ้างอิงต่อขา 5V ถึง USB VBUS โดยตรง ถ้าขาไม่ตรงผังให้ตรวจสกรีนและคู่มือบอร์ดก่อนจ่ายไฟ ห้ามป้อน 5 V เข้าขา 3V3 หรือ GPIO</li>
             <li>จัมป์รางตามใบตัดสาย ตรวจความต่อเนื่องจาก L1 ไปถึงครึ่งรางที่ใช้งานและขาไฟ IC ทุกตัวบนทั้ง 8 แผ่น และตรวจว่า +5 V ไม่ลัดวงจรกับ GND ก่อนเสียบหัวชาร์จ วัดใกล้ IC ตัวไกลสุดให้แรงดันอยู่ในพิกัดของ IC</li>
-            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L3-U1 และ L2-U1 ขา 2 และ L1-U3 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="eight-model.js?layout=wire22-8e"></script><script src="six-route.js?layout=wire22-8e"></script><script src="eight-paths.js?layout=wire22-8e"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-8e"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-8e"></script><script src="six-view.js?layout=wire22-8e"></script><script>    const NEXT_ST = Lab.next;
+            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L3-U1 และ L2-U1 ขา 2 และ L1-U3 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="eight-model.js?layout=wire22-8f"></script><script src="six-route.js?layout=wire22-8f"></script><script src="eight-paths.js?layout=wire22-8f"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-8f"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-8f"></script><script src="six-view.js?layout=wire22-8f"></script><script>    const NEXT_ST = Lab.next;
     let bMorse = 0, bPrev = 0, bPress = 0, bPause = 0, bState = 0;
     let bClkRunning = true, bClkPhase = 0, bTimer = null;
     let bResetN = 1;

@@ -1,7 +1,7 @@
 """Audit the shipped assembly, or pass MODEL.json PATHS.json for a candidate.
 
 py -3 tools/check-assembly.py [MODEL PATHS] [--endpoints]
-py -3 tools/check-assembly.py --eight   # wire22-8e including CSV
+py -3 tools/check-assembly.py --eight   # wire22-8f including CSV
 The optional JSON endpoint ledger names parts sharing each socket's metal strip.
 """
 import argparse

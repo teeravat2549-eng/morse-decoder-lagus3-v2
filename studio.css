@@ -57,7 +57,8 @@ body #six-planner .studio-room button.point{padding:11px 0;border:0;border-top:1
 .transition-read{border:1px solid #22c9a4;text-align:center;background:#0a353e;font:bold 25px system-ui;border-radius:12px;padding:10px;margin:10px 0}
 .lamps{display:flex;align-items:center;gap:9px;font:bold 21px system-ui;margin:15px 0}
 .lamps i{background:#39495c;width:23px;height:23px;box-shadow:inset 1px 3px 6px #ffffff66}
-.lamps i.lit{background:#38ff6a;box-shadow:0 0 14px #31fa97}
+.lamps i.lit{background:#43eb95;box-shadow:0 0 14px #43eb95}
+.lamps i[data-lamp=C].lit{background:#51d5ff;box-shadow:0 0 14px #51d5ff}
 #monitor small{color:var(--muted)}
 #scope{border-block:1px solid var(--line);background:#0b192c}
 #scope svg{display:block;width:100%;height:clamp(120px,17vh,200px)}
@@ -68,6 +69,14 @@ body #six-planner .studio-room button.point{padding:11px 0;border:0;border-top:1
 @keyframes flow{to{stroke-dashoffset:-34}}
 #six-planner.quiet .sx-flow{animation:none;stroke-dasharray:none}
 #six-planner [data-on=true]{filter:drop-shadow(0 0 6px #4ef790)}
+#six-planner [data-signal=ledC][data-on=true]{filter:drop-shadow(0 0 6px #51d5ff)}
+#scope [data-trace=LED_C],.sx-flow[data-net=Y7N]{stroke:#51d5ff}
+#scope [data-trace=LED_N],.sx-flow[data-net=Y6N]{stroke:#43eb95}
+.sx-flow[data-net=Y7N]{filter:drop-shadow(0 0 4px #51d5ff)}
+#board-nav{max-width:calc(100% - 16px)}
+#assembly-tools #notice{overflow-wrap:anywhere}
+#assembly-tools #group{max-width:100%}
+.sim-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 @media(max-width:1000px){
 .studio-bar strong span,.studio-options small{display:none}
 body #six-planner .studio-bar nav button{font-size:14px;padding:7px 14px}
@@ -83,7 +92,10 @@ body #six-planner .studio-bar nav{order:3;width:100%;justify-content:center}
 #monitor{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #monitor small{grid-column:span 2}
 #scope{overflow:auto}
-#scope svg{min-width:690px}
+#scope svg{min-width:0}
+#monitor :is(.transition-read,.lamps){grid-column:span 2}
+#monitor .lamps{margin:6px 0}
+body #six-planner[data-space=sim] #zoom-r34{display:none}
 body #six-planner :is(.studio-room,.studio-tools,.transport) button{padding:6px 8px;min-height:32px;font-size:13px}
 }
 @media print{#six-planner .sx-shell{display:none}}
