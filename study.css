@@ -92,6 +92,8 @@ body .header-sub{font-size:13px}
 #tab-video14 .talk-beat{margin-block:1.25rem}
 #tab-video14 .talk-cue,#reader .talk-cue{display:flex;gap:10px;align-items:baseline;font-weight:600;line-height:1.65;padding:10px 14px;border-radius:10px;margin-bottom:14px}
 #tab-video14 .talk-cue{background:#eaf5f6;color:#195568;font-size:.93rem}
+#q-options button[aria-pressed="true"]{background:#075985;color:#fff;border-color:#075985}
+#q-output{font-variant-numeric:tabular-nums;font-weight:700;color:#0c4a6e}
 .talk-cue b{flex:none;white-space:nowrap;font:700 .95em monospace}
 #tab-video14 .talk-quiz{margin-block:18px;padding:15px 18px;background:#f2f6ff;border-radius:12px}
 #tab-video14 .talk-quiz h4{margin:0 0 5px;color:#213965}

@@ -21,6 +21,7 @@
   }
   // 1. Only display a symbol when it has been sampled at a rising edge.
   add(1,'จากปุ่มเดียวไปถึงไฟสองดวง',`
+    <p><strong>Part 1</strong> แปลงระยะกดและช่วงพักเป็น X ส่งเข้า Left Box ของ <strong>Part 2 · Moore FSM</strong> ลองหยุดก่อนขอบที่รับ END แล้วเทียบค่า D กับ Q จากนั้นกดขอบถัดไป</p>
     <div class="study-actions">${button('demoN','▶ ส่ง N　− ·')}${button('demoC','▶ ส่ง C　− · − ·')}${button('demoStop','หยุด')}${button('demoNext','ขอบถัดไป →')}</div>
     <div id="blocks"></div><div id="edge-strip"></div><p id="why-clock"></p>
     <small>ที่ 4 Hz ขอบขึ้นห่างกัน 250 ms · จุดตัวอย่าง 2 ขอบ · ขีด 4 ขอบ · ปล่อย 8 ขอบสร้าง END และรับที่ขอบ 9</small>`);
@@ -28,10 +29,10 @@
   function drawDemo(){
     const {before:a,after:b}=demo[ci];
     $('#blocks').innerHTML=`<div class="box-trace">
-       <div>Right Box<strong>${names[a.x]} · ${bits(a.x,2)}</strong>กด ${b.press}　พัก ${b.pause}</div>
-       <div>Left Box<strong>Q ${bits(a.q)} + X ${bits(a.x,2)}</strong>เตรียม D = ${bits(a.d)}</div>
-       <div>Middle Box<strong>S${a.q} → S${b.q}</strong>Q หลังขอบ = ${bits(b.q)}</div>
-       <div>Left Box · LED<strong>${leds(b.q)}</strong>อ่าน Q หลังขอบ</div>
+       <div>Part 1 · จับเวลา<strong>${names[a.x]} · ${bits(a.x,2)}</strong>ก่อนขอบ · กด ${a.press} พัก ${a.pause}</div>
+       <div>Part 2 · Left Box<strong>Q ${bits(a.q)} + X ${bits(a.x,2)}</strong>เตรียม D = ${bits(a.d)}</div>
+       <div>Part 2 · Middle Box<strong>S${a.q} → S${b.q}</strong>Q หลังขอบ = ${bits(b.q)}</div>
+       <div>Part 2 · Right Box<strong>${leds(b.q)}</strong>74138 อ่าน Q หลังขอบ</div>
     </div>`;
     $('#edge-strip').innerHTML=demo.map((f,i)=>`<button data-edge="${i}" title="ขอบ ${i+1}" class="${f.after.key?'down':''}" aria-pressed="${ci===i}">${i+1}</button>`).join('');
     $('#why-clock').textContent=b.pause===8&&a.pause===7?'ตัวนับเพิ่งถึง 8 ทำให้ X เป็น END หลังขอบนี้ ต้องรออีกขอบจึงจะเก็บ D':b.q===2?'ขีดจุดเป็นได้ทั้ง N และส่วนต้นของ C จึงต้องรอข้อมูลถัดไป':b.q===4?'ครบ C แล้ว แต่ถ้าเพิ่มอีกสัญลักษณ์ก่อน END จะถูกปฏิเสธ':b.q>=6?'รับ END แล้ว ค้างไฟจนรับจุดหรือขีดใหม่ หรือกด RST':'X คือสิ่งที่เพิ่งรับ · Q คือสถานะที่จำอยู่ · D คือค่าที่เตรียมเก็บตอนขอบขึ้น';
@@ -46,7 +47,7 @@
   $('#edge-strip').onclick=e=>{if(e.target.dataset.edge){pauseDemo();ci=+e.target.dataset.edge;drawDemo()}};
   drawDemo();
   // 2. Keep the simulator's actual register history, including symbol-mode resets.
-  add(2,'ตามเส้นทางที่ FSM รับจริง',`
+  add(2,'Part 2 · ตามลูกศรจาก X ที่ภาคจับเวลาส่งมา',`
     <div class="study-actions">${group(names.map((n,i)=>[i,bits(i,2)+' '+n]),'symbol')}${button('undo-edge','↶ ย้อนหนึ่งเหตุการณ์')}${button('restart-edge','เริ่มใหม่')}</div>
     <div id="last-transition"></div>
     <details><summary>สร้างสถานะทีละขั้นและรวมกลุ่มที่ผิด</summary>
@@ -76,7 +77,7 @@
   $('#build-next').onclick=()=>{build++;construct()};$('#build-clear').onclick=()=>{build=0;construct()};construct();
   // 3. Gray-code addresses, selected minterm and implicant use the original K-map patterns.
   const functions=Object.keys(KMAP_FUNCS);
-  add(3,'ไล่จากแถวในตารางไปยังช่อง K-map',`
+  add(3,'Left Box · ไล่จากแถวในตารางไปยังช่อง K-map',`
     <div class="study-actions"><select id="function-bit" aria-label="ฟังก์ชัน">${functions.map(k=>`<option>${k}</option>`).join('')}</select>
     ${button('fill-map','▶ เติม 32 ช่อง')}${button('hide-values','ซ่อนคำตอบ')}${button('next-term','กลุ่มถัดไป')}</div>
     <div id="chosen-row"></div><div id="gray-pair"></div><p id="chosen-term"></p>
@@ -129,7 +130,7 @@
   }
   const readD=n=>[n.D2,n.D1,n.D0].map(v=>v??'?').join('');
   add(4,'ตามสัญญาณและฝึกหาสายผิด',`
-    <div class="study-actions">${group([['stage1','Right Box'],['ff','Middle · FF'],['stage2','Left Box'],['full','ทั้งระบบ']],'region')}
+    <div class="study-actions">${group([['stage1','Part 1 · จับเวลา'],['stage2','Left Box'],['ff','Middle · 74175'],['ledout','Right Box · LED'],['full','ทั้งระบบ']],'region')}
     <select id="fault" aria-label="ทดลองจุดผิด"><option value="0">วงจรปกติ</option><option value="1">จุดผิด 1 · S1 → S2</option><option value="2">จุดผิด 2 · IN_10 → IN_00</option></select></div>
     <p><strong>กิ่ง DASH ของ D0</strong> · <button type="button" data-gate="IN_10_GATE">ดูเส้น IN_10 → D0_OR.IN3</button> ทุกแถวที่ X=10 ได้ D0=1 จึงต่อเข้า OR โดยตรง</p>
     <div id="fault-result"></div><p>เลือกเกตเพื่อดูขาต่อใน BDF ด้านล่าง · ทดลองบนแบบจำลองหน้าเว็บเท่านั้น</p>
@@ -170,7 +171,7 @@
     const values=[bits(q),bits(x,2),v,['D2','D1','D0'].map(k=>evalFunc(k,q,x)).join(''),readD(circuit(q,x)),rtl(q,x)];
     return {values,pass:values.slice(3).every(d=>v===d)};
   });
-  add(5,'สมการต่างรูปให้ผลเท่ากันไหม',`
+  add(5,'Part 2 · สมการต่างรูปให้ผลเท่ากันไหม',`
     <p>ใช้ Schematic ใน Quartus เป็นงานหลัก ตารางนี้คำนวณ D จากกลุ่ม K-map เกตในข้อมูล BDF และพจน์ SOP ในตัวอย่าง Verilog เพื่อทวนลอจิก ไม่ได้รัน Quartus ในเว็บ</p>
     <details><summary id="compare-score">ตรงกับตาราง ${comparisons.filter(r=>r.pass).length} / 32 คู่ · เปิดดูทุกแถว</summary>
     <div class="study-scroll"><table><thead><tr>${['Q','X','ตาราง','K-map','BDF','RTL','ผล'].map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>
@@ -201,7 +202,7 @@
     const q=asNum(['Q2','Q1','Q0'],time);
     $('#vcd-reading').textContent=`${time} ns · ${rises.filter(t=>t<=time).length} ขอบ ↑`;
     const sampled=rises.includes(time)?' · X ก่อนขอบ '+names[asNum(['X1','X0'],time-1)]:'';
-    $('#vcd-explain').textContent=`${events.find(([t])=>t===time)?.[1]||'เคอร์เซอร์'}${sampled} · Q = ${bits(q)} (S${q}) · LED N/C = ${at('LED_N',time)}/${at('LED_C',time)}`;
+    $('#vcd-explain').textContent=`${events.find(([t])=>t===time)?.[1]||'เคอร์เซอร์'}${sampled} · Middle · Q = ${bits(q)} (S${q}) · Right Box · LED N/C = ${at('LED_N',time)}/${at('LED_C',time)}`;
   }
   function pauseWave(){clearInterval(waveTimer);waveTimer=null;$('#play-wave').textContent='▶ เล่น'}
   function seek(t){pauseWave();waveform(t)}
@@ -223,6 +224,7 @@
   waveform(time);
   // 7. Follow-up questions keep the same topic while moving from reason to evidence.
   const drills=[
+    [['ทำไมแยกวงจรเป็นสองส่วน','ปุ่มบอกระดับ แต่ต้องรู้ทั้งระยะกดและลำดับ Part 1 จึงสร้าง X ให้ FSM ใน Part 2'],['ทำไมไม่ส่ง X เข้า 74175 เลย','จุดเดียวกันพาไปคนละสถานะได้ Left Box ต้องดู Q กับ X เพื่อหา D ก่อน'],['ถ้า 74138 อยู่ใน Left Box แล้ว Right Box ใช้อะไร','ผมแยก Y6N กับ Y7N จาก Decoder เดิมไปขับไฟ ขา K ที่ L4 h21 และ h24 ติดเมื่อขานั้นลงต่ำ']],
     [['ทำไมมีปุ่มเดียวแต่ FSM ใช้สองบิต','เราต้องแยกสี่เหตุการณ์ WAIT, DOT, DASH, END จึงเลือกสองบิต'],['ทำไมต้องรอ END หลังขีดจุด','N เป็นส่วนต้นของ C ถ้ายืนยันตอนนี้ C จะเปิดไฟ N ผิดจังหวะ'],['ถ้ากดต่อจาก S2 ด้วยขีดจะได้อะไร','X=10 เตรียม D=011 เมื่อรับแล้ว Q เป็น S3 ไฟยังดับ']],
     [['ทำไมใช้ Counter สองตัว','ต้องวัดช่วงกดและช่วงปล่อยด้วยจุดหยุดคนละค่า'],['ทำไมเลือก QC และ QD','QC ขึ้นครั้งแรกที่ 4 ส่วน QD ที่ 8 แล้วใช้สัญญาณกลับคุม Enable'],['QC เป็น 0 แล้วได้ DOT เสมอไหม','ต้องมี PULSE ด้วย การแตะ 0 ขอบส่งสัญลักษณ์ไม่ได้ แต่อาจล้างตัวนับพัก']],
     [['ทำไมไฟค้างระหว่างกด','ต้องรู้ก่อนว่ากดนานเท่าไร จึงจำแนกตอนปล่อย'],['ไฟ C ดับที่เวลาใดใน VCD','ปล่อยที่ 3,100 ns รับ DASH ที่ 3,150 ns ทำให้ไป S1'],['ทำไม Reset ขณะกดขีดค้างจึงอาจยังไป S1','RST_N ล้างเฉพาะ Q ถ้าปล่อย RST ก่อนปล่อย Morse ภาคจับเวลายังส่งขีดได้']],
@@ -249,8 +251,21 @@
     btn.title=btn.textContent;btn.textContent=(i+1)+' · '+labels[i];
   });
   // 9. Independent rehearsal notes, separate from the user's existing completion flags.
+  // Probe the two active-low outputs independently of the symbol classifier.
+  const qOptions=$('#q-options');
+  qOptions.innerHTML=group(next.map((_,q)=>[q,'S'+q+' · '+bits(q)]),'probe');
+  function probe(q){
+    for(const btn of qOptions.querySelectorAll('button')){
+      btn.setAttribute('aria-pressed',String(+btn.dataset.probe===q));
+    }
+    const y6=Number(q!==6),y7=Number(q!==7);
+    $('#q-output').textContent='Q = '+bits(q)+' · Y6N / Y7N = '+y6+' / '+y7+
+      ' · LED_N / LED_C = '+(1-y6)+' / '+(1-y7)+' · '+leds(q);
+  }
+  qOptions.onclick=e=>{if(e.target.dataset.probe!==undefined)probe(+e.target.dataset.probe)};
+  probe(6);
   const hints=[
-    [1,'หน้าโจทย์ 1–2 · 92 mod 50 = 42','เริ่มบนหน้าว่าง อธิบายสี่เหตุการณ์ก่อนเลือก 2 บิต'],
+    [1,'หน้าโจทย์ 1–2 · 92 mod 50 = 42','วาด Part 1 ส่ง X ให้ Left ใน Part 2 แล้วเติม D, Q และทางแยกไป Right Box'],
     [2,'S2 + END → S6 · S2 + DASH → S3','ต่อสถานะมี 4 กรณี แม้รวมหลายรหัสบนลูกศรเดียว'],
     [3,'เลือก m5 · S1 + DOT → S2','ไฟในตารางอ่านจาก Q ปัจจุบัน'],
     [3,'D0 ของ DASH เท่ากับ 1 ทั้ง 8 แถว','ดึง IN_10 เป็นตัวร่วม · ผลรวม S0 ถึง S7 เป็น 1 ส่วน IN_10 เป็น 1 เฉพาะตอนรับขีด'],
@@ -258,7 +273,7 @@
     [4,'LAGUS3.bdf · IN_10_GATE.OUT → D0_OR.IN3','วางเกตและเดินสายจริงใน Quartus · จุดตัดกับ VCC ไม่มีจุดเชื่อม'],
     [4,'D1_01N.IN1 และ D0_OR.IN3 · ทดลองสองจุด','ทดลองทีละจุดในสำเนา · จุดที่ 2 เปลี่ยน IN3 จาก IN_10 เป็น IN_00 แล้วต่อคืน เทียบกราฟ 001 → 000 → 001'],
     [8,'L1-U3 · 74LS175 ขา 1, 9','RST_N เคลียร์ Q ถ้ายังกด Morse ภาคนับเดิมทำงานต่อได้'],
-    [8,'L3-U2 ขา 8 PULSE · ขา 3 DOT_VALID','0 ขอบไม่ส่ง DOT/DASH แตะผ่านกรองอาจเริ่มนับพักใหม่ · แยกขอบที่ 8 และ 9'],
+    [8,'L4-U2 ขา 9 และ 7 → W268 / W270','ทดสอบ Right Box ด้วย Q ทั้งแปดค่า แล้วต่อ Part 1 เพื่อตรวจ X และขอบที่รับ END'],
     [0,'อาจารย์ยกเลิก','คง Chapter 10 ไว้แล้วข้ามการทดลอง'],
     [6,'2,550 → 3,150 → 4,250 → 5,050 ns','เปิดกราฟให้ตรงกับลำดับที่พูด และแสดงผลรายตัว A–Z แยกต่างหาก'],
     [6,'K รับขีดที่ 9,250 ns · END ที่ 9,950 ns · รับ 10,050 ns','K อยู่ S3 ก่อนจบ ส่วน C เกินหนึ่งจุดเข้า S5 ที่ 12,050 ns กลับ S0 ที่ 12,850 ns'],
@@ -331,7 +346,7 @@
         const warning=document.createElement('p');
         warning.textContent='ระวัง · '+card.querySelector('.chapter-kit > p').textContent;
         paper.append(warning);
-        for(const el of card.querySelectorAll('.v14-workplace,.why-design,.v14-practice,.v14-stage')){
+        for(const el of card.querySelectorAll('.v14-workplace,.why-design:not(#test-right-box),.v14-practice,.v14-stage')){
           const copy=el.cloneNode(true);
           if(copy.matches('.why-design'))copy.open=true;
           paper.append(copy);
@@ -374,10 +389,12 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="eight.html?layout=wire22-8a#W219">PULSE · W219</a>
-    <a target="_blank" href="eight.html?layout=wire22-8a#W218">PULSE · W218</a>
-    <a target="_blank" href="eight.html?layout=wire22-8a#W184">DOT_VALID · W184</a>
-    <a target="_blank" href="eight.html?layout=wire22-8a#sim">กด N ทีละขอบ</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#W219">PULSE · W219</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#W218">PULSE · W218</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#W184">DOT_VALID · W184</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#W268">L4 · N · W268</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#W270">L4 · C · W270</a>
+    <a target="_blank" href="eight.html?layout=wire22-8b#sim">กด N ทีละขอบ</a>
     </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L3-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{

@@ -119,12 +119,12 @@
          TAB 1: OVERVIEW, PROFESSOR SPEC & LATEST PURE MOORE LAGUS3
     ================================================================= -->
     <section id="tab-overview" class="tab-panel active">
-      <p><a href="project-guide-th.md" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
+      <p><a href="project-guide-th.md?rev=8b" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
       <div class="card" id="digi-evidence-review" style="border-left:5px solid #059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
         <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (55 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
         <p style="margin:6px 0;">
           <strong>ผังวงจร Quartus จริงล่าสุด (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม):</strong>
-          ใช้โครงสร้าง <strong>Pure Moore FSM แท้</strong> — ต่อเอาต์พุตตรงจากตัวถอดรหัสสถานะ <strong><code>LED_N = S6</code></strong> และ <strong><code>LED_C = S7</code></strong> โดยไม่มีเกตกั้นเพิ่มเติม, จัดเรียงสายฝั่งกล่องขวา (Stage 1) ใหม่ให้แยกแกนแนวตั้งชัดเจนไม่พันกัน (รวม <code>PAUSE_NOT</code> ชื่อล่าสุด) และผูกขาอินพุตฝั่งที่ 2 ที่ไม่ได้ใช้ของ <code>RX_FF (7474)</code> (<code>2PRN, 2D, 2CLRN, 2CLK</code>) เข้า <code>LOGIC_HIGH (VCC)</code> ไม่ปล่อยขาลอย • ผัง Breadboard รุ่นประกอบใช้ IC 24 ตัว และบอร์ด STM32F103C8T6 สร้าง Clock 4 Hz ที่ขา PA8
+          Part 1 ใช้ 7474 จำค่าปุ่มครั้งก่อนและ 74161 สองตัววัดช่วงกดกับช่วงปล่อย ส่ง X1 X0 เข้า Part 2 ที่เป็น Moore FSM ตัวถอดรหัส 74138 อ่าน Q จาก 74175 เพื่อใช้ทั้งคำนวณ D และแสดงผล <code>LED_N = S6</code> กับ <code>LED_C = S7</code>
         </p>
         <p style="margin:6px 0;">
           <strong>ผลคอมไพล์ Quartus Prime 19.1 &amp; ซิม ModelSim จริง (<code>D:\LAGUS3_Edit\simulation\qsim\LAGUS3.msim.vcd</code> — 11 สัญญาณถึง <code>21,200 ns</code>):</strong>
@@ -280,8 +280,8 @@
             หากนับเวลา Dot (~500ms), Dash (~1000ms) และ Delimiter (&gt;2000ms) รวมไว้ใน Core FSM ตัวเดียวกันโดยตรง จะต้องเพิ่มสถานะนับเวลาอีกหลายสิบสถานะจนขนาด K-Map บานปลาย จึงแยกออกเป็น 2 Stage:
           </p>
           <ul>
-            <li><strong>Stage 1 — Front-End Timing Classifier (กล่องขวาของ <code>LAGUS3.bdf</code>):</strong> ใช้ <code>RX_FF (7474)</code> + <code>PRESS_COUNT (74161)</code> + <code>PAUSE_COUNT (74161)</code> แปลงสัญญาณปุ่มกด <code>Morse_In</code> เป็นรหัสสัญลักษณ์ 2 บิต <code>(X1, X0)</code> พร้อมพัลส์ <code>PULSE</code> ตอนปล่อยปุ่ม</li>
-            <li><strong>Stage 2 — Core 3-Bit Pure Moore FSM (กล่องซ้ายของ <code>LAGUS3.bdf</code>):</strong> ใช้ <code>STATE_FF (74175)</code> เก็บสถานะ 3 บิต (<code>2<sup>3</sup> = 8 States</code> ใช้ครบ 8/8 รหัส ไม่มี Unused State Codes) ถอดรหัสผ่าน <code>STATE_DECODER (74138) + NOT×8</code> และคำนวณ <code>D2, D1, D0</code> ผ่านบล็อก <code>OR–AND–OR</code> แล้วส่ง <code>S6 → LED_N</code>, <code>S7 → LED_C</code> ตรงๆ</li>
+            <li><strong>Part 1 · Timing &amp; Input Interface</strong> ใช้ <code>RX_FF (7474)</code> + <code>PRESS_COUNT (74161)</code> + <code>PAUSE_COUNT (74161)</code> แปลงสัญญาณปุ่มกด <code>Morse_In</code> เป็นรหัสสัญลักษณ์ 2 บิต <code>(X1, X0)</code> พร้อมพัลส์ <code>PULSE</code> ตอนปล่อยปุ่ม</li>
+            <li><strong>Part 2 · Moore FSM (Left / Middle / Right)</strong> ใช้ <code>STATE_FF (74175)</code> เก็บสถานะ 3 บิต (<code>2<sup>3</sup> = 8 States</code> ใช้ครบ 8/8 รหัส ไม่มี Unused State Codes) ถอดรหัสผ่าน <code>STATE_DECODER (74138) + NOT×8</code> และคำนวณ <code>D2, D1, D0</code> ผ่านบล็อก <code>OR–AND–OR</code> แล้วส่ง <code>S6 → LED_N</code>, <code>S7 → LED_C</code> ตรงๆ</li>
           </ul>
           <div class="callout purple">
             <strong>Master Reset (<code>RST_N</code> — Active-LOW <code>CLRN</code>):</strong> ต่อเข้าขา <code>CLRN</code> ของ <code>STATE_FF (74175)</code> โดยตรง เมื่อกดปุ่ม Reset (<code>RST_N = 0</code>) จะล้าง <code>Q2Q1Q0 = 000 (S0)</code> และดับ <code>LED_N = LED_C = 0</code> แบบ Asynchronous ทันที (จำเป็นต้องมีเมื่อเปิดไฟเลี้ยงครั้งแรกเพื่อกำหนดสถานะเริ่มต้นที่ S0)
@@ -360,6 +360,7 @@
     <section id="tab-sim" class="tab-panel">
       <div class="card">
         <h2>🔄 2.1 Interactive State Diagram &amp; Live Morse Code Simulator</h2>
+<p>ผังนี้เริ่มที่ Part 2 เมื่อเลือกสัญลักษณ์เอง เราป้อน X แทนภาคจับเวลาใน Part 1 ลองส่ง DASH แล้ว DOT จนถึง S2 จากนั้นแยกทดลอง END เพื่อยืนยัน N กับ DASH เพื่อไปต่อเป็น C ให้ดู Q หลังขอบขึ้นแต่ละครั้ง</p>
         <p style="margin-top:0; color:var(--text-muted);">
           ทดลองส่งรหัสมอร์สได้ทั้งแบบ <strong>กดทีละสัญลักษณ์ (Direct Synchronous)</strong> และแบบ <strong>กดค้างเหมือนคันเคาะมอร์สจริง (Real Morse Key / Spacebar)</strong> พร้อมดูสถานะ Flip-Flop, หลอด LED และกราฟคลื่นสัญญาณแบบเรียลไทม์
         </p>
@@ -755,6 +756,7 @@
     <section id="tab-kmap" class="tab-panel">
       <div class="card">
         <h2>📊 3.1 วิธีสร้าง State Table &amp; ตาราง State Transition / Excitation Table (32 แถว)</h2>
+<p>Part 1 ให้คอลัมน์ X ส่วน Part 2 ใช้ Middle Box จำ Q และ Left Box หา D จาก Q กับ X ตัวอย่าง S2 รับ END ได้ D = 110 แต่แถวนี้ Q ยังเป็น 010 จึงเขียนไฟ N/C เป็น 0/0 เมื่อเก็บ D แล้วจึงอ่านไฟจากแถว S6 เป็น 1/0 ที่ Right Box</p>
         <p>ผลตรวจสมการตรงกับตาราง <strong data-audit-rows>รอตรวจ</strong> แถว แต่ละแถวเทียบ <code>D2, D1, D0</code> กับสถานะถัดไป และเทียบ <code>LED_N, LED_C</code> กับไฟของสถานะปัจจุบัน</p>
         <div class="callout blue" style="margin-top:0;">
           <strong>📘 ขั้นตอนการทำ State Table (จาก State Diagram → ตาราง 32 แถว — ตรงตาม Deliverable ข้อ 2):</strong>
@@ -905,17 +907,18 @@
       <div class="card">
         <h2>🔬 4.1 ผังวงจร Quartus จริงแบบอินเทอร์แอกทีฟ — <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (55 สัญลักษณ์, 11 พิน — Pure Moore)</h2>
         <p id="active-edition-meta" style="margin:0.4rem 0 0.7rem; font-size:0.88rem; color:#334155;">
-          <strong>กำลังแสดงผังจริงรุ่นล่าสุด:</strong> <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (<strong>55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม, 10 ALMs, 12 Registers</strong> — กล่องซ้าย Core Pure Moore FSM <code>LED_N=S6, LED_C=S7</code> + กล่องขวา Stage 1 จัดสายใหม่พร้อม <code>PAUSE_NOT</code> และผูกขา <code>RX_FF</code> ฝั่ง 2 เข้า <code>LOGIC_HIGH</code>)
+          <strong>กำลังแสดงผังจริงรุ่นล่าสุด:</strong> <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> (<strong>55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม, 10 ALMs, 12 Registers</strong> — Part 2 · Moore FSM <code>LED_N=S6, LED_C=S7</code> + Part 1 · ภาคจับเวลา มี <code>PAUSE_NOT</code> และผูกขา <code>RX_FF</code> ฝั่ง 2 เข้า <code>LOGIC_HIGH</code>)
         </p>
 
         <div class="woner-toolbar">
           <button type="button" class="woner-view-btn active" data-view="full" onclick="setWonerView('full')">🗺️ ดูทั้งแผ่น (Full)</button>
-          <button type="button" class="woner-view-btn" data-view="stage1" onclick="setWonerView('stage1')">⏱️ กล่องขวา: Stage 1 (จัดสายใหม่)</button>
-          <button type="button" class="woner-view-btn" data-view="stage2" onclick="setWonerView('stage2')">🧠 กล่องซ้าย: Core FSM (74138 + OR–AND–OR)</button>
+          <button type="button" class="woner-view-btn" data-view="stage1" onclick="setWonerView('stage1')">⏱️ Part 1 · จับเวลาและสร้าง X</button>
+          <button type="button" class="woner-view-btn" data-view="stage2" onclick="setWonerView('stage2')">🧠 Left Box · หา D (74138 + OR–AND–OR)</button>
           <button type="button" class="woner-view-btn" data-view="ff" onclick="setWonerView('ff')">🔲 โฟกัส Flip-Flop &amp; Counter ทั้ง 4 ตัว</button>
           <button type="button" class="woner-view-btn" data-view="pinD" onclick="setWonerView('pinD')">🔌 โฟกัส 74138 (STATE_DECODER)</button>
-          <button type="button" class="woner-view-btn" style="background:#ecfdf5;border-color:#059669;color:#065f46;font-weight:700;" data-view="ledout" onclick="setWonerView('ledout')">💡 โฟกัส Pure Moore LED (S6→LED_N, S7→LED_C)</button>
+          <button type="button" class="woner-view-btn" style="background:#ecfdf5;border-color:#059669;color:#065f46;font-weight:700;" data-view="ledout" onclick="setWonerView('ledout')">💡 Right Box · LED (S6→LED_N, S7→LED_C)</button>
         </div>
+<p>อ่านผังตามหน้าที่ แม้ตำแหน่งสัญลักษณ์ในไฟล์ .bdf จะแตกต่างจากภาพบล็อกในแท็บ 5 ลองตาม Q จาก STATE_FF ไป STATE_DECODER แล้วแยกดูเส้นสถานะที่ใช้หา D กับคู่ Y6N และ Y7N ที่ใช้แสดงผล</p>
 
         <label for="woner-symbol-picker">เลือกชิ้นส่วนเพื่อซูมและดูขาที่ต่ออยู่</label> <select id="woner-symbol-picker" style="max-width:100%;margin:0 0 10px"></select>
         <div class="woner-viewer-grid">
@@ -1102,9 +1105,9 @@
             <img src="lagus3-schematic.png?rev=direct10" alt="ผังเต็ม LAGUS3.bdf รุ่นล่าสุด 55 สัญลักษณ์ 11 พิน" loading="lazy" />
             <div class="cap" style="color:#065f46;">🆕 <strong>ผังเต็ม <code>LAGUS3.bdf</code> (55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม)</strong>: Pure Moore ครบทั้งแผ่น</div>
           </div>
-          <div class="img-card" style="border-color:#0284c7; background:#f0f9ff;" onclick="openImgLightbox('lagus3-right-box.png','ภาพขยายกล่องขวา Stage 1 ที่จัดสายใหม่ (RX_FF ฝั่ง 2 ผูก VCC, PAUSE_NOT, แยกแกนสายชัด)')">
-            <img src="lagus3-right-box.png" alt="ภาพขยายกล่องขวา Stage 1 ของ LAGUS3.bdf" loading="lazy" />
-            <div class="cap" style="color:#075985;">🔍 <strong>ขยายกล่องขวา Stage 1 (จัดสายใหม่)</strong>: แยกแกนแนวตั้งชัดเจน, <code>PAUSE_NOT</code>, <code>RX_FF</code> ฝั่ง 2 ผูก <code>VCC</code></div>
+          <div class="img-card" style="border-color:#0284c7; background:#f0f9ff;" onclick="openImgLightbox('lagus3-right-box.png','ภาพขยายภาคจับเวลา Part 1 ที่จัดสายใหม่ (RX_FF ฝั่ง 2 ผูก VCC, PAUSE_NOT, แยกแกนสายชัด)')">
+            <img src="lagus3-right-box.png" alt="ภาพขยายภาคจับเวลา Part 1 ของ LAGUS3.bdf" loading="lazy" />
+            <div class="cap" style="color:#075985;">🔍 <strong>ขยายภาคจับเวลา Part 1 (จัดสายใหม่)</strong>: แยกแกนแนวตั้งชัดเจน, <code>PAUSE_NOT</code>, <code>RX_FF</code> ฝั่ง 2 ผูก <code>VCC</code></div>
           </div>
           <div class="img-card" style="border-color:#10b981; background:#ecfdf5;" onclick="openImgLightbox('lagus3-leds-zoom.png','ภาพขยาย Pure Moore LED: S6 ต่อตรง LED_N และ S7 ต่อตรง LED_C')">
             <img src="lagus3-leds-zoom.png" alt="ภาพขยาย Pure Moore LED S6->LED_N และ S7->LED_C" loading="lazy" />
@@ -1168,71 +1171,38 @@
         <strong>🧭 วิธีอ่านแท็บ 4 เทียบกับแท็บ 5:</strong> <strong>แท็บ 4</strong> คือผัง Quartus จริงรุ่นส่งงาน (<code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — 55 สัญลักษณ์ 11 พิน แบบ <code>74138 + OR–AND–OR</code>) • ส่วน <strong>แท็บ 5 นี้</strong> แสดงภาพรวมระบบ (FBD), การตั้งค่าความถี่ Clock, ทางเลือกการต่อด้วย K-Map SOP, คู่มือ Breadboard และโค้ด <strong>Verilog HDL สำหรับ Core FSM ที่รับสัญลักษณ์ X1X0 จาก Stage 1</strong>
       </div>
       <div class="card">
-        <h2>🔌 5.1 Functional Block Diagram (FBD) — ระบบ 2 ขั้นตอน Pure Moore FSM</h2>
+        <h2>5.1 จากปุ่มเดียวถึง LED สองดวง</h2>
         <div class="svg-box">
-          <svg viewBox="0 0 920 250" width="100%" style="min-width:680px; height:auto;">
-            <defs>
-              <marker id="hw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af" />
-              </marker>
-            </defs>
-            <!-- Stage 1 Box -->
-            <rect x="15" y="20" width="335" height="210" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" />
-            <text x="30" y="44" fill="#0369a1" font-size="13" font-weight="800">STAGE 1: Front-End Timing &amp; Symbol Classifier</text>
-
-            <rect x="30" y="65" width="125" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
-            <text x="92" y="92" text-anchor="middle" font-size="11.5" font-weight="700">Morse Key +</text>
-            <text x="92" y="109" text-anchor="middle" font-size="10.5" fill="#475569">74HC14 Debounce</text>
-
-            <rect x="190" y="65" width="140" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
-            <text x="260" y="90" text-anchor="middle" font-size="11.5" font-weight="700">PRESS_COUNT + RX_FF</text>
-            <text x="260" y="107" text-anchor="middle" font-size="10" fill="#475569">QC=4 CLK | PULSE</text>
-
-            <rect x="190" y="148" width="140" height="60" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8" />
-            <text x="260" y="173" text-anchor="middle" font-size="11.5" font-weight="700">PAUSE_COUNT (END)</text>
-            <text x="260" y="190" text-anchor="middle" font-size="10" fill="#475569">74161 (QD=8 CLK)</text>
-
-            <path d="M 155 95 L 188 95" stroke="#1e40af" stroke-width="2" marker-end="url(#hw-arr)" />
-            <path d="M 155 95 L 172 95 L 172 178 L 188 178" fill="none" stroke="#1e40af" stroke-width="2" marker-end="url(#hw-arr)" />
-
-            <!-- Inter-stage bus -->
-            <path d="M 330 95 L 405 95" stroke="#1e40af" stroke-width="2.5" marker-end="url(#hw-arr)" />
-            <text x="368" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">X1, X0</text>
-            <path d="M 330 178 L 343 178 L 343 95" fill="none" stroke="#1e40af" stroke-width="2" />
-            <text x="240" y="225" text-anchor="middle" font-size="10" fill="#075985">PULSE/DASH และ PAUSE → เข้ารหัส X1X0</text>
-
-            <!-- Stage 2 Box -->
-            <rect x="395" y="20" width="510" height="210" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="6,4" />
-            <text x="410" y="44" fill="#065f46" font-size="13" font-weight="800">STAGE 2: Core 3-Bit Pure Moore FSM (S0–S7)</text>
-
-            <rect x="412" y="65" width="150" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8" />
-            <text x="487" y="94" text-anchor="middle" font-size="11.5" font-weight="700">Next-State Logic</text>
-            <text x="487" y="112" text-anchor="middle" font-size="10" fill="#475569">74138 + NOT×8</text>
-            <text x="487" y="128" text-anchor="middle" font-size="10" fill="#475569">+ OR–AND–OR (32/32)</text>
-
-            <rect x="595" y="65" width="135" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8" />
-            <text x="662" y="94" text-anchor="middle" font-size="11.5" font-weight="700">State Register</text>
-            <text x="662" y="112" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="700">1× 74LS175 (3 D-FF)</text>
-            <text x="662" y="130" text-anchor="middle" font-size="9.5" fill="#dc2626">Async CLRN (RST_N)</text>
-
-            <rect x="760" y="65" width="130" height="86" rx="8" fill="#fff" stroke="#059669" stroke-width="2" />
-            <text x="825" y="90" text-anchor="middle" font-size="11.5" font-weight="700">Pure Moore LEDs</text>
-            <text x="825" y="110" text-anchor="middle" font-size="10" fill="#059669" font-weight="800">LED_N = S6 (ตรง)</text>
-            <text x="825" y="128" text-anchor="middle" font-size="10" fill="#0284c7" font-weight="800">LED_C = S7 (ตรง)</text>
-
-            <path d="M 562 108 L 593 108" stroke="#1e40af" stroke-width="2.2" marker-end="url(#hw-arr)" />
-            <text x="577" y="100" text-anchor="middle" font-size="9.5" font-weight="700">D2..0</text>
-            <path d="M 730 108 L 758 108" stroke="#1e40af" stroke-width="2.2" marker-end="url(#hw-arr)" />
-            <text x="744" y="100" text-anchor="middle" font-size="9.5" font-weight="700">Q2..0</text>
-
-            <!-- Feedback loop Q2..Q0 -->
-            <path d="M 744 108 L 744 202 L 487 202 L 487 153" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#hw-arr)" />
-            <text x="615" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Present State Feedback (Q2, Q1, Q0)</text>
-            <text x="662" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">↑ Push-Button RST_N (Pull-up 10kΩ)</text>
-          </svg>
+          <svg viewBox="0 0 960 342" role="img" aria-label="ภาคจับเวลาส่ง X ไป Left Box เพื่อคำนวณ D ให้ Middle Box เก็บที่ขอบขึ้น Q ป้อนกลับเข้า 74138 ใน Left Box แล้วส่งผลถอดรหัสไป Right Box" width="100%" style="min-width:760px;height:auto">
+<defs><marker id="hw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155e75"/></marker></defs>
+<rect x="4" y="6" width="298" height="326" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+<rect x="349" y="6" width="606" height="326" rx="14" fill="#ecfdf5" stroke="#6ee7b7"/>
+<g font-size="15" font-weight="700" fill="#154477"><text x="21" y="35">Part 1 · Timing &amp; Input Interface</text><text x="369" y="35" fill="#065f46">Part 2 · Finite State Machine (Moore)</text></g>
+<g fill="white" stroke="#9bb6ce">
+<rect x="21" y="59" width="264" height="144" rx="10"/><rect x="21" y="235" width="264" height="78" rx="10"/>
+<rect x="370" y="59" width="185" height="204" rx="10"/><rect x="615" y="59" width="151" height="130" rx="10"/><rect x="799" y="59" width="139" height="204" rx="10"/></g>
+<g text-anchor="middle" font-size="14" fill="#14324a">
+<text x="153" y="86" font-weight="700">ปุ่ม Morse → RC → 74HC14</text>
+<text x="153" y="116">7474 จำค่าปุ่มขอบก่อน</text><text x="153" y="144">74161 นับกด · หยุดที่ 4</text><text x="153" y="172">74161 นับพัก · หยุดที่ 8</text>
+<text x="153" y="260" font-weight="700">เกตสร้าง X1 X0</text><text x="153" y="282">00 WAIT · 01 DOT</text><text x="153" y="302">10 DASH · 11 END</text>
+<text x="462" y="86" font-weight="700">Left Box</text><text x="462" y="114">ใช้ X กับสถานะหา D</text>
+<text x="462" y="140">NOT · AND · OR</text><text x="462" y="222" font-weight="700">74138 ถอดรหัส Q</text><text x="462" y="245">ใช้ร่วมกับวงจรไฟ</text>
+<text x="690" y="86" font-weight="700">Middle Box</text><text x="690" y="112">74175 เก็บ 3 บิต</text><text x="690" y="139">ขอบขึ้น CLK</text><text x="690" y="164">RST_N ล้าง Q</text>
+<text x="869" y="86" font-weight="700">Right Box</text><text x="869" y="115">แสดงผลจาก Q</text>
+<text x="869" y="148" fill="#047857">S6 · ไฟ N</text><text x="869" y="175" fill="#0369a1">S7 · ไฟ C</text>
+<text x="869" y="212" font-size="12">บนบอร์ดใช้ขา</text><text x="869" y="233" font-size="12">Active Low</text>
+<text x="325" y="106" font-weight="700">X1 X0</text><text x="585" y="105">D[2:0]</text>
+<text x="620" y="210">Q[2:0]</text><text x="678" y="251">Y6N / Y7N</text>
+<text x="462" y="185" font-size="12">สถานะ</text>
+<text x="651" y="304" font-size="13">Clock 4 Hz ใช้ร่วมกันทั้งสองส่วน · RST_N ต่อที่ 74175</text></g>
+<g stroke="#155e75" stroke-width="2" fill="none" marker-end="url(#hw-arr)">
+<path d="M153 203V234"/><path d="M285 271H325V117H369"/><path d="M555 117H614"/>
+<path d="M690 189V219H556"/><path d="M416 207V152"/><path d="M555 231H798"/></g>
+</svg>
         </div>
+<p>วงจรแสดงผลใช้ผลถอดรหัส Q จาก 74138 ตัวเดียวกับที่ใช้ใน Left Box ใน Quartus เกต NOT เปลี่ยน Y6N และ Y7N เป็น LED_N และ LED_C ที่ติดเมื่อเป็น 1 ส่วนบน L4 ขา K ใช้ Y6N และ Y7N โดยตรง จึงติดเมื่อขานั้นเป็น 0</p>
         <div class="callout blue" style="margin-top:12px; margin-bottom:0;">
-          <strong>จำนวนขอบขาขึ้นที่ Stage 1 อ่านได้</strong>
+          <strong>จำนวนขอบขาขึ้นที่ Part 1 อ่านได้</strong>
           <p>กดคร่อม 1–3 ขอบแล้วปล่อยเป็น DOT ตั้งแต่ 4 ขอบเป็น DASH การแตะระหว่างขอบอาจไม่ถูกอ่าน หลังปล่อย ตัวนับพักยก END ที่ขอบว่างที่ 8 และ FSM รับ END ที่ขอบถัดไปเมื่อปุ่มยังว่าง</p>
           <div class="table-wrap" style="margin:8px 0 0; background:#fff;">
             <table>
@@ -1331,6 +1301,7 @@
          TAB 6: REAL MODELSIM VCD WAVEFORM & TIMING VERIFICATION (a–e)
     ================================================================= -->
     <section id="tab-timing" class="tab-panel">
+<div class="card"><h2>อ่านสองส่วนจากกราฟเดียว</h2><p>Part 1 สร้าง END ที่ 4,150 ns ขณะ Q ยังเป็น S2 ส่วน Part 2 รับที่ 4,250 ns แล้ว Q เปลี่ยนเป็น S6 ไฟ N จึงติด ลองเทียบกับ 2,450 และ 2,550 ns ของ C กราฟนี้แสดง LED_N/C แบบ Active High ใน Quartus</p></div>
       <div class="card">
         <h2 id="digi-current-wave">🔬 6.1 ผลจำลองเชิงฟังก์ชันจาก Quartus + ModelSim (<code>LAGUS3.msim.vcd</code> — 0 ถึง 21,200 ns) <span class="badge-ok">PURE MOORE • 11 SIGNALS VERIFIED</span></h2>
         <p><strong>อ่านผลสองส่วนแยกกัน</strong> กราฟนี้ใช้ตรวจลำดับสัญญาณด้วยคาบจำลอง 100 ns ส่วน Timing Analyzer ประเมินเวลาของ FPGA แยกต่างหาก ผลรอบนี้ยังไม่ผ่านเกณฑ์เวลา เนื่องจากไม่มีไฟล์ SDC และใช้คาบตั้งต้น 1 ns ดูคำเตือนด้านล่าง</p>
@@ -1408,6 +1379,7 @@
          TAB 7: DETAILED PRESENTATION SCRIPT, DEMO & 32-QUESTION INTERVIEW BANK
     ================================================================= -->
     <section id="tab-present" class="tab-panel">
+<div class="card"><h2>ถ้าอาจารย์ถามว่าทำไมแบ่งระบบเป็นสองส่วน</h2><p>“ตอนกดจุดกับขีด ปุ่มให้ค่าเดียวกันครับ ผมเลยแยกส่วนที่ดูระยะกดออกมาให้ส่ง X พอได้จุดมาแล้ว ผมยังต้องรู้ว่าเมื่อกี้กดขีดมาก่อนหรือเปล่า เลยต้องเก็บ Q ไว้ใน FSM ครับ”</p><details><summary>แล้วทำไม Right Box ไม่ต้องมี Decoder อีกตัว?</summary><p>“ผมถอดรหัส Q ด้วย 74138 เพื่อใช้ในสมการ D อยู่แล้วครับ เลยแยกขา 9 กับขา 7 มาควบคุมไฟ N กับ C ได้เลย ตอน Q ยังเป็น 010 แม้ D เตรียม 110 แล้ว ไฟ N ก็ยังดับครับ”</p></details></div>
       <div class="card">
         <h2>🎤 7.1 ซ้อมสัมภาษณ์แบบสั้น</h2>
         <p>จับคู่ซ้อม ให้ผู้ถามเลือกหนึ่งหัวข้อ ผู้ตอบเล่าเหตุผลแล้วชี้หลักฐานหนึ่งจุดในตาราง ผัง หรือคลื่น</p>
@@ -1482,20 +1454,22 @@
       <div class="card" style="border-left:5px solid #1e40af; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#065f46 100%); color:#fff;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
           <div>
-            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32 · wire22-8a</h2>
+            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32 · wire22-8b</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
               <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 3 IC ต่อแผ่น</strong><br />
               กิ่ง DASH ของ D0 ใช้ IN_10 จาก L2-U3 ขา 8 ผ่าน W192 → W191 → W193 เข้า OR ที่ R1-U3 ขา 9 โดยตรง<br />
+Part 1 รับปุ่มที่ L1 และนับเวลาที่ L2/L3 · Part 2 เก็บ Q ที่ L1-U3 และแสดงผลบน L4 ระหว่าง U1 กับ U2<br />
               ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <a class="btn btn-primary" href="eight.html?layout=wire22-8a" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
-            <a class="btn" href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8a" download style="background:white;color:#163945">ใบตัดครบ 270 เส้น (CSV)</a>
-            <a class="btn" href="eight.html?layout=wire22-8a#W193" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W193</a>
-            <a class="btn" href="eight.html?layout=wire22-8a#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
-            <a class="btn" href="eight-ic-map.svg?layout=wire22-8a" target="_blank" download="eight-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
-            <a class="btn" href="eight.html?layout=wire22-8a#assembly" target="_blank" rel="noopener" style="background:white;color:#163945">ขาไฟ 24 IC</a>
+            <a class="btn btn-primary" href="eight.html?layout=wire22-8b" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn" href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8b" download style="background:white;color:#163945">ใบตัดครบ 270 เส้น (CSV)</a>
+            <a class="btn" href="eight.html?layout=wire22-8b#W193" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W193</a>
+<a class="btn" href="eight.html?layout=wire22-8b#W268" target="_blank" rel="noopener">L4 · ไฟ N · W268</a> <a class="btn" href="eight.html?layout=wire22-8b#W270" target="_blank" rel="noopener">L4 · ไฟ C · W270</a>
+            <a class="btn" href="eight.html?layout=wire22-8b#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
+            <a class="btn" href="eight-ic-map.svg?layout=wire22-8b" target="_blank" download="eight-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
+            <a class="btn" href="eight.html?layout=wire22-8b#assembly" target="_blank" rel="noopener" style="background:white;color:#163945">ขาไฟ 24 IC</a>
           </div>
         </div>
       </div>
@@ -1506,15 +1480,15 @@
         <p style="margin-top:0; color:var(--text-muted);">
           สาย VCC ทั้ง 24 ตัวขึ้นราง + ด้านบนจากแถว j และ GND ลงราง − ด้านล่างจากแถว a ตรงคอลัมน์ขาไฟแต่ละตัว เลือก “ขาไฟ IC” เพื่อดูทีละเส้น ทั้งสองด้านยาว 3 ช่องเท่ากัน
         </p>
-        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('eight-ic-map.svg?layout=wire22-8a','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 2×4) รุ่น STM32 PA8')">
-          <img src="eight-ic-map.svg?layout=wire22-8a" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('eight-ic-map.svg?layout=wire22-8b','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 2×4) รุ่น STM32 PA8')">
+          <img src="eight-ic-map.svg?layout=wire22-8b" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
           <div class="img-cap">คลิกเพื่อขยายตำแหน่ง IC ขาไฟ และขาที่รับ Clock</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
           <strong>📌 สรุปข้อควรจำก่อนลงมือเสียบสายจริง:</strong>
           <ul style="margin:6px 0 0; padding-left:20px;">
             <li>ป้อนจุดและขีดด้วยปุ่ม Morse ผ่าน 74HC14 ส่วนปุ่ม RST แยกไปล้าง Q ที่ L1-U3 ขา 1 ผ่าน W223 ตัวรับ Clock และเกตส่วนที่เหลือใช้ 74LS ตรวจเบอร์และทิศขา 1 ก่อนเสียบ</li>
-            <li>ปิดไฟแล้วตรวจราง 5 V และ GND ทุกแผ่น ขา K ของ LED ต้องถึงขา Y6N หรือ Y7N ของ 74LS138</li>
+            <li>Right Box บน L4 วางขา K ทางซ้าย ขา A ทางขวา ไฟ N ที่ h21/h22 และไฟ C ที่ h24/h25 ใส่ R 1.5 kΩ จาก top+22 ถึง j22 และ top+25 ถึง j25 ถอดไฟก่อนวัดขา K ถึง L4-U2 ขา 9 (N) และ 7 (C)</li>
             <li>ผังใช้รางแยกกลาง วัดความต่อเนื่องขณะถอดไฟ และดูรูต้นทาง–ปลายทางของจัมเปอร์แต่ละเส้นในใบตัดสายแท็บ 8</li>
           </ul>
         </div>
@@ -1525,10 +1499,10 @@
           <div>
             <h2 style="margin:0;color:#1e40af;">8.1 ผัง 8 แผ่น · 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
             <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
-              เลือก “ขาไฟ IC” เพื่อดูสายตรงทั้ง 48 เส้น · <a href="eight.html?layout=wire22-8a#assembly" target="_blank" rel="noopener">ตารางขาไฟ</a> · <a href="eight.html?layout=wire22-8a#example-n" target="_blank" rel="noopener">กด N ทีละ Clock</a> · <a href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener">ผังเดิม 6 แผ่น</a>
+              เลือก “ขาไฟ IC” เพื่อดูสายตรงทั้ง 48 เส้น · <a href="eight.html?layout=wire22-8b#assembly" target="_blank" rel="noopener">ตารางขาไฟ</a> · <a href="eight.html?layout=wire22-8b#example-n" target="_blank" rel="noopener">กด N ทีละ Clock</a> · <a href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener">ผังเดิม 6 แผ่น</a>
             </p>
           </div>
-          <a class="btn btn-primary no-print" href="eight.html?layout=wire22-8a" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+          <a class="btn btn-primary no-print" href="eight.html?layout=wire22-8b" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
         </div>
         <div id="bb-iframe-host">
           <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
@@ -1710,16 +1684,17 @@
           <summary>สิ่งที่ต้องส่ง (PDF 1 ไฟล์ รวม 4 รายการ และบทวิดีโอใน YouTube)</summary>
           <ul style="padding-left:20px;margin:0 0 12px;line-height:1.65;color:#334155;">
             <li>สมการ Left Box สำหรับ D2, D1, D0 และเอาต์พุต LED ทั้งสองดวง</li>
-            <li>Schematic ของ Left Box ที่แปลงจากสมการ</li>
-            <li>Schematic ของ Right Box ที่แสดงการรับปุ่ม จับเวลา และสร้าง X1X0</li>
-            <li>Schematic ที่ใช้ใน Quartus จากไฟล์งานของตนเอง</li>
+            <li>Schematic ของ Left Box แสดง 74138 ที่รับ Q และเกตที่ใช้ X กับสถานะเพื่อหา D</li>
+            <li>Schematic ของ Right Box แสดงทางจาก Decoder ตัวเดิมไปยังไฟ N/C กำกับขั้ว Y6N, Y7N และวงจร LED พร้อม R</li>
+            <li>Schematic ที่ใช้ใน Quartus จากไฟล์ .bdf ของตนเอง แสดงทั้ง Part 1 และ Part 2</li>
           </ul>
+<p>ถ้าผังรวมอ่านยาก ให้แนบภาพขยายภาคจับเวลาเป็นหน้าประกอบ ส่วน K-map อยู่ในรายการงานสังเคราะห์ลอจิกตามใบงานหน้า 3</p>
           <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <strong style="font-size:.88em;color:#334155;">⏱️ YouTube Chapters · เปลี่ยนเวลาตัวอย่างให้ตรงกับคลิปหลังตัดต่อ</strong>
               <button class="btn btn-primary btn-sm" id="copy-yt-btn" onclick="copyYtChapters()">📋 คัดลอก Chapters</button>
             </div>
-            <pre id="yt-chapters-box" style="margin:0;font-size:.8em;line-height:1.45;white-space:pre-wrap;color:#0f172a;max-height:145px;overflow:auto;">00:00 Step 1 — จากโจทย์ Morse N/C สู่ระบบสามกล่อง
+            <pre id="yt-chapters-box" style="margin:0;font-size:.8em;line-height:1.45;white-space:pre-wrap;color:#0f172a;max-height:145px;overflow:auto;">00:00 Step 1 — จากโจทย์ Morse N/C สู่ระบบสองส่วน
 02:30 Step 2 — วาด State Diagram และยุบสถานะ
 06:30 Step 3 — สร้าง State Table จากลูกศร
 09:30 Step 4 — หาสมการ Left Box
@@ -1761,14 +1736,15 @@
         <p>ทีนี้ลองดูตรงที่ผมขีดเส้นใต้ไว้นะครับ สมมติผมเพิ่งกด DASH แล้วตามด้วย DOT ผมเปิดไฟ N เลยได้ไหมครับ?</p>
         <p>ถ้าผมเปิดเลย ทุกครั้งที่ผมกด C ก็จะเห็นไฟ N ติดขึ้นมากลางทาง ผมเลยต้องให้วงจรจำก่อนว่ารับอะไรมาบ้าง แล้วคอยดูว่าผมจะกดต่อหรือจบตรงนี้ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>03</b> วาด Right Box ทางขวา ลาก MORSE_IN เข้าไป วาด CLK แล้วชี้จากขอบขึ้นไปขอบขึ้นถัดไป</header>
+        <section class="talk-beat"><header class="talk-cue"><b>03</b> วาดกรอบใหญ่สองกรอบ เขียน Part 1 จับเวลา และ Part 2 ตรวจลำดับ ลากปุ่มเข้า Part 1</header>
+<p>ผมต้องตอบสองคำถามครับ ครั้งนี้ผมกดจุดหรือขีด แล้วพอเอาไปรวมกับครั้งก่อน ๆ มันเป็นตัวอะไร ผมเลยแบ่งวงจรเป็นสองส่วน ส่วนแรกจับเวลา ส่วนที่สองจำลำดับแล้วแสดงผลครับ</p>
         <p>ก่อนจะจำลำดับได้ ผมต้องแยกจุดกับขีดให้ได้ก่อนครับ ผมใช้ปุ่ม Morse ปุ่มเดียวป้อนทั้งจุดและขีดครับ อีกปุ่มคือ Reset เอาไว้ล้างสถานะ ตอนกด Morse สัญญาณ MORSE_IN ก็เป็นหนึ่งเหมือนกันทั้งคู่ พอปล่อยก็กลับเป็นศูนย์เหมือนกัน สิ่งที่ต่างกันคือผมกดค้างไว้นานแค่ไหน</p>
         <p>ผมเลยลองเอาเวลาตามตัวอย่างมาเทียบกันครับ จุด 500 มิลลิวินาที ขีด 1,000 แล้วก็ช่วงจบตัวอักษร 2,000 มิลลิวินาที ถ้าผมแบ่งทีละ 250 มิลลิวินาที ผมจะนับได้ 2 คาบ 4 คาบ แล้วก็ 8 คาบพอดี</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>04</b> เขียน T = 0.25 s และ f = 1/T = 4 Hz · เติม STM32 ที่ต้นเส้น CLK</header>
         <p>ระยะจากขอบขาขึ้นตรงนี้ไปถึงขอบขาขึ้นถัดไปคือ 250 มิลลิวินาที หรือหนึ่งในสี่วินาทีครับ ในหนึ่งวินาทีก็มีสี่คาบ ผมเลยเลือก Clock 4 เฮิรตซ์ พอไปต่อบนเบรดบอร์ด ผมใช้ STM32 สร้าง Clock เส้นนี้ให้ตัวนับกับฟลิปฟลอปใช้จังหวะเดียวกันครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>05</b> ใน Right Box เขียน 74161 สองตัว · แยกช่วงกดกับช่วงปล่อยบนแกนเวลา</header>
+        <section class="talk-beat"><header class="talk-cue"><b>05</b> ใน Part 1 เขียน 74161 สองตัว · แยกช่วงกดกับช่วงปล่อยบนแกนเวลา</header>
         <p>ผมใช้ตัวนับ 74161 สองตัวครับ ตัวแรกนับขอบขึ้นที่ผ่านมาตอนกด ถ้าผมนับได้หนึ่งถึงสามขอบแล้วปล่อย ผมให้เป็น DOT ถ้าถึงสี่ขอบก็รู้แล้วว่าเป็น DASH ผมเลยให้ตัวนับค้างที่สี่จนปล่อยครับ อย่างจุดที่วาดไว้สองขอบนี่เป็นตัวอย่างหนึ่ง</p>
         <p>อีกตัวผมเอาไว้นับตอนปล่อย เพราะปล่อยปุ่มเหมือนกัน ผมอาจจะแค่พักก่อนกดสัญลักษณ์ถัดไป หรืออาจจบตัวอักษรแล้วก็ได้ครับ ถ้าผมเว้นจนถึงขอบที่แปด สัญญาณจบตัวอักษรที่ผมเรียกว่า END จะพร้อม ถ้ายังเว้นต่อ วงจรจะรับ END ที่ขอบที่เก้าครับ</p>
         </section>
@@ -1777,21 +1753,22 @@
         <p>ดูตรงที่ผมปล่อยนะครับ MORSE_IN ลงเป็นศูนย์แล้ว แต่ MORSE_PREV ยังจำหนึ่งอยู่ ช่วงนี้เองที่ผมได้ PULSE พอถึงขอบขึ้นถัดไป วงจรก็รับจุดหรือขีดไปหนึ่งครั้ง แล้วค่าที่จำไว้เปลี่ยนเป็นศูนย์ พัลส์ก็หายไปครับ ถ้าแตะแล้วปล่อยจนไม่มีขอบไหนอ่านได้ว่ากด ก็ไม่มีสัญลักษณ์ส่งออกมา</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>07</b> เขียน WAIT, DOT, DASH, END ก่อน แล้วเติม 00, 01, 10, 11 ข้าง X1 และ X0</header>
-        <p>ทั้งหมดที่ผมวาดทางขวาคือ Right Box ครับ ผมลองนึกดูว่าพอจับเวลาเสร็จแล้ว ผมต้องบอกอะไรกับวงจรที่อ่านรหัสบ้าง</p>
+        <p>มาถึงตรงนี้ Part 1 รู้แล้วว่าผมกดนานแค่ไหน ทีนี้ผมต้องส่งข้อมูลอะไรไปให้วงจรตรวจลำดับบ้างครับ?</p>
         <p>ถ้ายังไม่มีอะไรใหม่ก็ให้รอ ผมเรียกว่า WAIT ครับ อีกสามกรณีก็คือได้ DOT ได้ DASH หรือจบตัวอักษรด้วย END รวมเป็นสี่กรณี</p>
         <p>สายเดียวมีแค่ศูนย์กับหนึ่ง ผมเลยใช้สองเส้น ชื่อ X1 กับ X0 สองยกกำลังสองได้สี่แบบพอดี ผมกำหนด 00 ให้รอ 01 เป็นจุด 10 เป็นขีด แล้วก็ 11 เป็น END ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>08</b> วาด Middle Box ตรงกลาง เขียน Q แล้วชี้ DOT ที่ต้นรหัสกับ DOT หลัง DASH</header>
-        <p>สมมติกล่องขวาส่งจุดมาให้ผมครับ ถ้าเป็นจุดแรกของตัวอักษร ผมรู้เลยว่าเป็น N หรือ C ไม่ได้ เพราะทั้งคู่ขึ้นต้นด้วยขีด แต่ถ้าก่อนหน้านี้ผมได้ขีดมาแล้ว จุดเดียวกันนี้ยังต่อเป็นได้ทั้งสองตัวครับ</p>
+        <section class="talk-beat"><header class="talk-cue"><b>08</b> ในกรอบ Part 2 เขียน Finite State Machine (FSM) แล้ววาด Middle Box ตรงกลาง เขียน Q แล้วชี้ DOT ที่ต้นรหัสกับ DOT หลัง DASH</header>
+<p>ต่อไปผมจะขยายส่วนที่สองนะครับ ผมใช้ Finite State Machine หรือ FSM แล้วแบ่งหน้าที่ข้างในเป็นสามกล่อง เริ่มจากเรื่องที่ต้องจำก่อนครับ</p>
+        <p>สมมติภาคจับเวลาส่งจุดมาครับ ถ้าเป็นจุดแรกของตัวอักษร ผมรู้เลยว่าเป็น N หรือ C ไม่ได้ เพราะทั้งคู่ขึ้นต้นด้วยขีด แต่ถ้าก่อนหน้านี้ผมได้ขีดมาแล้ว จุดเดียวกันนี้ยังต่อเป็นได้ทั้งสองตัวครับ</p>
         <p>ผมเลยต้องมีที่จำว่าก่อนรับจุดนี้ ผมอ่านมาถึงไหนแล้ว ผมใช้ D flip-flop เก็บไว้ตรงกล่องกลาง เรียกว่า Middle Box ค่าที่จำอยู่ตอนนี้ผมเรียกว่า Q หรือสถานะปัจจุบันครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>09</b> ซูมออกให้เห็นทั้งสามกล่อง ลาก X1/X0 จากขวาเข้าซ้ายโดยตรง แล้วลาก Q จากกลางเข้าซ้าย</header>
-        <p>ทีนี้ผมลองให้กล่องขวาส่ง END มาเหมือนกันสองกรณีครับ ถ้าผมกดขีดเดียวแล้วจบ ไม่มีไฟดวงไหนต้องติด แต่ถ้าผมกดขีดแล้วตามด้วยจุด พอจบตรงนี้ผมต้องเปิดไฟ N</p>
+        <section class="talk-beat"><header class="talk-cue"><b>09</b> วาด Left Box ใน Part 2 ลาก X จาก Part 1 เข้า Left Box แล้วลาก Q จาก Middle Box กลับเข้า Left Box</header>
+        <p>ทีนี้ผมลองให้ส่วนแรกส่ง END มาเหมือนกันสองกรณีครับ ถ้าผมกดขีดเดียวแล้วจบ ไม่มีไฟดวงไหนต้องติด แต่ถ้าผมกดขีดแล้วตามด้วยจุด พอจบตรงนี้ผมต้องเปิดไฟ N</p>
         <p>เห็นไหมครับว่าได้ END เหมือนกัน แต่คำตอบต่างกัน ผมเลยต้องเอาทั้ง X ที่บอกว่าเพิ่งรับอะไร กับ Q ที่บอกว่าจำอะไรมาก่อนหน้านี้ เข้ามาตัดสินใจด้วยกันที่กล่องซ้าย หรือ Left Box ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>10</b> ใน Left Box แยก 74138 กับเกตคำนวณ D · ลาก D กลับเข้ากลาง และลากทางถอดสถานะไป LED สองดวง</header>
+        <section class="talk-beat"><header class="talk-cue"><b>10</b> วาด D จาก Left ไป Middle แล้วแยกผลถอดรหัส Q จาก 74138 ตัวเดิมไป Right Box วาดไฟสองดวง</header>
         <p>ผมใช้ 74138 ถอดรหัส Q ว่าตอนนี้อยู่สถานะไหน แล้วใช้เกตลอจิกดูสถานะนั้นร่วมกับ X เพื่อเลือกว่าต่อไปควรจำอะไรครับ ส่วนนี้เป็นลอจิกแบบผสม ค่าที่เลือกไว้คือ D ผมลาก D กลับเข้ากล่องกลาง พอถึงขอบขาขึ้น กล่องกลางก็เก็บ D เป็น Q ตัวใหม่ครับ</p>
-        <p>ส่วนไฟ ผมดูจาก Q ผ่านตัวถอดสถานะตรงนี้ครับ พอวงจรจำไว้ว่ายืนยัน N แล้ว ไฟ N ก็ติดค้าง ถ้าเป็น C ก็จะติดอีกดวง</p>
+        <p>กล่องสุดท้ายคือ Right Box ครับ ผมต้องรู้ว่าตอนนี้ยืนยันตัว N หรือ C แล้วหรือยัง ผมเลยแยกสัญญาณจากตัวถอดรหัส Q ตัวเดิมไปควบคุมไฟสองดวง ตรงนี้ผมดู Q ที่เก็บแล้วครับ ถ้าไปดู D ไฟอาจติดก่อนขอบที่วงจรรับคำตอบจริง ๆ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>11</b> ชี้ไฟ N แล้ววาดช่วงกดค้าง ปล่อย และขอบที่รับสัญลักษณ์ใหม่ · กลับมาชี้ − ·</header>
         <p>ลองดูตอนผมเริ่มกดตัวถัดไปนะครับ ระหว่างกด ไฟ N ยังติดได้อยู่ เพราะยังไม่ได้ส่งจุดหรือขีดใหม่ พอผมปล่อยแล้ววงจรรับสัญลักษณ์แรกที่ขอบขึ้น ไฟเดิมถึงจะดับ แล้วขอบเดียวกันนั้นก็นับสัญลักษณ์แรกของตัวใหม่ให้เลย ตรงนี้คือ Auto-Clear ครับ</p>
@@ -1802,8 +1779,8 @@
         <details><summary>ทำไมใช้สองบิต ทั้งที่มีปุ่ม Morse ปุ่มเดียว</summary><p>ปุ่มเป็นสัญญาณเดียว แต่หลังจับเวลาแล้วผมต้องสื่อสี่กรณีครับ สองบิตจึงพอดี ส่วนการจับคู่รหัสกับเหตุการณ์เป็นสิ่งที่ผมกำหนดให้ตรงกันทั้งระบบ</p></details>
         </div>
         <details class="v14-practice"><summary>ขยายบทพูด · ที่มาของการจับเวลา รหัสเหตุการณ์ และการค้างไฟ</summary><p><strong>ผมเลือกช่วงเวลายังไง</strong></p><p>ถ้ามองตอนปล่อยอย่างเดียว การกดสั้นกับกดยาวจบที่ระดับ 0 เหมือนกันครับ ผมจึงต้องเก็บจำนวนจังหวะที่กดผ่าน และจำว่าจังหวะก่อนหน้านี้ยังเป็นการกดอยู่ เมื่อเห็นว่าครั้งก่อนกดแต่ตอนนี้ปล่อย ผมถึงจะส่งสัญลักษณ์หนึ่งครั้ง ถ้าส่งทุกจังหวะที่ยังกดอยู่ ขีดยาวเพียงครั้งเดียวอาจถูกอ่านเป็นหลายตัว ส่วนเวลาพักก็ต้องนับแยก เพราะปุ่มที่ปล่อยอาจหมายถึงคั่นระหว่างจุดกับขีด หรืออาจจบตัวอักษรแล้วก็ได้</p>
-<p><strong>ทำไมสี่เหตุการณ์ใช้สองสาย</strong></p><p>ผมเขียนสิ่งที่ต้องส่งสี่อย่างก่อน แล้วค่อยกำหนดรหัสครับ สายเดียวแทนได้สองค่า ถ้าเพิ่มอีกสายจะได้สี่ค่า ผมกำหนด 00 ให้รอโดยเก็บสถานะเดิม 01 ให้จุด 10 ให้ขีด และ 11 ให้จบตัว รหัสพวกนี้เป็นข้อตกลงที่ผมต้องใช้เหมือนกันทั้งกล่องขวา ผังสถานะ และตาราง ส่วนเลข 42 ใช้เลือกคู่ตัวอักษรจากใบงานเท่านั้น</p>
-<p><strong>ทำไมไฟต้องมีสถานะของตัวเอง</strong></p><p>ถ้าผมเปิดไฟ N ทันทีที่รับขีดกับจุด เวลาคนกด C ก็จะเห็น N ติดกลางคำทุกครั้ง เพราะ C ขึ้นต้นเหมือน N ผมจึงแยก “จำรูปที่เพิ่งกดครบ” ออกจาก “ยืนยันแล้วว่าเป็นตัวนี้” ช่วงรอกดต่อผมเก็บแค่ความคืบหน้า พอเห็น END ถึงจะเข้าไปจำผลและเปิดไฟ ทีนี้ถ้าคนเริ่มกดตัวถัดไป ไฟเดิมยังค้างจนกล่องขวาส่งจุดหรือขีดหลังปล่อย ที่ขอบ Clock นั้นวงจรจึงทิ้งผลเดิมและนับสัญลักษณ์แรกของตัวใหม่ได้ในครั้งเดียว</p></details>
+<p><strong>ทำไมสี่เหตุการณ์ใช้สองสาย</strong></p><p>ผมเขียนสิ่งที่ต้องส่งสี่อย่างก่อน แล้วค่อยกำหนดรหัสครับ สายเดียวแทนได้สองค่า ถ้าเพิ่มอีกสายจะได้สี่ค่า ผมกำหนด 00 ให้รอโดยเก็บสถานะเดิม 01 ให้จุด 10 ให้ขีด และ 11 ให้จบตัว รหัสพวกนี้เป็นข้อตกลงที่ผมต้องใช้เหมือนกันทั้งภาคจับเวลา ผังสถานะ และตาราง ส่วนเลข 42 ใช้เลือกคู่ตัวอักษรจากใบงานเท่านั้น</p>
+<p><strong>ทำไมไฟต้องมีสถานะของตัวเอง</strong></p><p>ถ้าผมเปิดไฟ N ทันทีที่รับขีดกับจุด เวลาคนกด C ก็จะเห็น N ติดกลางคำทุกครั้ง เพราะ C ขึ้นต้นเหมือน N ผมจึงแยก “จำรูปที่เพิ่งกดครบ” ออกจาก “ยืนยันแล้วว่าเป็นตัวนี้” ช่วงรอกดต่อผมเก็บแค่ความคืบหน้า พอเห็น END ถึงจะเข้าไปจำผลและเปิดไฟ ทีนี้ถ้าคนเริ่มกดตัวถัดไป ไฟเดิมยังค้างจนภาคจับเวลาส่งจุดหรือขีดหลังปล่อย ที่ขอบ Clock นั้นวงจรจึงทิ้งผลเดิมและนับสัญลักษณ์แรกของตัวใหม่ได้ในครั้งเดียว</p></details>
 </div>
       <div class="v14-study">
       <div class="v14-workplace"><strong>เริ่มบนหน้าว่างแล้วค่อยวาดกล่อง</strong><p>ใช้บทนี้อ่านซ้อมก่อนอัด ตอนอัดให้ปิดตัวอย่างแล้วเริ่มจากโจทย์ เขียนคู่ตัวอักษร วาดปุ่มกับไฟ แล้วหยุดถามทีละข้อว่าเราขาดข้อมูลอะไร จึงค่อยวาดกล่องที่ให้ข้อมูลนั้น ชื่อไอซีเป็นรายละเอียดที่เติมทีหลังได้</p></div>
@@ -1812,14 +1789,15 @@
         <div class="why-body">
           <h4>จุดเดียวกัน ทำไมบางครั้งเป็นส่วนของ N บางครั้งเป็นส่วนของ C?</h4>
           <p>ลองเริ่มจากกระดาษเปล่า วาดปุ่มหนึ่งปุ่มกับไฟสองดวง ถ้าคนกดค้างครึ่งวินาทีแล้วปล่อย สายจากปุ่มจะกลับเป็น 0 เหมือนคนที่กดค้างหนึ่งวินาทีแล้วปล่อย การดูระดับปุ่มเฉพาะตอนนี้จึงทำให้ข้อมูลเรื่องระยะกดหายไป</p>
-          <p><strong>Right Box ให้ความหมายกับเวลา</strong> เราต้องจำว่าขอบก่อนอ่านปุ่มเป็นอะไรและระหว่างนั้นนับได้กี่ขอบ จึงแยกการรอ จุด ขีด และจบตัวอักษรได้ สี่เหตุการณ์แทนด้วยสองบิต <code>X1X0</code> กล่องถัดไปจึงรับคำว่า DOT ได้โดยไม่ต้องนับเวลาใหม่</p>
+          <p><strong>Part 1 · Timing &amp; Input Interface</strong> เราต้องจำว่าขอบก่อนอ่านปุ่มเป็นอะไรและระหว่างนั้นนับได้กี่ขอบ จึงแยกการรอ จุด ขีด และจบตัวอักษรได้ สี่เหตุการณ์แทนด้วยสองบิต <code>X1X0</code> กล่องถัดไปจึงรับคำว่า DOT ได้โดยไม่ต้องนับเวลาใหม่</p>
           <p><strong>Middle Box เก็บความคืบหน้าของตัวอักษร</strong> ลองส่ง DOT จากจุดเริ่มต้น แล้วลองส่ง DOT หลัง DASH ครั้งแรกต้องปฏิเสธตัวนั้น ครั้งที่สองได้ <code>−·</code> อินพุตเหมือนกันแต่ต้องตัดสินต่างกัน จึงต้องจำสิ่งที่รับมาก่อน เมื่อวาดผังแล้วได้ 8 สถานะ เราจึงใช้ 3 บิตของ 74175 เก็บสถานะปัจจุบัน <code>Q</code></p>
           <p><strong>Left Box เลือกคำตอบจาก Q กับ X</strong> เมื่อจำ <code>−·</code> ไว้ที่ S2 ถ้าได้ END ให้เตรียม S6 แต่ถ้าได้ DASH ให้เตรียม S3 เพื่อรับ C ต่อ คำตอบที่เตรียมไว้ชื่อ <code>D</code> ส่วนไฟอ่านจาก Q พอ Q เป็น S6 ไฟ N จึงติด</p>
-          <p>ลองวาดเองสามเส้น <code>Right → X → Left</code>, <code>Middle → Q → Left</code> และ <code>Left → D → Middle</code> แล้วเติม Clock ที่ตัวนับและฟลิปฟลอป ลองปิดคำอธิบายแล้วชี้ว่าสายไหนบอกว่าเพิ่งรับอะไร สายไหนบอกว่าก่อนหน้านั้นมาถึงไหน</p>
+          <p><strong>Right Box ใช้ผลถอดรหัส Q</strong> ใน Part 2 ให้ลาก X เข้า Left โดยตรง ลาก D จาก Left ไป Middle แล้วส่ง Q กลับไปที่ 74138 ใน Left แยกทางแสดงผลจาก Decoder เดิมไป Right ส่วน CLK ใช้กับทั้งตัวนับและฟลิปฟลอป</p>
           <figure class="why-map" aria-label="ผังการส่งสัญญาณระหว่างกล่อง">
-            <strong class="box">Right Box</strong><span>X1X0 →</span><span>เข้า Left Box</span>
+            <strong class="box">Part 1</strong><span>X1X0 →</span><span>เข้า Left Box</span>
             <strong class="box">Middle Box</strong><span>Q2Q1Q0 →</span><span>เข้า Left Box</span>
             <strong class="box">Left Box</strong><span>D2D1D0 →</span><span>เข้า Middle Box</span>
+<strong class="box">74138 ใน Left</strong><span>Y6N, Y7N →</span><span>Right Box · ไฟ N/C</span>
             <figcaption>Left Box ใช้ X กับ Q คำนวณ D เมื่อถึงขอบขึ้น Middle Box จึงเก็บ D เป็น Q ส่วนไฟ N และ C อ่านจาก Q ผ่านตัวถอดรหัสสถานะ</figcaption>
           </figure>
         </div>
@@ -1831,7 +1809,7 @@
       </div>
       <div class="v14-shot-list">
         <strong style="color:#1e40af;display:block;margin-bottom:6px;">🎬 สิ่งที่ต้องทำให้เห็นบนจอ / แท็บเล็ต:</strong>
-        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">เปิดแท็บเล็ตหน้าขาวโล่งๆ (ยังไม่มีรูปสำเร็จรูป)</li><li style="margin-bottom:4px;">เขียนคำนวณสดๆ: ID **92 → 92 mod 50 = 42 → N (— •) และ C (— • — •)</li><li style="margin-bottom:4px;">วาด Right Box ตอนอธิบายการจับเวลา เติม Middle Box ตอนถามว่าก่อนหน้านี้กดอะไร แล้ววาด Left Box ตอนเลือกสถานะถัดไป ลากสาย X, Q และ D ตามบทพูด ท้ายสุดเติมสาย Clock ที่ตัวนับกับฟลิปฟลอป แล้วเขียน STM32 4 Hz ที่ต้นสาย</li></ul>
+        <ul style="margin:0;padding-left:20px;color:#334155;font-size:.94em;"><li style="margin-bottom:4px;">เปิดแท็บเล็ตหน้าขาวโล่งๆ (ยังไม่มีรูปสำเร็จรูป)</li><li style="margin-bottom:4px;">เขียนคำนวณสดๆ: ID 92 → 92 mod 50 = 42 → N (— •) และ C (— • — •)</li><li style="margin-bottom:4px;">วาด Part 1 ตอนอธิบายการจับเวลา แล้ววาด Part 2 ล้อมทั้งสามกล่อง เติม Middle Box ตอนถามว่าก่อนหน้านี้กดอะไร แล้ววาด Left Box ตอนเลือกสถานะถัดไป ลาก X, Q และ D แล้วเติม Right Box สำหรับแสดงผลจาก Q ท้ายสุดเติมสาย Clock ที่ตัวนับกับฟลิปฟลอป แล้วเขียน STM32 4 Hz ที่ต้นสาย</li></ul>
       </div>
         </details>
       </div>
@@ -1855,7 +1833,7 @@
         <p>เมื่อกี้ผมสงสัยว่ากล่องกลางต้องจำอะไรบ้างครับ ผมจะลองไล่รหัสสองตัวนี้ไปทีละสัญลักษณ์ ถ้าถึงจุดไหนแล้วผมต้องจำข้อมูลเพิ่มเพื่อให้ตัดสินใจครั้งต่อไปได้ถูก ผมจะวาดวงไว้ตรงนั้นครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>02</b> เขียน X1X0 เหนือตารางเล็ก ๆ · 00 WAIT / 01 DOT / 10 DASH / 11 END และกำกับลำดับไฟ N, C</header>
-        <p>ก่อนลากลูกศร ผมเขียนรหัสที่กล่องขวาส่งมาไว้ข้าง ๆ ก่อนครับ 00 คือรอ 01 คือจุด 10 คือขีด แล้วก็ 11 คือจบตัวอักษร ตัวเลขบนลูกศรจะมาจากสองเส้นนี้ ส่วนตัวเลขคู่ในวง ผมเขียนไฟ N ก่อน แล้วตามด้วยไฟ C ครับ</p>
+        <p>ก่อนลากลูกศร ผมเขียนรหัสที่ Part 1 ส่งให้ Left Box ไว้ข้าง ๆ ก่อนครับ 00 คือรอ 01 คือจุด 10 คือขีด แล้วก็ 11 คือจบตัวอักษร ตัวเลขบนลูกศรจะมาจากสองเส้นนี้ ส่วนตัวเลขคู่ในวง ผมเขียนไฟ N ก่อน แล้วตามด้วยไฟ C ครับ</p>
         <p>สำหรับผังนี้ผมมีอินพุตสองบิต แต่ละบิตเป็นศูนย์หรือหนึ่งได้ เพราะฉะนั้นแต่ละวงต้องตอบได้ครบสองยกกำลังสอง หรือสี่กรณี เดี๋ยวผมจะไล่ทีละวงให้ดูครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>03</b> วาด S0 ไฟ 0,0 · สร้าง S1 และวงผิดชั่วคราว ก สำหรับจุดแรก</header>
@@ -2028,7 +2006,7 @@
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>04</b> วงแถว END ของ S2, S4, S6, S7 · เขียนกิ่งทั้งสี่ของ D2, D1, D0 และสมการไฟให้ครบ</header>
         <p>ตอนรับ END จาก S2 ผมไป S6 จาก S4 ไป S7 ส่วน S6 กับ S7 วนที่เดิมครับ ลองดูรหัส 110 กับ 111 สองบิตหน้าเป็นหนึ่งเหมือนกัน ผมเลยเขียนพจน์ของ D2 กับ D1 เหมือนกัน คือเอา S2, S4, S6, S7 มา OR กัน แล้ว AND กับ IN_11 ส่วน D0 เป็นหนึ่งเฉพาะเมื่อไป S7 ผมจึงเลือก S4 กับ S7 ครับ</p>
-        <p>ผมไล่แถวที่เหลือแบบเดียวกัน แล้วเอาผลทั้งสี่กิ่งของแต่ละบิตมา OR กัน ส่วนไฟดูจาก Q ได้เลยครับ LED_N เท่ากับ S6 และ LED_C เท่ากับ S7 ทีนี้ผมจะหยิบพจน์ที่เพิ่งวงไว้มาวาดให้เห็นว่าต้องใช้เกตตัวไหนบ้างครับ</p>
+        <p>ผมไล่แถวที่เหลือแบบเดียวกัน แล้วเอาผลทั้งสี่กิ่งของแต่ละบิตมา OR กันครับ คราวนี้ผมดูคอลัมน์ไฟในตาราง ไฟ N ติดเฉพาะตอน Q เป็น 110 หรือ S6 ผมเลยได้ Q2 คูณ Q1 คูณ Q0 บาร์ ส่วนไฟ C ติดที่ 111 หรือ S7 ก็เอา Q ทั้งสามตัวมา AND กันครับ สองสมการนี้ผมจะใช้ตอนต่อวงจรแสดงผลในข้อ 9 ส่วนตอนนี้มาลองแปลงพจน์ที่วงไว้เป็นเกตกันครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
         <details><summary>ถ้ากิ่งขีดเหลือ IN_10 แล้ว เขียน D0 = IN_10 เลยได้ไหม</summary><p>ไม่ได้ครับ ลองดู S4 ตอนรับ END จะไป S7 หรือ 111 ตอนนั้น IN_10 เป็นศูนย์ แต่ D0 ยังเป็นหนึ่งได้จากกิ่ง END ผมจึงต้องรวมผลของ WAIT, DOT, DASH และ END ด้วย OR ครับ</p></details>
@@ -2093,7 +2071,7 @@
         <p>อีกสามกิ่งผมดูจากสมการที่วางข้างกัน ตอนรอที่สถานะเดิม ผม OR สถานะ S2, S3, S6 และ S7 แล้ว AND กับ IN_00 ตอนรับขีดใช้ S2 กับ IN_10 ส่วนตอนจบผม OR กลุ่ม S2, S4, S6, S7 แล้ว AND กับ IN_11 ครับ พอวาด D2 ผมใช้เงื่อนไข END ชุดเดียวกัน แต่วาดเกตแยกอีกชุดให้ตรงกับผังใน Quartus ครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>04</b> วาด D2, D0 และทางไฟให้ครบ · ชี้ IN_10 → D0_OR.IN3</header>
-        <p>พอเอาทั้งสี่กิ่งเข้า OR4 ก็ได้ D1 ครับ ผมทำแบบเดียวกันกับ D2 แล้วแยก S6 กับ S7 ไปเป็นไฟ N กับ C</p>
+        <p>พอเอาทั้งสี่กิ่งเข้า OR4 ก็ได้ D1 ครับ ผมทำแบบเดียวกันกับ D2 ส่วนผลถอดรหัส Q ที่ใช้สร้าง S6 กับ S7 ผมแยกไปใช้ที่ Right Box ได้ด้วย</p>
         <p>มาดู OR ของ D0 กันครับ ขาแรกผมใส่ผลของ WAIT ขาที่สองใส่ผลของ DOT ส่วนขาที่สี่ใส่ผลของ END ครับ เหลือขาที่สาม ตรงนี้ผมลาก IN_10 เข้ามาได้เลย เพราะตอนรับขีด ทั้งแปดแถวได้ D0 เป็นหนึ่งเหมือนกัน เดี๋ยวผมจะต่อเส้นนี้ให้ดูใน Quartus ครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
@@ -2257,7 +2235,7 @@
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>03</b> ซูมก่อนและหลังขอบที่รับ 11 · ชี้ D ก่อน Q แล้วค่อยชี้ LED_N</header>
         <p>ผมหยุดตรงนี้ก่อนครับ ตอนนี้ผมให้ END แล้ว D เตรียมค่า 110 ไว้ แต่ Q ยังเป็น 010 ไฟ N ก็เลยยังดับ ลองเลื่อนเลยขอบขึ้นไปนิดเดียวครับ ตรงนี้ 74175 รับ D เข้าไปเป็น Q แล้ว ไฟ N ถึงจะติด ถ้าเว้นต่อก็ยังค้างอยู่</p>
-        <p>เมื่อกี้ผมยังต้องใส่ 10 กับ 01 เองครับ ต่อไปผมจะลองใช้ปุ่มเดียว แล้วดูว่า Right Box สร้างรหัสพวกนี้ให้ผมได้ยังไง</p>
+        <p>ทีนี้ผมรู้แล้วว่าเมื่อไหร่ Q จะเปลี่ยน ต่อไปผมจะตามจาก Q ไปถึงไฟทั้งสองดวง แล้วค่อยเอาภาคจับเวลามาต่อแทนที่ผมป้อน X เองครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
         <details><summary>ถ้า D ถูกแต่ Q ไม่ยอมเปลี่ยน จะดูตรงไหนก่อน</summary><p>ผมดูว่ามีขอบขึ้นถึงขา Clock ของ 74175 หรือยัง แล้วเช็กว่า CLRN กลับเป็นหนึ่งและ D พร้อมก่อนขอบครับ</p></details>
@@ -2273,7 +2251,7 @@
           <p>ลองค้างวงจรไว้ที่ S2 แล้วป้อน END ก่อนขอบขึ้น จะอ่านได้ <code>Q=010, X=11, D=110, LED_N=0</code> ตรรกะฝั่งซ้ายให้คำตอบใหม่ได้ทันทีหลังสัญญาณนิ่ง แต่ระบบยังต้องเก็บว่า ณ ขณะนี้อยู่ S2 จึงต้องมีอุปกรณ์แยกคำตอบที่เตรียมไว้จากค่าที่กำลังใช้อยู่</p>
           <p>ที่ขอบขึ้น 74175 รับ D หลังสัญญาณผ่านฟลิปฟลอปแล้ว Q เป็น 110 ตัวถอดรหัสจึงเลือก S6 และไฟ N ติด ถ้ายังว่างอยู่ END ยังค้างและแถว S6+END ก็ให้ D=110 อีก ไฟจึงค้างได้ด้วยสถานะเดิม ลองเลื่อน Cursor ทีละด้านของขอบแล้วอ่าน D กับ Q แยกกัน</p>
           <p>ถ้านำ D ต่อกลับเป็น Q โดยตรง อินพุตของวงจรคำนวณจะเปลี่ยนตามผลที่เพิ่งคำนวณโดยไม่มีขอบกำหนดจังหวะเก็บ จึงรับประกันการเลื่อนทีละสถานะตามตารางไม่ได้ เราใช้สามบิตของ 74175 เป็นหน่วยเก็บ และต่อ RST_N เข้าขาล้างของมัน กด Reset จึงทำให้ Q กลับ 000 ได้แม้ Clock หยุดอยู่</p>
-          <p>สังเกตขอบเขตของ Reset ในผัง ขาล้างสถานะเส้นนี้ไปถึง STATE_FF ส่วนตัวนับกดใน Right Box มีเงื่อนไขล้างของตัวเอง ถ้ากด Morse ค้างระหว่าง Reset สถานะอาจกลับ S0 ทั้งที่ตัวนับกดยังอยู่ที่ 4</p>
+          <p>สังเกตขอบเขตของ Reset ในผัง ขาล้างสถานะเส้นนี้ไปถึง STATE_FF ส่วนตัวนับกดใน Part 1 มีเงื่อนไขล้างของตัวเอง ถ้ากด Morse ค้างระหว่าง Reset สถานะอาจกลับ S0 ทั้งที่ตัวนับกดยังอยู่ที่ 4</p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2293,7 +2271,7 @@
     <div class="card v14-step-card" id="v14-s9">
       <div class="v14-step-head">
         <div>
-          <h3 style="margin:2px 0 0;color:#0f172a;">Step 9 — ออกแบบและทดสอบ Right Box</h3>
+          <h3 style="margin:2px 0 0;color:#0f172a;">Step 9 — ออกแบบและทดสอบ Right Box แล้วต่อรวมกับ Part 1</h3>
         </div>
         <label class="v14-done-toggle">
           <input type="checkbox" data-step-check="9" onchange="toggleV14Done(9, this.checked)" style="width:16px;height:16px;cursor:pointer;">
@@ -2302,50 +2280,72 @@
       </div>
       <div class="v14-columns">
       <div class="script-box v14-speech"><h4 class="v14-speech-title">บทพูดซ้อม</h4>
-        <section class="talk-beat"><header class="talk-cue"><b>01</b> วาด CLK กับ MORSE_IN บนแกนเดียวกัน · ต่อ 7474 แล้วเติม MORSE_PREV</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.1</b> วาด Q → 74138 ตัวเดิมใน Left Box → ทางออกสองเส้นของ Right Box</header>
+        <p>ผมย้อนกลับไปดูสมการไฟที่หาไว้ในข้อ 4 ครับ ไฟ N ติดที่ 110 ส่วนไฟ C ติดที่ 111 ถ้าผมใช้เกตแยก ผมต้องถอดรหัสสองค่านี้อีกครั้ง แต่ในกล่องซ้ายผมมี 74138 ที่ถอด Q อยู่แล้ว ผมเลยลองดูว่าขาไหนถูกเลือกตอนอยู่สองสถานะนี้ครับ</p>
+        <p>ตอน Q เป็น 110 ขา 9 หรือ Y6N จะลงต่ำ พอเป็น 111 ขา 7 หรือ Y7N จะลงต่ำ ใน Quartus ผมผ่าน NOT ให้ LED_N กับ LED_C เป็นหนึ่งตอนติดครับ สองเส้นนี้ยังใช้เป็น S6 กับ S7 ในสมการ D ด้วย</p>
+        <p>บนบอร์ดผมเอาไฟห้าโวลต์ผ่านตัวต้านทานหนึ่งจุดห้ากิโลโอห์มแยกดวงละตัว เข้าขา A แล้วต่อขา K กลับมาที่ Y6N กับ Y7N พอขานั้นลงต่ำ กระแสก็ไหลผ่านหลอดได้ครับ ตรงนี้คือวงจรแสดงผลที่ผมเรียกว่า Right Box</p></section>
+        <section class="talk-beat"><header class="talk-cue"><b>9.2</b> ทดสอบ Q ทั้ง 8 ค่าในผังทดสอบแยก แล้วชี้ Q และ LED ทั้งคู่ในกราฟรวม</header>
+        <p>ผมจะแยกเส้นที่รับ Q ออกจากรีจิสเตอร์ในสำเนาทดสอบก่อนครับ แล้วป้อน Q ไล่ตั้งแต่ 000 ถึง 111 ดูไฟสองดวงพร้อมกัน หกค่าแรกต้องดับทั้งคู่ ที่ 110 ต้องติดเฉพาะ N พอเปลี่ยนเป็น 111 ต้องเหลือ C ดวงเดียวครับ</p>
+        <p>ทีนี้กลับมาที่กราฟของวงจรรวมครับ ที่ 2,450 นาโนวินาที END มาแล้ว แต่ Q ยังเป็น 100 ไฟ C ยังดับ พอถึง 2,550 Q เป็น 111 ไฟ C ถึงติด ส่วน N ลองดูคู่ 4,150 กับ 4,250 ครับ ผมใช้สองช่วงนี้เช็กว่าไฟตามสถานะที่เก็บแล้ว</p>
+        <p>ตอนทดสอบเมื่อกี้ผมเลือกค่าเอง ทีนี้ถ้าจะใช้ปุ่มจริง ผมต้องให้ส่วนแรกสร้าง X ให้ตรงกับที่ใช้ในตารางครับ</p></section>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 1</b> ต่อ Part 1 เข้ากับ Left Box · วาด CLK กับ MORSE_IN บนแกนเดียวกัน · ต่อ 7474 แล้วเติม MORSE_PREV</header>
         <p>พอกลับมาใช้ปุ่มจริง ผมรู้แค่ว่าตอนนี้กดหรือปล่อยครับ สมมติผมเห็นศูนย์ ผมจะรู้ได้ยังไงว่าเพิ่งปล่อย หรือปล่อยค้างมานานแล้ว? ผมเลยใช้ 7474 จำค่าปุ่มจากขอบขึ้นครั้งก่อน เอาออกมาที่ MORSE_PREV ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>02</b> ชี้ช่วง MORSE_PREV = 1 และ MORSE_IN = 0 · วาด PULSE สิ้นสุดหลังขอบขึ้นถัดไป</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 2</b> ชี้ช่วง MORSE_PREV = 1 และ MORSE_IN = 0 · วาด PULSE สิ้นสุดหลังขอบขึ้นถัดไป</header>
         <p>ตอนผมปล่อย MORSE_IN ลงเป็นศูนย์ แต่ค่าที่จำไว้ยังเป็นหนึ่ง ผมเอา MORSE_PREV มา AND กับค่ากลับของ MORSE_IN ก็ได้ PULSE ครับ พอถึงขอบขึ้นถัดไป วงจรรับสัญลักษณ์ แล้ว 7474 ก็จำศูนย์แทน พัลส์จึงดับ</p>
         <p>ถ้าผมปล่อยช้าลงในคาบเดียวกัน พัลส์ก็สั้นลงครับ ถ้าแตะแล้วปล่อยอยู่ระหว่างขอบทั้งคู่ จนไม่มีขอบไหนอ่านได้ว่ากด ก็ไม่มี PULSE ไม่มีทั้ง DOT และ DASH แต่ถ้า MORSE_IN หลังกรองขึ้นจริง ตัวนับพักจะเริ่มนับใหม่ได้ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>03</b> 74161 ตัวนับกด · ชี้ QC, NOT_QC และ PRESS_CLR_N แล้วเทียบกด 2 ขอบกับกดเกิน 4 ขอบ</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 3</b> 74161 ตัวนับกด · ชี้ QC, NOT_QC และ PRESS_CLR_N แล้วเทียบกด 2 ขอบกับกดเกิน 4 ขอบ</header>
         <p>ตอนที่มี PULSE ผมยังต้องรู้ว่าก่อนปล่อยกดมานานแค่ไหน ผมใช้ 74161 ตัวแรกนับช่วงกดครับ ลองกดผ่านสองขอบ พอปล่อยผมควรได้ 01 หรือ DOT เกณฑ์ของผมคือหนึ่งถึงสามขอบครับ</p>
         <p>พอถึงสี่ เลขฐานสองเป็น 0100 ขา QC ขึ้นเป็นหนึ่ง ผมกลับค่านี้เป็น NOT_QC ไปปิดขาอนุญาตให้นับ เพราะกดนานกว่านี้ก็ยังเป็นขีดเหมือนเดิม ตัวนับเลยค้างที่สี่ พอปล่อยจึงส่ง 10 หรือ DASH ได้ครับ</p>
         <p>ถ้าผมล้างตัวนับทันทีตอนปล่อย ข้อมูลที่ใช้แยกขีดกับจุดจะหายไปก่อนอ่าน ผมเลยใช้ MORSE_PREV ช่วยคง PRESS_CLR_N ไว้ที่หนึ่ง จนวงจรรับสัญลักษณ์ที่ขอบถัดไปครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>04</b> 74161 ตัวนับพัก · ดู QD ตอนถึง 1000 แล้วตามทางหยุดนับ</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 4</b> 74161 ตัวนับพัก · ดู QD ตอนถึง 1000 แล้วตามทางหยุดนับ</header>
         <p>ตัวนับอีกตัวจะเริ่มนับตอนผมปล่อยปุ่มครับ พอกดครั้งใหม่ก็ล้างช่วงพัก แต่ถ้าเว้นไปจนถึงแปด เลขฐานสองเป็น 1000 คราวนี้ขาที่ขึ้นคือ QD ผมใช้ค่านี้หยุดนับไว้ที่แปดและบอกว่าจบตัวอักษรครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>05</b> ชี้กิ่ง DOT_VALID และ DASH แล้วตามถึง X1X0 · เทียบ 00, 01, 10, 11</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 5</b> ชี้กิ่ง DOT_VALID และ DASH แล้วตามถึง X1X0 · เทียบ 00, 01, 10, 11</header>
         <p>ตอนมี PULSE ผมดู QC ครับ ถ้ายังไม่ถึงสี่ ผมได้ DOT_VALID ไปทำให้ X0 เป็นหนึ่ง ถ้าถึงสี่แล้ว ผมได้ขีดไปทำให้ X1 เป็นหนึ่ง ส่วนตอนพักครบแปด ผมให้ทั้งสองบิตเป็นหนึ่งจึงได้ END ถ้ายังไม่มีเหตุการณ์พวกนี้ก็เป็น 00 หรือ WAIT ครับ</p>
         </section>
-        <section class="talk-beat"><header class="talk-cue"><b>06</b> เปิดกราฟ N · กด 4 พัก 2 กด 2 พัก 10 นับใหม่จากตอนปล่อย DOT หยุดที่ 8, 9 และ 10</header>
+        <section class="talk-beat"><header class="talk-cue"><b>9.3 · 6</b> เปิดกราฟ N · กด 4 พัก 2 กด 2 พัก 10 นับใหม่จากตอนปล่อย DOT หยุดที่ 8, 9 และ 10</header>
         <p>ผมลองทั้งวงจรด้วยตัว N ครับ กดขีดสี่คาบ ปล่อยคั่นสองคาบ กดจุดอีกสองคาบ แล้วเว้นสิบคาบ ถ้าใช้ Clock 4 เฮิรตซ์บนบอร์ด ช่วงที่เว้นสิบคาบนี้ก็ประมาณสองวินาทีครึ่งครับ</p>
         <p>จากที่ปล่อยจุด ผมนับขอบขึ้นไปถึงขอบที่แปด ตรงนี้ตัวนับพักเพิ่งได้แปด ทำให้ X1X0 เป็น 11 แต่ Q ยังอยู่ S2 ครับ พอถึงขอบที่เก้า วงจรถึงจะรับ END เข้า S6 แล้วไฟ N ติด</p>
         <p>ผมเว้นไปถึงขอบที่สิบเพื่อดูต่อว่าค่าจะเปลี่ยนอีกไหมครับ ตัวนับยังเป็นแปดเพราะ QD หยุดมันไว้ ไฟ N ก็ยังติดอยู่ครับ</p>
         </section>
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
+<details><summary>ทำไมขา 9 เป็น 0 แต่กราฟ LED_N เป็น 1</summary><p>ขา Y6N ของ 74138 ทำงานที่ระดับต่ำ บนบอร์ดใช้ขานี้ดึงกระแสผ่าน LED ส่วน Quartus กลับขั้วด้วย NOT ก่อนแสดง LED_N</p></details>
         <details><summary>ทำไมไม่ล้าง PRESS ทันทีที่ปล่อยปุ่ม</summary><p>ตอนปล่อยผมยังต้องอ่าน QC เพื่อแยกจุดกับขีดครับ ถ้าล้างก่อนขอบที่รับสัญลักษณ์ ผมอาจอ่านขีดเป็นจุดได้</p></details>
         <details><summary>เวลาใน VCD ต้องเท่ากับเวลาเปิดบอร์ดไหม</summary><p>ผมเทียบลำดับขอบกับสถานะครับ บอร์ดใช้ 4 Hz ส่วนกราฟทดสอบใช้สเกลเวลาของไฟล์นั้น</p></details>
         </div>
         <details class="v14-practice"><summary>ขยายบทพูดขณะสาธิต</summary><p><strong>ลองค่าที่ติดกันตรงเกณฑ์</strong></p><p>ถ้าผมอยากรู้ว่าเกณฑ์แยกจุดกับขีดต่อถูกหรือยัง ผมลองกดให้คร่อมขอบขึ้นสามครั้งแล้วปล่อย ที่ขอบรับสัญลักษณ์ต้องอ่าน 01 จากนั้นเริ่มกรณีใหม่และเพิ่มอีกเพียงขอบเดียวเป็นสี่ครั้ง คราวนี้ต้องอ่าน 10 ผมจึงนับขอบที่วงจรเห็นจริงบนกราฟแทนการกะจากความกว้างด้วยสายตา ส่วนตอนปล่อยยาว ผมแยกเคอร์เซอร์เป็นสองตำแหน่ง ขอบพักที่แปดสร้าง END และขอบที่เก้าจึงรับค่านั้นไปเปลี่ยนสถานะ</p></details>
 </div>
       <div class="v14-study">
-      <div class="v14-workplace"><strong>วาดผังจับเวลาของกล่องขวา แล้วทดสอบในรูปคลื่น</strong><p>เริ่มจากเส้นปุ่มกับ Clock วาดทางเก็บค่าปุ่มครั้งก่อน ทางนับตอนกด และทางนับตอนพัก ตั้งชื่อขาออก X1X0 ให้ตรงกับข้อ 2 ตอนทดสอบกล่องขวาให้ป้อนปุ่มแล้วอ่าน X เมื่อต่อทั้งระบบจึงดู Q กับไฟเพิ่ม</p></div>
+      <details class="why-design" id="test-right-box" open>
+        <summary>ลองเลือก Q · จำลองเอาต์พุตทั้ง 8 สถานะ</summary>
+        <div class="why-body">
+          <p>เลือก Q ที่ 74175 จำอยู่ แล้วเทียบขาที่ลงต่ำบน L4 กับค่าไฟใน Quartus ใช้ซ้อมก่อนเปิดผลทดสอบของคุณในคลิป</p>
+          <div class="study-actions" id="q-options" role="group" aria-label="เลือกสถานะปัจจุบัน Q"></div>
+          <p id="q-output" aria-live="polite"></p>
+          <div class="study-actions"><a href="eight.html?layout=wire22-8b#W268" target="_blank" rel="noopener">N · L4 h21 → W268</a><a href="eight.html?layout=wire22-8b#W270" target="_blank" rel="noopener">C · L4 h24 → W270</a></div>
+        </div>
+      </details>
+      <div class="v14-workplace"><strong>เริ่มจากไฟ แล้วต่อภาครับปุ่ม</strong><p>9.1 วาดทางแยกจาก 74138 ทั้งแบบ Quartus และบนบอร์ด 9.2 ทดสอบวงจรแสดงผลในสำเนาโดยแยกแหล่งขับ Q เดิมออกก่อน ห้ามขับทับเอาต์พุต 74175 จากนั้นกลับมาดู VCD รวม 9.3 ต่อ Part 1 ส่ง X เข้า Left และทดสอบจากปุ่มจนถึงไฟ</p></div>
           <details class="why-design">
         <summary>อ่านเอง · ทำไมถึงออกแบบแบบนี้</summary>
         <div class="why-body">
+<h4>ทำไมใช้ Decoder ร่วมกันได้</h4>
+<p>การเลือกสถานะใช้ Q เท่านั้น แม้ X เปลี่ยนจน D เปลี่ยน ค่าที่ถอดจาก Q ยังเดิมจนถึงขอบที่รับ D หรือล้างด้วย Reset ตรวจไฟจากตารางนี้ แล้วบันทึกผลที่ทดลองแยกไว้ต่างหาก</p>
+<table style="width:100%;text-align:center"><thead><tr><th>Q</th><th>Y6N / Y7N</th><th>LED_N / LED_C</th><th>คาดว่า</th></tr></thead><tbody><tr><td>000–101</td><td>1 / 1</td><td>0 / 0</td><td>ดับทั้งคู่</td></tr><tr><td>110</td><td>0 / 1</td><td>1 / 0</td><td>N ติด</td></tr><tr><td>111</td><td>1 / 0</td><td>0 / 1</td><td>C ติด</td></tr></tbody></table>
+<p>บน L4 ไฟ N ใช้ K ที่ h21 ผ่าน W268 และ W267 ไป L4-U2 ขา 9 ไฟ C ใช้ K ที่ h24 ผ่าน W270 และ W269 ไปขา 7 ทั้งคู่ใช้ทางเข้าของ L4-U1 ร่วมกับสายจาก Decoder</p>
           <h4>จะเปลี่ยนปุ่มเส้นเดียวเป็น DOT, DASH และ END ได้อย่างไร?</h4>
           <p>ถ้าดูปุ่มตอนปล่อยจะอ่านได้ 0 ทั้งตอนที่เพิ่งปล่อยและตอนที่วางมือไว้นานแล้ว 7474 จึงเก็บระดับที่เคยอ่านไว้เป็น MORSE_PREV เมื่อค่านี้เป็น 1 แต่ปุ่มปัจจุบันเป็น 0 จะได้ <code>PULSE = MORSE_PREV · ¬Morse_In</code> ช่วงนี้เริ่มตอนปล่อยและจบเมื่อขอบถัดไปอ่านว่าปล่อย ถ้าแตะแล้วปล่อยระหว่างขอบจนไม่เคยอ่านว่ากด ก็อาจไม่มี PULSE</p>
           <p>ขณะที่กด PRESS_COUNT นับขอบขึ้น ถ้านับได้ 1–3 ขอบแล้วปล่อยจึงส่ง DOT ถ้าถึง 4 ให้เก็บผลว่าเป็น DASH และหยุดนับ เพื่อไม่ให้การกดนานทำให้ตัวนับวนกลับมาเป็นค่าของจุด เมื่อปล่อยจึงใช้ PULSE ส่งผลเพียงครั้งเดียว ตัวนับพักวัดอีกเรื่องหนึ่ง คือช่วงที่ไม่มีสัญลักษณ์ถัดมา จึงมี PAUSE_COUNT แยกจากตัวนับกด</p>
           <p>ลองส่ง N ด้วย Clock 4 Hz หนึ่งคาบเท่ากับ 250 ms กดขีด 4 คาบ ปล่อยคั่น 2 คาบ กดจุด 2 คาบ แล้วปล่อย 10 คาบ ตรวจที่ขอบที่ 8 หลังปล่อยจุด ตัวนับพักแตะ 8 และหยุด ทำให้ X=11 ขณะที่ Q ยังเป็น S2 ขอบที่ 9 รับ END จึงเข้า S6 เปิดไฟ N ขอบที่ 10 ยังเห็นตัวนับเป็น 8 และไฟยังติด</p>
-          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="eight.html?layout=wire22-8a#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
+          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="eight.html?layout=wire22-8b#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
         </div>
       </details>
           <details class="v14-stage" open>
         <summary>ภาพที่ต้องแสดงและขั้นตอนการถ่าย</summary>
-      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>ใน Waveform ของ Right Box แสดง Clock, ปุ่มที่ผ่านวงจรปรับสัญญาณ, MORSE_PREV, PULSE, ตัวนับกด/พัก และ X1X0 ใช้ Cursor นับขอบขึ้นที่ปุ่มยังถูกกด ลองกดข้าม 2 ขอบกับอย่างน้อย 4 ขอบ แล้วเลื่อนจังหวะปล่อยปุ่มภายในคาบ</p></div>
+      <div class="callout"><strong>ภาพที่ต้องแสดง</strong><p>แสดงผัง Output และผลทดสอบ Q ครบแปดค่า เทียบกับกราฟรวมที่เห็น Q, LED_N และ LED_C จากนั้นเปิดผลทดสอบ Part 1 แสดง Clock, ปุ่มที่ผ่านวงจรปรับสัญญาณ, MORSE_PREV, PULSE, ตัวนับกด/พัก และ X1X0 ใช้ Cursor นับขอบขึ้นที่ปุ่มยังถูกกด ลองกดข้าม 2 ขอบกับอย่างน้อย 4 ขอบ แล้วเลื่อนจังหวะปล่อยปุ่มภายในคาบ</p></div>
         </details>
       </div>
       </div>
@@ -2776,7 +2776,7 @@
         <section class="talk-beat"><header class="talk-cue"><b>03</b> วาด R 10 kΩ กับ C 100 nF ที่ปุ่ม Morse บน L1 · ชี้ MORSE_RAW ขา 1 → ขา 2 → ขา 3 → MORSE_IN ขา 4</header>
         <p>ผมอยากให้แรงดันที่เปลี่ยนไปแค่ช่วงสั้น ๆ มีโอกาสข้ามระดับสวิตช์น้อยลง ผมเลยต่อชุด RC ที่ปุ่ม แล้วใช้ 74HC14 ซึ่งเป็น Schmitt Trigger ครับ</p>
         <p>ดูขา 1 ตรงนี้ครับ ถึงผมจะตั้งชื่อว่า MORSE_RAW แต่จุดนี้ต่อกับชุด RC อยู่แล้ว ตอนปล่อยปุ่ม ตัวเก็บประจุจะคายประจุผ่านตัวต้านทาน ผมเอาค่า R 10 กิโลโอห์มคูณกับ C 100 นาโนฟารัด ได้ค่าคงตัวเวลาช่วงปล่อยประมาณ 1 มิลลิวินาที ส่วนจะเด้งจริงนานเท่าไรต้องดูจากกราฟที่วัดครับ</p>
-        <p>74HC14 ใช้ระดับตัดสินตอนแรงดันขึ้นกับตอนลงต่างกันครับ พอสัญญาณผ่านเกตแรก ขา 2 จะกลับด้านเป็น NOT_MORSE ผมเลยต่อเข้าขา 3 ของเกตที่สอง ขา 4 ก็จะกลับมาเป็น MORSE_IN ที่กดแล้วได้หนึ่งตามที่ Right Box ต้องการครับ</p>
+        <p>74HC14 ใช้ระดับตัดสินตอนแรงดันขึ้นกับตอนลงต่างกันครับ พอสัญญาณผ่านเกตแรก ขา 2 จะกลับด้านเป็น NOT_MORSE ผมเลยต่อเข้าขา 3 ของเกตที่สอง ขา 4 ก็จะกลับมาเป็น MORSE_IN ที่กดแล้วได้หนึ่งส่งให้ภาคจับเวลาใน Part 1 ครับ</p>
         </section>
         <section class="talk-beat"><header class="talk-cue"><b>04</b> แยกผลทดสอบดิจิทัลออกจากผลวัดหรือจำลองแอนะล็อก · ถ้ามีผลวัด ให้ชี้ขา 1 และขา 4 ในช่วงเวลาเดียวกัน</header>
         <p>กราฟดิจิทัลที่ผมป้อนเองใช้ดูได้ว่าถ้ามีพัลส์ตรงนี้ วงจรจะรับค่าอะไรครับ ส่วนถ้าจะดูว่าชุด RC กับ 74HC14 ช่วยได้แค่ไหน ผมต้องเทียบแรงดันที่ขา 1 กับสัญญาณที่ขา 4 จากการวัดหรือการจำลองแอนะล็อก แล้วดูต่อว่ากดครั้งเดียว วงจรรับไปกี่สัญลักษณ์ครับ</p>
@@ -2785,7 +2785,7 @@
         <div class="talk-quiz"><h4>ลองตอบก่อนเปิดคำใบ้</h4>
         <details><summary>Clock ช้าแล้ว ยังต้องดูการเด้งตรงไหนอีก</summary><p>จังหวะเด้งอาจตรงขอบอ่านค่าได้ครับ และถ้าสัญญาณที่ผ่านตัวกรองขึ้นจริง แม้ไม่มีขอบรับเป็นจุดหรือขีด ก็อาจล้างตัวนับพักได้ ต้องดู PAUSE ด้วย</p></details>
         </div>
-        <details class="v14-practice"><summary>ขยายบทพูดขณะสาธิต</summary><p><strong>พูดจากสิ่งที่เห็นบนกราฟ</strong></p><p>ผมเลือกขอบขึ้นหนึ่งขอบแล้วลากเส้นตั้งผ่านปุ่ม สัญญาณที่เข้ากล่องขวา และ Clock ครับ ถ้ากราฟที่ทดลองมีรอยเด้ง ผมจะดูว่าที่ขอบนั้นวงจรอ่านค่าผิดจริงหรือรอยเด้งจบไปก่อนแล้ว จากนั้นดู X หลังปล่อยว่าการอ่านต่างกันทำให้ได้จุดหรือขีดต่างกันไหม กราฟจำลองดิจิทัลใช้แสดงผลของจังหวะอ่านได้ ส่วนถ้าจะชี้ว่าแรงดันค่อย ๆ เปลี่ยนที่ขาเข้าแล้วถูก 74HC14 เปลี่ยนเป็นขอบเดียว ผมจะชี้จากกราฟแรงดันที่วัดหรือจำลองแบบแอนะล็อกและระบุที่มาบนภาพครับ</p></details>
+        <details class="v14-practice"><summary>ขยายบทพูดขณะสาธิต</summary><p><strong>พูดจากสิ่งที่เห็นบนกราฟ</strong></p><p>ผมเลือกขอบขึ้นหนึ่งขอบแล้วลากเส้นตั้งผ่านปุ่ม สัญญาณที่เข้าภาคจับเวลา และ Clock ครับ ถ้ากราฟที่ทดลองมีรอยเด้ง ผมจะดูว่าที่ขอบนั้นวงจรอ่านค่าผิดจริงหรือรอยเด้งจบไปก่อนแล้ว จากนั้นดู X หลังปล่อยว่าการอ่านต่างกันทำให้ได้จุดหรือขีดต่างกันไหม กราฟจำลองดิจิทัลใช้แสดงผลของจังหวะอ่านได้ ส่วนถ้าจะชี้ว่าแรงดันค่อย ๆ เปลี่ยนที่ขาเข้าแล้วถูก 74HC14 เปลี่ยนเป็นขอบเดียว ผมจะชี้จากกราฟแรงดันที่วัดหรือจำลองแบบแอนะล็อกและระบุที่มาบนภาพครับ</p></details>
 </div>
       <div class="v14-study">
       <div class="v14-workplace"><strong>เทียบสัญญาณปุ่มกับขอบ Clock บนแกนเวลาเดียวกัน</strong><p>ตอนอัดให้ชี้ว่าสัญญาณใดเป็นผลวัดจากบอร์ดหรือผลจำลอง ตำแหน่งขา 1 เป็นจุดเข้าของ 74HC14 หลังเครือข่าย RC และขา 4 เป็นผลหลังผ่านสองเกต ถ้าจะเทียบผลของการใส่ RC ให้ระบุว่าภาพแต่ละกรณีต่อวงจรอย่างไร</p></div>
@@ -2793,8 +2793,8 @@
         <summary>อ่านเอง · ทำไมถึงออกแบบแบบนี้</summary>
         <div class="why-body">
           <h4>จะรู้ได้อย่างไรว่ารอยเด้งที่เห็นมีผลกับการอ่านปุ่ม?</h4>
-          <p>วาง MORSE_RAW, สัญญาณหลัง 74HC14 และ CLK บนแกนเวลาเดียวกัน วาง Cursor ที่ขอบขึ้น แล้วเทียบว่าค่าใดถูกส่งเข้า Right Box ขณะนั้น ลองจัดรอยเด้งแบบเดียวกันครั้งหนึ่งระหว่างขอบและอีกครั้งคร่อมขอบ จะเห็นว่าจำนวนรอยเด้งเพียงอย่างเดียวทำนายจำนวนสัญลักษณ์ที่วงจรรับไม่ได้</p>
-          <p>ช่วงปล่อยปุ่ม C 100 nF คายประจุผ่าน R 10 kΩ ที่โหนด MORSE_RAW ซึ่งต่ออยู่กับขา 1 ของ 74HC14 ได้ค่าคงตัวเวลาตามทฤษฎีประมาณ 1 ms ช่วยลดการเปลี่ยนแรงดันสั้น ๆ ส่วน Schmitt trigger มีเกณฑ์สลับขาขึ้นกับขาลงคนละระดับ ช่วยให้สัญญาณเปลี่ยนเป็น 0 หรือ 1 ชัดขึ้น วงจรนี้ผ่านอินเวอร์เตอร์สองครั้งเพื่อให้กลับมาได้ขั้วปุ่มตามที่ Right Box ใช้</p>
+          <p>วาง MORSE_RAW, สัญญาณหลัง 74HC14 และ CLK บนแกนเวลาเดียวกัน วาง Cursor ที่ขอบขึ้น แล้วเทียบว่าค่าใดถูกส่งเข้าภาคจับเวลาใน Part 1 ขณะนั้น ลองจัดรอยเด้งแบบเดียวกันครั้งหนึ่งระหว่างขอบและอีกครั้งคร่อมขอบ จะเห็นว่าจำนวนรอยเด้งเพียงอย่างเดียวทำนายจำนวนสัญลักษณ์ที่วงจรรับไม่ได้</p>
+          <p>ช่วงปล่อยปุ่ม C 100 nF คายประจุผ่าน R 10 kΩ ที่โหนด MORSE_RAW ซึ่งต่ออยู่กับขา 1 ของ 74HC14 ได้ค่าคงตัวเวลาตามทฤษฎีประมาณ 1 ms ช่วยลดการเปลี่ยนแรงดันสั้น ๆ ส่วน Schmitt trigger มีเกณฑ์สลับขาขึ้นกับขาลงคนละระดับ ช่วยให้สัญญาณเปลี่ยนเป็น 0 หรือ 1 ชัดขึ้น วงจรนี้ผ่านอินเวอร์เตอร์สองครั้งเพื่อให้กลับมาได้ขั้วปุ่มตามที่ ภาคจับเวลาใน Part 1 ใช้</p>
           <p>ใน VWF เราเลือกตำแหน่งพัลส์ดิจิทัลเพื่อดูว่าจะอ่านผิดตรงขอบใดได้ ส่วนการบอกว่าชุด RC ลดรอยเด้งของปุ่มที่ประกอบได้เท่าไร ต้องเทียบแรงดันที่วัดก่อนและหลังกรองบนบอร์ด หรือแสดงผลจำลองแอนะล็อกพร้อมระบุที่มา</p>
         </div>
       </details>
@@ -2815,8 +2815,8 @@
 
   <script src="lagus3_data.js?rev=direct10"></script>
   <script src="signal_glossary.js?rev=direct10"></script>
-  <script src="lab-core.js"></script><script src="app.js?rev=8a"></script>
-  <script src="woner_ui.js?rev=direct10"></script>
+  <script src="lab-core.js"></script><script src="app.js?rev=8b"></script>
+  <script src="woner_ui.js?rev=8b"></script>
   <script>
     (function () {
       const navigation = document.querySelector('.tab-nav-wrap');
@@ -2889,7 +2889,7 @@
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe allowfullscreen src="eight.html?layout=wire22-8a" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe allowfullscreen src="eight.html?layout=wire22-8b" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
@@ -2996,5 +2996,5 @@
     });
     window.addEventListener('hashchange', openLinkedTab);
   </script>
-<link rel="stylesheet" href="study.css"><script src="study.js?layout=wire22-8a&rev=8a"></script><script src="study-trace.js?layout=wire22-8a&rev=8a"></script></body>
+<link rel="stylesheet" href="study.css?rev=8b"><script src="study.js?layout=wire22-8b&rev=8b"></script><script src="study-trace.js?layout=wire22-8b&rev=8b"></script></body>
 </html>

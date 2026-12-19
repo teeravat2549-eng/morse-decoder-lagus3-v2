@@ -218,7 +218,7 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const eight = boards.length===8, revision=eight?"wire22-8a":"wire22-v7";
+    const eight = boards.length===8, revision=eight?"wire22-8b":"wire22-v7";
     const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม. ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = records.filter(r=>r.shortFlats);
     const bendCount = records.reduce((sum,r)=>sum+r.sections.length-1,0);
@@ -268,9 +268,9 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey=eight?'lagus3-eight-wire22-8a':'lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-wire22-8b':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
-    const previousKey=eight?storageKey:'lagus3-six-physical-wire22-v6';
+    const previousKey=eight?'lagus3-eight-wire22-8a':'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     let done = new Set(), review=[];
     try {
@@ -297,7 +297,7 @@
     const sleeves=(model.obstacles||[]).filter(o=>String(o.id).startsWith('socket-')).map(o=>({...o,kind:'sleeve',label:o.id.slice(7)}));
     const partGeometry = [...parts,...sleeves].map(p=>{
       const x1=Math.min(p.x1,p.x2),x2=Math.max(p.x1,p.x2),z1=Math.min(p.z1,p.z2),z2=Math.max(p.z1,p.z2),h=p.height ?? 4;
-      const type=partType(p),color=partColors[type],corners=block(x1,z1,x2,z2,.3,h);
+      const type=partType(p),color=type==='led'?(p.id==='LED-N'?'#198653':'#1269b4'):partColors[type],corners=block(x1,z1,x2,z2,.3,h);
       const pins=(p.pins||[]).filter(pin=>Number.isFinite(pin.x)&&Number.isFinite(pin.z)).map(pin=>({
         ...pin, path:window.sixLeadPath(p,pin)
       }));
@@ -395,7 +395,11 @@
     }
     function drawPart(p) {
       const pins=p.pins.map(pin=>'<path d="'+pathD(pin.path)+'" fill="none" stroke="#747c76" stroke-width="'+px(Math.max(.5,scale*2*leadRadius))+'"/>').join('');
-      const dip=p.type==='ic';
+      if(p.type==='led'&&mode==='top'){
+          const center=[(p.x1+p.x2)/2,p.h,(p.z1+p.z2)/2];
+          return pins+dotAt(center,2.8*scale,p.color,'#294d50')+dotAt(center,2.2*scale,p.color,'#ffffff75');
+        }
+        const dip=p.type==='ic';
       const body=boxFaces(p.corners,dip?'url(#dip)':p.color,'#49534c');
       const notch=dip&&mode==='top'?dotAt([p.x1+.35,p.h,(p.z1+p.z2)/2],1.1*scale,'#090e17','#454853'):'';
       return pins+body+notch+partDetails(p);
@@ -412,7 +416,7 @@
       for(const [p,tag] of [[a,'A'],[b,'B']]) {
         out.push(dotAt(p,between(scale*.68,4.2,10),'#164de5','white'));
         const desc=tag==='A'?r.wire.fromLabel:r.wire.toLabel;
-        out.push(labelAt(p,tag+'  '+desc,13,'#003bcc','white','middle',tag==='A'?-18:26));
+        out.push(labelAt(p,(eight && ['W268','W270'].includes(r.wire.id) ? (tag==='A'?'ขา K ·':'B') : tag)+'  '+desc,13,'#003bcc','white','middle',tag==='A'?-18:26));
       }
       return out.join('');
     }
@@ -424,11 +428,16 @@
         const c=[(p.x1+p.x2)/2,p.h+.16,(p.z1+p.z2)/2];
         if (p.type==='ic' || p.type==='board' || p.type==='led' || scale>3) {
           const label = p.type==='cap' && scale>=8 ? capacitorLabels[p.id] : p.type==='led'?p.id.slice(-1):null;
-          out.push(labelAt(c,label || (p.type==='sleeve'?p.label:p.id || p.label),between(scale*1.95,6.5,16),'#fff','#253c34','middle',p.type==='led'?14:2));
+          out.push(labelAt(c,label || (p.type==='sleeve'?p.label:p.id || p.label),between(scale*1.95,6.5,16),'#fff','#253c34','middle',p.type==='led'?Math.max(14,Math.min(24,scale*1.8)):2));
         }
         if (scale>=6 && p.type==='ic' && (mode==='top'||pitch>.6)) out.push(labelAt(c,p.label,between(scale,8,12),'#eee','#18222f','middle',15));
-        if (scale>=8) for(const pin of p.pins) {
+        if (scale>=8 || (eight && p.type==='led' && scale>=5)) for(const pin of p.pins) {
           const t=pin.label ?? ''; if (!t) continue;
+          if(eight && p.type==='led'){
+            const offset=t==='K'?-0.32:0.32;
+            out.push(labelAt([pin.x+offset,p.h+.20,pin.z],t,between(scale,8,12),'#fff',t==='K'?'#172a3d':'#a52520','middle',-Math.max(4,scale*.25)));
+            continue;
+          }
           out.push(labelAt([pin.x,.15,pin.z],t,between(scale*.85,7,11),'#2e4036','#fff','middle',-3));
         }
       }

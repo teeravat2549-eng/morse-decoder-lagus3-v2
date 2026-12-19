@@ -1,7 +1,7 @@
 """Audit the shipped assembly, or pass MODEL.json PATHS.json for a candidate.
 
 py -3 tools/check-assembly.py [MODEL PATHS] [--endpoints]
-py -3 tools/check-assembly.py --eight   # wire22-8a including CSV
+py -3 tools/check-assembly.py --eight   # wire22-8b including CSV
 The optional JSON endpoint ledger names parts sharing each socket's metal strip.
 """
 import argparse
@@ -111,9 +111,11 @@ def layout_check(model):
     for switch, col in (("MORSE", 50), ("RST", 57)):
         passive_holes[switch] = ("L1", {f"{i+1}{r}": f"{r}{col+2*i}"
                                         for i in range(2) for r in "ef"})
-    for letter, col in (("N", 52), ("C", 58)):
-        passive_holes["LED-"+letter] = ("L3", {"A": f"h{col}", "K": f"h{col+1}"})
-        passive_holes["R-"+letter] = ("L3", {"1": f"top+{col}", "2": f"j{col}"})
+    led_board, columns = ("L4", (22, 25)) if eight else ("L3", (52, 58))
+    for letter, col in zip("NC", columns):
+        cathode = col - 1 if eight else col + 1
+        passive_holes["LED-"+letter] = (led_board, {"A": f"h{col}", "K": f"h{cathode}"})
+        passive_holes["R-"+letter] = (led_board, {"1": f"top+{col}", "2": f"j{col}"})
     require(set(parts) == set(footprints) | set(passive_holes) | {"USB", "STM32"}, "Part inventory")
     for ident, (board, holes) in passive_holes.items():
         expected = {label: f"{board} {addr}" for label, addr in holes.items()}

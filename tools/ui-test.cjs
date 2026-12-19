@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
  const p=await browser.newPage({viewport:{width:1440,height:930}}),errors=[];
  p.setDefaultTimeout(6000);
  p.on('pageerror',e=>errors.push(e.message));
- const go=f=>p.goto(pathToFileURL(process.cwd()+'/'+f).href,{waitUntil:'domcontentloaded'});
+ const go=f=>p.goto(process.env.TARGET?process.env.TARGET+f:pathToFileURL(process.cwd()+'/'+f).href,{waitUntil:'domcontentloaded'});
  const tab=i=>p.evaluate(i=>switchTab(document.querySelectorAll('.tab-panel')[i-1].id),i);
  const click=s=>p.locator(s).first().evaluate(b=>b.click());
  try{
@@ -56,12 +56,20 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
    for(const [i,part] of [src,dst].entries())assert.ok(ends.some(s=>s.includes(holes[i])&&s.includes(part)),'W'+n+' '+part);
  }
  await tab(9);
+ for(let q=0;q<8;q++){
+   await click('[data-probe="'+q+'"]');
+   const output=await p.innerText('#q-output');
+   assert.ok(output.includes('Y6N / Y7N = '+Number(q!==6)+' / '+Number(q!==7)));
+   assert.ok(output.includes('LED_N / LED_C = '+Number(q===6)+' / '+Number(q===7)));
+ }
  for(let i=1;i<=14;i++){
    await click('#v14-s'+i+' .read-out');
    const talk=await p.innerText('#reader article');
    const count=await p.locator('#reader .talk-beat').count();
    assert.ok(count>0 && talk.length>14);
    if(i===1){assert.match(talk,/MORSE_PREV/);assert.ok(!/S[0-7]/.test(talk));assert.match(talk,/Auto-Clear/)}
+   if(i===1||i===9)for(const term of ['Part 1','Right Box','74138'])assert.ok(talk.includes(term),term);
+   if(i===9)for(const term of ['Y6N','Y7N','4,250','MORSE_PREV'])assert.ok(talk.includes(term),term);
    if(i===2)for(const term of ['1xx','0x','32 กรณี','S5','74175'])assert.ok(talk.includes(term));
    if(i===10)assert.match(talk,/อาจารย์ยกเลิก/);
    await click('#reader-cues');

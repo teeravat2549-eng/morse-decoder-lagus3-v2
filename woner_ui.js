@@ -83,13 +83,13 @@
     let out = [];
     // Zone background frames for LAGUS3 Pure Moore
     out.push(`<rect x="180" y="340" width="1920" height="2540" rx="22" fill="rgba(168,85,247,0.05)" stroke="#9333ea" stroke-width="4" stroke-dasharray="16 10"/>`);
-    out.push(`<text x="200" y="320" fill="#c084fc" font-size="33" font-weight="800">กล่องซ้าย: Core Pure Moore FSM (74175 + 74138 + S0_N–S7_N + OR–AND–OR → LED_N=S6, LED_C=S7)</text>`);
+    out.push(`<text x="200" y="320" fill="#c084fc" font-size="33" font-weight="800">Part 2 · Moore FSM (74175 + 74138 + S0_N–S7_N + OR–AND–OR → LED_N=S6, LED_C=S7)</text>`);
 
     out.push(`<rect x="2150" y="180" width="1570" height="1330" rx="22" fill="rgba(14,165,233,0.06)" stroke="#0284c7" stroke-width="4" stroke-dasharray="16 10"/>`);
-    out.push(`<text x="2170" y="160" fill="#38bdf8" font-size="33" font-weight="800">กล่องขวา (จัดสายใหม่): Stage 1 (7474 + 74161×2 + PAUSE_NOT) → PULSE / X1 / X0</text>`);
+    out.push(`<text x="2170" y="160" fill="#38bdf8" font-size="33" font-weight="800">Part 1 · Timing &amp; Input Interface (7474 + 74161×2 + PAUSE_NOT) → PULSE / X1 / X0</text>`);
 
     out.push(`<rect x="330" y="2690" width="880" height="190" rx="16" fill="rgba(16,185,129,0.09)" stroke="#10b981" stroke-width="4" stroke-dasharray="12 8"/>`);
-    out.push(`<text x="352" y="2730" fill="#34d399" font-size="25" font-weight="800">✓ Pure Moore Output ต่อตรง: S6 → LED_N และ S7 → LED_C</text>`);
+    out.push(`<text x="352" y="2730" fill="#34d399" font-size="25" font-weight="800">Right Box · S6 → LED_N และ S7 → LED_C</text>`);
 
     // Wires
     const dashTrace = ['IN_10_GATE','D0_OR'].includes(selectedInst) && currentView !== 'ledout'
@@ -543,7 +543,7 @@
     if (!tbody || !data || !data.symbols) return;
 
     const zoneBadge = {
-      stage1: '<span class="badge badge-blue">Stage 1 (ขวา)</span>',
+      stage1: '<span class="badge badge-blue">Part 1 · จับเวลา</span>',
       decode: '<span class="badge badge-slate">Decoder / Input</span>',
       fsm:    '<span class="badge badge-amber">Core IC</span>',
       d0:     '<span class="badge badge-green">บล็อก D0</span>',

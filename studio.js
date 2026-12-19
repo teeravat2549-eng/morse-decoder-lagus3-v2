@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'wire22-8a':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'wire22-8b':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     const w=r.wire;
@@ -14,7 +14,7 @@ window.createStudio = api => {
     if(eight)return /^(MORSE|PULSE|PRESS|DOT|DASH|X|NOT_X|PAUSE)/.test(w.net)?5:6;
     return [w.fromBoard,w.toBoard].some(b=>b.startsWith('R')||b==='L3')?6:5;
   };
-  const steps=['วางบอร์ดและ IC','รางไฟ','ไฟเลี้ยง IC','ปุ่มและ RC','Clock และตัวนับ','Right Box','Middle และ Left Box','LED และทวนสาย'];
+  const steps=['วางบอร์ดและ IC','รางไฟ','ไฟเลี้ยง IC','Part 1 · ปุ่มและ RC','Part 1 · Clock และตัวนับ','Part 1 · สร้าง X','Part 2 · Middle และ Left Box','Part 2 · Right Box และ LED'];
   // Prefer lower runs at actual crossings. Cyclic groups require threading before seating both legs.
   const segments=[];
   for(const r of records){
@@ -91,7 +91,7 @@ window.createStudio = api => {
     catch{window.open(location.href,'_blank','noopener')}
   };
   function showReview(ids){
-    if(ids.length)$('#notice').textContent='ตรวจแนวดัดใหม่ก่อนติ๊กซ้ำจาก v6 · '+ids.join(', ');
+    if(ids.length)$('#notice').textContent='ตรวจสายที่เปลี่ยนจาก '+(eight?'8a':'v6')+' ก่อนติ๊กซ้ำ · '+ids.join(', ');
   }
   showReview(api.review);
   const chosen=()=>ordered.filter(r=>($('#group').value===''||phase(r)===+$('#group').value||($('#group').value==='feed'&&r.wire.supplyPin))&&(!$('#todo').checked||!done.has(r.wire.id)));
@@ -113,7 +113,7 @@ window.createStudio = api => {
   $('#progress-file').onchange=async e=>{
     try{
       const data=JSON.parse(await e.target.files[0].text());
-      const old=!eight && data.layout===api.previousKey;
+      const old=data.layout===api.previousKey;
       if((!old && data.layout!==storageKey)||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
       const review=[];
       for(const id of data.wires){
@@ -174,7 +174,12 @@ window.createStudio = api => {
     }
     if(api.revised.has(r.wire.id)){
       const hint=document.createElement('p');
-      hint.textContent='v7 · ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย';
+      const notes={
+        W73:'GND จาก j16 ที่ต่อกับ W65 ไป g18 เพื่อเว้นที่ให้ LED N',
+        W268:'ไฟ N · K ที่ h21 ต่อผ่าน f21 ไป d13 ร่วมแถบกับ W267 และขา 1 ของ L4-U1 ถึง Y6N ขา 9 ของ L4-U2',
+        W270:'ไฟ C · K ที่ h24 ต่อผ่าน f24 ไป b15 ร่วมแถบกับ W269 และขา 3 ของ L4-U1 ถึง Y7N ขา 7 ของ L4-U2'
+      };
+      hint.textContent=revision+' · '+(eight && notes[r.wire.id] || 'ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย');
       note.append(hint);
     }
     if(r.thread)note.append('สอดสายร่วมกันก่อนกดขาทั้งสองด้านลงสุด ตรวจมุมด้านข้างประกอบ');
