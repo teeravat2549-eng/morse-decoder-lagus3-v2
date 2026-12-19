@@ -119,7 +119,7 @@
          TAB 1: OVERVIEW, PROFESSOR SPEC & LATEST PURE MOORE LAGUS3
     ================================================================= -->
     <section id="tab-overview" class="tab-panel active">
-      <p><a href="project-guide-th.md?rev=8b" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
+      <p><a href="project-guide-th.md?rev=8c" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
       <div class="card" id="digi-evidence-review" style="border-left:5px solid #059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
         <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (55 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
         <p style="margin:6px 0;">
@@ -1454,22 +1454,23 @@
       <div class="card" style="border-left:5px solid #1e40af; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#065f46 100%); color:#fff;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
           <div>
-            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32 · wire22-8b</h2>
+            <h2 style="color:#fff; margin-bottom:6px;">8.2 ผังต่อ Breadboard 8 แผ่นและแหล่ง Clock STM32 · wire22-8c</h2>
             <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">
               <strong style="color:#fde047;">STM32F103C8T6 · PA8 ที่ 4 Hz · IC 24 ตัว · 3 IC ต่อแผ่น</strong><br />
               กิ่ง DASH ของ D0 ใช้ IN_10 จาก L2-U3 ขา 8 ผ่าน W192 → W191 → W193 เข้า OR ที่ R1-U3 ขา 9 โดยตรง<br />
-Part 1 รับปุ่มที่ L1 และนับเวลาที่ L2/L3 · Part 2 เก็บ Q ที่ L1-U3 และแสดงผลบน L4 ระหว่าง U1 กับ U2<br />
+Part 1 รับปุ่มที่ L1 และนับเวลาที่ L2/L3 · Part 2 เก็บ Q ที่ L1-U3 และแสดงผลบน L4 ด้านซ้ายของ U1<br />
+              สายแข็ง 265 เส้นเมื่อรางแยกกลาง และ <a href="eight.html?layout=wire22-8c#loose" target="_blank" rel="noopener">สายลอย USB / STM32 อีก 5 เส้น</a> แยกจากใบตัด<br />
               ตอนลงโปรแกรมให้แยกบอร์ด STM32 ออกจากวงจรทดลอง ตอนเดินวงจรให้ถอดสายคอมพิวเตอร์และ ST-LINK แล้วใช้ที่ชาร์จ 5 V ตามผังจ่ายไฟ
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
-            <a class="btn btn-primary" href="eight.html?layout=wire22-8b" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
-            <a class="btn" href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8b" download style="background:white;color:#163945">ใบตัดครบ 270 เส้น (CSV)</a>
-            <a class="btn" href="eight.html?layout=wire22-8b#W193" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W193</a>
-<a class="btn" href="eight.html?layout=wire22-8b#W268" target="_blank" rel="noopener">L4 · ไฟ N · W268</a> <a class="btn" href="eight.html?layout=wire22-8b#W270" target="_blank" rel="noopener">L4 · ไฟ C · W270</a>
-            <a class="btn" href="eight.html?layout=wire22-8b#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
-            <a class="btn" href="eight-ic-map.svg?layout=wire22-8b" target="_blank" download="eight-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
-            <a class="btn" href="eight.html?layout=wire22-8b#assembly" target="_blank" rel="noopener" style="background:white;color:#163945">ขาไฟ 24 IC</a>
+            <a class="btn btn-primary" href="eight.html?layout=wire22-8c" target="_blank" rel="noopener" style="text-decoration:none; background:#10b981; border-color:#34d399; color:#052e16; font-weight:700;">🚀 เปิดเว็บ Breadboard 3D/2D เต็มจอ</a>
+            <a class="btn" href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8c" download style="background:white;color:#163945">ใบตัดสายแข็ง 265 เส้น (CSV)</a>
+            <a class="btn" href="eight.html?layout=wire22-8c#W193" target="_blank" rel="noopener" style="background:white;color:#163945">ตาม IN_10 เข้า OR · W193</a>
+<a class="btn" href="eight.html?layout=wire22-8c#W268" target="_blank" rel="noopener">L4 · ไฟ N · W268</a> <a class="btn" href="eight.html?layout=wire22-8c#W270" target="_blank" rel="noopener">L4 · ไฟ C · W270</a>
+            <a class="btn" href="eight.html?layout=wire22-8c#cut-choices" target="_blank" rel="noopener" style="background:white;color:#163945">เลือกจัมเปอร์ตามผลวัดราง</a>
+            <a class="btn" href="eight-ic-map.svg?layout=wire22-8c" target="_blank" download="eight-ic-map.svg" style="text-decoration:none; background:#fff; color:#0f172a; font-weight:700;">🖼️ ดาวน์โหลดผังตำแหน่ง IC (SVG)</a>
+            <a class="btn" href="eight.html?layout=wire22-8c#assembly" target="_blank" rel="noopener" style="background:white;color:#163945">ขาไฟ 24 IC</a>
           </div>
         </div>
       </div>
@@ -1480,15 +1481,15 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
         <p style="margin-top:0; color:var(--text-muted);">
           สาย VCC ทั้ง 24 ตัวขึ้นราง + ด้านบนจากแถว j และ GND ลงราง − ด้านล่างจากแถว a ตรงคอลัมน์ขาไฟแต่ละตัว เลือก “ขาไฟ IC” เพื่อดูทีละเส้น ทั้งสองด้านยาว 3 ช่องเท่ากัน
         </p>
-        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('eight-ic-map.svg?layout=wire22-8b','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 2×4) รุ่น STM32 PA8')">
-          <img src="eight-ic-map.svg?layout=wire22-8b" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
+        <div class="img-card" style="border-color:#059669; background:#f0fdf4; cursor:zoom-in;" onclick="openImgLightbox('eight-ic-map.svg?layout=wire22-8c','LAGUS3.bdf — ผังสรุป IC ครบ 24 ตัว (8 บอร์ด 2×4) รุ่น STM32 PA8')">
+          <img src="eight-ic-map.svg?layout=wire22-8c" alt="ตำแหน่ง IC 24 ตัว รุ่น STM32 PA8 แยกตามบอร์ด L1–L4 และ R1–R4" loading="lazy" style="width:100%; height:auto; display:block; border-radius:8px;" />
           <div class="img-cap">คลิกเพื่อขยายตำแหน่ง IC ขาไฟ และขาที่รับ Clock</div>
         </div>
         <div class="callout green" style="margin-top:12px; margin-bottom:0;">
           <strong>📌 สรุปข้อควรจำก่อนลงมือเสียบสายจริง:</strong>
           <ul style="margin:6px 0 0; padding-left:20px;">
             <li>ป้อนจุดและขีดด้วยปุ่ม Morse ผ่าน 74HC14 ส่วนปุ่ม RST แยกไปล้าง Q ที่ L1-U3 ขา 1 ผ่าน W223 ตัวรับ Clock และเกตส่วนที่เหลือใช้ 74LS ตรวจเบอร์และทิศขา 1 ก่อนเสียบ</li>
-            <li>Right Box บน L4 วางขา K ทางซ้าย ขา A ทางขวา ไฟ N ที่ h21/h22 และไฟ C ที่ h24/h25 ใส่ R 1.5 kΩ จาก top+22 ถึง j22 และ top+25 ถึง j25 ถอดไฟก่อนวัดขา K ถึง L4-U2 ขา 9 (N) และ 7 (C)</li>
+            <li>Right Box บน L4 วางขา K ทางซ้าย ขา A ทางขวา ไฟ N ที่ h3/h4 และไฟ C ที่ h8/h9 ใส่ R 1.5 kΩ จาก top+4 ถึง j4 และ top+9 ถึง j9 ถอดไฟก่อนวัดขา K ถึง L4-U2 ขา 9 (N) และ 7 (C)</li>
             <li>ผังใช้รางแยกกลาง วัดความต่อเนื่องขณะถอดไฟ และดูรูต้นทาง–ปลายทางของจัมเปอร์แต่ละเส้นในใบตัดสายแท็บ 8</li>
           </ul>
         </div>
@@ -1499,10 +1500,10 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
           <div>
             <h2 style="margin:0;color:#1e40af;">8.1 ผัง 8 แผ่น · 2D/3D และตัวจำลอง STM32 Clock 4 Hz</h2>
             <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.88rem;">
-              เลือก “ขาไฟ IC” เพื่อดูสายตรงทั้ง 48 เส้น · <a href="eight.html?layout=wire22-8b#assembly" target="_blank" rel="noopener">ตารางขาไฟ</a> · <a href="eight.html?layout=wire22-8b#example-n" target="_blank" rel="noopener">กด N ทีละ Clock</a> · <a href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener">ผังเดิม 6 แผ่น</a>
+              เลือก “ขาไฟ IC” เพื่อดูสายตรงทั้ง 48 เส้น · <a href="eight.html?layout=wire22-8c#assembly" target="_blank" rel="noopener">ตารางขาไฟ</a> · <a href="eight.html?layout=wire22-8c#example-n" target="_blank" rel="noopener">กด N ทีละ Clock</a> · <a href="breadboard.html?layout=wire22-v7" target="_blank" rel="noopener">ผังเดิม 6 แผ่น</a>
             </p>
           </div>
-          <a class="btn btn-primary no-print" href="eight.html?layout=wire22-8b" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
+          <a class="btn btn-primary no-print" href="eight.html?layout=wire22-8c" target="_blank" rel="noopener" style="text-decoration:none;">⛶ เปิดหน้านี้แบบเต็มจอ</a>
         </div>
         <div id="bb-iframe-host">
           <div style="padding:30px; text-align:center; background:#0b1120; color:#cbd5e1; border-radius:10px;">กำลังเตรียมโมเดล 3D Breadboard Planner...</div>
@@ -2325,7 +2326,7 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
           <p>เลือก Q ที่ 74175 จำอยู่ แล้วเทียบขาที่ลงต่ำบน L4 กับค่าไฟใน Quartus ใช้ซ้อมก่อนเปิดผลทดสอบของคุณในคลิป</p>
           <div class="study-actions" id="q-options" role="group" aria-label="เลือกสถานะปัจจุบัน Q"></div>
           <p id="q-output" aria-live="polite"></p>
-          <div class="study-actions"><a href="eight.html?layout=wire22-8b#W268" target="_blank" rel="noopener">N · L4 h21 → W268</a><a href="eight.html?layout=wire22-8b#W270" target="_blank" rel="noopener">C · L4 h24 → W270</a></div>
+          <div class="study-actions"><a href="eight.html?layout=wire22-8c#W268" target="_blank" rel="noopener">N · L4 h3 → W268</a><a href="eight.html?layout=wire22-8c#W270" target="_blank" rel="noopener">C · L4 h8 → W270</a></div>
         </div>
       </details>
       <div class="v14-workplace"><strong>เริ่มจากไฟ แล้วต่อภาครับปุ่ม</strong><p>9.1 วาดทางแยกจาก 74138 ทั้งแบบ Quartus และบนบอร์ด 9.2 ทดสอบวงจรแสดงผลในสำเนาโดยแยกแหล่งขับ Q เดิมออกก่อน ห้ามขับทับเอาต์พุต 74175 จากนั้นกลับมาดู VCD รวม 9.3 ต่อ Part 1 ส่ง X เข้า Left และทดสอบจากปุ่มจนถึงไฟ</p></div>
@@ -2335,12 +2336,12 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
 <h4>ทำไมใช้ Decoder ร่วมกันได้</h4>
 <p>การเลือกสถานะใช้ Q เท่านั้น แม้ X เปลี่ยนจน D เปลี่ยน ค่าที่ถอดจาก Q ยังเดิมจนถึงขอบที่รับ D หรือล้างด้วย Reset ตรวจไฟจากตารางนี้ แล้วบันทึกผลที่ทดลองแยกไว้ต่างหาก</p>
 <table style="width:100%;text-align:center"><thead><tr><th>Q</th><th>Y6N / Y7N</th><th>LED_N / LED_C</th><th>คาดว่า</th></tr></thead><tbody><tr><td>000–101</td><td>1 / 1</td><td>0 / 0</td><td>ดับทั้งคู่</td></tr><tr><td>110</td><td>0 / 1</td><td>1 / 0</td><td>N ติด</td></tr><tr><td>111</td><td>1 / 0</td><td>0 / 1</td><td>C ติด</td></tr></tbody></table>
-<p>บน L4 ไฟ N ใช้ K ที่ h21 ผ่าน W268 และ W267 ไป L4-U2 ขา 9 ไฟ C ใช้ K ที่ h24 ผ่าน W270 และ W269 ไปขา 7 ทั้งคู่ใช้ทางเข้าของ L4-U1 ร่วมกับสายจาก Decoder</p>
+<p>บน L4 ไฟ N ใช้ K ที่ h3 ผ่าน W268 และ W267 ไป L4-U2 ขา 9 ไฟ C ใช้ K ที่ h8 ผ่าน W270 และ W269 ไปขา 7 ทั้งคู่ใช้ทางเข้าของ L4-U1 ร่วมกับสายจาก Decoder</p>
           <h4>จะเปลี่ยนปุ่มเส้นเดียวเป็น DOT, DASH และ END ได้อย่างไร?</h4>
           <p>ถ้าดูปุ่มตอนปล่อยจะอ่านได้ 0 ทั้งตอนที่เพิ่งปล่อยและตอนที่วางมือไว้นานแล้ว 7474 จึงเก็บระดับที่เคยอ่านไว้เป็น MORSE_PREV เมื่อค่านี้เป็น 1 แต่ปุ่มปัจจุบันเป็น 0 จะได้ <code>PULSE = MORSE_PREV · ¬Morse_In</code> ช่วงนี้เริ่มตอนปล่อยและจบเมื่อขอบถัดไปอ่านว่าปล่อย ถ้าแตะแล้วปล่อยระหว่างขอบจนไม่เคยอ่านว่ากด ก็อาจไม่มี PULSE</p>
           <p>ขณะที่กด PRESS_COUNT นับขอบขึ้น ถ้านับได้ 1–3 ขอบแล้วปล่อยจึงส่ง DOT ถ้าถึง 4 ให้เก็บผลว่าเป็น DASH และหยุดนับ เพื่อไม่ให้การกดนานทำให้ตัวนับวนกลับมาเป็นค่าของจุด เมื่อปล่อยจึงใช้ PULSE ส่งผลเพียงครั้งเดียว ตัวนับพักวัดอีกเรื่องหนึ่ง คือช่วงที่ไม่มีสัญลักษณ์ถัดมา จึงมี PAUSE_COUNT แยกจากตัวนับกด</p>
           <p>ลองส่ง N ด้วย Clock 4 Hz หนึ่งคาบเท่ากับ 250 ms กดขีด 4 คาบ ปล่อยคั่น 2 คาบ กดจุด 2 คาบ แล้วปล่อย 10 คาบ ตรวจที่ขอบที่ 8 หลังปล่อยจุด ตัวนับพักแตะ 8 และหยุด ทำให้ X=11 ขณะที่ Q ยังเป็น S2 ขอบที่ 9 รับ END จึงเข้า S6 เปิดไฟ N ขอบที่ 10 ยังเห็นตัวนับเป็น 8 และไฟยังติด</p>
-          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="eight.html?layout=wire22-8b#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
+          <p>ที่คุณเว้น 10 คาบคือให้เวลาทดสอบ 2.5 วินาทีบนบอร์ด ส่วนในไฟล์ Waveform ที่ใช้คาบ 100 ns ช่วงทดสอบ 10 คาบยาว 1,000 ns วิธีเทียบสองกราฟคือไล่ขอบและค่าที่อ่านได้ในลำดับเดียวกัน <a href="eight.html?layout=wire22-8c#example-n">เปิดตัวอย่างกด N แล้วเทียบขอบที่ 8–10 ในแท็บ 8</a></p>
         </div>
       </details>
           <details class="v14-stage" open>
@@ -2815,8 +2816,8 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
 
   <script src="lagus3_data.js?rev=direct10"></script>
   <script src="signal_glossary.js?rev=direct10"></script>
-  <script src="lab-core.js"></script><script src="app.js?rev=8b"></script>
-  <script src="woner_ui.js?rev=8b"></script>
+  <script src="lab-core.js"></script><script src="app.js?rev=8c"></script>
+  <script src="woner_ui.js?rev=8c"></script>
   <script>
     (function () {
       const navigation = document.querySelector('.tab-nav-wrap');
@@ -2889,7 +2890,7 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
         const host = document.getElementById('bb-iframe-host');
         if (!host || host.dataset.loaded) return;
         host.dataset.loaded = '1';
-        host.innerHTML = '<iframe allowfullscreen src="eight.html?layout=wire22-8b" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
+        host.innerHTML = '<iframe allowfullscreen src="eight.html?layout=wire22-8c" style="width:100%; height:clamp(760px,92vh,1100px);border:1px solid #ccd9e5; border-radius:10px; background:#0b1120;" title="LAGUS3 8-Board 3D/2D Breadboard Planner"></iframe>';
       }
       const origSwitch = window.switchTab;
       if (typeof origSwitch === 'function') {
@@ -2996,5 +2997,5 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
     });
     window.addEventListener('hashchange', openLinkedTab);
   </script>
-<link rel="stylesheet" href="study.css?rev=8b"><script src="study.js?layout=wire22-8b&rev=8b"></script><script src="study-trace.js?layout=wire22-8b&rev=8b"></script></body>
+<link rel="stylesheet" href="study.css?rev=8c"><script src="study.js?layout=wire22-8c&rev=8c"></script><script src="study-trace.js?layout=wire22-8c&rev=8c"></script></body>
 </html>

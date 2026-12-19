@@ -3,9 +3,10 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'wire22-8b':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'wire22-8c':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
+    if(r.loose)return 8;
     const w=r.wire;
     if(/GND|VCC/.test(w.net))return w.kind==='rail'||w.kind==='supply'?1:2;
     if(/MORSE_RAW|RST_N/.test(w.net))return 3;
@@ -15,10 +16,12 @@ window.createStudio = api => {
     return [w.fromBoard,w.toBoard].some(b=>b.startsWith('R')||b==='L3')?6:5;
   };
   const steps=['วางบอร์ดและ IC','รางไฟ','ไฟเลี้ยง IC','Part 1 · ปุ่มและ RC','Part 1 · Clock และตัวนับ','Part 1 · สร้าง X','Part 2 · Middle และ Left Box','Part 2 · Right Box และ LED'];
+  if(eight) steps.push('สายลอย · USB และ STM32');
   // Prefer lower runs at actual crossings. Cyclic groups require threading before seating both legs.
   const segments=[];
   for(const r of records){
     r.under=new Set();
+    if(r.loose) continue;
     r.path.slice(1).forEach(([x,y,z],i)=>{
       const [a,h,b]=r.path[i];
       if(h===y)segments.push({r,y,l:Math.min(x,a),right:Math.max(x,a),t:Math.min(z,b),bottom:Math.max(z,b)});
@@ -55,7 +58,7 @@ window.createStudio = api => {
     <aside id="wire-inspector"></aside><aside id="monitor"></aside>
   </div>
   <div id="player"></div>
-  <div class="studio-status"><strong>${model.boards.length} บอร์ด　24 IC　${records.length} สาย</strong><span><i></i>VCC　<i></i>GND　<i></i>CLK　<i></i>Signal</span><output id="zoom"></output></div>
+  <div class="studio-status"><strong>${model.boards.length} บอร์ด　24 IC　${records.length} สาย${eight?" (ลอย 5)":""}</strong><span><i></i>VCC　<i></i>GND　<i></i>CLK　<i></i>Signal</span><output id="zoom"></output></div>
   <div id="assembly-tools">
     <select id="group" aria-label="กลุ่มสาย"><option value="">ทุกกลุ่ม · เรียงตามจุดไขว้</option>${steps.map((s,i)=>`<option value="${i}">${i+1} · ${s}</option>`).join('')}</select>
     <label><input type="checkbox" id="todo"> เฉพาะที่เหลือ</label><progress id="completed" max="${records.length}"></progress><span id="total"></span>
@@ -75,7 +78,16 @@ window.createStudio = api => {
     feeds.textContent='ขาไฟ IC';
     feeds.title='เลือกสาย VCC และ GND ทั้ง 24 ตัว';
     feeds.onclick=()=>{switchTo('wire',false);clearFilter();$('#group').value='feed';$('#todo').checked=false;move(0)};
-    $('#angles').append(feeds);
+    const leads=document.createElement('button');
+    leads.id='toggle-leads';
+    leads.title='เปิดหรือซ่อนสายลอย 5 เส้น สายที่กำลังเลือกยังแสดงอยู่';
+    const label=on=>{
+      leads.setAttribute('aria-pressed',on);
+      leads.textContent=on?'ซ่อนสายลอย':'แสดงสายลอย';
+    };
+    label(true);
+    leads.onclick=()=>label(api.toggleLeads());
+    $('#angles').append(feeds,leads);
   }
   const extra=document.createElement('details');
   extra.innerHTML='<summary>ตัวกรองและรายละเอียดการตัดสาย</summary>';
@@ -91,7 +103,7 @@ window.createStudio = api => {
     catch{window.open(location.href,'_blank','noopener')}
   };
   function showReview(ids){
-    if(ids.length)$('#notice').textContent='ตรวจสายที่เปลี่ยนจาก '+(eight?'8a':'v6')+' ก่อนติ๊กซ้ำ · '+ids.join(', ');
+    if(ids.length)$('#notice').textContent='ตรวจสายที่เปลี่ยนจากรุ่นก่อนอีกครั้งก่อนติ๊กซ้ำ · '+ids.join(', ');
   }
   showReview(api.review);
   const chosen=()=>ordered.filter(r=>($('#group').value===''||phase(r)===+$('#group').value||($('#group').value==='feed'&&r.wire.supplyPin))&&(!$('#todo').checked||!done.has(r.wire.id)));
@@ -156,12 +168,13 @@ window.createStudio = api => {
     $$('[data-board]').forEach(b=>b.setAttribute('aria-pressed',[r.fromBoard,r.toBoard].includes(b.dataset.board)));
     side.innerHTML=`<h2>${w.id} <small>${w.net}</small></h2>
       ${[w.fromLabel,w.toLabel].map((s,i)=>`<button class="point" data-end="${i}"><b>${i?'B':'A'}</b> ${s} <small>${esc(r.devices[i]||'รางไฟ').replace(/74(?:HC|LS)\w+ /g,'')}</small></button>`).join('')}
+      ${r.loose?`<p><b>สายลอย · USB / STM32</b></p><p>${r.instructions}</p><p>แนวโค้งใช้แสดงจุดต่อ ไม่รวมในใบตัด 22 AWG ถอดไฟก่อนย้ายสาย</p>`:`
       <div id="bend"></div><div class="cut"><span>ระยะบนผิวตามแกน X/Z</span><b>${r.sections.filter(v=>v.axis!==1).reduce((s,v)=>s+v.n,0).toFixed(2)} mm</b></div><div class="cut"><span>22 AWG · ตัดรวม</span><b>${r.cut.toFixed(2)} mm</b></div>
       <div class="cut"><span>แกนสายสูงสุด</span><b>${r.maxY.toFixed(2)} mm</b></div>
-      <div class="cut"><span>${r.sections.length-1} มุม · ${steps[phase(r)]}</span><button id="bend-step">ดัดทีละท่อน</button></div>
+      <div class="cut"><span>${r.sections.length-1} มุม · ${steps[phase(r)]}</span><button id="bend-step">ดัดทีละท่อน</button></div>`}
       <div id="bend-text"></div><div class="wire-step"><button id="back" aria-label="สายก่อนหน้า">←</button><button id="done"></button><button id="forward" aria-label="สายถัดไป">→</button></div>
       <div id="cross-note"></div>
-      <details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`;
+      ${r.loose?'':`<details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`}`;
     const note=$('#cross-note');
     if(eight && w.supplyPin){
       note.textContent=w.supplyPin.replace('.', ' ขา ')+' · '+(w.net==='VCC'?'ขึ้นราง + ด้านบน':'ลงราง − ด้านล่าง')+' ตรงคอลัมน์เดียวกัน';
@@ -172,12 +185,12 @@ window.createStudio = api => {
       hint.textContent='IN_10 · L2-U4 ขา 8 → W184 → R2 แถบ f–j40 → W183 → R1-U4 ขา 9 ตรงกับ D0_OR.IN3 ใน Quartus';
       note.append(hint);
     }
-    if(api.revised.has(r.wire.id)){
+    if(!r.loose && api.revised.has(r.wire.id)){
       const hint=document.createElement('p');
       const notes={
-        W73:'GND จาก j16 ที่ต่อกับ W65 ไป g18 เพื่อเว้นที่ให้ LED N',
-        W268:'ไฟ N · K ที่ h21 ต่อผ่าน f21 ไป d13 ร่วมแถบกับ W267 และขา 1 ของ L4-U1 ถึง Y6N ขา 9 ของ L4-U2',
-        W270:'ไฟ C · K ที่ h24 ต่อผ่าน f24 ไป b15 ร่วมแถบกับ W269 และขา 3 ของ L4-U1 ถึง Y7N ขา 7 ของ L4-U2'
+        W65:'เดิน GND คร่อม W268 และ W270 ตรงคอลัมน์ 11 บน L4',
+        W268:'ไฟ N · K ที่ h3 ต่อผ่าน f3 ไป b13 ร่วมแถบกับ W267 และขา 1 ของ L4-U1 ถึง Y6N ขา 9 ของ L4-U2',
+        W270:'ไฟ C · K ที่ h8 ต่อผ่าน f8 ไป d15 ร่วมแถบกับ W269 และขา 3 ของ L4-U1 ถึง Y7N ขา 7 ของ L4-U2'
       };
       hint.textContent=revision+' · '+(eight && notes[r.wire.id] || 'ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย');
       note.append(hint);
@@ -195,8 +208,10 @@ window.createStudio = api => {
       note.append(below);
     }
     let step=0;
-    bend(r);
-    $('#bend-step').onclick=()=>bend(r,++step>r.sections.length?(step=1):step);
+    if(!r.loose){
+      bend(r);
+      $('#bend-step').onclick=()=>bend(r,++step>r.sections.length?(step=1):step);
+    }
     $$('[data-end]').forEach(b=>b.onclick=()=>fly([r.path.at(+b.dataset.end?-1:0)]));
     $('#back').onclick=()=>move(-1);$('#forward').onclick=()=>move(1);
     $('#done').onclick=()=>{

@@ -224,7 +224,7 @@
   waveform(time);
   // 7. Follow-up questions keep the same topic while moving from reason to evidence.
   const drills=[
-    [['ทำไมแยกวงจรเป็นสองส่วน','ปุ่มบอกระดับ แต่ต้องรู้ทั้งระยะกดและลำดับ Part 1 จึงสร้าง X ให้ FSM ใน Part 2'],['ทำไมไม่ส่ง X เข้า 74175 เลย','จุดเดียวกันพาไปคนละสถานะได้ Left Box ต้องดู Q กับ X เพื่อหา D ก่อน'],['ถ้า 74138 อยู่ใน Left Box แล้ว Right Box ใช้อะไร','ผมแยก Y6N กับ Y7N จาก Decoder เดิมไปขับไฟ ขา K ที่ L4 h21 และ h24 ติดเมื่อขานั้นลงต่ำ']],
+    [['ทำไมแยกวงจรเป็นสองส่วน','ปุ่มบอกระดับ แต่ต้องรู้ทั้งระยะกดและลำดับ Part 1 จึงสร้าง X ให้ FSM ใน Part 2'],['ทำไมไม่ส่ง X เข้า 74175 เลย','จุดเดียวกันพาไปคนละสถานะได้ Left Box ต้องดู Q กับ X เพื่อหา D ก่อน'],['ถ้า 74138 อยู่ใน Left Box แล้ว Right Box ใช้อะไร','ผมแยก Y6N กับ Y7N จาก Decoder เดิมไปขับไฟ ขา K ที่ L4 h3 และ h8 ติดเมื่อขานั้นลงต่ำ']],
     [['ทำไมมีปุ่มเดียวแต่ FSM ใช้สองบิต','เราต้องแยกสี่เหตุการณ์ WAIT, DOT, DASH, END จึงเลือกสองบิต'],['ทำไมต้องรอ END หลังขีดจุด','N เป็นส่วนต้นของ C ถ้ายืนยันตอนนี้ C จะเปิดไฟ N ผิดจังหวะ'],['ถ้ากดต่อจาก S2 ด้วยขีดจะได้อะไร','X=10 เตรียม D=011 เมื่อรับแล้ว Q เป็น S3 ไฟยังดับ']],
     [['ทำไมใช้ Counter สองตัว','ต้องวัดช่วงกดและช่วงปล่อยด้วยจุดหยุดคนละค่า'],['ทำไมเลือก QC และ QD','QC ขึ้นครั้งแรกที่ 4 ส่วน QD ที่ 8 แล้วใช้สัญญาณกลับคุม Enable'],['QC เป็น 0 แล้วได้ DOT เสมอไหม','ต้องมี PULSE ด้วย การแตะ 0 ขอบส่งสัญลักษณ์ไม่ได้ แต่อาจล้างตัวนับพัก']],
     [['ทำไมไฟค้างระหว่างกด','ต้องรู้ก่อนว่ากดนานเท่าไร จึงจำแนกตอนปล่อย'],['ไฟ C ดับที่เวลาใดใน VCD','ปล่อยที่ 3,100 ns รับ DASH ที่ 3,150 ns ทำให้ไป S1'],['ทำไม Reset ขณะกดขีดค้างจึงอาจยังไป S1','RST_N ล้างเฉพาะ Q ถ้าปล่อย RST ก่อนปล่อย Morse ภาคจับเวลายังส่งขีดได้']],
@@ -389,12 +389,12 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="eight.html?layout=wire22-8b#W219">PULSE · W219</a>
-    <a target="_blank" href="eight.html?layout=wire22-8b#W218">PULSE · W218</a>
-    <a target="_blank" href="eight.html?layout=wire22-8b#W184">DOT_VALID · W184</a>
-    <a target="_blank" href="eight.html?layout=wire22-8b#W268">L4 · N · W268</a>
-    <a target="_blank" href="eight.html?layout=wire22-8b#W270">L4 · C · W270</a>
-    <a target="_blank" href="eight.html?layout=wire22-8b#sim">กด N ทีละขอบ</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#W219">PULSE · W219</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#W218">PULSE · W218</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#W184">DOT_VALID · W184</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#W268">L4 · N · W268</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#W270">L4 · C · W270</a>
+    <a target="_blank" href="eight.html?layout=wire22-8c#sim">กด N ทีละขอบ</a>
     </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L3-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{

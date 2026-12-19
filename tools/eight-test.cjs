@@ -11,9 +11,9 @@ const report=checkSixBoardRoutes(SIX_MODEL,SIX_PATHS);
 assert.deepEqual(report,SIX_ROUTE_REPORT);
 assert.ok(report.ok && report.maxHeight<=4 && report.minClearance>=1.6);
 const {wires,links,boards}=SIX_MODEL;
-assert.deepEqual(SIX_REVISED_WIRES, ['W73','W221','W222','W267','W268','W270']);
+assert.deepEqual(SIX_REVISED_WIRES, [1,2,16,65,68,69,72,84,85,133,138,143,147,169,178,210,221,227,241,253,267,268,270].map(n=>'W'+n));
 assert.equal(wires.filter(w=>/^[LR]/.test(w.fromBoard) && /^[LR]/.test(w.toBoard) && w.fromBoard!==w.toBoard).length,67);
-for(const [id,a,b] of [['W73','j16','g18'],['W268','f21','d13'],['W270','f24','b15']]){
+for(const [id,a,b] of [['W73','j16','g18'],['W268','f3','b13'],['W270','f8','d15']]){
   const wire=wires.find(w=>w.id===id);
   assert.deepEqual([wire.fromLabel,wire.toLabel],['L4 '+a,'L4 '+b]);
 }
@@ -49,7 +49,7 @@ assert.ok(!optional.includes('W16'));
   await frame.locator('.studio-status strong').waitFor();
   assert.match(await frame.locator('.studio-status strong').innerText(),/8 บอร์ด.*270/);
   assert.equal(await p.locator('img[src^="eight-ic-map"]').evaluate(async img=>{await img.decode();return img.naturalWidth}),1560);
-  await p.goto(site+'eight.html?layout=wire22-8b',{waitUntil:'domcontentloaded'});
+  await p.goto(site+'eight.html?layout=wire22-8c',{waitUntil:'domcontentloaded'});
   await p.getByRole('button',{name:'ขาไฟ IC',exact:true}).click();
   assert.deepEqual(await p.evaluate(()=>SIX_MODEL),SIX_MODEL);
   assert.deepEqual(await p.evaluate(()=>SIX_PATHS),SIX_PATHS);
@@ -72,18 +72,31 @@ assert.ok(!optional.includes('W16'));
   const read=async()=>{const next=p.waitForEvent('download');await p.click('#rail-export');return fs.readFileSync(await (await next).path(),'utf8').trim().split(/\r?\n/)};
   const rows=await read();
   assert.deepEqual(rows,fs.readFileSync('LAGUS3-eight-wire-cuts.csv','utf8').trim().split(/\r?\n/));
+  assert.equal(rows.length,266);
+  assert.equal(report.looseCount,5);
+  assert.equal(await p.locator('#loose-list tr').count(),5);
+  await p.click('#toggle-leads');
+  assert.equal(await p.innerText('#toggle-leads'),'แสดงสายลอย');
+  for(const w of wires.filter(w=>w.loose)){
+    assert.ok(!rows.some(row=>row.startsWith('"'+w.id+'",')));
+    await p.locator('#loose-list a[href="#'+w.id+'"]').evaluate(a=>a.click());
+    const label=await p.innerText('#wire-inspector');
+    assert.ok(label.includes(w.fromLabel)&&label.includes(w.toLabel)&&label.includes('สายลอย'));
+    assert.equal(await p.locator('#bend-step').count(),0);
+  }
+  await p.click('#toggle-leads');
   const boxes=p.locator('#rail-checks input');
   assert.deepEqual(await boxes.evaluateAll(bs=>bs.map(b=>b.value)),optional);
   await boxes.evaluateAll(bs=>bs.forEach(b=>b.click()));
   assert.deepEqual(await read(),rows.filter(row=>!optional.includes(row.split('"')[1])));
   // Import the previous revision without reusing marks for changed paths.
   const prior=['W101',...SIX_REVISED_WIRES];
-  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8a',JSON.stringify(list)),prior);
+  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8b',JSON.stringify(list)),prior);
   await p.reload({waitUntil:'domcontentloaded'});
   await p.click('[data-studio=wire]');
   assert.match(await p.innerText('#total'),/1 \/ 270/);
   for(const id of SIX_REVISED_WIRES)assert.ok((await p.textContent('#notice')).includes(id));
-  for(const [id,hole,label] of [['W268','L4 f21','LED-N'],['W270','L4 f24','LED-C']]){
+  for(const [id,hole,label] of [['W268','L4 f3','LED-N'],['W270','L4 f8','LED-C']]){
     await p.locator('#cut-choices a[href="#'+id+'"]').first().evaluate(a=>a.click());
     const text=await p.innerText('#wire-inspector');
     assert.ok(text.includes(hole) && text.includes(label+' ขา K'));
@@ -91,6 +104,6 @@ assert.ok(!optional.includes('W16'));
     assert.equal(await p.getByLabel('ต่อสาย '+id+' แล้ว',{exact:true}).isChecked(),false);
   }
   assert.deepEqual(errors,[]);
-  console.log('8 panels / 48 straight power links / 270 cut rows / 17 optional bridges / 0 redundant wires (split rails)');
+  console.log('8 panels / 48 straight power links / 265 cut rows + 5 detachable leads / 17 optional bridges / 0 redundant wires (split rails)');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

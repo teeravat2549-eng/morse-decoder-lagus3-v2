@@ -163,22 +163,30 @@
         report.errors.push({wire:wire.id, issue:'invalid point'}); return;
       }
       report.routed++;
+      // Removable leads have real terminals but their free span is illustrative.
+      // Check clearances in 3D without billing them as bent 22 AWG jumpers.
+      const loose = wire.loose === true;
+      if (loose) report.looseCount = (report.looseCount || 0) + 1;
       const last = path.length - 1;
       for (const [p, terminal] of [[path[0],wire.from], [path[last],wire.to]]) {
         if (Math.abs(p[0]-terminal[0])+Math.abs(p[2]-terminal[1])+Math.abs(p[1]) > EPS)
           report.errors.push({wire:wire.id, issue:'terminal mismatch'});
       }
-      const policy=footprintPolicy(model,wire);
+      const policy=loose ? null : footprintPolicy(model,wire);
       let wireLength = 0, bridge = 0, crossings=0;
       for (let j = 1; j <= last; j++) {
         const a = path[j-1], b = path[j], bounds = box(a,b);
         const changes = [0,1,2].filter(axis => Math.abs(a[axis]-b[axis]) > EPS);
-        if (changes.length !== 1 || ((j === 1 || j === last) && changes[0] !== 1))
+        const terminalSegment = j===1 || j===last;
+        if (!changes.length || (!loose && changes.length!==1) ||
+            (terminalSegment && (changes.length!==1 || changes[0]!==1)))
           report.errors.push({wire:wire.id, segment:j, issue:'invalid bend or insertion'});
         const length = Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
-        wireLength += length;
-        report.maxHeight = Math.max(report.maxHeight,bounds[3]);
-        if (changes[0] !== 1 && bounds[2] > BASE+EPS) {
+        if (!loose) {
+          wireLength += length;
+          report.maxHeight = Math.max(report.maxHeight,bounds[3]);
+        }
+        if (!loose && changes[0] !== 1 && bounds[2] > BASE+EPS) {
           bridge += length; report.elevatedLength += length;
           report.maxBridgeLength = Math.max(report.maxBridgeLength,bridge);
         }
@@ -207,7 +215,7 @@
           for (const leg of lead.segments) {
             const lower = distance2(bounds,leg.bounds);
             if (lower>Math.max(leadMin2,sq(LEAD_GAP))+EPS) continue;
-            const d = leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
+            const d = loose || leg.diagonal ? segmentDistance2(a,b,leg.a,leg.b) : lower;
             if (d<leadMin2) {
               leadMin2 = d; report.closestLead = [wire.id,lead.part.id,lead.pin.label];
             }
@@ -215,7 +223,7 @@
               component:lead.part.id,pin:lead.pin.label,clearance:Math.sqrt(d)});
           }
         }
-        segments.push({wi, bounds, j});
+        segments.push({wi, bounds, j, loose, a, b});
       }
       report.boardCrossings+=crossings;
       if (policy && crossings!==policy.expected)
@@ -235,7 +243,7 @@
             report.errors.push({wire:model.wires[a.wi].id, segments:[a.j,b.j], issue:'self-intersection'});
           continue;
         }
-        const d = distance2(a.bounds,b.bounds);
+        const d = a.loose || b.loose ? segmentDistance2(a.a,a.b,b.a,b.b) : distance2(a.bounds,b.bounds);
         if (d < min2) {
           min2 = d; report.closestPair = [model.wires[a.wi].id,model.wires[b.wi].id];
         }

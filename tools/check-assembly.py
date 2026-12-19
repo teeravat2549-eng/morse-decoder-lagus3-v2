@@ -1,7 +1,7 @@
 """Audit the shipped assembly, or pass MODEL.json PATHS.json for a candidate.
 
 py -3 tools/check-assembly.py [MODEL PATHS] [--endpoints]
-py -3 tools/check-assembly.py --eight   # wire22-8b including CSV
+py -3 tools/check-assembly.py --eight   # wire22-8c including CSV
 The optional JSON endpoint ledger names parts sharing each socket's metal strip.
 """
 import argparse
@@ -111,7 +111,7 @@ def layout_check(model):
     for switch, col in (("MORSE", 50), ("RST", 57)):
         passive_holes[switch] = ("L1", {f"{i+1}{r}": f"{r}{col+2*i}"
                                         for i in range(2) for r in "ef"})
-    led_board, columns = ("L4", (22, 25)) if eight else ("L3", (52, 58))
+    led_board, columns = ("L4", (4, 9)) if eight else ("L3", (52, 58))
     for letter, col in zip("NC", columns):
         cathode = col - 1 if eight else col + 1
         passive_holes["LED-"+letter] = (led_board, {"A": f"h{col}", "K": f"h{cathode}"})
@@ -206,9 +206,14 @@ def check_paths(wires, paths, footprints, eight=False):
         for i, (a, b) in enumerate(zip(path, path[1:]), 1):
             segments += 1
             axes = [k for k in range(3) if abs(a[k] - b[k]) > 1e-6]
-            require(len(axes) == 1, f"{w['id']}: non-orthogonal or empty segment {i}")
+            if w.get("loose"):
+                require(axes and min(a[1], b[1]) >= 0, f"{w['id']}: invalid lead")
+                require(axes == [1] if i in (1, len(path)-1) else min(a[1], b[1]) >= 6,
+                        f"{w['id']}: check connector exit or free span")
+            else:
+                require(len(axes) == 1, f"{w['id']}: non-orthogonal or empty segment {i}")
             axis = axes[0]
-            if axis != 1:
+            if not w.get("loose") and axis != 1:
                 require(abs(b[axis] - a[axis]) > 2.54 + 1e-6,
                         f"{w['id']}: planar run of one pitch or less at segment {i}")
             if (not eight and w["id"] in {"W97","W172","W209"}) or (eight and
@@ -252,9 +257,10 @@ def compare_controls(bdf, assembly):
 def check_csv(path, model, paths):
     with path.open(encoding="utf-8-sig", newline="") as source:
         rows = list(csv.DictReader(source))
+    wires, paths = zip(*[(w,p) for w,p in zip(model["wires"],paths) if not w.get("loose")])
     require(len(rows) == len(paths), "Cut list row count")
     cut_total = 0
-    for row, w, points in zip(rows, model["wires"], paths):
+    for row, w, points in zip(rows, wires, paths):
         for header, key in (("สาย", "id"), ("เน็ต", "net"), ("ประเภท", "kind"),
                             ("บอร์ดต้น", "fromBoard"), ("บอร์ดปลาย", "toBoard"),
                             ("จุดเสียบ A", "fromLabel"), ("จุดเสียบ B", "toLabel")):
@@ -273,7 +279,12 @@ def check_csv(path, model, paths):
         for a, b in zip(points, points[1:]):
             diff = [y-x for x, y in zip(a, b)]
             axes = [i for i, d in enumerate(diff) if abs(d) > 1e-7]
-            require(len(axes) == 1, f"{w['id']}: off-axis or duplicate cut waypoint")
+            if w.get("loose"):
+                require(axes and min(a[1], b[1]) >= 0, f"{w['id']}: invalid lead")
+                require(axes == [1] if i in (1, len(path)-1) else min(a[1], b[1]) >= 6,
+                        f"{w['id']}: check connector exit or free span")
+            else:
+                require(len(axes) == 1, f"{w['id']}: off-axis or duplicate cut waypoint")
             axis = axes[0]
             direction = ("+" if diff[axis] > 0 else "−") + "XYZ"[axis]
             length = abs(diff[axis])
@@ -327,6 +338,11 @@ def main():
                 col = pin['hole'].split(' ')[1][1:]
                 require(w['fromStrip']==pin['strip'] and w['net']==net and
                         w['toLabel']==part['board']+' '+row+col and w['from'][0]==w['to'][0],ident+' '+net)
+    if eight:
+        harness = {w["id"]: (w["fromLabel"],w["toLabel"]) for w in model["wires"] if w.get("loose")}
+        require(harness == {"W1": ("USB GND1","STM32 GND"), "W2": ("USB GND2","L1 top-4"),
+                            "W84": ("USB VBUS1","STM32 5V"), "W85": ("USB VBUS2","L1 top+4"),
+                            "W138": ("L1 d24","STM32 PA8")}, "Detachable harness")
     physical = electric["check_contacts"](model)
     ledger = trace_endpoints(model, parts)
     plan = check_paths(model["wires"], paths, footprints, eight)
