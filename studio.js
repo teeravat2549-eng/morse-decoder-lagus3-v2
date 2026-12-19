@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'wire22-8c':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'wire22-8d':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     if(r.loose)return 8;
@@ -125,11 +125,11 @@ window.createStudio = api => {
   $('#progress-file').onchange=async e=>{
     try{
       const data=JSON.parse(await e.target.files[0].text());
-      const old=data.layout===api.previousKey;
-      if((!old && data.layout!==storageKey)||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
+      const recheck=api.rechecks.get(data.layout);
+      if(!recheck||!Array.isArray(data.wires)||!data.wires.every(record))throw Error();
       const review=[];
       for(const id of data.wires){
-        if(old && api.revised.has(id) && !done.has(id))review.push(id);
+        if(recheck.has(id) && !done.has(id))review.push(id);
         else done.add(id);
       }
       save();$('#notice').textContent='รวมรายการแล้ว';showReview(review);
@@ -185,9 +185,15 @@ window.createStudio = api => {
       hint.textContent='IN_10 · L2-U4 ขา 8 → W184 → R2 แถบ f–j40 → W183 → R1-U4 ขา 9 ตรงกับ D0_OR.IN3 ใน Quartus';
       note.append(hint);
     }
-    if(!r.loose && api.revised.has(r.wire.id)){
+    if(!r.loose && (api.revised.has(w.id) || (eight && ['W65','W268','W270'].includes(w.id)))){
       const hint=document.createElement('p');
       const notes={
+        W56:'GND · ย้ายจาก b14 และ b17 ไปแถว c ทั้งสองปลาย เสียบตรงขนานกับ W137 โดยเว้นหนึ่งช่วงรู',
+        W167:'ย้ายปลาย A จาก d50 ไป c50 เพื่อลดช่วงที่ซ้อนกับ W161 วาง W167 ราบก่อนยก W161 ข้าม',
+        W180:'ย้ายปลาย A จาก c18 ไป d18 ให้ช่วงแรกแยกจาก W179 ส่วนปลาย B ยังอยู่ที่ h17',
+        W203:'คงรูเดิมทั้งสองปลาย เลื่อนช่วงยาวจากคอลัมน์ 8 ไปคอลัมน์ 7 เพื่อหลบ W202',
+        W220:'Q0 · ย้ายปลาย B จาก L4 d29 ไป c29 ยกเฉพาะช่วงคอลัมน์ 27 บน L4 แล้วลดลงก่อนเลี้ยวเข้ารู',
+        W255:'X0 · ย้ายปลาย B จาก g46 ไป h46 แยกช่วงท้ายออกจาก W258 ซึ่งเป็นสาย X1',
         W65:'เดิน GND คร่อม W268 และ W270 ตรงคอลัมน์ 11 บน L4',
         W268:'ไฟ N · K ที่ h3 ต่อผ่าน f3 ไป b13 ร่วมแถบกับ W267 และขา 1 ของ L4-U1 ถึง Y6N ขา 9 ของ L4-U2',
         W270:'ไฟ C · K ที่ h8 ต่อผ่าน f8 ไป d15 ร่วมแถบกับ W269 และขา 3 ของ L4-U1 ถึง Y7N ขา 7 ของ L4-U2'

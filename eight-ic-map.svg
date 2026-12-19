@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1240" viewBox="0 0 1560 1240" font-family="Segoe UI,Arial,sans-serif">
 <rect width="1560" height="1240" fill="#edf3f7"/>
 <text x="36" y="53" fill="#142b47" font-size="34" font-weight="600" text-anchor="start">LAGUS3   /   08     •     IC placement &amp; power</text>
-<text x="36" y="88" fill="#142b47" font-size="20" font-weight="600" text-anchor="start">wire22-8c     /     8 boards     /     3 packages per board     /     pin 1 at e, notch left</text>
+<text x="36" y="88" fill="#142b47" font-size="20" font-weight="600" text-anchor="start">wire22-8d     /     8 boards     /     3 packages per board     /     pin 1 at e, notch left</text>
 <text x="1524" y="48" fill="#b42044" font-size="21" font-weight="600" text-anchor="end">VCC   ↑   top +</text>
 <text x="1524" y="83" fill="#1847b9" font-size="21" font-weight="600" text-anchor="end">GND   ↓   bottom −</text>
 <rect x="32" y="116" width="738" height="238" rx="16" fill="white"/>

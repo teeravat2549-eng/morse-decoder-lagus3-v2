@@ -179,7 +179,7 @@
       .card { box-shadow: none !important; break-inside: avoid; border: 1px solid #94a3b8 !important; }
       .wire-table-wrap { max-height: none !important; overflow: visible !important; }
     }
-  </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 8 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 4 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตารางขาไฟ 24 IC</a><a href="#loose">สายลอย 5 เส้น</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8c" download>ใบตัดสายแข็ง 265 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a><a href="breadboard.html">รุ่น 6 แผ่นเดิม</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง หันรอยบากซ้ายทุกตัว ขา 1 อยู่แถว e ใต้ร่องกลาง เปิด “ขาไฟ IC” เพื่อเดินสายตรงทีละเส้น หรือเลือกเลข W จากตารางด้านล่าง</p>
+  </style><style>.six-tbl{overflow:auto}.six-tbl th,.six-tbl td{padding:.5rem;text-align:left}details>summary{cursor:pointer;font-weight:650;padding:.5em}.assembly-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}.six-tbl table{width:100%}.assembly-nav a{color:#155781}@media(max-width:720px){.two-col{grid-template-columns:1fr!important}}@media print{.six-tbl{overflow:visible}}</style></head><body><header><h1>LAGUS3 · ผังประกอบเบรดบอร์ด 8 แผ่น</h1><p>24 IC · 2 คอลัมน์ × 4 แถว · STM32 PA8 4 Hz · ไฟจากหัวชาร์จ 5 V</p></header><main class="container"><nav class="card assembly-nav" aria-label="สารบัญ"><a href="#six-planner">ผังและใบตัดสาย</a><a href="#changes">6 เส้นที่เปลี่ยน</a><a href="#cut-choices">เลือกจัมเปอร์ตามผลวัด</a><a href="#assembly">ตารางขาไฟ 24 IC</a><a href="#loose">สายลอย 5 เส้น</a><a href="#shopping">รายการซื้อ</a><a href="LAGUS3-eight-wire-cuts.csv?layout=wire22-8d" download>ใบตัดสายแข็ง 265 เส้น (CSV)</a><a href="#example-n">กด N ทีละ Clock</a><a href="#commission">ตรวจบอร์ดก่อนจ่ายไฟ</a><a href="breadboard.html">รุ่น 6 แผ่นเดิม</a></nav><section id="six-planner"></section><p>วางให้เลขคอลัมน์เพิ่มไปทางขวา ฝั่งบนจากขอบเข้าร่อง j i h g f ฝั่งล่างจากร่องออกขอบ e d c b a รางคู่บนและล่างเรียงน้ำเงิน − ก่อนแดง + เมื่ออ่านจากบนลงล่าง หันรอยบากซ้ายทุกตัว ขา 1 อยู่แถว e ใต้ร่องกลาง เปิด “ขาไฟ IC” เพื่อเดินสายตรงทีละเส้น หรือเลือกเลข W จากตารางด้านล่าง</p>
 <section class="card" id="dash-d0">
 <h2>ตามสัญญาณ DASH ไปยัง D0</h2>
 <p>เมื่อ X1X0 = 10 ทุกสถานะให้ D0 = 1 จึงต่อ IN_10 เข้า D0_OR.IN3 โดยตรง บนแผ่นจริงใช้ OR สองอินพุตหลายตัวแทน OR4</p>
@@ -188,10 +188,21 @@
 <li>ขา 11 ส่ง D0 ผ่าน <a href="#W139">W139 · R1 i48 → L1 d39</a> เข้าขา 4 ของ L1-U3</li></ol></section>
 
 <section class="card" id="cut-choices">
-<h2>ก่อนตัดสายรุ่น wire22-8c</h2>
+<h2>ก่อนตัดสายรุ่น wire22-8d</h2>
+<details id="changes" open>
+<summary>เทียบกับ 8c · 6 เส้นที่ต้องตรวจใหม่</summary>
+<p>ถอดไฟก่อนขยับสาย เลือกเลข W เพื่อซูมดูแนวใหม่ในผัง ตำแหน่ง IC และ LED คงเดิม เปลี่ยนรูเฉพาะในแถบโลหะเดิม</p>
+<div class="six-tbl"><table><thead><tr><th>สาย</th><th>รู A → B ใน 8d</th><th>จุดที่เปลี่ยน</th></tr></thead><tbody>
+<tr><td><a href="#W56">W56</a> · GND</td><td>L2 c14 → c17</td><td>เลื่อนจากแถว b ไป c ทั้งเส้น ใช้ความยาวเท่าเดิม</td></tr>
+<tr><td><a href="#W167">W167</a> · D1_OR_P2</td><td>R2 c50 → g49</td><td>ย้ายจาก d50 ไป c50 ลดช่วงซ้อนกับ W161</td></tr>
+<tr><td><a href="#W180">W180</a> · D2_OR_P2</td><td>R1 d18 → h17</td><td>ย้ายจาก c18 ไป d18 ลดช่วงซ้อนกับ W179</td></tr>
+<tr><td><a href="#W203">W203</a> · NOT_MORSE</td><td>L1 b10 → L2 d12</td><td>ใช้รูเดิม เลื่อนแนวข้ามแผ่นจากคอลัมน์ 8 ไป 7</td></tr>
+<tr><td><a href="#W220">W220</a> · Q0</td><td>L1 a37 → L4 c29</td><td>ย้ายปลายจาก d29 ไป c29 จัดช่วงยกข้ามใหม่ที่ L4 คอลัมน์ 27</td></tr>
+<tr><td><a href="#W255">W255</a> · X0</td><td>L2 c49 → h46</td><td>ย้ายจาก g46 ไป h46 แยกแนวจาก W258</td></tr>
+</tbody></table></div></details>
 <p>วางชิดกัน 2 คอลัมน์ × 4 แถว บอร์ด 830 รู ใช้พื้นที่ประมาณ 33 × 22.3 ซม. เผื่อที่ด้านซ้ายสำหรับ STM32 และ USB คงปุ่ม Morse และ RST ที่ L1 ส่วนไฟ N/C อยู่บน L4 ด้านซ้ายของ U1 เว้นระยะศูนย์กลางไฟ 12.7 มม. ตรวจตำแหน่งตัวต้านทานและขั้ว LED ก่อนเสียบ</p>
 <p>จ่ายไฟจาก L1 ใช้รางบวกบนและรางลบล่างของทุกแผ่น รางลบบน L1 ใช้กับชุดรับไฟและปุ่มด้วย สาย <b>W16</b> เชื่อม GND บนกับล่างที่ L1 ต้องเก็บไว้แม้รางจะต่อถึงกันตลอดแนว ห้ามถือว่ารางที่เหลือมีไฟ</p>
-<p>รวม 270 เส้น แบ่งเป็นสายลอย 5 เส้น และสายแข็ง 265 เส้น เผื่อปลายสายแข็งตามค่าตั้งต้นรวม 16.696 ม. · ข้ามระหว่างแผ่น 67 เส้น สูงสุด 4 มม. ที่แกนสาย ลองทาบ <a href="#W3">W3</a> <a href="#W101">W101</a> และ <a href="#W11">W11</a> ก่อนตัดจริง ดูจุดยกข้ามของ <a href="#W65">W65</a> ในมุมด้านข้าง</p>
+<p>รวม 270 เส้น แบ่งเป็นสายลอย 5 เส้น และสายแข็ง 265 เส้น เผื่อปลายสายแข็งตามค่าตั้งต้นรวม 16.709 ม. · ข้ามระหว่างแผ่น 67 เส้น สูงสุด 4 มม. ที่แกนสาย ลองทาบ <a href="#W3">W3</a> <a href="#W101">W101</a> และ <a href="#W11">W11</a> ก่อนตัดจริง ดูจุดยกข้ามของ <a href="#W65">W65</a> ในมุมด้านข้าง</p>
 <h3>Right Box · ไฟ N และ C บน L4</h3>
 <p>หันเลขคอลัมน์เพิ่มไปทางขวา วางขา K ไว้ซ้าย ขา A ไว้ขวาทั้งคู่ ใช้ R 1.5 kΩ แยกดวงละตัว ขา K ต่อที่ฝั่งอินพุตของ 74LS04 (L4-U1) ซึ่งอยู่บนเน็ตเดียวกับขาออกของ Decoder</p>
 <div style="overflow:auto"><table><thead><tr><th>LED</th><th>K / A</th><th>R จาก +5 V</th><th>สาย K → L4-U1 → L4-U2</th></tr></thead><tbody>
@@ -390,7 +401,7 @@ void loop() {
             <li>ต่อ VBUS และ GND เข้าจุดรับไฟตามสายชนิด supply ในผัง ตรวจขั้วก่อนเปิดหัวชาร์จ</li>
             <li>พอร์ต USB ของ Blue Pill ว่างตลอดการใช้งาน รุ่นอ้างอิงต่อขา 5V ถึง USB VBUS โดยตรง ถ้าขาไม่ตรงผังให้ตรวจสกรีนและคู่มือบอร์ดก่อนจ่ายไฟ ห้ามป้อน 5 V เข้าขา 3V3 หรือ GPIO</li>
             <li>จัมป์รางตามใบตัดสาย ตรวจความต่อเนื่องจาก L1 ไปถึงครึ่งรางที่ใช้งานและขาไฟ IC ทุกตัวบนทั้ง 8 แผ่น และตรวจว่า +5 V ไม่ลัดวงจรกับ GND ก่อนเสียบหัวชาร์จ วัดใกล้ IC ตัวไกลสุดให้แรงดันอยู่ในพิกัดของ IC</li>
-            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L3-U1 และ L2-U1 ขา 2 และ L1-U3 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="eight-model.js?layout=wire22-8c"></script><script src="six-route.js?layout=wire22-8c"></script><script src="eight-paths.js?layout=wire22-8c"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-8c"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-8c"></script><script src="six-view.js?layout=wire22-8c"></script><script>    const NEXT_ST = Lab.next;
+            <li>ต่อ PA8 เป็นบัส Clock กับ L1-U2 ขา 3, L3-U1 และ L2-U1 ขา 2 และ L1-U3 ขา 9 ดูรูจริงจากสาย CLK_4HZ ในผัง ขณะจ่ายไฟจากหัวชาร์จให้วัดคลื่นประมาณ 0–3.3 V คาบ 250 ms เทียบกับ GND ร่วม</li></ol></div></div></div></main><script src="eight-model.js?layout=wire22-8d"></script><script src="six-route.js?layout=wire22-8d"></script><script src="eight-paths.js?layout=wire22-8d"></script><script async src="https://unpkg.com/three@0.160.0/build/three.min.js"></script><link rel="stylesheet" href="studio.css?layout=wire22-8d"><script src="lab-core.js"></script><script src="studio.js?layout=wire22-8d"></script><script src="six-view.js?layout=wire22-8d"></script><script>    const NEXT_ST = Lab.next;
     let bMorse = 0, bPrev = 0, bPress = 0, bPause = 0, bState = 0;
     let bClkRunning = true, bClkPhase = 0, bTimer = null;
     let bResetN = 1;

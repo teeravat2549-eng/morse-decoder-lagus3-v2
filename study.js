@@ -389,12 +389,12 @@
   directory.innerHTML=`<summary>ตามสัญญาณข้ามแท็บ</summary><div class="study-actions">
     ${group([[2,'Diagram'],[3,'S2 · ตาราง'],[4,'สมการและเกต'],[6,'VCD'],[7,'คำถาม'],[8,'ผัง'],[9,'บทพูด']],'jump')}
     ${group([['RELEASE_PULSE','PULSE · BDF'],['DOT_PULSE','DOT_VALID · BDF'],['STATE_DECODER','S2 · Decoder']],'trace')}
-    <a target="_blank" href="eight.html?layout=wire22-8c#W219">PULSE · W219</a>
-    <a target="_blank" href="eight.html?layout=wire22-8c#W218">PULSE · W218</a>
-    <a target="_blank" href="eight.html?layout=wire22-8c#W184">DOT_VALID · W184</a>
-    <a target="_blank" href="eight.html?layout=wire22-8c#W268">L4 · N · W268</a>
-    <a target="_blank" href="eight.html?layout=wire22-8c#W270">L4 · C · W270</a>
-    <a target="_blank" href="eight.html?layout=wire22-8c#sim">กด N ทีละขอบ</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#W219">PULSE · W219</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#W218">PULSE · W218</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#W184">DOT_VALID · W184</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#W268">L4 · N · W268</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#W270">L4 · C · W270</a>
+    <a target="_blank" href="eight.html?layout=wire22-8d#sim">กด N ทีละขอบ</a>
     </div><p>PULSE = MORSE_PREV ∧ NOT_MORSE · L3-U2 ขา 8　 DOT_VALID = PULSE ∧ NOT_QC · ขา 3　 S2 คือ −· ที่รอคำตอบ · ดูขั้น 2, 4 และ 9</p>`;
   tabs.forEach(t=>t.prepend(directory.cloneNode(true)));
   document.addEventListener('click',e=>{

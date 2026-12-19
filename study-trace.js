@@ -87,21 +87,21 @@
    if(target){
      const link=document.createElement('a');
      link.target='_blank';link.rel='noopener';link.className='pin-bridge';
-     link.href='eight.html?layout=wire22-8c#'+encodeURIComponent(target);
+     link.href='eight.html?layout=wire22-8d#'+encodeURIComponent(target);
      link.textContent='ดูจุดอ้างอิง '+target.replace(' ',' ขา ')+' ↗';
      box.prepend(link);
      if(name==='S6_N'||name==='S7_N'||name==='STATE_DECODER'){
        for(const [gate,letter,wire,pin] of [['S6_N','N','W268',9],['S7_N','C','W270',7]]){
          if(name!==gate && name!=='STATE_DECODER')continue;
          const via=link.cloneNode(false);
-         via.href='eight.html?layout=wire22-8c#'+wire;
+         via.href='eight.html?layout=wire22-8d#'+wire;
          via.textContent='ไฟ '+letter+' · L4-U2 ขา '+pin+' (Active Low) · '+wire+' ↗';
          link.after(via);
        }
      }
      if(name==='D0_OR'||name==='IN_10_GATE'){
        const via=link.cloneNode(false);
-       via.href='eight.html?layout=wire22-8c#W193';
+       via.href='eight.html?layout=wire22-8d#W193';
        via.textContent='IN_10 → R1-U3 ขา 9 · W193 ↗';
        link.after(via);
      }

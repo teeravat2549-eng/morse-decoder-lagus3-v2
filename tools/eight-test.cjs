@@ -11,7 +11,21 @@ const report=checkSixBoardRoutes(SIX_MODEL,SIX_PATHS);
 assert.deepEqual(report,SIX_ROUTE_REPORT);
 assert.ok(report.ok && report.maxHeight<=4 && report.minClearance>=1.6);
 const {wires,links,boards}=SIX_MODEL;
-assert.deepEqual(SIX_REVISED_WIRES, [1,2,16,65,68,69,72,84,85,133,138,143,147,169,178,210,221,227,241,253,267,268,270].map(n=>'W'+n));
+const planA = [
+  ['W56','L2 c14','L2 c17',2],
+  ['W167','R2 c50','R2 g49',4],
+  ['W180','R1 d18','R1 h17',5],
+  ['W203','L1 b10','L2 d12',4],
+  ['W220','L1 a37','L4 c29',13],
+  ['W255','L2 c49','L2 h46',6]
+];
+assert.deepEqual(SIX_REVISED_WIRES,planA.map(([id])=>id));
+for (const [id,a,b,bends] of planA) {
+  const i=wires.findIndex(w=>w.id===id);
+  assert.deepEqual([wires[i].fromLabel,wires[i].toLabel,SIX_PATHS[i].length-2],[a,b,bends],id);
+}
+assert.equal(SIX_PATHS[202][2][0],20.32); // W203 turns at column 7.
+assert.equal(report.totalLength,13528.9);
 assert.equal(wires.filter(w=>/^[LR]/.test(w.fromBoard) && /^[LR]/.test(w.toBoard) && w.fromBoard!==w.toBoard).length,67);
 for(const [id,a,b] of [['W73','j16','g18'],['W268','f3','b13'],['W270','f8','d15']]){
   const wire=wires.find(w=>w.id===id);
@@ -49,7 +63,7 @@ assert.ok(!optional.includes('W16'));
   await frame.locator('.studio-status strong').waitFor();
   assert.match(await frame.locator('.studio-status strong').innerText(),/8 บอร์ด.*270/);
   assert.equal(await p.locator('img[src^="eight-ic-map"]').evaluate(async img=>{await img.decode();return img.naturalWidth}),1560);
-  await p.goto(site+'eight.html?layout=wire22-8c',{waitUntil:'domcontentloaded'});
+  await p.goto(site+'eight.html?layout=wire22-8d',{waitUntil:'domcontentloaded'});
   await p.getByRole('button',{name:'ขาไฟ IC',exact:true}).click();
   assert.deepEqual(await p.evaluate(()=>SIX_MODEL),SIX_MODEL);
   assert.deepEqual(await p.evaluate(()=>SIX_PATHS),SIX_PATHS);
@@ -91,11 +105,17 @@ assert.ok(!optional.includes('W16'));
   assert.deepEqual(await read(),rows.filter(row=>!optional.includes(row.split('"')[1])));
   // Import the previous revision without reusing marks for changed paths.
   const prior=['W101',...SIX_REVISED_WIRES];
-  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8b',JSON.stringify(list)),prior);
+  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8c',JSON.stringify(list)),prior);
   await p.reload({waitUntil:'domcontentloaded'});
   await p.click('[data-studio=wire]');
   assert.match(await p.innerText('#total'),/1 \/ 270/);
   for(const id of SIX_REVISED_WIRES)assert.ok((await p.textContent('#notice')).includes(id));
+  for (const [id,a,b,bends] of planA) {
+    await p.locator('#changes a[href="#'+id+'"]').evaluate(link=>link.click());
+    const detail=await p.innerText('#wire-inspector');
+    assert.ok(detail.includes(a) && detail.includes(b) && detail.includes(bends+' มุม'),id);
+    assert.ok(detail.includes('wire22-8d'));
+  }
   for(const [id,hole,label] of [['W268','L4 f3','LED-N'],['W270','L4 f8','LED-C']]){
     await p.locator('#cut-choices a[href="#'+id+'"]').first().evaluate(a=>a.click());
     const text=await p.innerText('#wire-inspector');
