@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'wire22-8d':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'wire22-8e':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     if(r.loose)return 8;
@@ -188,12 +188,10 @@ window.createStudio = api => {
     if(!r.loose && (api.revised.has(w.id) || (eight && ['W65','W268','W270'].includes(w.id)))){
       const hint=document.createElement('p');
       const notes={
-        W56:'GND · ย้ายจาก b14 และ b17 ไปแถว c ทั้งสองปลาย เสียบตรงขนานกับ W137 โดยเว้นหนึ่งช่วงรู',
-        W167:'ย้ายปลาย A จาก d50 ไป c50 เพื่อลดช่วงที่ซ้อนกับ W161 วาง W167 ราบก่อนยก W161 ข้าม',
-        W180:'ย้ายปลาย A จาก c18 ไป d18 ให้ช่วงแรกแยกจาก W179 ส่วนปลาย B ยังอยู่ที่ h17',
-        W203:'คงรูเดิมทั้งสองปลาย เลื่อนช่วงยาวจากคอลัมน์ 8 ไปคอลัมน์ 7 เพื่อหลบ W202',
-        W220:'Q0 · ย้ายปลาย B จาก L4 d29 ไป c29 ยกเฉพาะช่วงคอลัมน์ 27 บน L4 แล้วลดลงก่อนเลี้ยวเข้ารู',
-        W255:'X0 · ย้ายปลาย B จาก g46 ไป h46 แยกช่วงท้ายออกจาก W258 ซึ่งเป็นสาย X1',
+        W63:'GND จาก W64 · เสียบสายด้านล่างทั้ง 5 เส้นก่อน โดยเฉพาะ W200 ที่ j27 แล้วทาบ W63 จาก j37 ไป j24 ลดระดับตรง j30 ถึง j28 ยาว 5.08 มม. เสียบเฉพาะ A และ B',
+        W72:'GND · เริ่มที่รางลบล่าง R4 คอลัมน์ 25 ไป j30 จุดยกอยู่ที่ h25 ข้าม W78 แล้วเลี้ยวที่ j25',
+        W79:'GND · ย้ายต้นทางจาก c35 ไปรางลบล่าง R1 คอลัมน์ 23 ข้าม W154 แล้วลงที่ c23 ก่อนเลี้ยวที่ h23 ไป h31',
+        W149:'D0_01_ST · เดินตรงตามแถว c บน R1 จาก c32 ไป c47 ยกที่ c38 ข้าม W151 และ W193 จัด W79 ให้พ้น c35 ก่อน',
         W65:'เดิน GND คร่อม W268 และ W270 ตรงคอลัมน์ 11 บน L4',
         W268:'ไฟ N · K ที่ h3 ต่อผ่าน f3 ไป b13 ร่วมแถบกับ W267 และขา 1 ของ L4-U1 ถึง Y6N ขา 9 ของ L4-U2',
         W270:'ไฟ C · K ที่ h8 ต่อผ่าน f8 ไป d15 ร่วมแถบกับ W269 และขา 3 ของ L4-U1 ถึง Y7N ขา 7 ของ L4-U2'
@@ -201,9 +199,14 @@ window.createStudio = api => {
       hint.textContent=revision+' · '+(eight && notes[r.wire.id] || 'ปรับแนวดัดแล้ว ใช้รูเดิมทั้งสองปลาย');
       note.append(hint);
     }
-    if(r.thread)note.append('สอดสายร่วมกันก่อนกดขาทั้งสองด้านลงสุด ตรวจมุมด้านข้างประกอบ');
+    if(eight && ['W72','W78','W82'].includes(w.id)){
+      const thread=document.createElement('p');
+      thread.textContent='R4 · จัดสามเส้นก่อนกดขาลงสุด ที่ i25 วาง W72 เหนือ W78 ที่ g25 ให้ W82 อยู่เหนือ W72 และที่ i20 ให้ W78 อยู่เหนือ W82';
+      note.append(thread);
+    }else if(r.thread)note.append('สอดสายร่วมกันก่อนกดขาทั้งสองด้านลงสุด ตรวจมุมด้านข้างประกอบ');
     if(r.under.size){
       const below=document.createElement('details');
+      if(eight && w.id==='W63') below.open=true;
       below.innerHTML='<summary>สายใต้จุดไขว้ · '+r.under.size+' เส้น</summary>';
       for(const other of r.under){
         const b=document.createElement('button');

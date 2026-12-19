@@ -221,7 +221,7 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const eight = boards.length===8, revision=eight?"wire22-8d":"wire22-v7";
+    const eight = boards.length===8, revision=eight?"wire22-8e":"wire22-v7";
     const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ${eight?'แยกสายลอย USB และ STM32 ออกจากใบตัด':`ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม.`} ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = rigid.filter(r=>r.shortFlats);
     const bendCount = rigid.reduce((sum,r)=>sum+r.sections.length-1,0);
@@ -271,14 +271,16 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey=eight?'lagus3-eight-wire22-8d':'lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-wire22-8e':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
-    const previousKey=eight?'lagus3-eight-wire22-8c':'lagus3-six-physical-wire22-v6';
+    const previousKey=eight?'lagus3-eight-wire22-8d':'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     // Recheck the union of all edits since the saved layout, including skipped releases.
     const rechecks=new Map([[storageKey,new Set()],[previousKey,revised]]);
     if(eight){
-      const sinceB=new Set([...revised,...[1,2,16,65,68,69,72,84,85,133,138,143,147,169,178,210,221,227,241,253,267,268,270].map(n=>'W'+n)]);
+      const sinceC=new Set([...revised,'W56','W167','W180','W203','W220','W255']);
+      rechecks.set('lagus3-eight-wire22-8c',sinceC);
+      const sinceB=new Set([...sinceC,...[1,2,16,65,68,69,72,84,85,133,138,143,147,169,178,210,221,227,241,253,267,268,270].map(n=>'W'+n)]);
       rechecks.set('lagus3-eight-wire22-8b',sinceB);
       rechecks.set('lagus3-eight-wire22-8a',new Set([...sinceB,'W73','W221','W222','W267','W268','W270']));
     }

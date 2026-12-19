@@ -19,13 +19,39 @@ const planA = [
   ['W220','L1 a37','L4 c29',13],
   ['W255','L2 c49','L2 h46',6]
 ];
-assert.deepEqual(SIX_REVISED_WIRES,planA.map(([id])=>id));
-for (const [id,a,b,bends] of planA) {
+const planB = [
+  ['W63','L3 j37','L3 j24',6],
+  ['W72','R4 bot-25','R4 j30',7],
+  ['W79','R1 bot-23','R1 h31',5],
+  ['W149','R1 c32','R1 c47',4]
+];
+assert.deepEqual(SIX_REVISED_WIRES,planB.map(([id])=>id));
+for (const [id,a,b,bends] of [...planA,...planB]) {
   const i=wires.findIndex(w=>w.id===id);
   assert.deepEqual([wires[i].fromLabel,wires[i].toLabel,SIX_PATHS[i].length-2],[a,b,bends],id);
 }
 assert.equal(SIX_PATHS[202][2][0],20.32); // W203 turns at column 7.
-assert.equal(report.totalLength,13528.9);
+assert.equal(report.totalLength,13473.68);
+assert.deepEqual(SIX_PATHS[62].map(([x,y,z])=>[+(x/2.54-1).toFixed(2),y,z]),
+  [[37,0],[37,4],[30,4],[30,.8],[28,.8],[28,4],[24,4],[24,0]].map(([x,y])=>[x,y,124.46]));
+// Exclude point crossings, risers and detachable leads from the top-view overlap count.
+const flat=SIX_PATHS.flatMap((path,i)=>wires[i].loose?[]:path.slice(1).flatMap(([x,h,z],j)=>{
+  const [a,y,b]=path[j];
+  return y!==h?[]:[{i,h,x:Math.min(x,a),X:Math.max(x,a),z:Math.min(z,b),Z:Math.max(z,b)}];
+}));
+const overlaps=new Set();
+let parallel=0;
+for(const a of flat)for(const b of flat){
+  if(a.i>=b.i||a.h===b.h)continue;
+  const dx=Math.min(a.X,b.X)-Math.max(a.x,b.x), dz=Math.min(a.Z,b.Z)-Math.max(a.z,b.z);
+  if(dx>=0&&dz>=0&&dx+dz>0){
+    overlaps.add(wires[a.i].id+'/'+wires[b.i].id);
+    parallel+=dx+dz;
+  }
+}
+assert.equal(overlaps.size,25);
+assert.equal(parallel.toFixed(2),'195.58');
+for(const pair of ['W62/W63','W63/W184','W72/W243','W140/W149'])assert.ok(!overlaps.has(pair));
 assert.equal(wires.filter(w=>/^[LR]/.test(w.fromBoard) && /^[LR]/.test(w.toBoard) && w.fromBoard!==w.toBoard).length,67);
 for(const [id,a,b] of [['W73','j16','g18'],['W268','f3','b13'],['W270','f8','d15']]){
   const wire=wires.find(w=>w.id===id);
@@ -63,7 +89,7 @@ assert.ok(!optional.includes('W16'));
   await frame.locator('.studio-status strong').waitFor();
   assert.match(await frame.locator('.studio-status strong').innerText(),/8 บอร์ด.*270/);
   assert.equal(await p.locator('img[src^="eight-ic-map"]').evaluate(async img=>{await img.decode();return img.naturalWidth}),1560);
-  await p.goto(site+'eight.html?layout=wire22-8d',{waitUntil:'domcontentloaded'});
+  await p.goto(site+'eight.html?layout=wire22-8e',{waitUntil:'domcontentloaded'});
   await p.getByRole('button',{name:'ขาไฟ IC',exact:true}).click();
   assert.deepEqual(await p.evaluate(()=>SIX_MODEL),SIX_MODEL);
   assert.deepEqual(await p.evaluate(()=>SIX_PATHS),SIX_PATHS);
@@ -105,16 +131,25 @@ assert.ok(!optional.includes('W16'));
   assert.deepEqual(await read(),rows.filter(row=>!optional.includes(row.split('"')[1])));
   // Import the previous revision without reusing marks for changed paths.
   const prior=['W101',...SIX_REVISED_WIRES];
-  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8c',JSON.stringify(list)),prior);
+  await p.evaluate(list=>localStorage.setItem('lagus3-eight-wire22-8d',JSON.stringify(list)),prior);
   await p.reload({waitUntil:'domcontentloaded'});
   await p.click('[data-studio=wire]');
   assert.match(await p.innerText('#total'),/1 \/ 270/);
   for(const id of SIX_REVISED_WIRES)assert.ok((await p.textContent('#notice')).includes(id));
-  for (const [id,a,b,bends] of planA) {
-    await p.locator('#changes a[href="#'+id+'"]').evaluate(link=>link.click());
+  for (const [id,a,b,bends] of planB) {
+    await p.locator('#changes table a[href="#'+id+'"]').evaluate(link=>link.click());
     const detail=await p.innerText('#wire-inspector');
     assert.ok(detail.includes(a) && detail.includes(b) && detail.includes(bends+' มุม'),id);
-    assert.ok(detail.includes('wire22-8d'));
+    assert.ok(detail.includes('wire22-8e'));
+    if(id==='W63'){
+      const lower=await p.locator('#cross-note [data-wirelink]').evaluateAll(nodes=>nodes.map(e=>e.dataset.wirelink));
+      assert.deepEqual(lower.sort(),['W109','W182','W198','W200','W204']);
+      assert.ok(detail.includes('W64') && detail.includes('5.08'));
+    }
+  }
+  for(const id of ['W72','W78','W82']){
+    await p.locator('#changes p a[href="#'+id+'"]').evaluate(link=>link.click());
+    assert.match(await p.innerText('#cross-note'),/i25.*g25.*i20/);
   }
   for(const [id,hole,label] of [['W268','L4 f3','LED-N'],['W270','L4 f8','LED-C']]){
     await p.locator('#cut-choices a[href="#'+id+'"]').first().evaluate(a=>a.click());
