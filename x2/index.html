@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
+<link rel="stylesheet" href="notes.css">
+<script defer src="model.js"></script><script defer src="speech.js"></script><script defer src="notes.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#tab-overview"><i>−·−·</i> LAGUS3 <span>Morse Decoder</span></a>
+<div class="actions"><a href="../">เว็บหลัก v2 ↗</a><a class="solid" href="LAGUS3-X2.pdf">เปิด PDF หน้า 4–5 ↓</a></div>
+</div>
+<nav aria-label="บทเรียน">
+<a href="#tab-overview">01 <b>Overall</b></a><a href="#tab-sim">02 <b>State Diagram</b></a>
+<a href="#tab-kmap">03 <b>State Table</b></a><a href="#tab-video14">09 <b>บทพูด 1–2</b></a>
+</nav></header>
+<main>
+<div class="notice"><b>ฉบับทดลอง · X2 X1 X0</b> <span>ใช้เกณฑ์ขอบที่ 9 สำหรับหน้านี้เท่านั้น · Quartus และบอร์ดในเว็บหลักยังเป็นรุ่นเดิม</span></div>
+<section id="tab-overview" class="page">
+<div class="heading"><div><small>01 &nbsp; / &nbsp; OVERALL SYSTEM</small><h1>จากปุ่มเดียว แยก N กับ C ได้ยังไง</h1></div><a href="#v14-s1">ซ้อมพูด Step 1 ↗</a></div>
+<div class="paper">
+<div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
+<div class="marks"><div>N &nbsp;<u>− ·</u>&nbsp; <em>END</em></div><div>C &nbsp;<u>− ·</u> − · <em>END</em></div></div></div>
+<div class="flow">
+<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">X2 แจ้งกดเกินที่ขอบ 9</p></div>
+<div class="connector">X2 X1 X0<br>⟶</div>
+<div><small>PART 2 &nbsp; / &nbsp; MOORE FSM และภาคแสดงผล</small>
+<div class="boxes"><div><b>Left Box</b>รับ X และ Q<br>หา D พร้อมถอดรหัส Q</div><strong>D →</strong><div><b>Middle Box</b>74175 เก็บ D เป็น Q<br>ตอนขอบขึ้น</div></div>
+<div class="return">↖ &nbsp; Q จาก Middle ย้อนเข้า Left</div>
+<div class="right"><b>Right Box</b> &nbsp; Y6 / Y7 จาก 74138 (Active Low) → ตัวต้านทานและ LED N / C</div></div>
+</div>
+<p class="note">STM32 PA8 ให้ Clock ร่วม 4 Hz ขอบขึ้นห่างกัน 250 ms · RST_N = 0 ล้างสถานะกลับ S0 แยกจากปุ่มป้อนรหัส</p>
+</div>
+<h2>ลองนับขอบตอนกดกับตอนปล่อย</h2>
+<div class="panel">
+<div class="tools" id="examples"><button data-case="8">ปล่อยหลัง 8</button><button data-case="9">ค้างถึง 9</button><button data-case="N">N</button><button data-case="C">C</button><button data-case="K">K</button><button data-case="extra">C เกิน 1 จุด</button><button data-case="clear">N → กดเกิน → N</button></div>
+<div class="rack" id="snapshot"></div><div class="ticks" id="ticks"></div>
+<div class="tools"><button id="prev">← ย้อน</button><button id="play">▶ เล่น</button><button id="next">ขอบถัดไป →</button><b id="position"></b></div>
+<p id="reason" aria-live="polite"></p>
+</div>
+<div class="split"><article><h3>ขณะกด · PRESS</h3><p>นับเฉพาะขอบขึ้นที่เห็นปุ่มผ่านวงจรกรองเป็น 1 พอปล่อยหลัง 1–3 ขอบจะได้ DOT หลัง 4–8 ขอบจะได้ DASH ถ้ายังกดอยู่ที่ขอบ 9 ให้ X2 = 1 แล้วเข้า S5 เลย ปล่อยครั้งนี้ต้องไม่ส่ง DASH ซ้ำ</p><p>แตะแล้วไม่ผ่านขอบเลยไม่มีสัญลักษณ์ แต่ถ้าสัญญาณปุ่มขึ้นจริง อาจทำให้เริ่มนับช่วงพักใหม่</p></article>
+<article><h3>ขณะปล่อย · PAUSE</h3><p>นับช่วงปล่อยแยกต่างหาก พอครบ 8 ขอบ ตัวนับค้างที่ 8 และเตรียม 011 ถ้าปุ่มยังปล่อยอยู่ FSM รับ END ที่ขอบปล่อยถัดไป จาก S5 จึงกลับ S0 ได้</p><p>ขอบกดที่ 1 ถึง 9 ห่างกัน 8 คาบ หรือ 2 วินาที เวลาเริ่มกดจริงอาจอยู่ระหว่างขอบ จึงเข้า Trap ราว 2–2.25 วินาทีหลังสัญญาณปุ่มขึ้น</p></article></div>
+<details><summary>เปิดใบงานอาจารย์และดูส่วนที่เราเลือกเอง</summary><p><a href="../spec-page-1-highlighted.png">หน้า 1 · เวลา</a> &nbsp; <a href="../spec-page-2-highlighted.png">หน้า 2 · อักษร</a> &nbsp; <a href="../spec-page-3-highlighted.png">หน้า 3 · งานส่ง</a></p>
+<p>ใช้เวลาในโจทย์เป็นตัวอย่าง ส่วนเกณฑ์ 1–3, 4–8 และตั้งแต่ขอบ 9 เป็นเกณฑ์ที่เลือกในแบบนี้เอง การนับขอบที่ 4 Hz ไม่ได้วัดเวลาจากนิ้วได้ละเอียดถึงมิลลิวินาที</p></details>
+</section>
+<section id="tab-sim" class="page" hidden>
+<div class="heading"><div><small>02 &nbsp; / &nbsp; STATE DIAGRAM</small><h1>เส้นทางของ N และ C</h1></div><a href="#v14-s2">ซ้อมพูด Step 2 ↗</a></div>
+<div class="paper" id="diagramPaper">
+<div class="paperhead"><strong>State Diagram</strong><span>วงกลม &nbsp; S / LED N,C</span><b>04</b></div>
+<div class="legend"></div>
+<div class="scroller" id="graph"></div>
+<div class="caption"><span>เส้นส้มไป S5</span><span>เส้นแดงกลับ S0 เมื่อจบ</span><span>เส้นประเริ่มตัวใหม่</span></div>
+</div>
+<div class="panel">
+<div class="between"><h2>ลองเดินตามลูกศร</h2><div class="tools"><label>เริ่มที่ <select id="start"></select></label><button id="undo">ย้อน 1 ขอบ</button><button id="reset">RST</button></div></div>
+<div class="tools" id="symbols"></div>
+<div id="transition" aria-live="polite"></div>
+<div class="tools"><button id="press">กดอีก 1 ขอบ</button><button id="release">ปล่อยอีก 1 ขอบ</button><button id="hold">กดค้างที่นี่ · 4 Hz</button><span id="count"></span></div>
+<p class="note">แถบสีเขียวในผังแสดงทางล่าสุด ปุ่มรหัสด้านบนป้อน X เข้า FSM โดยตรงและเริ่มนับเวลาปุ่มใหม่ ปุ่มด้านล่างจำลองค่าปุ่มที่ผ่านการกรองแล้ว กดค้างแล้วปล่อยเพื่อให้ตัวนับพักทำงานต่อ</p>
+<div id="log" class="scroller"></div>
+</div>
+<div id="guide"></div>
+</section>
+<section id="tab-kmap" class="page" hidden>
+<div class="heading"><div><small>03 &nbsp; / &nbsp; STATE TABLE</small><h1>จากลูกศรสู่ช่อง D₂ D₁ D₀</h1></div><a href="#tab-sim">กลับไปดูผัง ↗</a></div>
+<div class="tools" id="tabletools"><button id="expand">ขยาย 1xx เป็น 4 คอลัมน์</button><button id="blank">เริ่มตารางเปล่า</button><button id="fill">เติมทีละช่อง</button><button id="all">แสดงครบ</button><label>ไฮไลต์ <select id="colors"><option value="all">ทุกบิต</option><option>D0</option><option>D1</option><option>D2</option><option value="none">ปิดสี</option></select></label></div>
+<div class="paper" id="tablePaper">
+<div class="paperhead"><strong>State Table</strong><span>Moore FSM &nbsp; / &nbsp; RST_N = 1</span><b>05</b></div>
+<div id="matrix" class="scroller"></div>
+<div class="caption"><span><i class="d2">1</i> D₂</span><span><i class="d1">1</i> D₁</span><span><i class="d0">1</i> D₀</span><span>ไฮไลต์เฉพาะบิตที่เป็น 1</span></div>
+</div>
+<div class="panel"><div id="read" aria-live="polite"></div><details id="paired"><summary>เปิดผังพร้อมตารางเพื่อซ้อมกรอกสด</summary><div class="scroller" id="mini"></div></details></div>
+<div id="derive"></div>
+</section>
+<section id="tab-video14" class="page" hidden>
+<div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
+<div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
+<div id="speech"></div>
+</section>
+<footer>ฉบับทดลองเฉพาะแท็บ 1–3 และบท 1–2 &nbsp; · &nbsp; <a href="../#tab-woner">Quartus เดิม</a> &nbsp; <a href="../#tab-breadboard">บอร์ดเดิม</a> &nbsp; <a href="../#v14-s3">บท 3–14 เดิม</a></footer>
+</main>
+<div id="print"></div>
+</body></html>

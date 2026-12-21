@@ -119,6 +119,7 @@
          TAB 1: OVERVIEW, PROFESSOR SPEC & LATEST PURE MOORE LAGUS3
     ================================================================= -->
     <section id="tab-overview" class="tab-panel active">
+      <div class="card no-print x2-preview" style="border-left:4px solid #5934ab"><a style="font-weight:700;color:#5934ab" href="x2/#tab-overview">ฉบับทดลอง X2 X1 X0 · ดู Overall และเทียบการกด 8 กับ 9 ขอบ ↗</a><br>เนื้อหาด้านล่างยังเป็นรุ่น X1 X0 เดิม</div>
       <p><a href="project-guide-th.md?rev=8f" download>ดาวน์โหลดคู่มือทั้ง 9 แท็บสำหรับส่งต่อให้อีกแชท (.md)</a></p>
       <div class="card" id="digi-evidence-review" style="border-left:5px solid #059669; background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 100%);">
         <h2>✅ รุ่นส่งงานล่าสุด: <code>D:\LAGUS3_Edit\LAGUS3.bdf</code> — Pure Moore FSM (55 สัญลักษณ์, 11 พิน, 10 ALMs, 12 Registers)</h2>
@@ -358,6 +359,7 @@
          TAB 2: STATE DIAGRAM, DEEP WHY/Q&A, ALL 8 STATES & SIMULATOR
     ================================================================= -->
     <section id="tab-sim" class="tab-panel">
+      <div class="card no-print x2-preview" style="border-left:4px solid #5934ab"><a style="font-weight:700;color:#5934ab" href="x2/#tab-sim">ฉบับทดลอง X2 X1 X0 · ลอง State Diagram และกดถึงขอบที่ 9 ↗</a><br>เนื้อหาด้านล่างยังเป็นรุ่น X1 X0 เดิม</div>
       <div class="card">
         <h2>🔄 2.1 Interactive State Diagram &amp; Live Morse Code Simulator</h2>
 <p>ผังนี้เริ่มที่ Part 2 เมื่อเลือกสัญลักษณ์เอง เราป้อน X แทนภาคจับเวลาใน Part 1 ลองส่ง DASH แล้ว DOT จนถึง S2 จากนั้นแยกทดลอง END เพื่อยืนยัน N กับ DASH เพื่อไปต่อเป็น C ให้ดู Q หลังขอบขึ้นแต่ละครั้ง</p>
@@ -754,6 +756,7 @@
          TAB 3: STATE TABLE, 5-VAR K-MAP & BOTH EQUATION FORMS
     ================================================================= -->
     <section id="tab-kmap" class="tab-panel">
+      <div class="card no-print x2-preview" style="border-left:4px solid #5934ab"><a style="font-weight:700;color:#5934ab" href="x2/#tab-kmap">ฉบับทดลอง X2 X1 X0 · ดู State Table แบบ 1xx และแบบครบ 64 คู่ ↗</a><br>เนื้อหาด้านล่างยังเป็นรุ่น X1 X0 เดิม</div>
       <div class="card">
         <h2>📊 3.1 วิธีสร้าง State Table &amp; ตาราง State Transition / Excitation Table (32 แถว)</h2>
 <p>Part 1 ให้คอลัมน์ X ส่วน Part 2 ใช้ Middle Box จำ Q และ Left Box หา D จาก Q กับ X ตัวอย่าง S2 รับ END ได้ D = 110 แต่แถวนี้ Q ยังเป็น 010 จึงเขียนไฟ N/C เป็น 0/0 เมื่อเก็บ D แล้วจึงอ่านไฟจากแถว S6 เป็น 1/0 ที่ Right Box</p>
@@ -1517,6 +1520,7 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
 
     <!-- TAB 9: VIDEO 14 STEPS SCRIPT & GUIDE -->
     <section id="tab-video14" class="tab-panel">
+      <div class="card no-print x2-preview" style="border-left:4px solid #5934ab"><a style="font-weight:700;color:#5934ab" href="x2/#v14-s1">ฉบับทดลอง X2 X1 X0 · ซ้อมบทใหม่ Step 1 และ 2 ↗</a><br>เนื้อหาด้านล่างยังเป็นรุ่น X1 X0 เดิม</div>
       <style>
         /* Hallmark: technical worksheet, existing project palette and type. */
         #tab-video14 {
@@ -3000,5 +3004,8 @@ Part 1 รับปุ่มที่ L1 และนับเวลาที่
     });
     window.addEventListener('hashchange', openLinkedTab);
   </script>
-<link rel="stylesheet" href="study.css?rev=8f"><script src="study.js?layout=wire22-8f&rev=8f"></script><script src="study-trace.js?layout=wire22-8f&rev=8f"></script></body>
+<link rel="stylesheet" href="study.css?rev=8f"><script src="study.js?layout=wire22-8f&rev=8f"></script><script src="study-trace.js?layout=wire22-8f&rev=8f"></script>
+<script>
+  document.querySelectorAll('.x2-preview').forEach(link => link.parentElement.prepend(link));
+</script></body>
 </html>
