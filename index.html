@@ -143,7 +143,7 @@
 
       <!-- 1.1 SPEC & ASSIGNMENT -->
       <div class="card">
-        <h2>📋 1.1 รายละเอียดใบงานอาจารย์และรหัสเป้าหมาย (Specification — <code>MorseCode_Mini_Project_11092.pdf</code>)</h2>
+        <h2>📋 1.1 รายละเอียดใบงานอาจารย์และรหัสเป้าหมาย (Specification — <code>MorseCode_Mini_Project_11092_ver2.pdf</code>)</h2>
         <p>
           โปรเจกต์นี้ออกแบบ จำลองการทำงาน และเตรียมต่อวงจรจริงของ <strong>วงจรดิจิทัลเชิงลำดับแบบซิงโครนัส (Synchronous Sequential Digital Circuit)</strong>
           สำหรับถอดรหัสมอร์สแบบอนุกรม (Serial Morse Code) โดยใช้ <strong>Pure Moore Finite State Machine</strong>, State Assignment,
@@ -289,13 +289,13 @@
         </div>
 
         <div class="card">
-          <h2>🔍 1.4 ตรวจทานลายมือหน้า 4–7 ในเอกสาร <code>MorseCode_Mini_Project_11092.pdf</code></h2>
-          <p>จากการตรวจเทียบลายมือหน้า 4–7 ของคุณกับผัง <code>LAGUS3.bdf</code> และตาราง 32 แถว พบว่า <strong>ตรรกะหลักถูกต้องครบ 100%</strong> เหลือเพียงจุดเล็กน้อยที่ควรรู้ไว้ก่อนส่ง/พรีเซนต์:</p>
+          <h2>🔍 1.4 ตรวจทานลายมือหน้า 4–7 ในเอกสาร <code>MorseCode_Mini_Project_11092_ver2.pdf</code></h2>
+          <p>ภาพต้นฉบับหน้า 4–7 ใช้อินพุตสองบิต X1 X0 เปิดภาพเต็มได้ที่ <a href="#tab-woner">แท็บ 4 หัวข้อ 4.5</a></p>
           <ul>
-            <li><strong>หน้า 4 (State Diagram):</strong> เส้นลูกศรและสถานะครบ 8 ตัวถูกต้อง — โน้ตเล็กน้อยคือวงกลม <code>S5/0</code> ควรเขียน <code>S5/00</code> ให้ครบ 2 บิต (<code>LED_N, LED_C</code>), ลูกศรวนตัวเองของ <code>S5</code> เติม <code>00</code> เป็น <code>00, 01, 10</code> และช่องคำอธิบาย <code>S1–S7</code> ด้านล่างที่เว้นไว้ <strong>เราเขียนเติมให้อย่างละเอียดครบทั้ง 8 สถานะในแท็บ 2 แล้ว!</strong></li>
-            <li><strong>หน้า 5 (State Table &amp; สมการ):</strong> ค่า Next State ครบ 32 ช่องและคอลัมน์ <code>LED N/C</code> (<code>10</code> ที่ S6, <code>01</code> ที่ S7) ถูกต้องทั้งหมด! — โน้ตเล็กน้อยคือหัวคอลัมน์ <em>Present state</em> เขียนว่า <code>D2 D1 D0</code> ควรแก้ชื่อหัวคอลัมน์เป็น <code>Q2 Q1 Q0</code> (เพราะ <code>D</code> คือ Next State ที่ป้อนเข้า Flip-Flop)</li>
-            <li><strong>หน้า 6 (สมการบูลีนรูป <code>X1, X0, S0–S7</code>):</strong> <strong>ถูกต้องครบ 100% ทุกเทอม</strong> ตรงกับวงจร <code>LAGUS3.bdf</code> ทุกบรรทัด!</li>
-            <li><strong>หน้า 7</strong> เป็นผังขา CD4060 ในเอกสารอ้างอิง สำหรับการประกอบรุ่นนี้ ให้ใช้ STM32F103C8T6 ขา PA8 ตามแท็บ 8</li>
+            <li><strong>หน้า 4</strong> ผัง S0–S7 และคำอธิบาย S0–S5 ที่ S5 ให้เขียนไฟเป็น 00 ทั้งคู่ และอ่าน 0x เป็น 00 กับ 01</li>
+            <li><strong>หน้า 5</strong> คำอธิบาย S6–S7 ตารางใช้ Q2 Q1 Q0 เป็น Present State อยู่แล้ว ตัวเลขสามบิตใต้แต่ละอินพุตคือ D2 D1 D0 ส่วนไฟ N/C อ่านจาก Q ของแถวนั้น</li>
+            <li><strong>หน้า 6</strong> สมการจาก S0–S7 และ K-map ของ D0 กับ D1</li>
+            <li><strong>หน้า 7</strong> K-map ของ D2 และร่าง waveform สำหรับวางสัญญาณ ดูผลจำลองที่บันทึกไว้ในแท็บ 6</li>
           </ul>
           <div class="audit-banner" id="live-audit-banner">
             <h3>ตรวจสมการ Core FSM ด้วย JavaScript</h3>
@@ -650,7 +650,7 @@
       <div class="card">
         <h2>🧭 2.4 เจาะลึกการทำงานของแต่ละ State (S0–S7) อย่างละเอียดครบทุกตัว</h2>
         <p style="margin-top:0; color:var(--text-muted);">
-          รายละเอียดครบทั้ง 8 สถานะ (เติมเต็มจากช่อง <code>S0–S7</code> ในลายมือหน้า 4 ของคุณ) เพื่อให้อ่านไล่เส้นทางและวิเคราะห์ State Table ต่อได้ทันที:
+          เทียบคำอธิบาย S0–S5 ในหน้า 4 และ S6–S7 ในหน้า 5 กับเส้นทางใน State Table
         </p>
 
         <div class="state-detail-grid">
@@ -1099,7 +1099,7 @@
 
       <!-- 4.5 IMAGES GALLERY -->
       <div class="card" id="woner-notes-gallery">
-        <h2>🖼️ 4.5 ภาพผังจริง <code>LAGUS3 (D:\LAGUS3_Edit — 55 สัญลักษณ์ 11 พิน)</code> และภาพลายมือหน้า 4–7 (คลิกขยายเต็มจอ)</h2>
+        <h2>🖼️ 4.5 ภาพผัง <code>LAGUS3</code> รุ่นสองบิตในเว็บ และภาพลายมือหน้า 4–7 (คลิกขยายเต็มจอ)</h2>
         <div class="compare-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom:0.95rem;">
           <div class="img-card" style="border-color:#059669; background:#f0fdf4;" onclick="openImgLightbox('lagus3-schematic.png?rev=direct10','ผังเต็ม LAGUS3.bdf ล่าสุด (55 สัญลักษณ์, 11 พิน, 358 ช่วงสาย, 78 จุดเชื่อม — Pure Moore FSM)')">
             <img src="lagus3-schematic.png?rev=direct10" alt="ผังเต็ม LAGUS3.bdf รุ่นล่าสุด 55 สัญลักษณ์ 11 พิน" loading="lazy" />
@@ -1114,23 +1114,23 @@
             <div class="cap" style="color:#065f46;">💡 <strong>ขยายโซน Pure Moore LED</strong>: สาย <code>S6 → LED_N</code> และ <code>S7 → LED_C</code> ต่อตรงไม่มีเกตกั้น</div>
           </div>
         </div>
-        <h3 style="margin-top:1.1rem;">📒 ภาพลายมือต้นฉบับจากไฟล์ <code>MorseCode_Mini_Project_11092.pdf</code> (หน้า 4–7)</h3>
+        <h3 style="margin-top:1.1rem;">📒 ภาพลายมือต้นฉบับจากไฟล์ <code>MorseCode_Mini_Project_11092_ver2.pdf</code> (หน้า 4–7)</h3>
         <div class="img-gallery">
-          <div class="img-card" onclick="openImgLightbox('notes-page-4.jpg','หน้า 4 State Diagram')">
-            <img src="notes-page-4.jpg" alt="หน้า 4 State Diagram" loading="lazy" />
-            <div class="cap">หน้า 4 — State Diagram (S0–S7) • <em>โน้ต: S5/0 → S5/00</em></div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-4.jpg?rev=ver2','หน้า 4 State Diagram')">
+            <img src="notes-page-4.jpg?rev=ver2" alt="หน้า 4 State Diagram" loading="lazy" />
+            <div class="cap">หน้า 4 — State Diagram และคำอธิบาย S0–S5</div>
           </div>
-          <div class="img-card" onclick="openImgLightbox('notes-page-5.jpg','หน้า 5 State Table')">
-            <img src="notes-page-5.jpg" alt="หน้า 5 State Table" loading="lazy" />
-            <div class="cap">หน้า 5 — State Table &amp; สมการ D0/D1/D2 • <em>โน้ต: หัวคอลัมน์ Present State → Q2Q1Q0</em></div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-5.jpg?rev=ver2','หน้า 5 State Table')">
+            <img src="notes-page-5.jpg?rev=ver2" alt="หน้า 5 State Table" loading="lazy" />
+            <div class="cap">หน้า 5 — S6–S7, State Table, สมการ D0/D1/D2 และ LED</div>
           </div>
-          <div class="img-card" onclick="openImgLightbox('notes-page-6.jpg','หน้า 6 สมการบูลีน')">
-            <img src="notes-page-6.jpg" alt="หน้า 6 สมการบูลีน" loading="lazy" />
-            <div class="cap">หน้า 6 — สมการบูลีนในรูป X1, X0, S0–S7 (ถูกต้องครบ 100%)</div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-6.jpg?rev=ver2','หน้า 6 สมการบูลีน')">
+            <img src="notes-page-6.jpg?rev=ver2" alt="หน้า 6 สมการบูลีน" loading="lazy" />
+            <div class="cap">หน้า 6 — สมการ Boolean และ K-map ของ D0, D1</div>
           </div>
-          <div class="img-card" onclick="openImgLightbox('notes-page-7.jpg','หน้า 7 CD4060')">
-            <img src="notes-page-7.jpg" alt="หน้า 7 CD4060" loading="lazy" />
-            <div class="cap">หน้า 7 — CD4060 ในใบงานต้นฉบับ รุ่นประกอบปัจจุบันใช้ STM32 PA8</div>
+          <div class="img-card" onclick="openImgLightbox('notes-page-7.jpg?rev=ver2','หน้า 7 K-map D2 และร่าง waveform')">
+            <img src="notes-page-7.jpg?rev=ver2" alt="หน้า 7 K-map D2 และร่าง waveform" loading="lazy" />
+            <div class="cap">หน้า 7 — K-map ของ D2 และร่าง waveform</div>
           </div>
         </div>
       </div>
