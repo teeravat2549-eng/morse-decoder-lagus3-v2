@@ -67,7 +67,7 @@ const meaning=[
 ];
 const lines=(lo,hi)=>'<div class="lines">'+states.slice(lo,hi).map(q=>'<p><b>S'+q+' / '+leds(q)+'</b> '+meaning[q]+'</p>').join('')+'</div>';
 const minText='เริ่มแยก S6 และ S7 ตามไฟ ในกลุ่มไฟดับ ลอง END จะแยก S2 กับ S4 ออกมาได้ จากนั้นลอง DOT แล้ว END เพื่อแยก S1 กับ S3 สุดท้าย DASH, DOT, END ทำให้ S0 เปิด N แต่ S5 ยังไม่เปิดไฟ จึงต้องเก็บครบ 8 สถานะ ใช้ D flip-flop 3 ตัว';
-$('#guide').innerHTML='<article><h3>2.1 &nbsp; ทำไมเขียน 1xx</h3><p>X2 เป็นบิตแจ้งกดเกิน เมื่อเป็น 1 ให้ไป S5 ทันทีที่ขอบขึ้น ส่วน X1 กับ X0 เป็นค่าใดก็ได้ ในการจำลองปุ่มจะส่ง 100 เมื่อกดถึงขอบ 9</p>'+lines(0,8)+'</article>'+
+$('#guide').innerHTML='<article><h3>2.1 &nbsp; ทำไมย่อ OVERLONG เป็น 1xx</h3><p>ถ้ายังกดที่ขอบ 9 ภาคจับเวลาในแบบจำลองส่ง 100 เพราะยังไม่ปล่อยเพื่อรับ DOT หรือ DASH และยังไม่มี END</p><p>ลองป้อน 101, 110 หรือ 111 เพื่อทดสอบ FSM ได้ด้วย ทั้งสี่รหัสมี X2 = 1 เหมือนกัน จึงให้ไป S5 (Trap) ทุกกรณี แม้แต่ 111 ก็ไม่ถือเป็น END เพราะ END ต้องเป็น 011</p>'+lines(0,8)+'</article>'+
  '<article><h3>2.2 &nbsp; นับให้ครบ 8 กรณีต่อวง</h3><p>000, 001, 010, 011 รวม 4 กรณี ส่วน 1xx คลุม 100, 101, 110, 111 อีก 4 กรณี จึงมี 2³ = 8 กรณีต่อวง ทั้งหมด 8 × 8 = 64 คู่ ดูได้ใน <a href="#tab-kmap">State Table</a></p></article>'+
  '<article><h3>2.3 &nbsp; ยุบสถานะได้อีกไหม</h3><p>'+minText+'</p><p>RST_N = 0 กลับ S0 ได้จากทุกวง มีลำดับก่อน X และไม่รวมอยู่ใน 8 รหัส</p></article>';
 let sequence,index,player,selected;
@@ -78,7 +78,7 @@ function show(){
   $('#ticks').innerHTML=sequence.map((f,i)=>'<button data-index="'+i+'" class="'+(f.down?'down':'up')+'" aria-pressed="'+(i===index)+'" aria-label="ขอบ '+(i+1)+(f.down?' กด':' ปล่อย')+'">'+(i+1)+'</button>').join('');
   $('#position').textContent='ขอบ '+(index+1)+' / '+sequence.length;
   $('#prev').disabled=index===0;$('#next').disabled=index===sequence.length-1;
-  $('#reason').textContent=s.x>=4?'ยังค้างที่ขอบกด 9 หรือเกินกว่านั้น X2 = 1 เข้า S5 ไฟดับทั้งคู่':
+  $('#reason').textContent=s.x>=4?'OVERLONG · ยังกดอยู่ที่ขอบ 9 หรือหลังจากนั้น X2 = 1 เข้า S5 (Trap) ไฟดับทั้งคู่':
     s.press===8?'ครบ 8 ขอบแล้ว ยังไม่ตัดสิน ปล่อยก่อนขอบหน้าจะได้ DASH ถ้ายังกดที่ขอบหน้าจะเข้า S5':
     s.x===3?'รับ END แล้ว '+(q===6?'ไฟ N ติด':q===7?'ไฟ C ติด':'กลับหรือคงที่ S0'):
     s.gap===8?'พักครบ 8 ขอบ เพิ่งเตรียม 011 ถ้ายังปล่อยที่ขอบหน้า FSM จึงรับ END':
@@ -244,6 +244,6 @@ $('#print').innerHTML='<div class="sheet"><div class="paperhead"><strong>Mini Pr
  lines(0,6)+'<div class="stamp">000 รอที่เดิมทุกวง · 1xx = 100, 101, 110, 111 ไป S5 ทุกวง · 8 × 8 = 64 คู่</div><h2>2.3 &nbsp; State minimization</h2><p>'+minText+'</p></div>'+
  '<div class="sheet"><div class="paperhead"><strong>State Table</strong><b>05</b></div>'+lines(6,8)+
  '<h2>Present State Q &nbsp; → &nbsp; Next State D</h2>'+matrix([0,1,2,3,4],true)+$('#tablePaper .caption').outerHTML+
- '<p>ไฟ N/C อ่านจาก Q ปัจจุบัน ส่วน D จะกลายเป็น Q ที่ขอบขึ้นถัดไปเมื่อ RST_N = 1<br>คอลัมน์ 1xx รวม 4 ค่าอินพุต ผลลัพธ์ต้องเป็น 101 ทุกช่อง</p>'+
+ '<p>ไฟ N/C อ่านจาก Q ปัจจุบัน ส่วน D จะกลายเป็น Q ที่ขอบขึ้นถัดไปเมื่อ RST_N = 1<br>1xx คือ OVERLONG รวม 4 ค่าอินพุต ทุกช่องให้ D = 101 ซึ่งเป็นรหัสของ S5 (Trap)</p>'+
  '<h2>Boolean &nbsp; · &nbsp; จากช่องที่ไฮไลต์</h2><p>'+help+'</p>'+formulas+
  '<div class="stamp">ตัวอย่าง S2 รับ 011 จึงได้ D = 110 ตอนนี้ไฟยังเป็น 00 หลังขอบขึ้นจึงเข้า S6 แล้วเปิดไฟ N<br>ถ้า S2 รับ 1xx ได้ D = 101 หลังขอบขึ้นเข้า S5 ไฟทั้งคู่ดับ</div></div>';

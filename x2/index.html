@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css">
-<script defer src="model.js"></script><script defer src="speech.js"></script><script defer src="notes.js"></script>
+<script defer src="model.js?rev=overlong1"></script><script defer src="speech.js?rev=overlong1"></script><script defer src="notes.js?rev=overlong1"></script>
 </head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#tab-overview"><i>−·−·</i> LAGUS3 <span>Morse Decoder</span></a>
-<div class="actions"><a href="../">เว็บหลัก v2 ↗</a><a class="solid" href="LAGUS3-X2.pdf">เปิด PDF หน้า 4–5 ↓</a></div>
+<div class="actions"><a href="../">เว็บหลัก v2 ↗</a><a class="solid" href="LAGUS3-X2.pdf?rev=overlong1">เปิด PDF หน้า 4–5 ↓</a></div>
 </div>
 <nav aria-label="บทเรียน">
 <a href="#tab-overview">01 <b>Overall</b></a><a href="#tab-sim">02 <b>State Diagram</b></a>
@@ -23,7 +23,7 @@
 <div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
 <div class="marks"><div>N &nbsp;<u>− ·</u>&nbsp; <em>END</em></div><div>C &nbsp;<u>− ·</u> − · <em>END</em></div></div></div>
 <div class="flow">
-<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">X2 แจ้งกดเกินที่ขอบ 9</p></div>
+<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">X2 แจ้ง OVERLONG ที่ขอบ 9</p></div>
 <div class="connector">X2 X1 X0<br>⟶</div>
 <div><small>PART 2 &nbsp; / &nbsp; MOORE FSM และภาคแสดงผล</small>
 <div class="boxes"><div><b>Left Box</b>รับ X และ Q<br>หา D พร้อมถอดรหัส Q</div><strong>D →</strong><div><b>Middle Box</b>74175 เก็บ D เป็น Q<br>ตอนขอบขึ้น</div></div>

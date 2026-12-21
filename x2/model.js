@@ -4,7 +4,7 @@ const Morse = (() => {
     [0,5,1,0], [1,2,5,0], [2,5,3,6], [3,4,5,0],
     [4,5,5,7], [5,5,5,0], [6,5,1,6], [7,5,1,7]
   ];
-  const names = ['WAIT','DOT','DASH','END','TRAP'];
+  const names = ['WAIT','DOT','DASH','END','OVERLONG'];
   const bits = n => n.toString(2).padStart(3,'0');
   const leds = q => q===6?'10':q===7?'01':'00';
   const next = (q,x) => x & 4 ? 5 : normal[q][x];
