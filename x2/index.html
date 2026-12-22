@@ -5,11 +5,14 @@
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css?r2-1222a">
 <script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=r2-1222a"></script><script defer src="notes.js?rev=r2-1222a"></script>
-<script defer src="qd-data.js?r2-1222a"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?r2-1222a"></script>
+<script defer src="qd-data.js?r2-1222a"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?qview-1222"></script>
 <link rel="stylesheet" href="study.css?r2-1222a">
 <script defer src="groups.js?r2-1222a"></script><script defer src="records.js?r2-1222a"></script><script defer src="study.js?r2-1222a"></script>
-<script defer src="netlist.js?r2-1222a"></script><script defer src="workshop.js?r2-1222a"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
-<script defer src="gate-check.js?r2-1222a"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?r2-1222a"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script></head>
+<script defer src="netlist.js?r2-1222a"></script><script defer src="workshop.js?qview-1222"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
+<script defer src="gate-check.js?r2-1222a"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?qview-1222"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<link rel="stylesheet" href="quartus.css?qview-1222">
+<script defer src="quartus-drawing.js?qview-1222"></script><script defer src="quartus-help.js?qview-1222"></script><script defer src="quartus.js?qview-1222"></script>
+</head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#tab-overview"><i>−·−·</i> LAGUS3 <span>Morse Decoder</span><em class="revision">X2 X1 X0</em></a>
@@ -79,10 +82,51 @@
 <div id="derive"></div><div id="sopStudy"></div>
 </section>
 <section class="page" id="tab-woner" hidden>
-<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ไล่จากขา QD ไปถึง D</h1></div><a href="LAGUS3_Quartus.zip">ชุด Quartus พร้อมเทสต์ ↓</a></div>
-<div class="tools"><select id="gateSelect" aria-label="ค้นหาชิ้นส่วนใน BDF"></select><button id="fitCircuit">ทั้งผัง</button><a href="QD-schematic.svg" target="_blank">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf" download>ไฟล์ BDF</a></div>
-<div id="diagramWindow"><img id="diagramImg" src="QD-schematic.svg" width="3640" height="3000" alt="วงจรจากตำแหน่งใน LAGUS3.bdf"></div>
-<p id="gateNote"></p>
+<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ตามสายบนผัง Quartus</h1></div><div class="q-links"><a href="QD-schematic.svg" target="_blank" rel="noopener">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf" download>ไฟล์ BDF ↓</a><a href="LAGUS3_Quartus.zip" download>ชุด Quartus พร้อมเทสต์ ↓</a></div></div>
+<div id="qDesk">
+ <div class="q-views" aria-label="มุมมองผัง">
+  <button id="fitCircuit" data-view="full">ทั้งผัง</button><button data-view="timing">ปุ่มและตัวนับ</button><button data-view="memory">Flip-Flop และ Counter</button><button data-view="decode">74138</button><button data-view="logic">Left Box · หา D</button><button data-view="safe">X2 → D</button><button data-view="state">Middle Box · Q</button><button data-view="led">Right Box · LED</button>
+ </div>
+ <div class="q-grid">
+  <div class="q-canvas">
+   <div class="q-controls">
+    <select id="gateSelect" aria-label="ค้นหาชิ้นส่วนใน BDF"></select>
+    <select id="wirePicker" aria-label="ชื่อเน็ตใน BDF"><option value="">ตามสาย…</option></select>
+    <div class="q-navigate">
+     <button id="qBack" aria-label="ย้อนกลับจุดที่ดูก่อนหน้า" title="ย้อนกลับจุดก่อนหน้า" disabled>↶</button>
+     <button id="bdfMinus" aria-label="ย่อผัง" title="ย่อผัง">−</button>
+     <button id="qCenter" title="ซูมกลับไปที่ชิ้นส่วนที่เลือก" aria-label="ซูมกลับไปที่ชิ้นส่วนที่เลือก">100%</button>
+     <button id="bdfPlus" aria-label="ขยายผัง" title="ขยายผัง">+</button>
+     <button id="qTheme" aria-label="สลับพื้นสว่างหรือเข้ม" title="สลับพื้นสว่างหรือเข้ม">☼</button>
+     <button id="qExpand" aria-label="ขยายพื้นที่ผัง" title="ขยายพื้นที่ผัง" aria-pressed="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+   </div>
+   <div id="diagramWindow" tabindex="0" role="group" aria-label="ผัง Quartus ลากหรือใช้ลูกศรเลื่อน กดบวกหรือลบเพื่อซูม" aria-describedby="qHint">
+    <svg id="diagramImg" xmlns="http://www.w3.org/2000/svg" viewBox="130 -75 3640 3000" role="img" aria-label="วงจรรอบสองจาก LAGUS3.bdf เลือกสัญลักษณ์ ขา หรือสายได้"></svg>
+    <div id="qTip" role="tooltip" hidden></div>
+    <div id="qCross" role="group" aria-label="เลือกสายตรงจุดตัด" hidden></div>
+   </div>
+   <div class="q-foot"><button id="qJump" hidden>ดูจุดต่อ ↓</button><div id="qHint"><span class="q-mouse">ชี้เพื่ออ่าน · คลิกเพื่อดูจุดต่อ · ลากเพื่อเลื่อน · หมุนล้อเพื่อซูม</span><span class="q-finger">แตะเพื่อดูจุดต่อ · ลากเพื่อเลื่อน · ใช้สองนิ้วซูม</span></div><div class="q-key"><i></i> ขาเข้า <i></i> ขาออก <i></i> สายที่เลือก</div></div>
+  </div>
+  <aside id="qInspect" aria-label="หน้าที่และการต่อขา" tabindex="0">
+   <div id="gateInfo"></div>
+  </aside>
+ </div>
+ <div class="q-tracks"><span>ตามสาย</span><div id="qShortcuts"></div><button id="untrack">ล้างการเลือก</button></div>
+ <div id="qSample">
+  <label>ลองดูค่าที่ขา <select id="caseSelect"><option value="">เลือกจังหวะ…</option><option value="dot">ปล่อยหลัง 2 ขอบ · DOT</option><option value="dash">ปล่อยหลัง 4 ขอบ · DASH</option><option value="seven">ปล่อยหลัง 7 ขอบ · DASH</option><option value="eight">กดครบ 8 แล้วปล่อย</option><option value="hold">กดค้างต่อหลังขอบ 8</option><option value="N">END ของ N</option><option value="C">END ของ C</option></select></label>
+  <div id="caseSteps" hidden><button id="casePrev" aria-label="จังหวะก่อนหน้า">‹</button><output id="sampleMark"></output><button id="caseNext" aria-label="จังหวะถัดไป">›</button></div>
+  <output id="bitReadout"></output>
+  <p id="caseExplain" hidden></p>
+ </div>
+ <div class="q-footer"><p id="gateNote" aria-live="polite"></p><a href="#tab-timing">ดู Waveform ↗</a></div>
+</div>
+<div id="qWalk"></div>
+<details class="study net-register"><summary id="networkTitle">ค้นหาชื่อสายและชื่อขาใน BDF</summary>
+ <p id="qCounts"></p>
+ <div class="tools"><label>ค้นหาชื่อขา สัญญาณ หรือหน้าที่ <input type="search" id="netSearch" placeholder="เช่น STATE_FF.1D หรือ ไฟ" size="26"></label><output id="matches"></output><a download href="QD-nets.csv">ตาราง CSV ↓</a></div>
+ <div class="reference-table scroller"><table><thead><tr><th>สัญญาณและหน้าที่</th><th>ต้นทาง</th><th>ปลายทาง</th></tr></thead><tbody id="netMatches"></tbody></table></div>
+</details>
 <div class="split"><article><h3>Part 1 · ตอนปล่อยจะรู้ได้ยังไงว่ากดนานแค่ไหน</h3><p>PRESS_COUNT เก็บจำนวนขอบที่กด ขา QD แยกก่อนเข้า PRESS_NOT ไปเป็น X2 โดยตรง ทางกลับด้านคือ NOT_PRESS_QD ใช้ปิด ENP และ ENT พร้อมกัน ค่าจึงค้างที่ 1000</p><p>RELEASE_PULSE ใช้ AND3 รับ MORSE_PREV, NOT_MORSE และ NOT_PRESS_QD ครบสามเงื่อนไขจึงปล่อยให้ QC แยก DOT กับ DASH ถ้าถึง 8 แล้ว ปล่อยเมื่อไรก็ไม่มี PULSE ปลอม</p></article>
 <article><h3>Part 2 · ค่าที่จะเก็บกับไฟที่กำลังติด</h3><p>จากสาย X2 ตามไป D0_SAFE และ D2_SAFE ส่วน NOT_PRESS_QD เข้า D1_SAFE เมื่อ X2 ขึ้นจะได้ D = 101 เสมอ STATE_FF เก็บ D ที่ขอบขึ้นถัดไปแล้ว STATE_DECODER จึงถอด Q ใหม่ให้ LED</p><p>RST_N ล้าง Q ของ 74175 เท่านั้น ถ้าเริ่มระบบระหว่างกดค้าง ให้กด RST ค้างไว้แล้วปล่อย Morse ผ่านอย่างน้อยหนึ่งขอบขึ้นก่อนปล่อย RST</p></article></div>
 </section>

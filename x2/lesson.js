@@ -179,7 +179,7 @@ el('flipX2').onclick=()=>setProbe(+el('probeQ').value*8+(+el('probeX').value^4))
 syncProbe();
 
 
-el('gateNote').insertAdjacentHTML('afterend',`<details class="lesson" id="sourceDetail"><summary>ชื่อเกตในไฟล์รอบสองเทียบกับบอร์ด และหลักฐานการตรวจ</summary>
+el('qWalk').insertAdjacentHTML('afterend',`<details class="lesson" id="sourceDetail"><summary>ชื่อเกตในไฟล์รอบสองเทียบกับบอร์ด และหลักฐานการตรวจ</summary>
 <p>ใช้ไฟล์ LAGUS3.bdf รอบสอง ฉบับ 22 ธ.ค. 2569 สำหรับภาพ จุดต่อ และผลทดสอบนี้ ตรวจไฟล์ที่ดาวน์โหลดได้ด้วย SHA-256</p>
 <code class="hash-value">${GATE_CHECK.sha256}</code>
 <p>ลองเลือก IN_010 ตามไป B0.IN3 แล้วเลือก B0.OUT ตามไป D0_SAFE.IN2 อีกขาของ D0_SAFE คือ X2 ชื่อบนบอร์ดย่อเป็น IN_10 และ D0_BASE ตามลำดับ</p>

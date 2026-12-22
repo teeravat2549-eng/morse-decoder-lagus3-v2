@@ -1,21 +1,4 @@
 (() => {
-  const circuit = window.LAGUS3_DATA;
-  const items = [...circuit.symbols,...circuit.pins];
-  const select = $('#gateSelect'),win=$('#diagramWindow'),img=$('#diagramImg');
-  items.forEach((r,i)=>select.add(new Option((r.inst || r.name)+' · '+r.type,i)));
-  function center() {
-    const component=items[+select.value], [x,y,x1,y1]=component.rect;
-    const surface=img.closest('.tracing-surface')||img;
-    surface.style.width='5460px';img.style.height='auto';if(surface!==img)img.style.width='100%';
-    win.scrollLeft=((x+x1)/2-130)*1.5-win.clientWidth/2;
-    win.scrollTop=((y+y1)/2+75)*1.5-win.clientHeight/2;
-    $('#gateNote').textContent=(component.inst || component.name)+' · '+component.type+'　BDF ('+x+', '+y+')　ลากหรือเลื่อนดูสายรอบตำแหน่งนี้';
-  }
-  select.onchange=center;
-  $('#fitCircuit').onclick=()=>{(img.closest('.tracing-surface')||img).style.width='100%';img.style.width='100%';img.style.height='auto';win.scrollLeft=0;win.scrollTop=0;$('#gateNote').textContent='เลือกสัญลักษณ์จากรายการเพื่อซูมเข้า';};
-  select.value=items.findIndex(r=>r.inst==='PRESS_COUNT');
-  const focus=()=>{if(!$('#tab-woner').hidden)requestAnimationFrame(center)};
-  window.addEventListener('hashchange',focus);focus();
   $('#leftEquations').innerHTML=formulas;
   for(const i of states){
     $('#probeQ').add(new Option('S'+i+' · '+bits(i),i));

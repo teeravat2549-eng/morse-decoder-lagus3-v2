@@ -1,0 +1,220 @@
+/* Quartus workbench. The coordinate system belongs to the drawing, not the viewport. */
+main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
+#tab-woner {--line-soft:#e4e9ef}
+#tab-woner>.heading{margin:13px 0 15px}
+#tab-woner .heading h1{font-size:clamp(26px,2.5vw,34px)}
+.q-links,.q-views,.q-controls,.q-navigate,.q-head,.q-tags,.q-terminal,.q-tracks,#qShortcuts,.q-footer,#qSample,#caseSteps,#bitReadout,.q-signal,.q-key,.q-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.q-links{font-size:14px;gap:8px 18px}
+#qDesk{--bg:#0c172a;--edge:#25344a;--sheet:#122139;--wire:#738bab;--joint:#b4c8e2;--muted:#b8c9e0;--text:#e7f2ff;--label:#aacbfe;--pick:#ffc45c;--in:#61bcff;--out:#40e0b4;--counter:#83ceff;--logic:#baacff;--d0:#61ddbe;--d1:#a3caff;--d2:#bcafff;--ledn:#5ddeb0;--ledc:#70c8ff;--h:clamp(540px,64vh,756px);border:1px solid #d1dbe7;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 4px 16px #23395907}
+#qDesk.q-day{--bg:#fafeff;--edge:#d6e1ef;--sheet:#eff6fc;--wire:#627e9f;--joint:#365476;--muted:#4a637e;--text:#122b4b;--label:#365a92;--pick:#b94a06;--in:#075dbc;--out:#057968;--counter:#126ba2;--logic:#6346b2;--d0:#026c64;--d1:#275992;--d2:#6743aa;--ledn:#067754;--ledc:#1972b2}
+#qDesk button{transition:background-color .12s,border-color .12s}
+#qDesk :is(button,select):focus-visible,#qWalk button:focus-visible,#qInspect:focus-visible{outline:3px solid #ef9b2b;outline-offset:-2px}
+.q-views{gap:5px;padding:10px 12px;border-bottom:1px solid var(--line-soft)}
+.q-views button{color:#425674;border:1px solid transparent;padding:6px 12px;font-size:14px;font-weight:600}
+#qDesk .q-views button[aria-pressed=true]{background:#efeaff;border-color:#d9cdfd;color:#512f9f}
+.q-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(380px,1fr)}
+.q-canvas{display:flex;flex-direction:column;min-width:0;height:var(--h);background:var(--bg);color:var(--text)}
+.q-controls{padding:10px 12px;background:var(--sheet);gap:8px;border-bottom:1px solid var(--edge)}
+#tab-woner .q-controls select,.q-navigate button{background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--muted) 34%,transparent);border-radius:7px;padding:6px 9px;font:600 14px/1.5 var(--mono);min-height:35px;letter-spacing:-.22px;min-width:0}
+#qDesk .q-controls select{flex:1.4 1 180px;max-width:none}
+#qDesk #wirePicker{flex:1 1 135px}
+.q-controls select option{background:var(--sheet);color:var(--text)}
+.q-navigate{gap:4px;flex-wrap:nowrap;margin-left:auto}
+.q-navigate button{padding:3px 4px;min-width:34px;font:600 18px/1.4 system-ui;display:grid;place-items:center}
+.q-navigate #qCenter{font:600 13px/1 var(--mono);min-width:47px}
+#qDesk .q-controls :is(select,button):hover:not(:disabled),#qDesk #qExpand[aria-pressed=true]{color:var(--pick);background:var(--sheet);border-color:var(--pick)}
+#diagramWindow{isolation:isolate;flex:1;position:relative;min-height:0;height:auto;border:0;border-radius:0;overflow:hidden;touch-action:none;user-select:none;cursor:grab;background-color:var(--bg);background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--wire) 15%,transparent) 1px, transparent 1px);background-size:22px 22px;outline-offset:-3px}
+#diagramWindow.q-over{cursor:pointer}#diagramWindow.panning{cursor:grabbing}
+#qExpand svg{width:17px;height:17px;min-width:0}
+#diagramImg{display:block;width:100%;min-width:0;height:100%;overflow:hidden;max-width:none;touch-action:none}
+#diagramImg text{stroke:none;font-family:Arial,sans-serif;dominant-baseline:central;text-anchor:middle;fill:var(--text);font-weight:600}
+#diagramImg g,#diagramImg path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#diagramImg .q-ic,#diagramImg .state{--tint:var(--logic)}
+#diagramImg .timing{--tint:var(--counter)}
+#diagramImg .bd0{--tint:var(--d0)}
+#diagramImg .bd1{--tint:var(--d1)}
+#diagramImg .bd2{--tint:var(--d2)}
+#diagramImg .port,#diagramImg .timed{--tint:var(--pick)}
+#diagramImg .tie{--tint:var(--muted)}
+#diagramImg .ledn,#diagramImg .green{--tint:var(--ledn)}
+#diagramImg .ledc{--tint:var(--ledc)}
+#diagramImg .q-regions{pointer-events:none;display:none}
+#diagramImg[data-scale=map] .q-regions{display:block}
+#diagramImg .q-regions rect{fill:var(--tint);fill-opacity:.04;stroke:var(--tint);stroke-width:3;stroke-dasharray:14 10}
+#diagramImg .q-regions text{fill:var(--tint);font-size:39px;text-anchor:start}
+#diagramImg #qWires path{stroke:var(--tint,var(--wire));stroke-width:1.55}
+#diagramImg #qWires [data-level="1"]{stroke:var(--out);stroke-width:1.8}
+#diagramImg #qWires [data-level="0"]{stroke:var(--wire)}
+#diagramImg #qWires path,#diagramImg #qLeads path,#diagramImg #netOverlay path,#diagramImg #qPreview path,#diagramImg .q-area,#diagramImg #qPreview rect{vector-effect:non-scaling-stroke}
+#diagramImg .q-dots{fill:var(--joint);pointer-events:none}
+#diagramImg #qLabels text{fill:var(--label);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:2.1}
+#diagramImg .q-area{fill:var(--tint);fill-opacity:.04;stroke:transparent}
+#diagramImg .q-ic .q-area{fill-opacity:.10}
+#diagramImg .q-object.neighbor .q-area{fill-opacity:.095;stroke:color-mix(in srgb,var(--tint) 50%,transparent);stroke-width:1}
+#diagramImg .q-object.selected .q-area{stroke:var(--pick);stroke-width:2;fill-opacity:.14}
+#diagramImg .q-shape{stroke:var(--tint);stroke-width:1.36}
+#diagramImg .q-kind,#diagramImg .q-id{paint-order:stroke;stroke:var(--bg);stroke-width:1.8;fill:var(--tint);font-weight:700}
+#diagramImg .selected :is(.q-kind,.q-id,.q-mini){fill:var(--pick)}
+#diagramImg .q-mini{display:none}
+#diagramImg #qSockets .q-unused{fill:var(--bg);stroke:var(--wire);stroke-width:1}
+#diagramImg .q-in{--dir:var(--in)}
+#diagramImg .q-out{--dir:var(--out)}
+#diagramImg #qSockets circle{fill:var(--dir,var(--bg));stroke:var(--bg);stroke-width:.7}
+#diagramImg #qSockets circle.picked{fill:var(--pick)}
+#diagramImg #qLeads,#diagramImg #qFocus,#diagramImg #qPreview{pointer-events:none}
+#diagramImg #qLeads path{stroke:var(--dir,var(--tint));stroke-width:2.5;opacity:.94}
+#diagramImg #netOverlay .q-halo{stroke:var(--pick);stroke-width:9;opacity:.2}
+#diagramImg #netOverlay .q-hot{stroke:var(--pick);stroke-width:3.2}
+#diagramImg #qFocus circle,#diagramImg #qPreview circle{fill:var(--pick);stroke:var(--bg);stroke-width:1}
+#diagramImg #qFocus .q-ring{fill:none;stroke:var(--pick);stroke-width:1.2}
+#diagramImg #qPreview rect,#diagramImg #qPreview path{fill:none;stroke:var(--pick);stroke-width:2.75}
+#diagramImg:is([data-scale=map],[data-scale=mid]) :is(.q-detail,#qLabels){display:none}
+#diagramImg:is([data-scale=map],[data-scale=mid]) .q-mini{display:block}
+#diagramImg:is([data-scale=map],[data-scale=mid]) .q-area{stroke:var(--tint);stroke-width:1;fill:color-mix(in srgb,var(--tint) 20%,var(--bg));fill-opacity:1}
+#diagramImg:is([data-scale=map],[data-scale=mid]) .selected .q-area{stroke:var(--pick);stroke-width:2}
+#diagramImg[data-scale=map] #qWires path{stroke-width:1;opacity:.66}
+#diagramImg[data-scale=map] #qLeads path{stroke-width:1.65}
+#diagramImg[data-scale=map] .q-dots{fill:var(--muted)}
+#diagramImg[data-scale=map] .q-mini{font-weight:bold}
+#qTip{position:absolute;top:0;left:0;max-width:min(305px,95%);width:max-content;pointer-events:none;z-index:4;padding:11px 14px;background:#fff;color:#172944;border:1px solid #c9d7ea;border-radius:10px;box-shadow:0 5px 21px #030c2355;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#qTip b{color:#41308a;font:700 15px/1.45 var(--mono)}
+#qTip span,#qTip small{display:block}
+#qTip small{margin-top:4px;letter-spacing:0;color:#4b627d;font:500 13px/1.45 var(--mono)}
+#qJump,.q-finger{display:none}
+.q-foot{padding:9px 13px;color:var(--muted);background:var(--sheet);border-top:1px solid var(--edge);justify-content:space-between;font-size:13px;gap:4px}
+.q-key{gap:5px}.q-key i{width:13px;height:3px;border-radius:2px;background:var(--in)}.q-key i+i{margin-left:6px;background:var(--out)}.q-key i:nth-of-type(3),.q-key i.direct{background:var(--pick)}
+#diagramImg #qLeads path.q-direct{stroke:var(--pick)}
+.q-guide{border-left:3px solid #dba12e;background:#fff8e9;color:#5f4217;font-size:14px;margin-top:10px;padding:9px 11px}
+.q-guide button{font:600 13px/1.4 var(--mono);padding:3px 6px;color:#004883}
+#qInspect .q-guide button:first-child{color:#965006}
+#qInspect{overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;border-left:1px solid var(--line-soft);height:var(--h);min-width:0;overflow-wrap:anywhere;scroll-margin:10px;overscroll-behavior:contain}
+#gateInfo{padding:18px 19px 20px;line-height:1.58;font-size:15px}
+#gateInfo h2{margin:0;font:700 clamp(20px,1.6vw,24px)/1.2 var(--mono);letter-spacing:-.65px}
+.q-head{margin:12px 0 4px}
+.q-head code{font:bold 13px var(--mono);color:#5936a8;background:#f0ecff;border-radius:5px;padding:5px 8px}
+#gateInfo h3{font-size:17px;margin:0 0 3px}
+.q-tags{font-size:13px;justify-content:space-between;font-weight:700}
+.q-tags span{color:#5635a4}
+.q-boardref,.q-dip{font-size:13px;color:#036b60;font-weight:600}
+.q-boardref{background:#e5f6f1;padding:3px 7px;border-radius:6px}
+#gateInfo p{color:#354861}
+.q-formula{font:600 14px/1.6 var(--mono);background:#f2effc;color:#502994;border-radius:7px;padding:9px 12px;margin:12px 0 0}
+#qInspect .q-activepin{background:#f6f9fe;border-radius:9px;padding:9px 11px;margin-top:12px;font-size:14px}
+.q-activepin b{font:700 15px/1.4 var(--mono)}
+#qInspect #wirePath{background:#fff8e9;border:1px solid #f3d69b;margin:10px 0 0;padding:9px 12px;border-radius:9px}
+.q-signal{justify-content:space-between;color:#88400a;font:700 16px/1.5 var(--mono)}
+#qInspect #qRelease{border:none;background:transparent;padding:0 3px;color:#984815;font-size:18px}
+.q-route{font-size:13px;font-weight:600;margin-top:6px;color:#734611}
+#qInspect .q-route button{margin:2px 1px;color:#743909;background:#fff;border-color:#efce8e;padding:4px 7px}
+#qInspect .q-route button[aria-current],#qInspect .q-route button:hover{background:#ffe4ab;border-color:#ce8522}
+#qPorts .q-section{display:flex;align-items:center;gap:8px;font-size:14px;color:#3f536f;font-weight:700;margin-top:15px;padding-bottom:6px;border-bottom:1px solid var(--line-soft)}
+.q-section span{font:600 13px var(--mono);color:#55677f}
+#qPorts ul{margin:0;padding:0;list-style:none}
+#qPorts li{padding:10px 0;border-bottom:1px solid var(--line-soft);line-height:1.45}
+#qPorts li.current{background:#fffaed}
+.q-terminal{justify-content:space-between;gap:5px}
+#qPorts .q-terminal button{color:#064e94;border-color:#cdddf6;background:#edf5ff;font:600 14px/1.4 var(--mono);padding:5px 7px;max-width:100%;text-align:left;overflow-wrap:anywhere}
+#qPorts .q-out .q-terminal button{color:#066454;background:#e8f7f3;border-color:#b5e0d8}
+#qPorts .q-terminal button:hover{border-color:currentColor}
+.q-meaning{margin-top:4px;font-size:14px;color:#435570}
+.q-nearby{display:flex;flex-wrap:wrap;gap:3px 7px;font-size:13px;margin-top:4px;color:#5b6d86;align-items:baseline}
+#qPorts .q-peer{color:#5831a0;background:transparent;text-align:left;border:0;font:600 13px/1.5 var(--mono);padding:2px 0;overflow-wrap:anywhere}
+#qPorts .q-peer:hover{text-decoration:underline}
+.q-reference,.q-boardhint{font-size:13px;color:#506782;line-height:1.6;margin:10px 0 0}.q-boardhint{color:#125c51}
+
+.q-tracks,#qSample,.q-footer{padding:10px 14px;border-top:1px solid var(--line-soft);font-size:14px}
+.q-tracks span,#qSample label{color:#405775;font-weight:600}
+#qShortcuts{gap:5px;flex:1 1 auto}
+#qShortcuts button,#untrack,#caseSteps button,#qWalk button{padding:5px 9px;font:600 13px/1.5 var(--mono)}
+#untrack{font-family:inherit}
+#qSample{background:#f7f9fd;gap:6px 16px}
+#tab-woner #caseSelect{background:white;font-size:14px;max-width:100%;padding:6px 9px;margin-left:8px}
+#caseSteps button{font-size:22px;padding:1px 9px}
+#sampleMark{font-weight:600;color:#384972}
+#bitReadout{color:#516681;font-size:14px}
+#bitReadout b,.q-val{font:700 15px/1.4 var(--mono);color:#452d8c;background:#e8e2fc;border-radius:5px;padding:3px 7px}
+#qDesk .q-val{display:inline-grid;place-items:center;padding:0;width:19px;height:19px;font-size:13px;margin-left:6px;background:#566783;color:white}
+#qDesk .q-val[data-bit="1"]{background:#057565}
+#caseExplain{flex:1 0 100%;color:#405776;font-size:14px}
+.q-footer{justify-content:space-between;color:#63738a;font-size:13px;padding:7px 14px}
+#qWalk h2{margin:0 0 4px}
+.q-learn{margin:24px 0}
+.q-learn>p{color:#5b6e8b}
+.q-learn ol,.q-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:0 24px;padding:0;background:white;border:1px solid var(--line);border-radius:14px}
+.q-learn ol{padding:0 20px}
+.q-learn li{display:flex;align-items:flex-start;gap:12px;padding:17px 0}
+.q-learn li:nth-child(n+3){border-top:1px solid var(--line-soft)}
+.q-seq{font:600 16px var(--mono);color:#5631a5;background:#eeeafb;padding:6px 9px;border-radius:10px}
+#qWalk h3{font-size:17px}
+#qWalk p{font-size:15px;color:#445672}
+#qWalk button{margin:8px 6px 0 0;color:var(--violet);overflow-wrap:anywhere;max-width:100%}
+#qWalk button[data-net]{color:#016c59;background:#ebfaf5;border-color:#bfded5}
+.q-chips{border:0;gap:16px 25px}.q-chips h3{margin:10px 0 3px}
+.net-register td p{font-size:14px;max-width:325px}
+#tab-woner .net-register button{white-space:normal;overflow-wrap:anywhere}
+.q-locked{overflow:hidden}
+#qDesk.q-full{position:fixed;inset:0;z-index:1001;border:0;border-radius:0;overflow:auto;--h:calc(100dvh - 172px)}
+#qDesk.q-full .q-views{position:sticky;top:0;background:white;z-index:3}
+@media(max-width:1150px){
+ .q-grid{grid-template-columns:minmax(0,1.55fr) minmax(348px,1fr)}
+ .q-controls{gap:6px}
+ .q-views button{padding:6px 9px}
+ #gateInfo{padding:14px}
+}
+@media(max-width:930px){
+ .q-grid{grid-template-columns:minmax(0,1fr)}
+ #qDesk{--h:clamp(380px,56vh,540px)}
+ #qInspect{height:auto;max-height:540px;border-left:0;overscroll-behavior:auto}
+ #qJump{display:block;position:absolute;bottom:10px;right:10px;max-width:94%;background:#fff4cf;border:1px solid #f5c567;box-shadow:0 2px 12px #14244433;color:#743b03;padding:5px 10px;font-size:13px}
+ #qDesk.q-full{--h:clamp(380px,65dvh,740px)}
+ #qDesk.q-full .q-views{position:static}
+ #qShortcuts{gap:5px}
+ .q-links{font-size:13px;gap:5px 13px}
+}
+@media(max-width:720px){
+ .q-learn ol,.q-chips{grid-template-columns:minmax(0,1fr)}
+ .q-learn li:nth-child(2){border-top:1px solid var(--line-soft)}
+ .q-learn ol{padding:0 12px}
+ #tab-woner .q-views{gap:4px;padding:7px}
+ .q-views button{font-size:13px;padding:5px 7px;border-color:#e1e5ef}
+ .q-controls{padding:8px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ #tab-woner .q-controls select{font-size:13px;padding:6px 5px;width:100%}
+ .q-navigate{grid-column:1/-1;justify-content:space-between;width:100%}
+ .q-navigate button{flex:1}
+ .q-foot{font-size:12px;gap:3px 8px}
+ #qInspect{max-height:480px}
+ #tab-woner #caseSelect{margin-left:2px}
+ .q-tracks,#qSample,.q-footer{padding:10px}
+ #qSample label{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+ #qDesk{--h:clamp(410px,58dvh,570px)}
+ .q-meaning,#qInspect #wirePath p{font-size:14px}
+ #qPorts .q-peer{padding:5px 2px}
+ #qInspect .q-route button{padding:6px}
+}
+@media(pointer:coarse){
+ .q-finger{display:inline}.q-mouse{display:none}
+ #qTip{display:none}
+}
+@media(prefers-reduced-motion:reduce){#qDesk button{transition:none}}
+#qCross{position:absolute;z-index:5;top:10px;left:10px;max-width:calc(100% - 20px);padding:10px 12px;border-radius:10px;background:#fff;color:#163454;box-shadow:0 4px 16px #07163766;font-size:14px}
+#qCross button{margin:4px 5px 0 0;font:600 14px var(--mono);padding:7px 10px}
+#qCross button:first-child{color:#85470c;background:#fff4d5;border-color:#ebc169}
+#qCross button:nth-child(2){color:#15558e;background:#e8f5ff;border-color:#79bee6}
+#diagramImg #qPreview .q-cross-y{stroke:var(--in)}
+
+#diagramImg #qLandmarks rect{stroke:var(--tint);stroke-opacity:.65;fill:var(--bg)}
+#diagramImg #qLandmarks text{fill:var(--tint);font:700 12px var(--mono);letter-spacing:-.1px}
+#diagramImg #qPreview .q-over-in{stroke:var(--in)}
+#diagramImg #qPreview .q-over-out{stroke:var(--out)}
+#qInspect #qFitWire{margin-left:auto;font:600 13px/1.4 'Leelawadee UI',Tahoma,system-ui,sans-serif;border-color:#d6a556;color:#783900;padding:5px 8px}
+#qDesk #qShortcuts button[aria-pressed=true]{background:#51339c;color:white;border-color:#51339c;transition:none}
+@media(max-width:930px){
+ #qJump{position:static;box-shadow:none;font-size:12px;background:var(--bg);color:var(--pick);border-color:var(--pick);padding:5px 9px}
+ .q-foot{justify-content:space-between}
+ .q-foot #qHint{order:3}
+ #qDesk{--h:clamp(434px,61dvh,562px)}
+}
+#diagramImg #qLevels{pointer-events:none}
+#diagramImg #qLevels circle{fill:#415571;stroke:#f7fbff;stroke-width:1}
+#diagramImg #qLevels [data-bit="1"] circle{fill:#02775c}
+#diagramImg #qLevels text{fill:white;font:700 11px var(--mono)}
