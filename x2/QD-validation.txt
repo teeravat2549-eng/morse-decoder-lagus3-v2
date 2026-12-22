@@ -1,0 +1,37 @@
+LAGUS3 | X2 | Round 2 | 2026-12-22
+LAGUS3.bdf SHA-256 63ce2fb234a99349b6455f700096bea3002d38045d71694d55e039a7531edc75
+X2 = PRESS_COUNT.QD. Counts 1-3 DOT, 4-7 DASH, 8 saturation, then FSM samples 100 at the next rising edge.
+Functional checks. The separate physical breadboard and external timing still require measurement.
+
+Quartus 19.1 / Full compilation
+Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Critical Warning (169085): No exact pin location assignment(s) for 12 pins of 12 total pins. For the list of pins please refer to the I/O Assignment Warnings table in the fitter report.
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 3 warnings
+
+Schematic connectivity
+87 drivers, 72 connected, 156 driven inputs
+PASS 64/64 Left Box inputs, Moore LEDs, reset and clock connections, junctions
+Symbols, connectors, pins: Counter({'connector': 379, 'symbol': 59, 'pin': 12})
+Open segment ends: []
+PASS all three SAFE input polarities, FF D pin mapping, PULSE inhibit
+Wrong rows normal / S1 swapped / IN_010 low: [0, 2, 8]
+D0: 64/64, ones=52, minimum SOP terms=7, literals=18
+D1: 64/64, ones=10, minimum SOP terms=5, literals=25
+D2: 64/64, ones=51, minimum SOP terms=9, literals=25
+LED_N: 64/64, ones=8, minimum SOP terms=1, literals=3
+LED_C: 64/64, ones=8, minimum SOP terms=1, literals=3
+PASS 320/320 entries including all four 1xx inputs. Cost counts SOP terms then literals, not hardware gates.
+
+ModelSim / functional
+16567 edges, 1425 checkpoints, failures=0
+PASS 8 states x 34 press lengths, A-Z individual and continuous, RST during held mark
+PASS 26 single and 26 stream records, 1224 edges read from observed.txt
+PASS 388 rising edges, 778 timestamps, all 9 outputs
+Functional model full edges 2573 mismatches 0
+# RTL vs ModelSim BDF edges=16567 mismatch=0
+
+Use trace.csv for VCD timestamps. QD-AZ.csv uses regression edge indices.
+At 24450 ns X rises to 100 after the edge. At 24549 ns Q=110 X=100. At 24550 ns Q=101 X=000.
+The tests of the two injected faults use the in-memory combinational gate model, not a physically altered circuit.
+See verification/ in LAGUS3_Quartus.zip for scripts and results.

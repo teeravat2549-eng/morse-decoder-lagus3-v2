@@ -1,0 +1,7 @@
+# Preserve exact Quartus sources and exported simulation data.
+*.bdf -text
+*.vwf -text
+*.vcd -text
+*.zip binary
+*.pdf binary
+QD-left.csv -text

@@ -162,7 +162,7 @@ function matrix(cols,print=false){
 const keys=()=>states.flatMap(q=>columns().map(x=>q*8+x));
 function paint(){
  const scroll=$('#matrix').scrollLeft;
- $('#matrix').innerHTML=matrix(columns());$('#matrix').scrollLeft=scroll;
+ $('#matrix').innerHTML=matrix(columns());document.dispatchEvent(new CustomEvent('statepicked',{detail:choice?[choice[0]*8+choice[1],full]:null}));$('#matrix').scrollLeft=scroll;
  $('#expand').textContent=full?'รวม 100–111 เป็น 1xx':'ขยาย 1xx เป็น 4 คอลัมน์';
  $('#fill').disabled=!shown||shown.size===keys().length;
  $('#read').textContent='เลือกช่องเพื่อเทียบลูกศรกับค่า D ในตาราง';
@@ -208,12 +208,12 @@ const equations=[0,1,2].map(j=>{
 }).join('');
 const formulas='<div class="equations"><div>'+equations+'</div><div><b>เมื่อรวม X2</b><div class="formula">D0 = B0 + X2<br>D1 = B1 · ¬X2<br>D2 = B2 + X2</div><div class="formula">LED_N = Q2·Q1·¬Q0<br>LED_C = Q2·Q1·Q0</div></div></div>';
 const help='ให้ B2 B1 B0 เป็นผลเดิมจาก X1 X0 ตัวเลขสีแดงคือเงื่อนไขของสองบิตนี้ เช่น 10 แทน X1·¬X0 เมื่อ X2 = 0 ใช้ B ตามเดิม เมื่อ X2 = 1 บังคับ D เป็น 101 ทุกแถว';
-$('#derive').innerHTML='<article><h3>อ่านสีแบบหน้า 5</h3><p>'+help+'</p>'+formulas+'<p>กรณี 10 ให้ B0 = 1 ทุกสถานะ จึงต่อ IN_10 เข้า OR ได้เลย ส่วน 1xx ให้ไฮไลต์ D2 กับ D0 เท่านั้น ค่า D1 ต้องเป็น 0</p></article>';
+$('#derive').innerHTML='<article><h3>อ่านสีแบบหน้า 5</h3><p>'+help+'</p>'+formulas+'<p>กรณี 10 ให้ B0 = 1 ทุกสถานะ จึงต่อ IN_010 เข้า B0.IN3 ได้เลย ส่วน 1xx ให้ไฮไลต์ D2 กับ D0 เท่านั้น ค่า D1 ต้องเป็น 0</p></article>';
 const gray=[0,1,3,2];
 function maps(j){
  return [0,1].map(z=>'<h3>X2 = '+z+'</h3><div class="side">'+[0,1].map(h=>'<div class="scroller"><table><thead><tr><th>Q2='+h+'</th>'+gray.map(i=>'<th>'+bits(i).slice(1)+'</th>').join('')+'</tr></thead><tbody>'+gray.map(i=>'<tr><th>'+bits(i).slice(1)+'</th>'+gray.map(k=>{const n=next(4*h+i,4*z+k)>>j&1;return '<td class="'+(n?'d'+j:'')+'">'+n+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'</div>').join('');
 }
-$('#derive').insertAdjacentHTML('beforeend','<details><summary>K-map สำหรับ 6 ตัวแปร · เทียบหน้า 6–7</summary><p>แถว Q1 Q0 คอลัมน์ X1 X0 เรียงแบบ Gray code แยกตาม X2 และ Q2</p><select id="mapbit" aria-label="เลือกบิต"><option value="0">D0</option><option value="1">D1</option><option value="2">D2</option></select><div id="maps"></div></details>');
+$('#derive').insertAdjacentHTML('beforeend','<details><summary>ดูค่า D ทีละบิตก่อนจับกลุ่ม · เทียบหน้า 6–7</summary><p>แถว Q1 Q0 คอลัมน์ X1 X0 เรียงแบบ Gray code แยกตาม X2 และ Q2</p><select id="mapbit" aria-label="เลือกบิต"><option value="0">D0</option><option value="1">D1</option><option value="2">D2</option></select><div id="maps"></div></details>');
 $('#mapbit').onchange=()=>$('#maps').innerHTML=maps(+$('#mapbit').value);
 $('#mapbit').onchange();
 let size=20;
@@ -232,8 +232,8 @@ function openTab(){
  });
  if(current==='tab-video14'){
  $('#speech').innerHTML='<h2>Step '+step+' · '+stepTitles[step-1]+'</h2>'+
- chapters[step-1].map(([cue,s],i)=>'<article><h3>'+String(i+1).padStart(2,'0')+'　'+cue+'</h3><p>'+s+'</p></article>').join('')+
- (step<14?'<a href="#v14-s'+(step+1)+'">ไป Step '+(step+1)+' →</a>':'<a href="#tab-overview">กลับไปเริ่มต้น</a>');
+ chapters[step-1].map(([cue,s],i)=>'<article data-cue="'+i+'"><h3>'+String(i+1).padStart(2,'0')+'　'+cue+'</h3><p>'+s+'</p></article>').join('')+
+ (step<14?'<a href="#v14-s'+(step===9?11:step+1)+'">ไป Step '+(step===9?11:step+1)+' →</a>':'<a href="#tab-overview">กลับไปเริ่มต้น</a>');
  }
  for(const frame of $$('iframe[data-src]'))if(!frame.closest('.page').hidden&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
  window.scrollTo(0,0);
@@ -249,11 +249,11 @@ $('#print').innerHTML='<div class="sheet"><div class="paperhead"><strong>Mini Pr
  $('.intro').outerHTML+'<div class="legend">'+legend+'</div><h2>State Diagram &nbsp; · &nbsp; S / LED N,C</h2>'+
  diagram('pdf')+'<div class="caption"><span>สีส้มไป S5</span><span>สีแดงรับ END กลับ S0</span><span>เส้นประเริ่มตัวใหม่</span></div>'+
  '<p><b>4 Hz</b> &nbsp; ปล่อยหลัง 1–3 ขอบเป็น DOT หลัง 4–7 เป็น DASH ขอบ 8 ยก QD ขอบถัดไปเข้า S5<br>พักครบ 8 ขอบเตรียม END รับที่ขอบถัดไปถ้ายังปล่อยอยู่ · RST_N = 0 กลับ S0 จากทุกวง</p>'+
- lines(0,6)+'<div class="stamp">OVERLONG = PRESS ≥ 8 CLK↑ @ 4 Hz (ราว 1.75–2.00 s) · 1xx → S5 ทุกวง · 8 × 8 = 64 คู่</div><h2>2.3 &nbsp; State minimization</h2><p>'+minText+'</p></div>'+
- '<div class="sheet"><div class="paperhead"><strong>State Table</strong><b>05</b></div>'+lines(6,8)+
+ lines(0,8)+'<div class="stamp">OVERLONG = PRESS ≥ 8 CLK↑ @ 4 Hz (ราว 1.75–2.00 s) · 1xx → S5 ทุกวง · 8 × 8 = 64 คู่</div><h2>2.3 &nbsp; State minimization</h2><p>'+minText+'</p></div>'+
+ '<div class="sheet"><div class="paperhead"><strong>State Table</strong><b>05</b></div>'+
  '<h2>Present State Q &nbsp; → &nbsp; Next State D</h2>'+matrix([0,1,2,3,4],true)+$('#tablePaper .caption').outerHTML+
  '<p>ไฟ N/C อ่านจาก Q ปัจจุบัน ส่วน D จะกลายเป็น Q ที่ขอบขึ้นถัดไปเมื่อ RST_N = 1<br>1xx คือ OVERLONG รวม 4 ค่าอินพุต ทุกช่องให้ D = 101 ซึ่งเป็นรหัสของ S5 (Trap)</p>'+
  '<h2>Boolean &nbsp; · &nbsp; จากช่องที่ไฮไลต์</h2><p>'+help+'</p>'+formulas+
- '<div class="stamp">ตัวอย่าง S2 รับ 011 จึงได้ D = 110 ตอนนี้ไฟยังเป็น 00 หลังขอบขึ้นจึงเข้า S6 แล้วเปิดไฟ N<br>ถ้า S2 รับ 1xx ได้ D = 101 หลังขอบขึ้นเข้า S5 ไฟทั้งคู่ดับ</div></div>';
+ '<p class="briefproof">D0, D2 ใช้ X2 + ¬X2·B = (X2 + ¬X2)(X2 + B) = X2 + B<br>D1 ใช้ X2·0 + ¬X2·B1 = ¬X2·B1 จึงใช้ AND ที่ปลาย B1</p><div class="stamp">ตัวอย่าง S2 รับ 011 จึงได้ D = 110 ตอนนี้ไฟยังเป็น 00 หลังขอบขึ้นจึงเข้า S6 แล้วเปิดไฟ N<br>ถ้า S2 รับ 1xx ได้ D = 101 หลังขอบขึ้นเข้า S5 ไฟทั้งคู่ดับ</div></div>';
 
 if(location.protocol==="file:") document.querySelector('.actions a[href="../#tab-overview"]').href="https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/#tab-overview";

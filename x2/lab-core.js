@@ -47,12 +47,12 @@ window.Lab = (() => {
   }
   // Decoder and gate implementation, independent of the transition lookup.
   function decoder(q,x,fault=0){
-    if(x&4)return 5;
+    const k=x&3, x2=x>>2;
     const i=(...qs)=>+qs.includes(q);
     const a=[q&1,i(0,2,4,5,6,7),+(fault!==2),i(4,7)];
     const b=[i(2,3,6,7),i(fault===1?2:1),i(2),i(2,4,6,7)];
     const c=[+(q>=4),+(q!==1),i(1,3,4,5),i(2,4,6,7)];
-    return (c[x]<<2)|(b[x]<<1)|a[x];
+    return ((c[k]|x2)<<2)|((b[k] & (1-x2))<<1)|(a[k]|x2);
   }
   return {next,names,bits,run,sample,step,decoder,alphabet,codes};
 })();

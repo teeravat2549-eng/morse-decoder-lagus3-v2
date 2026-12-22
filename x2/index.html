@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
-<link rel="stylesheet" href="notes.css?x2r2">
-<script defer src="model.js?rev=x2r2"></script><script defer src="speech.js?rev=x2r2"></script><script defer src="notes.js?rev=x2r2"></script>
-<script defer src="qd-data.js?x2r2"></script><script defer src="lab-core.js?x2r2"></script><script defer src="practice.js?x2r2"></script>
-<link rel="stylesheet" href="study.css?x2r2">
-<script defer src="groups.js?x2r2"></script><script defer src="records.js?x2r2"></script><script defer src="study.js?x2r2"></script>
-<script defer src="netlist.js?x2r2"></script><script defer src="workshop.js?x2r2"></script></head>
+<link rel="stylesheet" href="notes.css?r2-1222a">
+<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=r2-1222a"></script><script defer src="notes.js?rev=r2-1222a"></script>
+<script defer src="qd-data.js?r2-1222a"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?r2-1222a"></script>
+<link rel="stylesheet" href="study.css?r2-1222a">
+<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?r2-1222a"></script><script defer src="study.js?r2-1222a"></script>
+<script defer src="netlist.js?r2-1222a"></script><script defer src="workshop.js?r2-1222a"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
+<script defer src="gate-check.js?r2-1222a"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?r2-1222a"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script></head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#tab-overview"><i>−·−·</i> LAGUS3 <span>Morse Decoder</span><em class="revision">X2 X1 X0</em></a>
-<div class="actions"><a href="../#tab-overview">← เว็บเดิม 2 บิต</a><a href="QD-Guide.pdf?x2r2">คู่มือ QD ↓</a><a class="solid" href="LAGUS3-X2.pdf?rev=x2r2">เปิด PDF หน้า 4–5 ↓</a></div>
+<div class="actions"><a href="../#tab-overview">← เว็บเดิม 2 บิต</a><a href="QD-Guide.pdf?r2-1222a">คู่มือ QD ↓</a><a class="solid" href="LAGUS3-X2.pdf?rev=r2-1222a">เปิด PDF หน้า 4–5 ↓</a></div>
 </div>
 <nav aria-label="บทเรียน">
 <a href="#tab-overview">01 <b>Overall</b></a><a href="#tab-sim">02 <b>State Diagram</b></a>
 <a href="#tab-kmap">03 <b>State Table</b></a><a href="#tab-woner">04 <b>Quartus</b></a><a href="#tab-hw">05 <b>สมการ</b></a><a href="#tab-timing">06 <b>Waveform</b></a><a href="#tab-present">07 <b>ซ้อมตอบ</b></a><a href="#tab-breadboard">08 <b>บอร์ด</b></a><a href="#tab-video14">09 <b>14 Steps</b></a>
 </nav></header>
 <main>
-<div class="notice"><b>X2 X1 X0 · QD</b> <span>ขอบกด 8 สร้าง X2 = 1 · ที่ขอบถัดไป FSM รับ 100 แม้ปล่อยแล้ว</span></div>
+<div class="notice"><b>X2 X1 X0 · QD</b> <span>รอบสอง · หลังขอบกดที่ 8 ได้ X2 = 1 · ที่ขอบถัดไป FSM รับ 100 แม้ปล่อยแล้ว</span></div>
 <section id="tab-overview" class="page">
 <div class="tools x2-kit"><a href="X2-design.pdf">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv" download>รายการอุปกรณ์ ↓</a></div>
 <div class="heading"><div><small>01 &nbsp; / &nbsp; OVERALL SYSTEM</small><h1>จากปุ่มเดียว แยก N กับ C ได้ยังไง</h1></div><a href="#v14-s1">ซ้อมพูด Step 1 ↗</a></div>
@@ -32,7 +33,7 @@
 <div><small>PART 2 &nbsp; / &nbsp; MOORE FSM และภาคแสดงผล</small>
 <div class="boxes"><div><b>Left Box</b>รับ X และ Q<br>หา D พร้อมถอดรหัส Q</div><strong>D →</strong><div><b>Middle Box</b>74175 เก็บ D เป็น Q<br>ตอนขอบขึ้น</div></div>
 <div class="return">↖ &nbsp; Q จาก Middle ย้อนเข้า Left</div>
-<div class="right"><b>Right Box</b> &nbsp; Y6 / Y7 จาก 74138 (Active Low) → ตัวต้านทานและ LED N / C</div></div>
+<div class="right"><b>Right Box</b> &nbsp; Y6N / Y7N จาก 74138 (Active Low) → ตัวต้านทานและ LED N / C</div></div>
 </div>
 <p class="note">STM32 PA8 ให้ Clock ร่วม 4 Hz ขอบขึ้นห่างกัน 250 ms · RST_N = 0 ล้างสถานะกลับ S0 แยกจากปุ่มป้อนรหัส</p>
 </div>
@@ -91,16 +92,16 @@
 <p>เรียงบิตเคาน์เตอร์เป็น QD QC QB QA น้ำหนัก 8, 4, 2, 1 · M = Morse_In หลัง Schmitt · PREV คือค่า M ที่เก็บจากขอบก่อน</p>
 <div class="formula">M = Morse_In　　PREV⁺ = M<br>PRESS_CLR_N = PREV + M　　PAUSE_CLR_N = ¬M<br>X2 = P_D　　EN_P = ¬P_D　　EN_G = ¬G_D<br>PULSE = PREV · ¬M · ¬P_D<br>DOT = PULSE · ¬P_C　　DASH = PULSE · P_C　　END = G_D<br>X1 = END + DASH　　X0 = END + DOT</div>
 <p>เมื่อกดครบแปด P_C กลับเป็น 0 ถ้าไม่กัน PULSE ตอนปล่อยอาจได้ DOT ปลอม จึงต้องใช้ ¬P_D ด้วย ส่วนขา QA และ QB ปล่อยว่างได้เพราะเป็นเอาต์พุตที่ไม่ได้ใช้</p></article>
-<article><h3>Left Box · สมการจากตาราง</h3><div id="leftEquations"></div><p>ตัวเลข 00, 01, 10, 11 ในสมการ B แทนพจน์ของ X1 X0 ตามลำดับ ใช้ Decoder 74138 ถอด S แล้วรวมเกต AND และ OR • B ในชีทตรงกับ D_BASE ใน BDF</p>
-<div class="tools"><label>Q <select id="probeQ"></select></label><label>X <select id="probeX"></select></label><select id="fault" aria-label="ทดลองความผิดพลาด"><option value="0">ปกติ</option><option value="1">สลับ S1 เป็น S2 ใน D1_01</option><option value="2">ขาด IN_10 ที่ D0_OR</option></select></div><p id="probeResult" aria-live="polite"></p></article>
+<article><h3>Left Box · สมการจากตาราง</h3><div id="leftEquations"></div><p>ตัวเลข 00, 01, 10, 11 ในสมการ B แทนพจน์ของ X1 X0 ตามลำดับ ใช้ Decoder 74138 ถอด S แล้วรวมเกต AND และ OR • B0, B1, B2 ในสมการใช้ชื่อตรงกับ OR4 ในไฟล์ BDF รอบสอง บนบอร์ดใช้ชื่อ D0_BASE, D1_BASE, D2_BASE</p>
+<div class="tools"><label>Q <select id="probeQ"></select></label><label>X <select id="probeX"></select></label><select id="fault" aria-label="ทดลองความผิดพลาด"><option value="0">ปกติ</option><option value="1">สลับ S1 เป็น S2 ใน D1_001N</option><option value="2">จำลอง B0.IN3 ค้าง 0 แทน IN_010</option></select></div><p id="probeResult" aria-live="polite"></p></article>
 <details><summary>ดูผลรวมมินเทอม SOP ทั้งสามบิต</summary><p>ลำดับบิต Q2 Q1 Q0 X2 X1 X0 · ค่า x ใน 1xx หมายถึงรวมทั้งสี่รหัส ทุกช่องมีผลลัพธ์ชัดเจน</p><div class="formula" id="terms"></div></details>
 <p>ไฟล์สำหรับศึกษาและเทียบผล <a download href="morse_decoder.v">RTL</a> กับ <a download href="tb_morse_decoder.v">testbench</a> ส่วนวงจรที่ใช้คอมไพล์จริงใน Quartus ใช้ BDF ตามโจทย์</p>
 </section>
 <section class="page" id="tab-timing" hidden>
-<div class="heading"><div><small>06　/　MODELSIM</small><h1>ก่อนขอบรับ X หลังขอบอ่าน Q</h1></div><a href="PlanC.html?rev=x2r2" target="_blank">เปิดกราฟเต็มจอ ↗</a></div>
+<div class="heading"><div><small>06　/　MODELSIM</small><h1>ก่อนขอบรับ X หลังขอบอ่าน Q</h1></div><a href="PlanC.html?rev=r2-1222a" target="_blank">เปิดกราฟเต็มจอ ↗</a></div>
 <div class="tools"><a href="Waveform.vwf" download>VWF อินพุต</a><a href="LAGUS3.msim.vcd" download>VCD ผลจริง</a><a href="trace.csv" download>CSV จุดเวลา</a><a href="QD-AZ.csv" download>ผล A–Z</a></div>
 <p>กราฟจาก ModelSim functional ใช้ 100 ns ต่อคาบเพื่อแสดงลำดับเหตุการณ์ บอร์ดที่ออกแบบใช้ 250 ms ต่อคาบ</p>
-<iframe title="กราฟ ModelSim ที่อ่านจาก VCD" data-src="PlanC.html?rev=x2r2"></iframe>
+<iframe title="กราฟ ModelSim ที่อ่านจาก VCD" data-src="PlanC.html?rev=r2-1222a"></iframe>
 <article><h3>ถ้าปล่อยทันทีหลังขอบที่แปด</h3><div class="scroller"><table><tr><th>ns</th><th>เหตุการณ์</th><th>X หลังเหตุการณ์</th><th>Q</th><th>N,C</th></tr><tr><td>24,350</td><td>กด 7</td><td>000</td><td>S6</td><td>10</td></tr><tr><td>24,450</td><td>กด 8</td><td>100</td><td>S6</td><td>10</td></tr><tr><td>24,500</td><td>ปล่อย</td><td>100</td><td>S6</td><td>10</td></tr><tr><td>24,550</td><td>รับ 100 แล้วล้าง PRESS</td><td>000</td><td>S5</td><td>00</td></tr></table></div>
 <p>Timing Analyzer ของ FPGA ที่คาบจำลอง 100 ns ให้ slack ต่ำสุดของ setup +97.189 ns, hold +0.159 ns, recovery +97.460 ns และ removal +0.617 ns ยังไม่ได้ระบุตำแหน่งขาภายนอกทั้ง 12 ขาและเวลา I/O ภายนอก ผลนี้ครอบคลุมทางเดินที่กำหนดเวลาใน FPGA เท่านั้น ต้องตรวจวงจร 74LS ที่บอร์ดจริงแยกอีกครั้ง</p></article>
 <details><summary>ผล ModelSim ครบ A–Z แบบแยกรอบและแบบต่อเนื่อง</summary><p>อ่านจาก observed.txt ของชุด regression แยกจาก VCD ด้านบน หมายเลขขอบนับจาก 1 ในชุดทดสอบ ไฟเรียง N แล้ว C</p><div class="scroller"><table><thead><tr><th>รอบ</th><th>อักษร</th><th>รหัส</th><th>เริ่ม</th><th>จบ</th><th>Q</th><th>N,C</th></tr></thead><tbody><tr><td>single</td><td>A</td><td>.-</td><td>14965</td><td>14982</td><td>000</td><td>00</td></tr><tr><td>single</td><td>B</td><td>-...</td><td>14987</td><td>15012</td><td>000</td><td>00</td></tr><tr><td>single</td><td>C</td><td>-.-.</td><td>15017</td><td>15044</td><td>111</td><td>01</td></tr><tr><td>single</td><td>D</td><td>-..</td><td>15049</td><td>15070</td><td>000</td><td>00</td></tr><tr><td>single</td><td>E</td><td>.</td><td>15075</td><td>15086</td><td>000</td><td>00</td></tr><tr><td>single</td><td>F</td><td>..-.</td><td>15091</td><td>15116</td><td>000</td><td>00</td></tr><tr><td>single</td><td>G</td><td>--.</td><td>15121</td><td>15144</td><td>000</td><td>00</td></tr><tr><td>single</td><td>H</td><td>....</td><td>15149</td><td>15172</td><td>000</td><td>00</td></tr><tr><td>single</td><td>I</td><td>..</td><td>15177</td><td>15192</td><td>000</td><td>00</td></tr><tr><td>single</td><td>J</td><td>.---</td><td>15197</td><td>15226</td><td>000</td><td>00</td></tr><tr><td>single</td><td>K</td><td>-.-</td><td>15231</td><td>15254</td><td>000</td><td>00</td></tr><tr><td>single</td><td>L</td><td>.-..</td><td>15259</td><td>15284</td><td>000</td><td>00</td></tr><tr><td>single</td><td>M</td><td>--</td><td>15289</td><td>15308</td><td>000</td><td>00</td></tr><tr><td>single</td><td>N</td><td>-.</td><td>15313</td><td>15330</td><td>110</td><td>10</td></tr><tr><td>single</td><td>O</td><td>---</td><td>15335</td><td>15360</td><td>000</td><td>00</td></tr><tr><td>single</td><td>P</td><td>.--.</td><td>15365</td><td>15392</td><td>000</td><td>00</td></tr><tr><td>single</td><td>Q</td><td>--.-</td><td>15397</td><td>15426</td><td>000</td><td>00</td></tr><tr><td>single</td><td>R</td><td>.-.</td><td>15431</td><td>15452</td><td>000</td><td>00</td></tr><tr><td>single</td><td>S</td><td>...</td><td>15457</td><td>15476</td><td>000</td><td>00</td></tr><tr><td>single</td><td>T</td><td>-</td><td>15481</td><td>15494</td><td>000</td><td>00</td></tr><tr><td>single</td><td>U</td><td>..-</td><td>15499</td><td>15520</td><td>000</td><td>00</td></tr><tr><td>single</td><td>V</td><td>...-</td><td>15525</td><td>15550</td><td>000</td><td>00</td></tr><tr><td>single</td><td>W</td><td>.--</td><td>15555</td><td>15578</td><td>000</td><td>00</td></tr><tr><td>single</td><td>X</td><td>-..-</td><td>15583</td><td>15610</td><td>000</td><td>00</td></tr><tr><td>single</td><td>Y</td><td>-.--</td><td>15615</td><td>15644</td><td>000</td><td>00</td></tr><tr><td>single</td><td>Z</td><td>--..</td><td>15649</td><td>15676</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>A</td><td>.-</td><td>15681</td><td>15698</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>B</td><td>-...</td><td>15699</td><td>15724</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>C</td><td>-.-.</td><td>15725</td><td>15752</td><td>111</td><td>01</td></tr><tr><td>stream</td><td>D</td><td>-..</td><td>15753</td><td>15774</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>E</td><td>.</td><td>15775</td><td>15786</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>F</td><td>..-.</td><td>15787</td><td>15812</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>G</td><td>--.</td><td>15813</td><td>15836</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>H</td><td>....</td><td>15837</td><td>15860</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>I</td><td>..</td><td>15861</td><td>15876</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>J</td><td>.---</td><td>15877</td><td>15906</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>K</td><td>-.-</td><td>15907</td><td>15930</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>L</td><td>.-..</td><td>15931</td><td>15956</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>M</td><td>--</td><td>15957</td><td>15976</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>N</td><td>-.</td><td>15977</td><td>15994</td><td>110</td><td>10</td></tr><tr><td>stream</td><td>O</td><td>---</td><td>15995</td><td>16020</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>P</td><td>.--.</td><td>16021</td><td>16048</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>Q</td><td>--.-</td><td>16049</td><td>16078</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>R</td><td>.-.</td><td>16079</td><td>16100</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>S</td><td>...</td><td>16101</td><td>16120</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>T</td><td>-</td><td>16121</td><td>16134</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>U</td><td>..-</td><td>16135</td><td>16156</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>V</td><td>...-</td><td>16157</td><td>16182</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>W</td><td>.--</td><td>16183</td><td>16206</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>X</td><td>-..-</td><td>16207</td><td>16234</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>Y</td><td>-.--</td><td>16235</td><td>16264</td><td>000</td><td>00</td></tr><tr><td>stream</td><td>Z</td><td>--..</td><td>16265</td><td>16292</td><td>000</td><td>00</td></tr></tbody></table></div></details>
@@ -113,15 +114,15 @@
 <div class="heading"><div><small>08　/　BREADBOARD</small><h1>24 IC บนบอร์ด 8 แผ่น</h1></div><a href="eight.html" target="_blank">เปิด 2D และ 3D เต็มจอ ↗</a></div>
 <div class="tools"><a href="eight.html#W168">ตามสาย X2</a><a href="eight.html#shopping">รายการประกอบ</a><a href="QD-BOM.csv" download>รายการซื้อ ↓</a><a href="eight.html#sim">จำลองการกด</a><a href="QD-order.csv" download>ลำดับเสียบ 271 เส้น</a> <a href="QD-pins.csv" download>ตารางขา IC</a><a href="LAGUS3-eight-wire-cuts.csv" download>ใบตัด 266 เส้น</a></div>
 <p>ผัง X2 ใช้ 74LS11N ที่ L3-U2 ไฟ N กับ C อยู่บน L4 ต่อจาก Y6N และ Y7N รางแยกกลางใช้สายแข็ง 266 เส้นและสายลอย 5 เส้น <b>เปลี่ยน IC ก่อนลง W271 เพราะขา 3 ของ 74LS08 เดิมเป็นเอาต์พุต</b> ดู <a href="eight.html#changes">จุดที่เปลี่ยนจากเว็บหลัก 38 เส้น</a> ก่อนหยิบสายเดิมมาใช้</p>
-<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=x2r2"></iframe>
+<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=r2-1222a"></iframe>
 </section>
 
 <section id="tab-video14" class="page" hidden>
 <div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
 <div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
-<p><a href="QD-Speech.pdf?x2r2">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?x2r2">ชีทขา IC และลำดับเวลา ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
+<p><a href="QD-Speech.pdf?r2-1222a">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
 </section>
-<footer>LAGUS3 · X2 R2 · AND3 / 4 Hz · <a href="X2-design.pdf">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md">รายงานผล</a> · <a href="LAGUS3_Quartus.zip">ชุด Quartus + ModelSim</a></footer>
+<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md">รายงานผล</a> · <a href="LAGUS3_Quartus.zip">ชุด Quartus + ModelSim</a></footer>
 </main>
 <div id="print"></div>
 </body></html>

@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'x2r2':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'r2-1222a':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     if(r.loose)return 8;
@@ -242,7 +242,7 @@ window.createStudio = api => {
     if(eight && w.supplyPin){
       note.textContent=w.supplyPin.replace('.', ' ขา ')+' · '+(w.net==='VCC'?'ขึ้นราง + ด้านบน':'ลงราง − ด้านล่าง')+' ตรงคอลัมน์เดียวกัน';
     }else if(eight && w.net==='IN_10'){
-      note.textContent='DASH · L2-U3 ขา 8 → W192 → W191 → W193 → R1-U3 ขา 9 ตรงกับ D0_OR.IN3';
+      note.textContent='DASH · L2-U3 ขา 8 → W192 → W191 → W193 → R1-U3 ขา 9 ตรงกับ IN_010 ที่ B0.IN3 ใน BDF';
     }else if(!eight && ['W184','W183'].includes(r.wire.id)){
       const hint=document.createElement('p');
       hint.textContent='IN_10 · L2-U4 ขา 8 → W184 → R2 แถบ f–j40 → W183 → R1-U4 ขา 9 ตรงกับ D0_OR.IN3 ใน Quartus';

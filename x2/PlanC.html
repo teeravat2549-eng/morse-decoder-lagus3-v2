@@ -19,21 +19,30 @@ const sections=[
 ['ทดสอบ N','กด RST ค้างผ่านขอบที่ปล่อย Morse',35800,38800,38650,'กด RST ช่วง 36,300–36,900 ns ปล่อย Morse ที่ 36,800 ns ผ่านขอบ 36,850 ns ก่อนปล่อย RST แล้วส่ง DASH กับ DOT ชุดใหม่ ไฟ N ติดที่ 38,650 ns'],
 ['C → N','ค้างไฟแล้วรับตัวถัดไป',0,4400,3150,'ไฟ C ติดที่ 2,550 ns ระหว่างกดค้างไฟเดิมยังติด จนรับ DASH ที่ 3,150 ns แล้วไฟ N ติดที่ 4,250 ns'],
 ['แตะสั้น','แตะปุ่มโดยไม่ผ่านขอบขึ้น',19900,21200,20180,'สัญญาณสูงช่วง 20,170–20,190 ns ล้างช่วงว่าง แต่ไม่มี PULSE และยังคง S6'],
+['C → N → DOT','เริ่มตัวถัดไปและเข้า Trap ด้วยจุดเดี่ยว',2400,6100,5050,'หลังรับ C ที่ 2,550 และ N ที่ 4,250 ns รับ DOT ที่ 5,050 ns ไฟดับ เข้า S5 แล้วรับ END ที่ 5,850 ns'],
+['K','K จบก่อนครบ C',8100,10400,10050,'รับขีดที่ 8,450 จุดที่ 8,750 และขีดที่ 9,250 ns อยู่ S3 พอจบที่ 10,050 ns จึงกลับ S0'],
+['เกินหนึ่งจุด','C ที่ต่อจุดอีกตัวก่อน END',10200,13100,12050,'จุดเกินพาไป S5 ที่ 12,050 ns และรับ END ที่ 12,850 ns จึงออกไป S0'],
 ['ทั้งหมด','สัญญาณตลอด 388 คาบ',0,38800,24450,'ช่วงแรกถึง 21,200 ns ใช้อินพุตเดิม ช่วงถัดไปทดสอบ QD → X2 โดยเฉพาะ เลือกหัวข้อด้านบนเพื่อขยายแต่ละช่วง']
 ];
 const $=id=>document.getElementById(id),sl=$('slider'),svg=$('scope'),rows=['CLK','RST_N','Morse_In','X2','PULSE','X','Q','LED_N','LED_C'];
 const at=t=>data.findLast(v=>v.ns<=t),name=(n,v)=>n=='Q'?'S'+v:n=='X'?['WAIT','DOT','DASH','END','OVERLONG'][v]:v;
 let lo,hi,x;
-function read(t){t=Math.floor(Math.max(lo,Math.min(t,hi-1)));sl.value=t;const v=at(t);$('cursor').setAttribute('transform','translate('+x(t)+',0)');$('info').textContent=t.toLocaleString('en-US')+' ns   ·   '+name('X',v.X)+'   ·   S'+v.Q+'   ·   '+(v.LED_N?'ไฟ N ติด':v.LED_C?'ไฟ C ติด':'ไฟดับทั้งคู่')+'   ·   X2 = QD = '+v.X2;rows.forEach(n=>$('v'+n).textContent=name(n,v[n]))}
+function read(t){t=Math.floor(Math.max(lo,Math.min(t,hi-1)));sl.value=t;const v=at(t);$('cursor').setAttribute('transform','translate('+x(t)+',0)');$('info').textContent=t.toLocaleString('en-US')+' ns   ·   X = '+v.X.toString(2).padStart(3,'0')+' '+name('X',v.X)+'   ·   S'+v.Q+'   ·   '+(v.LED_N?'ไฟ N ติด':v.LED_C?'ไฟ C ติด':'ไฟดับทั้งคู่')+'   ·   X2 = QD = '+v.X2;rows.forEach(n=>$('v'+n).textContent=n==='X'?v.X.toString(2).padStart(3,'0'):name(n,v[n]))}
 function show(i){let s=sections[i];lo=s[2];hi=s[3];sl.min=lo;sl.max=hi-1;x=t=>180+896*(t-lo)/(hi-lo);$('title').textContent=s[1];$('note').textContent=s[5];Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
 let h='',text=(a,b,t,c='#456075',align='start')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'" fill="'+c+'">'+t+'</text>';
 h+=text(18,20,'Time (ns)');let step=[100,200,300,400,500,1000,5000].find(a=>(hi-lo)/a<=12);
 for(let j=lo;j<hi;j+=step){if(hi-j>step/4)h+=text(x(j),20,j,'#577286','middle');h+='<path d="M'+x(j)+' 28V409" stroke="#e2e9ed"/>'}
 rows.forEach((n,i)=>{let y=46+i*34,c=['X2','RST_N'].includes(n)?'#bd4e2b':n=='CLK'?'#607a90':['LED_N','LED_C'].includes(n)?'#00756a':'#29559d';
-h+=text(18,y+5,n=='X'?'X1 X0':n=='Q'?'Q2 Q1 Q0':n,c)+'<text x="138" y="'+(y+5)+'" fill="'+c+'" id="v'+n+'" text-anchor="middle"></text>';let last=at(lo)[n],a=lo,d='M180 '+(y+(last?-9:9));for(const v of [...data.filter(z=>z.ns>lo&&z.ns<hi),{ns:hi}]){if(v[n]==last)continue;
-if(n=='Q'||n=='X'){let w=x(v.ns)-x(a);let color=n=='Q'&&last==5?'#ae3217':c;h+='<rect x="'+x(a)+'" y="'+(y-12)+'" width="'+w+'" height="24" fill="'+color+'" fill-opacity=".08" stroke="'+color+'" stroke-width=".8"/>';if(w>=(n=='Q'?16:34))h+=text((x(a)+x(v.ns))/2,y+5,name(n,last),color,'middle');else if(w>=10&&n=='X'&&[1,2].includes(last))h+=text((x(a)+x(v.ns))/2,y+5,last==1?'●':'−',color,'middle')}
+h+=text(18,y+5,n=='X'?'X2 X1 X0':n=='Q'?'Q2 Q1 Q0':n,c)+'<text x="160" y="'+(y+5)+'" fill="'+c+'" id="v'+n+'" text-anchor="middle"></text>';let last=at(lo)[n],a=lo,d='M180 '+(y+(last?-9:9));for(const v of [...data.filter(z=>z.ns>lo&&z.ns<hi),{ns:hi}]){if(v[n]==last)continue;
+if(n=='Q'||n=='X'){let w=x(v.ns)-x(a);let color=n=='Q'&&last==5?'#ae3217':c;h+='<rect x="'+x(a)+'" y="'+(y-12)+'" width="'+w+'" height="24" fill="'+color+'" fill-opacity=".08" stroke="'+color+'" stroke-width=".8"/>';if(w>=(n=='Q'?24:name(n,last).length*9+5))h+=text((x(a)+x(v.ns))/2,y+5,name(n,last),color,'middle');else if(w>=10&&n=='X'&&[1,2].includes(last))h+=text((x(a)+x(v.ns))/2,y+5,last==1?'●':'−',color,'middle')}
 else d+=' H'+x(v.ns)+(v.ns==hi?'':' V'+(y+(v[n]?-9:9)));a=v.ns;last=v[n]}
 if(n!='Q'&&n!='X')h+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="1.8"/>'});
 svg.innerHTML=h+'<g id="cursor"><path d="M0 29V407" stroke="#c55221" stroke-dasharray="4 3" stroke-width="2"/><circle cy="29" r="4" fill="#c55221"/></g>';read(s[4])}
 sections.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>show(i);$('tabs').appendChild(b)});sl.oninput=()=>read(+sl.value);svg.onclick=e=>{let r=svg.getBoundingClientRect();read(lo+((e.clientX-r.x)*1100/r.width-180)*(hi-lo)/896+.5)};show(1)
+window.addEventListener('message',event=>{
+  if(event.source!==parent || event.data?.type!=='x2-time')return;
+  const t=event.data.ns,i=sections.findIndex(s=>s[0]===event.data.chapter);
+  if(i<0 || !Number.isFinite(t) || t<sections[i][2] || t>=sections[i][3])return;
+  show(i);read(t);
+});
 </script></html>

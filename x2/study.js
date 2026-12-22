@@ -65,6 +65,7 @@ ${fold('เปรียบเทียบสมการลดรูปทั้
 </article>`;
 function mapPick(j,k){
  const terms=KMAP_GROUPS[j].groups,t=terms[k];
+ get('sopMaps').dataset.kOutput=j;get('sopMaps').dataset.group=k;
  for(const a of document.querySelectorAll('[data-output]'))a.setAttribute('aria-pressed',Number(a.dataset.output)===j);
  get('groupLabel').textContent=targets[j]+' มี '+terms.length+' พจน์ เลือกพจน์เพื่อดูช่องที่จับกลุ่มร่วมกัน';
  get('termChoices').innerHTML=terms.map((z,i)=>`<button data-implicant="${i}" aria-pressed="${k===i}">${termText(z)}</button>`).join('');
@@ -76,9 +77,11 @@ function mapPick(j,k){
  const top=i&1,hi=i>>1;
  return `<div><h3>Q2 = ${top}　 X2 = ${hi}</h3><table class="study-map"><thead><tr><th>Q1Q0<br>↘ X1X0</th>${order.map(m=>'<th>'+pair(m)+'</th>').join('')}</tr></thead><tbody>${order.map(q=>'<tr><th>'+pair(q)+'</th>'+order.map(input=>{
    const n=((top*4+q)<<3)+hi*4+input;
-   return `<td class="${covers(t,n)?'hit':truth(n,j)?'one':''}"><small>m${n}</small>${truth(n,j)}</td>`
+   return `<td class="${covers(t,n)?'hit':truth(n,j)?'one':''}"><button type="button" class="map-cell" data-minterm="${n}" aria-label="m${n} S${n>>3} รับ ${b(n&7)} ให้ ${targets[j]} เท่ากับ ${truth(n,j)}"><small>m${n}</small>${truth(n,j)}</button></td>`
  }).join('')+'</tr>').join('')}</tbody></table></div>`}).join('');
+ document.dispatchEvent(new CustomEvent('groupchanged'));
 }
+window.selectKGroup=mapPick;
 for(const a of document.querySelectorAll('[data-output]'))a.onclick=()=>mapPick(+a.dataset.output,0);
 mapPick(0,2);
 const signalList=[
@@ -93,6 +96,10 @@ const signalList=[
 ['DASH_VALID','DASH_PULSE','L3-U2 ขา 6','PULSE · QC'],
 ['PAUSE','PAUSE_COUNT','L2-U1 ขา 11','QD ของช่วงปล่อยให้ END จนกดใหม่'],
 ['X1 / X0','CODE_X1, CODE_X0','L3-U3 ขา 6, 8','PAUSE OR เครื่องหมายที่ผ่าน PULSE'],
+['IN_010','IN_010_GATE','L2-U3 ขา 8','X1 · ¬X0 → B0.IN3 และทาง DASH ของ B1 กับ B2 บนผังใช้ชื่อ IN_10'],
+['B0','B0','R1-U3 ขา 11','D0_BASE → W63 → R2-U3 ขา 12'],
+['B1','B1','R2-U3 ขา 8','D1_BASE → W67 → R1-U2 ขา 12'],
+['B2','B2','R1-U1 ขา 8','D2_BASE → W74 → R1-U1 ขา 12'],
 ['D0','D0_SAFE','R2-U3 ขา 11','B0 + X2 → L1-U3 ขา 4'],
 ['D1','D1_SAFE','R1-U2 ขา 11','B1 · ¬X2 → L1-U3 ขา 5'],
 ['D2','D2_SAFE','R1-U1 ขา 11','B2 + X2 → L1-U3 ขา 12'],
@@ -105,7 +112,7 @@ append('tab-woner',`<article class="study"><small>04　/　QUARTUS 19.1</small><
 <p>เลือกชื่อสัญญาณเพื่อเลื่อนไปยังตัวที่สร้างสัญญาณนั้นในแผนผังด้านบน ชื่อขาในสัญลักษณ์ Quartus อาจเรียงต่างจากไอซีจริง ใช้เลขในตารางเมื่อต่อ DIP</p>
 ${table(['สัญญาณ','สัญลักษณ์ใน BDF','IC บนบอร์ด','สิ่งที่ต้องดู'],signalList.map(([n,part,id,tip])=>[part==='อินพุตที่กรองแล้ว'?n:`<button data-find="${part.split(',')[0]}">${n}</button>`,part,id,tip]))}
 ${fold('ดูภาพซูมที่ดึงจากไฟล์ BDF นี้',[['counter','QD ก่อนเข้า NOT และทางป้อนกลับ'],['timing-block','7474, 74161 และ AND3 ที่รับการปล่อย'],['next-state','เกตเพิ่มที่ D0, D1, D2']].map(([id,cap])=>`<p>${cap}</p><a href="${id}.png"><img loading="lazy" class="panel-image" src="${id}.png" alt="${cap}"></a>`).join(''))}
-${fold('ลองทำใน Quartus ตามลำดับนี้',`<ol><li>แตกไฟล์ Quartus ทั้งชุดลงโฟลเดอร์ใหม่ เปิด LAGUS3.qpf แล้วเปิด LAGUS3.bdf ซึ่งเป็นวงจรหลัก</li><li>สาธิตในสำเนา เริ่มจาก X1 และ X0 สร้าง IN_10 ด้วย X1 AND ¬X0 ไล่เข้า D0_OR แล้วเติม D0_SAFE ก่อน 74175 วางด้วย Symbol Tool และลาก Orthogonal Node Line ให้ปลายชนขาจริง ตรวจจุดแยกที่มี junction</li><li>เปิด Processing → Start Compilation ดูว่าเลือก LAGUS3 เป็น top-level และไม่มี error เปิด Waveform.vwf เทียบกับกราฟในแท็บ 6</li><li>หากต้องการรันผลซ้ำ ใช้ PowerShell ที่รากโปรเจกต์ เรียก <code>./verification/run.ps1 -Compile</code> แล้ว <code>./verification/simulate.ps1</code> เมื่อติดตั้ง Quartus 19.1 Lite, ModelSim ASE และ Python 3 ตามคู่มือ การรันจะสร้างไฟล์ผลจำลองในสำเนานั้น</li></ol><p>RTL และ testbench ในแท็บ 5 มีไว้ตรวจเทียบ วงจรส่งตาม Step 6 ใช้ schematic ใน BDF และใช้ 74138 เป็น Decoder เท่านั้น</p>`)}
+${fold('ลองทำใน Quartus ตามลำดับนี้',`<ol><li>แตกไฟล์ Quartus ทั้งชุดลงโฟลเดอร์ใหม่ เปิด LAGUS3.qpf แล้วเปิด LAGUS3.bdf ซึ่งเป็นวงจรหลัก</li><li>สาธิตในสำเนา เริ่มจาก X1 และ X0 สร้าง IN_010 ด้วย X1 AND ¬X0 ไล่เข้า B0.IN3 แล้วเติม D0_SAFE ก่อน 74175 วางด้วย Symbol Tool และลาก Orthogonal Node Line ให้ปลายชนขาจริง ตรวจจุดแยกที่มี junction</li><li>เปิด Processing → Start Compilation ดูว่าเลือก LAGUS3 เป็น top-level และไม่มี error เปิด Waveform.vwf เทียบกับกราฟในแท็บ 6</li><li>หากต้องการรันผลซ้ำ ใช้ PowerShell ที่รากโปรเจกต์ เรียก <code>./verification/run.ps1 -Compile</code> แล้ว <code>./verification/simulate.ps1</code> เมื่อติดตั้ง Quartus 19.1 Lite, ModelSim ASE และ Python 3 ตามคู่มือ การรันจะสร้างไฟล์ผลจำลองในสำเนานั้น</li></ol><p>RTL และ testbench ในแท็บ 5 มีไว้ตรวจเทียบ วงจรส่งตาม Step 6 ใช้ schematic ใน BDF และใช้ 74138 เป็น Decoder เท่านั้น</p>`)}
 ${fold('เทียบกับภาพลายมือรุ่นก่อน หน้า 4–7',`<p>สี่ภาพนี้เก็บไว้ให้เทียบวิธีวาดของเดิม ใช้ตารางสามบิตในแท็บ 3 กับไฟล์ PDF ของ X2 เมื่อลงรายละเอียดรุ่นปัจจุบัน</p><div class="sheets">${[4,5,6,7].map(n=>`<a href="archive/notes-page-${n}.jpg"><img src="archive/notes-page-${n}.jpg" loading="lazy" alt="ต้นฉบับลายมือหน้า ${n}">หน้า ${n}</a>`).join('')}</div>`)}
 </article>`);
 for(const a of document.querySelectorAll('[data-find]'))a.onclick=()=>{
@@ -185,7 +192,7 @@ const demoSteps=[
  ['วาดสองส่วนจากปุ่มเดียว ตัดสินใจว่าต้องวัดอะไรและจำอะไร','#tab-overview'],
  ['วาดทุกวงจากหน้าว่าง รวม Trap และแสดงว่าครบ 64 คู่','#tab-sim'],
  ['วางผังข้างตารางว่าง แล้วเติม D จากปลายลูกศรทีละช่อง','#tab-kmap'],
- ['ไฮไลต์บิตที่เป็น 1 ให้เห็นว่ามาจากแถวและคอลัมน์ใด','#tab-kmap'],
+ ['ไฮไลต์แต่ละบิต แยก B จาก X2 แล้วเทียบ K-map ของ D และไฟ','#tab-kmap'],
  ['ลากสมการเป็นเกตทีละขั้น แยกขา active-low ของ 74138','#tab-hw'],
  ['วางสัญลักษณ์และต่อสายจริงใน BDF ให้เห็นวิธีทำ','#tab-woner'],
  ['ป้อน Q กับ X แยกกัน ลองต่อผิดสองจุดแล้วไล่หาต้นเหตุ','#tab-hw'],
@@ -194,7 +201,7 @@ const demoSteps=[
  ['อาจารย์ยกเลิกการทดสอบความถี่สูง ข้ามไป Step 11 ได้','#v14-s11'],
  ['แสดงผลรหัสรายตัวและการค้างไฟ ใช้กราฟ C ต่อด้วย N','#tab-timing'],
  ['แยกรหัสผิด จบก่อน เกินความยาว และกดค้าง','#tab-timing'],
- ['แสดงผลพร้อมกัน A ถึง Z แบบไม่รีเซ็ตระหว่างตัว','#tab-timing'],
+ ['แสดงผลตั้งแต่ A ถึง Z แบบไม่รีเซ็ตระหว่างตัว','#tab-timing'],
  ['ชี้จุดวัด RAW และสัญญาณหลัง Schmitt แล้วใส่ค่าที่เห็นจริง','#tab-breadboard']
 ];
 function stepNote(){

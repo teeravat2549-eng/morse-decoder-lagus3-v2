@@ -1,0 +1,102 @@
+/* Round 2 teaching and rehearsal controls */
+.round-intro,.net-flow,.m-read{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.round-intro{justify-content:space-between;font-size:14px;margin:14px 0;color:#40516a}
+.round-intro b,.lesson small,.lesson-box b{color:#086b62}
+#tab-kmap #tablePaper,#sopChoices,#sopMaps,#edgePanel,#diagramWindow,#stepPlan{scroll-margin-top:22px}
+#tab-kmap #sopStudy{grid-column:1/-1}
+.lesson,.lesson-box,.map-grid>*{min-width:0}
+.lesson-box,.rehearse{border-radius:10px;border:1px solid #cedbde;background:#f5faf9;padding:14px 18px;margin:12px 0;line-height:1.6}
+.lesson-box p,.lesson-box .tools,.rehearse .tools{margin:7px 0 0}
+.lesson-box details{margin:5px 0 0;padding:0;background:none;border:none;font-size:14px}
+.bit-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:400px}
+.bit-grid>div{border-radius:6px;display:grid;text-align:center;background:#d9eee9;color:#08524a;font:600 17px/1.3 var(--mono);padding:6px 0}
+.bit-grid>div.free{background:#e8edf1;color:#516479}.bit-grid .free b{color:inherit}.bit-grid small{font-size:12px}
+.bit-grid>div:nth-child(4){margin-left:5px}
+#sopMaps td{padding:0}
+.map-key,.proof-foot{font-size:14px;color:#42526b}
+.mk{display:inline-flex;align-items:center;gap:7px;margin-right:16px}
+.mk:before{content:'';display:inline-block;width:14px;height:14px;border-radius:3px;background:#006f67}
+.mk.one:before{background:#eeeafb;border:1px solid #9686c6}
+.mk.trace:before{background:white;border:2px solid #d97916}
+.study-map button.map-cell{padding:6px 0;width:100%;color:inherit;background:transparent;border:0;border-radius:0;font-family:var(--mono);font-size:16px;line-height:1.4;min-height:44px}
+.study-map td:not(.hit) small{color:#485974}
+.study-map button.map-cell[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ef8f26}
+.study-map button.map-cell:hover,.study-map button.map-cell:focus-visible{outline:2px solid #6259db;outline-offset:-2px}
+.factor-steps{padding-left:22px}.factor-steps li{margin:10px 0}
+.eq-line,.net-flow,.hash-value{font:16px/1.7 var(--mono);overflow-wrap:anywhere}
+.eq-line{margin:5px 0;padding:6px 10px;background:#f3f2fb;border-left:3px solid #7565b6}
+.eq-line b{color:var(--violet)}
+.net-flow{gap:7px;align-items:center}
+.net-flow span,.net-flow b{background:#e9eef4;padding:5px 9px;border-radius:6px;color:#223754}
+.net-flow b{color:#fff;background:#11665c}.hash-value{font-size:14px}
+.mismatch{color:#9c370e;background:#fff0df}
+#testRows td,#testRows th{font-family:var(--mono);padding:5px 9px}
+#testRows td button{min-width:50px;padding:3px}
+#testRows thead{position:sticky;z-index:1;top:0}
+#probeDetails .scroller{max-height:50vh}
+.lesson :is(td,th){font-size:15px}
+.lesson table{min-width:max-content}
+#stepPlan+.rehearse{background:#f3f1fc;border-color:#dfd8ee}
+#scriptCue b{color:var(--violet)}
+#cueProgress{font-variant-numeric:tabular-nums;font-size:15px}
+#promptTools [hidden],#promptTools[hidden],#speech [hidden]{display:none!important}
+#speech p{line-height:1.82}
+#speech a{display:inline-block;margin:14px 0}
+@media(max-width:650px){
+ .lesson-box,.rehearse{padding:11px}
+ .eq-line,.net-flow{font-size:14px}
+ #edgeChoices button,#promptTools button,#caseShortcuts button{font-size:14px;padding:8px}
+ .round-intro{gap:3px}
+ .lesson :is(td,th){font-size:14px}
+ #sopMaps{grid-template-columns:1fr}
+}
+@media print{#rehearse,#edgePanel,.round-intro{display:none!important}}
+
+@media print{
+ #print .sheet .lines p{margin:4px 0}
+ #print .sheet .briefproof{background:#eef4f5;font:14px/1.6 Tahoma,sans-serif;margin:8px 0;padding:6px}
+ #print .sheet .stamp{margin-top:10px;padding-top:7px}
+}
+
+#sopMaps button.map-cell,#sopMaps button.map-cell[aria-pressed=true]{background:transparent;color:inherit;text-align:center;border:none}
+#sopMaps button.map-cell:focus-visible{outline-offset:-4px}
+#sopMaps td.one small{color:#56379a}
+#sopMaps td.hit small{color:#d7fff5}
+#sopMaps h3{font-family:var(--mono)}
+#sopMaps .study-map th:first-child{width:21%}
+#sopMaps .study-map tr:nth-child(n+2) th{font-weight:700}
+#edgePair table{table-layout:fixed;min-width:0;white-space:normal}
+#edgePair tr>*:first-child{width:28%}
+#edgePair th,#edgePair td{padding:8px 4px}
+#edgePair tr>*:last-child{width:12%}
+#factorWork .factor-grid{table-layout:fixed;min-width:0;white-space:normal}
+#factorWork .factor-grid th:first-child{width:22%}
+#factorWork .factor-grid td:last-child{width:42%}
+#factorWork .factor-grid td,#factorWork .factor-grid th{overflow-wrap:anywhere}
+#factorWork .net-flow{font-family:var(--mono);font-size:15px}
+#factorWork .net-flow>span:nth-child(2){font-size:inherit}
+#sourceDetail code{word-break:break-all}
+#factorWork .eq-line b{color:#482681}
+@media(max-width:660px){
+ #factorWork .factor-grid th,#factorWork .factor-grid td{font-size:13px;padding:8px 4px}
+ #edgePair th,#edgePair td{font-size:13px;padding:7px 2px;overflow-wrap:anywhere}
+ #edgePair tr>*:first-child{width:25%}
+ #edgePair tr>*:nth-child(4){width:18%}
+ #edgePair tr>*:last-child{width:12%}
+ .net-flow{gap:5px}
+ .net-flow span,.net-flow b{padding:4px 6px}
+}
+
+
+#azTrace{width:100%;min-width:0;table-layout:fixed;white-space:normal}
+#azTrace th,#azTrace td{padding:6px 2px;font-size:15px}
+#azTrace tr.az-change{color:#065850;background:#e1f3ef}
+#azStudy{scroll-margin-top:12px}
+#azStudy select{max-width:100%}
+#goAZ{font-size:14px}
+@media(max-width:610px){
+ #azTrace th,#azTrace td{font-size:12px;padding:7px 1px}
+ #azTrace tr>*:first-child{width:18%}#azTrace tr>*:nth-child(2){width:9%}
+ #azTrace tr>*:nth-child(4){width:16%}
+ #azTrace th{overflow-wrap:anywhere}
+}

@@ -11,7 +11,7 @@
  const chip=id=>id.split('.')[0];
  const selected=()=>parts[+gate.value].inst||parts[+gate.value].name;
  const wired=nets.filter(n=>n.segments.length);
- board.insertAdjacentHTML('beforebegin',`<div class="tools trace-picker"><label>ตามสาย <select id="wirePicker" aria-label="ชื่อเน็ตใน BDF"><option value="">เลือกสัญญาณ</option>${wired.map(n=>`<option>${n.name}</option>`).join('')}</select></label>${['X2','NOT_PRESS_QD','PULSE','D0','D1','D2'].map(s=>`<button data-track="${s}">${s}</button>`).join('')}<button id="untrack">ซ่อนสี</button></div><div id="wirePath" aria-live="polite" hidden></div>`);
+ board.insertAdjacentHTML('beforebegin',`<div class="tools trace-picker"><label>ตามสาย <select id="wirePicker" aria-label="ชื่อเน็ตใน BDF"><option value="">เลือกสัญญาณ</option>${wired.map(n=>`<option>${n.name}</option>`).join('')}</select></label>${['X2','NOT_PRESS_QD','PULSE','IN_010','B0.OUT','B1.OUT','B2.OUT','D0','D1','D2'].map(s=>`<button data-track="${s}">${s}</button>`).join('')}<button id="untrack">ซ่อนสี</button></div><div id="wirePath" aria-live="polite" hidden></div>`);
  $('gateNote').insertAdjacentHTML('afterend',`<details class="study net-register"><summary>ต้นทางกับปลายทางทั้ง ${wired.length} เน็ตใน BDF</summary>
  <p>ผังมี ${LAGUS3_DATA.symbols.length} สัญลักษณ์ ${LAGUS3_DATA.pins.length} พอร์ต ${LAGUS3_DATA.connectors.length} ท่อนสาย และ ${LAGUS3_DATA.junctions.length} จุดแยกสาย นับแยกจากสายที่ตัดบนเบรดบอร์ด ชื่อที่มีจุดเป็นชื่อสัญลักษณ์ตามด้วยขา เช่น PRESS_COUNT.QD</p>
  <div class="tools"><label>ค้นหาขาหรือชื่อเน็ต <input type="search" id="netSearch" placeholder="เช่น STATE_FF.1D" size="20"></label><output id="matches"></output><a download href="QD-nets.csv">ตาราง CSV</a></div>
