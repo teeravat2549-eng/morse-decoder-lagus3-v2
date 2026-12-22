@@ -93,11 +93,11 @@ const ref=['0510','1250','2536','3450','4557','5550','6516','7517'];
    await fit();log('State Table 64/64, K-map 320/320, 23 groups, cross-links OK');
    for(const i of [2,0,1]){
      await p.click('[data-factor="'+i+'"]');
-     assert.ok((await p.innerText('#factorWork')).includes('D'+i+'_SAFE'));
+     assert.ok((await p.innerText('#factorWork')).includes('D'+i+'.OUT'));
      if(i===1)await snap('factor','#factor');
      await p.click('#toOver');await p.click('#flipX2');assert.equal(await p.inputValue('#probeX'),'0');
      await p.click('#toWire');await p.waitForFunction(i=>document.querySelector('#wirePicker').value==='B'+i+'.OUT',i);
-     assert.ok((await p.innerText('#wirePath')).includes('D'+i+'_SAFE.IN2'));
+     assert.ok((await p.innerText('#wirePath')).includes('D'+i+'.IN2'));
      await fit();await tab('hw');
    }
    const bad=await p.evaluate(ref=>{

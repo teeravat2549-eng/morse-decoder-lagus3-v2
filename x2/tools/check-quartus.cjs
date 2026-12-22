@@ -26,9 +26,9 @@ async function gesture(p){
  // Check the very next tap after the drag.
  await p.locator('[data-view="safe"]').tap();
  await p.waitForFunction(()=>document.querySelector('[data-view="safe"]').getAttribute('aria-pressed')==='true');
- await p.locator('#qLandmarks [data-landmark=D0_SAFE]').tap();
- assert.match(await p.locator('#gateInfo h2').innerText(),/^D0_SAFE/);
- await p.locator('#qJump').tap();await p.locator('[data-socket="D0_SAFE.IN1"]').tap();
+ await p.locator('#qLandmarks [data-landmark=D0]').tap();
+ assert.match(await p.locator('#gateInfo h2').innerText(),/^D0/);
+ await p.locator('#qJump').tap();await p.locator('[data-socket="D0.IN1"]').tap();
  assert.equal(await p.locator('#wirePicker').inputValue(),'X2');
  await p.locator('#qJump').tap();await p.locator('#wirePath [data-pin="PRESS_NOT.IN"]').tap();
  assert.match(await p.locator('#gateInfo h2').innerText(),/^PRESS_NOT/);
@@ -62,8 +62,8 @@ async function check(browser,width){
  await pick(3256,1016);
  assert.equal(await $('#wirePicker').inputValue(),'X2','PRESS_COUNT.QD must trace X2 before the inverter');
  const line=await $('#wirePath').innerText();
- for(const pin of ['PRESS_COUNT.QD','D0_SAFE.IN1','D2_SAFE.IN1','PRESS_NOT.IN'])assert.ok(line.includes(pin),pin);
- assert.ok(!line.includes('D1_SAFE.IN1'),'D1 uses the inverted branch');
+ for(const pin of ['PRESS_COUNT.QD','D0.IN1','D2.IN1','PRESS_NOT.IN'])assert.ok(line.includes(pin),pin);
+ assert.ok(!line.includes('D1.IN1'),'D1 uses the inverted branch');
  await snap('QD');
  await $('#qFitWire').click({timeout:1500});
  const view=await $('#diagramWindow').boundingBox();
@@ -78,13 +78,23 @@ async function check(browser,width){
  assert.match(await $('#gateNote').innerText(),/PRESS_NOT/);
  await center();await pick(3160,1120);
  assert.equal(await $('#wirePicker').inputValue(),'NOT_PRESS_QD');
- for(const pin of ['PRESS_COUNT.ENP','PRESS_COUNT.ENT','D1_SAFE.IN1','RELEASE_PULSE.IN3'])assert.ok((await $('#wirePath').innerText()).includes(pin),pin);
- await $('#wirePath [data-pin="D1_SAFE.IN1"]').click();
- assert.match(await $('#gateNote').innerText(),/D1_SAFE/);
+ for(const pin of ['PRESS_COUNT.ENP','PRESS_COUNT.ENT','D1.IN1','RELEASE_PULSE.IN3'])assert.ok((await $('#wirePath').innerText()).includes(pin),pin);
+ await $('#wirePath [data-pin="D1.IN1"]').click();
+ assert.match(await $('#gateNote').innerText(),/D1/);
  await center();await pick(2240,1896);
  const detail=await $('#gateInfo').innerText();
  assert.match(detail,/AND2/);assert.match(detail,/NOT_PRESS_QD/);assert.match(detail,/B1.OUT/);assert.match(detail,/STATE_FF.2D/);
+ assert.match(detail,/D1\.OUT/);
  await snap('D1');
+ for(const [i,kind] of [[0,'OR2'],[1,'AND2'],[2,'OR2']]){
+  const n='D'+i+'.OUT';
+  await $('[data-track="'+n+'"]').click();
+  assert.equal(await $('#wirePicker').inputValue(),n);
+  assert.ok((await $('#wirePath').innerText()).includes('STATE_FF.'+(i+1)+'D'));
+  await $('#wirePath [data-pin="'+n+'"]').click();
+  assert.equal(await $('#gateInfo h2').innerText(),'D'+i);assert.match(await $('#gateInfo').innerText(),new RegExp(kind));
+  assert.ok((await $('#gateInfo').innerText()).includes('ขาออกของเกต D'+i));
+ }
  // Removing the contact highlights, keyboard operation, clear, or zoom-at-point would break this flow.
  await $('#gateSelect').selectOption({label:'PRESS_COUNT · 74161'});
  await center();
@@ -175,9 +185,26 @@ async function check(browser,width){
   await p.keyboard.press('Enter');assert.ok(await zoom()>=1.08)
  }
  else await gesture(p);
+ // Each row linking an output back to Quartus should reach the right component and pin.
+ for(const btn of await p.locator('#tab-woner [data-find]').all()){
+  const signal=await btn.getAttribute('data-signal');
+  assert.ok(signal);
+  const text=await btn.innerText(), first=text.split(' ')[0];
+  const part=await btn.getAttribute('data-find');
+  await btn.click();
+  assert.equal(await $('#wirePicker').inputValue(),signal,text);
+  assert.equal(await $('#gateInfo h2').innerText(),part.split('.')[0],text);
+  if(/^[DB][0-2]$/.test(first))assert.equal(await $('#wirePicker').inputValue(),first+'.OUT',text);
+ }
+ for(const [label,signal,target] of [['X0','X0','CODE_X0'],['X1','X1','CODE_X1'],['Q2','Q2','STATE_FF'],['Y7N','STATE_DECODER.Y7N','STATE_DECODER']]){
+  const link=p.locator('#tab-woner [data-find]').filter({hasText:new RegExp('^'+label+'$')});
+  await link.click();assert.equal(await $('#wirePicker').inputValue(),signal);
+  assert.equal(await $('#gateInfo h2').innerText(),target);
+ }
+
  assert.deepEqual(errors,[]);
  await p.close();
- console.log(width,'OK · QD → X2 · PRESS_NOT → D1_SAFE → 2D');
+ console.log(width,'OK · QD → X2 · PRESS_NOT → D1 → 2D');
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});

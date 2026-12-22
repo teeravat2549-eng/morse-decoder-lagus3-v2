@@ -3,7 +3,7 @@ $comment
 		vcd file LAGUS3.msim.vcd -direction
 $end
 $date
-	Tue Dec 22 22:06:47 2026
+	Wed Dec 23 00:00:07 2026
 $end
 $version
 	ModelSim Version 10.5b
@@ -60,19 +60,19 @@ $var wire 1 J PAUSE_COUNT|sub|110~0_combout $end
 $var wire 1 K PAUSE_COUNT|sub|110~DUPLICATE_q $end
 $var wire 1 L PRESS_COUNT|sub|99~DUPLICATE_q $end
 $var wire 1 M RELEASE_PULSE~combout $end
-$var wire 1 N D0_SAFE~2_combout $end
+$var wire 1 N D0~2_combout $end
 $var wire 1 O RST_N~input_o $end
 $var wire 1 P STATE_FF|16~q $end
-$var wire 1 Q D2_SAFE~3_combout $end
-$var wire 1 R D2_SAFE~0_combout $end
-$var wire 1 S D0_SAFE~0_combout $end
-$var wire 1 T D2_SAFE~2_combout $end
-$var wire 1 U D0_SAFE~1_combout $end
-$var wire 1 V D2_SAFE~1_combout $end
-$var wire 1 W D2_SAFE~4_combout $end
+$var wire 1 Q D2~3_combout $end
+$var wire 1 R D2~0_combout $end
+$var wire 1 S D0~0_combout $end
+$var wire 1 T D2~2_combout $end
+$var wire 1 U D0~1_combout $end
+$var wire 1 V D2~1_combout $end
+$var wire 1 W D2~4_combout $end
 $var wire 1 X STATE_FF|14~q $end
-$var wire 1 Y D1_SAFE~0_combout $end
-$var wire 1 Z D1_SAFE~combout $end
+$var wire 1 Y D1~0_combout $end
+$var wire 1 Z D1~combout $end
 $var wire 1 [ STATE_FF|15~q $end
 $var wire 1 \ STATE_DECODER|15~0_combout $end
 $var wire 1 ] STATE_DECODER|15~1_combout $end

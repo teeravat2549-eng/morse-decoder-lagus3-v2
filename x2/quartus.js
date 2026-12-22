@@ -35,12 +35,12 @@
  }
  for(const p of parts)select.add(new Option(p.id+' · '+p.type,p.index));
  for(const n of wired)picker.add(new Option(n.name,n.name));
- const quick=['Morse_In','PULSE','X2','NOT_PRESS_QD','IN_010','B0.OUT','B1.OUT','B2.OUT','D0','D1','D2','S6','S7'];
+ const quick=['Morse_In','PULSE','X2','NOT_PRESS_QD','IN_010','B0.OUT','B1.OUT','B2.OUT','D0.OUT','D1.OUT','D2.OUT','S6','S7'];
  $('qShortcuts').innerHTML=quick.map(s=>`<button data-track="${s}">${s}</button>`).join('');
  const views={
   full:[130,-75,3640,3000,'PRESS_COUNT'],timing:[2380,0,1370,1530,'PRESS_COUNT'],
   memory:[1060,275,2570,1210,'RX_FF'],decode:[384,735,594,545,'STATE_DECODER'],
-  logic:[212,818,2145,1810,'B0'],safe:[1870,542,1580,1905,'D1_SAFE'],
+  logic:[212,818,2145,1810,'B0'],safe:[1870,542,1580,1905,'D1'],
   state:[946,247,520,399,'STATE_FF'],led:[212,775,1020,2134,'S6_N']
  };
  const regions=[
@@ -79,12 +79,12 @@
  const previous=[];
  let camera={x:3316,y:1004,k:1.8},width=0,height=0;
 const landmarkGroups={
-  full:['PRESS_COUNT','RX_FF','PAUSE_COUNT','STATE_DECODER','STATE_FF','D0_SAFE','D1_SAFE','D2_SAFE','LED_N','LED_C'],
+  full:['PRESS_COUNT','RX_FF','PAUSE_COUNT','STATE_DECODER','STATE_FF','D0','D1','D2','LED_N','LED_C'],
   timing:['PRESS_COUNT','PAUSE_COUNT','RX_FF','RELEASE_PULSE','PRESS_NOT','CODE_X1','CODE_X0'],
   memory:['RX_FF','PRESS_COUNT','STATE_FF','PAUSE_COUNT'],
   decode:['STATE_DECODER','S6_N','S7_N','S1_N'],
-  logic:['B0','B1','B2','IN_010_GATE','STATE_DECODER','D0_SAFE','D1_SAFE','D2_SAFE'],
-  safe:['D0_SAFE','D1_SAFE','D2_SAFE','PRESS_COUNT','PRESS_NOT','X2','B0','B1','B2','RELEASE_PULSE'],
+  logic:['B0','B1','B2','IN_010_GATE','STATE_DECODER','D0','D1','D2'],
+  safe:['D0','D1','D2','PRESS_COUNT','PRESS_NOT','X2','B0','B1','B2','RELEASE_PULSE'],
   state:['STATE_FF','Q0','Q1','Q2'],led:['LED_N','LED_C','S6_N','S7_N','STATE_DECODER']
  };
  function wireBounds(n){
@@ -241,6 +241,7 @@ const landmarkGroups={
  const titleFor=t=>t.pin||t.part.id;
  const related=t=>t.out?t.net.sinks:[t.net.driver];
  const boardNote=p=>{
+  if(/^D[012]$/.test(p.id))return p.id+'.OUT คือขาออกของเกต '+p.id+' ต่อเข้า STATE_FF.'+(1+Number(p.id[1]))+'D บนบอร์ดสายนี้ใช้ชื่อ '+p.id+' ใน Quartus ให้ตั้งชื่อที่เกตอย่างเดียว แล้วลากสายออกไปได้เลย';
   if(p.id==='MORSE_NOT'||p.id==='Morse_In')return 'บนบอร์ด L1-U1 ขา 2 ให้ NOT_MORSE แล้วผ่านอีกขั้นออกขา 4 เป็น Morse_In';
   if(['S6_N','S7_N','LED_C','LED_N','STATE_DECODER'].includes(p.id))return 'ไฟจริงติดเมื่อ Y6N หรือ Y7N เป็น 0 ส่วน LED_N และ LED_C ใน Quartus เป็น 1 เมื่อไฟติด';
   if(p.id==='DOT_PULSE'||p.id==='DASH_PULSE')return 'บนบอร์ดใช้ AND3 ของ 74LS11 โดยผูกขาที่เหลือไว้ที่ 1 ให้ทำงานเท่ากับ AND2';
@@ -604,7 +605,7 @@ const landmarkGroups={
   ['ดูช่วงที่ปล่อย','PULSE','PREV ยังเป็น 1 อยู่จึงรักษาจำนวนเดิมให้ทันอ่าน ถ้ายังไม่ถึง 8 ก็ได้พัลส์ไปตรวจ QC','PRESS_CLEAR','RELEASE_PULSE'],
   ['แยกจุดกับขีด','DASH','QC คือบิตน้ำหนัก 4 ต้องใช้กับ PULSE ตอน QC เป็น 0 จะได้ DOT ตอน QC เป็น 1 จะได้ DASH','DOT_PULSE','DASH_PULSE'],
   ['รอจบตัวอักษร','PAUSE','ปล่อยผ่าน 8 ขอบแล้ว PAUSE ขึ้นเป็น 1 ส่งให้ทั้ง X1 กับ X0 ได้ 011 ถ้าปล่อยต่ออีกขอบ FSM จึงรับ END','PAUSE_COUNT','CODE_X1','CODE_X0'],
-  ['หา D จาก Q กับ X','IN_010','ดู S ของ 74138 กับรหัสสองบิตล่าง เช่น DASH ทุกแถวมี D0 เป็น 1 เลยต่อ IN_010 เข้า B0.IN3 ได้ตรง ๆ จากนั้นค่อยใช้ X2 ที่เกตสุดท้าย','IN_010_GATE','B0','D0_SAFE','D1_SAFE','D2_SAFE'],
+  ['หา D จาก Q กับ X','IN_010','ดู S ของ 74138 กับรหัสสองบิตล่าง เช่น DASH ทุกแถวมี D0 เป็น 1 เลยต่อ IN_010 เข้า B0.IN3 ได้ตรง ๆ จากนั้นค่อยใช้ X2 ที่เกตสุดท้าย','IN_010_GATE','B0','D0','D1','D2'],
   ['เก็บค่าแล้วค่อยดูไฟ','Q0','ขอบขึ้นทำให้ค่า D ไปอยู่ที่ Q แล้ว Q จะวนเข้า 74138 ถ้า Q = 110 จะได้ไฟ N ถ้า Q = 111 จะได้ไฟ C','STATE_FF','STATE_DECODER','S6_N','S7_N']
  ];
  $('qWalk').innerHTML=`<section class="q-learn"><h2>ไล่จากปุ่มไปถึงไฟทีละจุด</h2>
@@ -616,7 +617,7 @@ const landmarkGroups={
   }).join('')}</div></details>`;
  $('qWalk').onclick=e=>navigate(e.target);
  $('networkTitle').textContent='พจนานุกรมสายและขา · '+wired.length+' เน็ตที่ต่ออยู่ และ '+(nets.length-wired.length)+' ขาที่เว้นไว้';
- $('qCounts').textContent=`ผังนี้มี ${data.symbols.length} สัญลักษณ์ ${data.pins.length} พอร์ต ${data.connectors.length} ท่อนสาย และ ${data.junctions.length} จุดแยกสาย ชื่อหน้าจุดบอกชิ้นส่วน ชื่อหลังจุดบอกขา เช่น PRESS_COUNT.QD ส่วนสายตัดจริงให้ดูแท็บ 8`;
+ $('qCounts').textContent=`ผังนี้มี ${data.symbols.length} สัญลักษณ์ ${data.pins.length} พอร์ต ${data.connectors.length} ท่อนสาย และ ${data.junctions.length} จุดแยกสาย ชื่อหน้าจุดบอกชิ้นส่วน ชื่อหลังจุดบอกขา เช่น PRESS_COUNT.QD หรือ D1.OUT ชื่อ D1 ในไฟล์นี้อยู่ที่เกต AND2 ขาออกต่อไปยัง STATE_FF.2D ส่วนสายตัดจริงให้ดูแท็บ 8`;
  function lookup(){
   const s=$('netSearch').value.trim().toLowerCase();
   const found=nets.filter(n=>[n.name,n.driver,...n.sinks,meaning(n),...ends(n).map(role)].join(' ').toLowerCase().includes(s));
@@ -631,10 +632,9 @@ const landmarkGroups={
  };
  for(const b of document.querySelectorAll('[data-find]')){
   b.onclick=()=>{
-   const name=b.textContent.split(' ')[0];
-   const n=net.get(name);
-   if(n&&terminals.get(n.driver).part.id===b.dataset.find)goWire(n,true,true);
-   else choose(byId.get(b.dataset.find),{recenter:true,scroll:true})
+   const signal=net.get(b.dataset.signal);
+   if(signal)goWire(signal,true,true);
+   else if(byId.has(b.dataset.find))choose(byId.get(b.dataset.find),{recenter:true,scroll:true})
   }
  }
  choose(current,{recenter:true,rememberIt:false});showLevels()

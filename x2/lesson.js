@@ -133,7 +133,7 @@ function factor(j){
  <li>คืนเงื่อนไขบิตหน้า แล้วเติมบิตของ S5 = 101<div class="eq-line">${d} = ¬X2·${b} + X2·${trap}</div></li>
  <li>${trap?'แจกแจงแล้วใช้ X2 + ¬X2 = 1':'เมื่อ X2 เป็น 1 บิตกลางต้องลง 0 พจน์ X2·0 จึงหายไป'}
  <div class="eq-line">${d} = ${trap?'(X2 + ¬X2)(X2 + '+b+') = <b>X2 + '+b+'</b>':'<b>¬X2·B1</b>'}</div></li>
- </ol><div class="net-flow"><span>${b}.OUT</span> + <span>${trap?'X2':'NOT_PRESS_QD'}</span> → <b>${d}_SAFE · ${trap?'OR2':'AND2'}</b> → <span>STATE_FF.${j+1}D</span></div>
+ </ol><div class="net-flow"><span>${b}.OUT</span> กับ <span>${trap?'X2':'NOT_PRESS_QD'}</span> → <b>${d}.OUT · ${trap?'OR2':'AND2'}</b> → <span>STATE_FF.${j+1}D</span></div>
  <p>${trap?'ตอน X2 = 0 ค่า '+d+' ตาม '+b+' พอ X2 = 1 จะได้ 1 ทันที':'ถ้าลาก X2 มา OR กับ B1 พอกดเกิน D จะเป็น 111 ไฟ C จะติดหลังขอบรับค่า ถ้าใช้ B1 ตรง ๆ ก็ยังผิดได้ เช่น S2 รับ 100 ได้ B = 010 จึงต้องบังคับบิตกลางลง 0'}</p>
  <div class="tools"><button id="toWire">ดู ${b} ใน Quartus ↗</button><button id="toOver">ลอง S2 รับ 100 ที่เกต ↓</button></div>`;
  el('toOver').onclick=()=>openProbe(20,j);
@@ -182,10 +182,10 @@ syncProbe();
 el('qWalk').insertAdjacentHTML('afterend',`<details class="lesson" id="sourceDetail"><summary>ชื่อเกตในไฟล์รอบสองเทียบกับบอร์ด และหลักฐานการตรวจ</summary>
 <p>ใช้ไฟล์ LAGUS3.bdf รอบสอง ฉบับ 22 ธ.ค. 2569 สำหรับภาพ จุดต่อ และผลทดสอบนี้ ตรวจไฟล์ที่ดาวน์โหลดได้ด้วย SHA-256</p>
 <code class="hash-value">${GATE_CHECK.sha256}</code>
-<p>ลองเลือก IN_010 ตามไป B0.IN3 แล้วเลือก B0.OUT ตามไป D0_SAFE.IN2 อีกขาของ D0_SAFE คือ X2 ชื่อบนบอร์ดย่อเป็น IN_10 และ D0_BASE ตามลำดับ</p>
+<p>ลองเลือก IN_010 ตามไป B0.IN3 แล้วเลือก B0.OUT ตามไป D0.IN2 ขา IN1 ของ D0 รับ X2 แล้ว D0.OUT ส่งไปที่ STATE_FF.1D บนบอร์ดให้หาชื่อ IN_10 แทน IN_010 และ D0_BASE แทน B0.OUT</p>
 <p>พจน์ของ END ที่ต้องรวม S2, S4, S6, S7 ถูกวาดแยกสองชุดในไฟล์ ชื่อ D1_011_STATES และ D2_011_STATES บนบอร์ด OR กลุ่มนี้ครั้งเดียวที่ R4-U2 ขา 8 แล้วใช้ W165 กับ W164 ส่งต่อให้ AND ที่ R2-U2 และ R2-U1 ขา 12 ผลเท่ากัน</p>
 <p>Compile รอบสองมีคำเตือน 3 รายการ เรื่อง LogicLock และการกำหนดขา FPGA ตรวจหน้าที่ของวงจรได้ ส่วนการต่อพอร์ตออกบอร์ดจริงยังต้องตรวจแยก</p>
-<div class="tools"><a href="LAGUS3.bdf" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
+<div class="tools"><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt?rev=round2-a716c252">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
 // Use a short list of before/after pairs exported from the same VCD, not from the browser's counter.
 const traceFrame=document.querySelector('#tab-timing iframe');
 traceFrame.insertAdjacentHTML('beforebegin',`<div class="lesson panel" id="edgePanel"><small>06　/　อ่านขอบขึ้นจาก VCD</small>

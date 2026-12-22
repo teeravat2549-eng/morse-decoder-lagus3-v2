@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css?r2-1222a">
-<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=r2-1222a"></script><script defer src="notes.js?rev=r2-1222a"></script>
-<script defer src="qd-data.js?r2-1222a"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?qview-1222"></script>
+<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=round2-a716c252"></script><script defer src="notes.js?rev=r2-1222a"></script>
+<script defer src="qd-data.js?rev=round2-a716c252"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?qview-1222"></script>
 <link rel="stylesheet" href="study.css?r2-1222a">
-<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?r2-1222a"></script><script defer src="study.js?r2-1222a"></script>
-<script defer src="netlist.js?r2-1222a"></script><script defer src="workshop.js?qview-1222"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
-<script defer src="gate-check.js?r2-1222a"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?qview-1222"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?r2-1222a"></script><script defer src="study.js?rev=round2-a716c252"></script>
+<script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=round2-a716c252"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
+<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=round2-a716c252"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
 <link rel="stylesheet" href="quartus.css?qview-1222">
-<script defer src="quartus-drawing.js?qview-1222"></script><script defer src="quartus-help.js?qview-1222"></script><script defer src="quartus.js?qview-1222"></script>
+<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=round2-a716c252"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -25,7 +25,7 @@
 <main>
 <div class="notice"><b>X2 X1 X0 · QD</b> <span>รอบสอง · หลังขอบกดที่ 8 ได้ X2 = 1 · ที่ขอบถัดไป FSM รับ 100 แม้ปล่อยแล้ว</span></div>
 <section id="tab-overview" class="page">
-<div class="tools x2-kit"><a href="X2-design.pdf">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv" download>รายการอุปกรณ์ ↓</a></div>
+<div class="tools x2-kit"><a href="X2-design.pdf?rev=round2-a716c252">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip?rev=round2-a716c252">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv" download>รายการอุปกรณ์ ↓</a></div>
 <div class="heading"><div><small>01 &nbsp; / &nbsp; OVERALL SYSTEM</small><h1>จากปุ่มเดียว แยก N กับ C ได้ยังไง</h1></div><a href="#v14-s1">ซ้อมพูด Step 1 ↗</a></div>
 <div class="paper">
 <div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
@@ -82,7 +82,7 @@
 <div id="derive"></div><div id="sopStudy"></div>
 </section>
 <section class="page" id="tab-woner" hidden>
-<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ตามสายบนผัง Quartus</h1></div><div class="q-links"><a href="QD-schematic.svg" target="_blank" rel="noopener">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf" download>ไฟล์ BDF ↓</a><a href="LAGUS3_Quartus.zip" download>ชุด Quartus พร้อมเทสต์ ↓</a></div></div>
+<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ตามสายบนผัง Quartus</h1></div><div class="q-links"><a href="QD-schematic.svg?rev=round2-a716c252" target="_blank" rel="noopener">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF ↓</a><a href="LAGUS3_Quartus.zip?rev=round2-a716c252" download>ชุด Quartus พร้อมเทสต์ ↓</a></div></div>
 <div id="qDesk">
  <div class="q-views" aria-label="มุมมองผัง">
   <button id="fitCircuit" data-view="full">ทั้งผัง</button><button data-view="timing">ปุ่มและตัวนับ</button><button data-view="memory">Flip-Flop และ Counter</button><button data-view="decode">74138</button><button data-view="logic">Left Box · หา D</button><button data-view="safe">X2 → D</button><button data-view="state">Middle Box · Q</button><button data-view="led">Right Box · LED</button>
@@ -124,11 +124,11 @@
 <div id="qWalk"></div>
 <details class="study net-register"><summary id="networkTitle">ค้นหาชื่อสายและชื่อขาใน BDF</summary>
  <p id="qCounts"></p>
- <div class="tools"><label>ค้นหาชื่อขา สัญญาณ หรือหน้าที่ <input type="search" id="netSearch" placeholder="เช่น STATE_FF.1D หรือ ไฟ" size="26"></label><output id="matches"></output><a download href="QD-nets.csv">ตาราง CSV ↓</a></div>
+ <div class="tools"><label>ค้นหาชื่อขา สัญญาณ หรือหน้าที่ <input type="search" id="netSearch" placeholder="เช่น STATE_FF.1D หรือ ไฟ" size="26"></label><output id="matches"></output><a download href="QD-nets.csv?rev=round2-a716c252">ตาราง CSV ↓</a></div>
  <div class="reference-table scroller"><table><thead><tr><th>สัญญาณและหน้าที่</th><th>ต้นทาง</th><th>ปลายทาง</th></tr></thead><tbody id="netMatches"></tbody></table></div>
 </details>
 <div class="split"><article><h3>Part 1 · ตอนปล่อยจะรู้ได้ยังไงว่ากดนานแค่ไหน</h3><p>PRESS_COUNT เก็บจำนวนขอบที่กด ขา QD แยกก่อนเข้า PRESS_NOT ไปเป็น X2 โดยตรง ทางกลับด้านคือ NOT_PRESS_QD ใช้ปิด ENP และ ENT พร้อมกัน ค่าจึงค้างที่ 1000</p><p>RELEASE_PULSE ใช้ AND3 รับ MORSE_PREV, NOT_MORSE และ NOT_PRESS_QD ครบสามเงื่อนไขจึงปล่อยให้ QC แยก DOT กับ DASH ถ้าถึง 8 แล้ว ปล่อยเมื่อไรก็ไม่มี PULSE ปลอม</p></article>
-<article><h3>Part 2 · ค่าที่จะเก็บกับไฟที่กำลังติด</h3><p>จากสาย X2 ตามไป D0_SAFE และ D2_SAFE ส่วน NOT_PRESS_QD เข้า D1_SAFE เมื่อ X2 ขึ้นจะได้ D = 101 เสมอ STATE_FF เก็บ D ที่ขอบขึ้นถัดไปแล้ว STATE_DECODER จึงถอด Q ใหม่ให้ LED</p><p>RST_N ล้าง Q ของ 74175 เท่านั้น ถ้าเริ่มระบบระหว่างกดค้าง ให้กด RST ค้างไว้แล้วปล่อย Morse ผ่านอย่างน้อยหนึ่งขอบขึ้นก่อนปล่อย RST</p></article></div>
+<article><h3>Part 2 · ค่าที่จะเก็บกับไฟที่กำลังติด</h3><p>จากสาย X2 ตามไปเกต OR ที่ D0 และ D2 ส่วน NOT_PRESS_QD เข้าเกต AND ที่ D1 เมื่อ X2 ขึ้นจะได้ D = 101 เสมอ STATE_FF เก็บ D ที่ขอบขึ้นถัดไปแล้ว STATE_DECODER จึงถอด Q ใหม่ให้ LED</p><p>RST_N ล้าง Q ของ 74175 เท่านั้น ถ้าเริ่มระบบระหว่างกดค้าง ให้กด RST ค้างไว้แล้วปล่อย Morse ผ่านอย่างน้อยหนึ่งขอบขึ้นก่อนปล่อย RST</p></article></div>
 </section>
 <section class="page" id="tab-hw" hidden>
 <div class="heading"><div><small>05　/　BOOLEAN &amp; HARDWARE</small><h1>จากช่องที่เป็น 1 ไปเป็นเกต</h1></div><a href="#tab-kmap">กลับไปไฮไลต์ตาราง</a></div>
@@ -143,7 +143,7 @@
 </section>
 <section class="page" id="tab-timing" hidden>
 <div class="heading"><div><small>06　/　MODELSIM</small><h1>ก่อนขอบรับ X หลังขอบอ่าน Q</h1></div><a href="PlanC.html?rev=r2-1222a" target="_blank">เปิดกราฟเต็มจอ ↗</a></div>
-<div class="tools"><a href="Waveform.vwf" download>VWF อินพุต</a><a href="LAGUS3.msim.vcd" download>VCD ผลจริง</a><a href="trace.csv" download>CSV จุดเวลา</a><a href="QD-AZ.csv" download>ผล A–Z</a></div>
+<div class="tools"><a href="Waveform.vwf" download>VWF อินพุต</a><a href="LAGUS3.msim.vcd?rev=round2-a716c252" download>VCD ผลจริง</a><a href="trace.csv" download>CSV จุดเวลา</a><a href="QD-AZ.csv" download>ผล A–Z</a></div>
 <p>กราฟจาก ModelSim functional ใช้ 100 ns ต่อคาบเพื่อแสดงลำดับเหตุการณ์ บอร์ดที่ออกแบบใช้ 250 ms ต่อคาบ</p>
 <iframe title="กราฟ ModelSim ที่อ่านจาก VCD" data-src="PlanC.html?rev=r2-1222a"></iframe>
 <article><h3>ถ้าปล่อยทันทีหลังขอบที่แปด</h3><div class="scroller"><table><tr><th>ns</th><th>เหตุการณ์</th><th>X หลังเหตุการณ์</th><th>Q</th><th>N,C</th></tr><tr><td>24,350</td><td>กด 7</td><td>000</td><td>S6</td><td>10</td></tr><tr><td>24,450</td><td>กด 8</td><td>100</td><td>S6</td><td>10</td></tr><tr><td>24,500</td><td>ปล่อย</td><td>100</td><td>S6</td><td>10</td></tr><tr><td>24,550</td><td>รับ 100 แล้วล้าง PRESS</td><td>000</td><td>S5</td><td>00</td></tr></table></div>
@@ -164,9 +164,9 @@
 <section id="tab-video14" class="page" hidden>
 <div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
 <div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
-<p><a href="QD-Speech.pdf?r2-1222a">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
+<p><a href="QD-Speech.pdf?rev=round2-a716c252">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
 </section>
-<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md">รายงานผล</a> · <a href="LAGUS3_Quartus.zip">ชุด Quartus + ModelSim</a></footer>
+<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=round2-a716c252">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=round2-a716c252">ชุด Quartus + ModelSim</a></footer>
 </main>
 <div id="print"></div>
 </body></html>

@@ -40,7 +40,7 @@ for(const block of [...sections('symbol'),...sections('pin')]){
   const texts=[...block.matchAll(/^\t\(text "([^"]+)"/gm)].map(m=>m[1]);
   const pin=block.startsWith('(pin');
   const vertical=block.includes('(rotate270)');
-  const color=['PRESS_NOT','X2','D0_SAFE','D1_SAFE','D2_SAFE'].includes(texts[1])?accent:ink;
+  const color=['PRESS_NOT','X2','D0','D1','D2'].includes(texts[1])?accent:ink;
   const record=pin?data.pins.find(p=>p.name===texts[1]):data.symbols.find(g=>g.inst===texts[1]);
   assert.deepEqual(record.rect,[x,y,r,b]);
   draw('<g transform="translate('+x+' '+y+')" stroke="'+color+'" stroke-width="1.45" stroke-linecap="round">');
