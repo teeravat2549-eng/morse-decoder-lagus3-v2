@@ -1,0 +1,5261 @@
+{
+  "contacts": {
+    "wires": 271,
+    "occupied_holes_and_module_pads": 910,
+    "nets_including_supply_and_passives": 91
+  },
+  "wire_endpoints": 542,
+  "plan_clearance": {
+    "segments": 1524,
+    "segment_footprint_pairs": 36576,
+    "jacket_radius_mm": 0.65,
+    "minimum_surface_gap_mm": 1.63,
+    "nearest_wire_segment_package": [
+      "W76",
+      4,
+      "L2-U2"
+    ]
+  },
+  "devices": 36,
+  "bdf_vs_board_register_vectors": 5184,
+  "loads": {
+    "CLK_4HZ": {
+      "inputs": 4,
+      "high_mA": 0.12,
+      "low_mA": 2.4
+    },
+    "Y6N": {
+      "inputs": 1,
+      "high_mA": 0.02,
+      "low_mA": 4.084
+    },
+    "Y7N": {
+      "inputs": 1,
+      "high_mA": 0.02,
+      "low_mA": 4.084
+    },
+    "X2": {
+      "inputs": 3,
+      "high_mA": 0.06,
+      "low_mA": 1.2
+    },
+    "NOT_PRESS_QD": {
+      "inputs": 4,
+      "high_mA": 0.1,
+      "low_mA": 2.0
+    },
+    "PULSE": {
+      "inputs": 2,
+      "high_mA": 0.04,
+      "low_mA": 0.8
+    },
+    "S7": {
+      "inputs": 6,
+      "high_mA": 0.12,
+      "low_mA": 2.4
+    }
+  },
+  "VCD": [
+    {
+      "settled_samples": 778,
+      "rising_edges": 388,
+      "outputs_per_sample": 9
+    },
+    {
+      "settled_samples": 778,
+      "rising_edges": 388,
+      "outputs_per_sample": 9
+    }
+  ],
+  "endpoint_ledger": [
+    {
+      "wire": "W1",
+      "end": "from",
+      "hole": "USB GND1",
+      "strip": "USB GND1",
+      "net": "GND",
+      "parts_on_strip": [
+        "USB.GND1"
+      ]
+    },
+    {
+      "wire": "W1",
+      "end": "to",
+      "hole": "STM32 GND",
+      "strip": "STM32 GND",
+      "net": "GND",
+      "parts_on_strip": [
+        "STM32.GND"
+      ]
+    },
+    {
+      "wire": "W2",
+      "end": "from",
+      "hole": "USB GND2",
+      "strip": "USB GND2",
+      "net": "GND",
+      "parts_on_strip": [
+        "USB.GND2"
+      ]
+    },
+    {
+      "wire": "W2",
+      "end": "to",
+      "hole": "L1 top-4",
+      "strip": "L1/top-L",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-IN.−"
+      ]
+    },
+    {
+      "wire": "W3",
+      "end": "from",
+      "hole": "L1 bot-30",
+      "strip": "L1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W3",
+      "end": "to",
+      "hole": "L1 bot-33",
+      "strip": "L1/bot-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-M.2"
+      ]
+    },
+    {
+      "wire": "W4",
+      "end": "from",
+      "hole": "L2 bot-30",
+      "strip": "L2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W4",
+      "end": "to",
+      "hole": "L2 bot-33",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W5",
+      "end": "from",
+      "hole": "L3 bot-30",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W5",
+      "end": "to",
+      "hole": "L3 bot-33",
+      "strip": "L3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W6",
+      "end": "from",
+      "hole": "L4 bot-30",
+      "strip": "L4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W6",
+      "end": "to",
+      "hole": "L4 bot-33",
+      "strip": "L4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W7",
+      "end": "from",
+      "hole": "R1 bot-30",
+      "strip": "R1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W7",
+      "end": "to",
+      "hole": "R1 bot-33",
+      "strip": "R1/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W8",
+      "end": "from",
+      "hole": "R2 bot-30",
+      "strip": "R2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W8",
+      "end": "to",
+      "hole": "R2 bot-33",
+      "strip": "R2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W9",
+      "end": "from",
+      "hole": "R3 bot-30",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W9",
+      "end": "to",
+      "hole": "R3 bot-33",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W10",
+      "end": "from",
+      "hole": "R4 bot-30",
+      "strip": "R4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W10",
+      "end": "to",
+      "hole": "R4 bot-33",
+      "strip": "R4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W11",
+      "end": "from",
+      "hole": "L1 bot-61",
+      "strip": "L1/bot-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-M.2"
+      ]
+    },
+    {
+      "wire": "W11",
+      "end": "to",
+      "hole": "R1 bot-3",
+      "strip": "R1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W12",
+      "end": "from",
+      "hole": "L2 bot-61",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W12",
+      "end": "to",
+      "hole": "R2 bot-3",
+      "strip": "R2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W13",
+      "end": "from",
+      "hole": "L3 bot-61",
+      "strip": "L3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W13",
+      "end": "to",
+      "hole": "R3 bot-3",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W14",
+      "end": "from",
+      "hole": "L4 bot-61",
+      "strip": "L4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W14",
+      "end": "to",
+      "hole": "R4 bot-3",
+      "strip": "R4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W15",
+      "end": "from",
+      "hole": "L1 top-30",
+      "strip": "L1/top-L",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-IN.−"
+      ]
+    },
+    {
+      "wire": "W15",
+      "end": "to",
+      "hole": "L1 top-33",
+      "strip": "L1/top-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "R-M.2"
+      ]
+    },
+    {
+      "wire": "W16",
+      "end": "from",
+      "hole": "L1 top-3",
+      "strip": "L1/top-L",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-IN.−"
+      ]
+    },
+    {
+      "wire": "W16",
+      "end": "to",
+      "hole": "L1 bot-3",
+      "strip": "L1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W17",
+      "end": "from",
+      "hole": "R1 bot-57",
+      "strip": "R1/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W17",
+      "end": "to",
+      "hole": "R2 bot-57",
+      "strip": "R2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W18",
+      "end": "from",
+      "hole": "R2 bot-58",
+      "strip": "R2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W18",
+      "end": "to",
+      "hole": "R3 bot-58",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W19",
+      "end": "from",
+      "hole": "R3 bot-57",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W19",
+      "end": "to",
+      "hole": "R4 bot-57",
+      "strip": "R4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W20",
+      "end": "from",
+      "hole": "L1 a15",
+      "strip": "L1/a-e15",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.7"
+      ]
+    },
+    {
+      "wire": "W20",
+      "end": "to",
+      "hole": "L1 bot-15",
+      "strip": "L1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W21",
+      "end": "from",
+      "hole": "L1 a28",
+      "strip": "L1/a-e28",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U2.7"
+      ]
+    },
+    {
+      "wire": "W21",
+      "end": "to",
+      "hole": "L1 bot-28",
+      "strip": "L1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W22",
+      "end": "from",
+      "hole": "L1 a43",
+      "strip": "L1/a-e43",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U3.8"
+      ]
+    },
+    {
+      "wire": "W22",
+      "end": "to",
+      "hole": "L1 bot-43",
+      "strip": "L1/bot-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-M.2"
+      ]
+    },
+    {
+      "wire": "W23",
+      "end": "from",
+      "hole": "L2 a19",
+      "strip": "L2/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.8"
+      ]
+    },
+    {
+      "wire": "W23",
+      "end": "to",
+      "hole": "L2 bot-19",
+      "strip": "L2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W24",
+      "end": "from",
+      "hole": "L2 a35",
+      "strip": "L2/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U2.7"
+      ]
+    },
+    {
+      "wire": "W24",
+      "end": "to",
+      "hole": "L2 bot-35",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W25",
+      "end": "from",
+      "hole": "L2 a51",
+      "strip": "L2/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U3.7"
+      ]
+    },
+    {
+      "wire": "W25",
+      "end": "to",
+      "hole": "L2 bot-51",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W26",
+      "end": "from",
+      "hole": "L3 a16",
+      "strip": "L3/a-e16",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.8"
+      ]
+    },
+    {
+      "wire": "W26",
+      "end": "to",
+      "hole": "L3 bot-16",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W27",
+      "end": "from",
+      "hole": "L3 a28",
+      "strip": "L3/a-e28",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U2.7"
+      ]
+    },
+    {
+      "wire": "W27",
+      "end": "to",
+      "hole": "L3 bot-28",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W28",
+      "end": "from",
+      "hole": "L3 a42",
+      "strip": "L3/a-e42",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U3.7"
+      ]
+    },
+    {
+      "wire": "W28",
+      "end": "to",
+      "hole": "L3 bot-42",
+      "strip": "L3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W29",
+      "end": "from",
+      "hole": "L4 a19",
+      "strip": "L4/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.7"
+      ]
+    },
+    {
+      "wire": "W29",
+      "end": "to",
+      "hole": "L4 bot-19",
+      "strip": "L4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W30",
+      "end": "from",
+      "hole": "L4 a36",
+      "strip": "L4/a-e36",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U2.8"
+      ]
+    },
+    {
+      "wire": "W30",
+      "end": "to",
+      "hole": "L4 bot-36",
+      "strip": "L4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W31",
+      "end": "from",
+      "hole": "L4 a51",
+      "strip": "L4/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U3.7"
+      ]
+    },
+    {
+      "wire": "W31",
+      "end": "to",
+      "hole": "L4 bot-51",
+      "strip": "L4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W32",
+      "end": "from",
+      "hole": "R1 a19",
+      "strip": "R1/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "R1-U1.7"
+      ]
+    },
+    {
+      "wire": "W32",
+      "end": "to",
+      "hole": "R1 bot-19",
+      "strip": "R1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W33",
+      "end": "from",
+      "hole": "R1 a35",
+      "strip": "R1/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "R1-U2.7"
+      ]
+    },
+    {
+      "wire": "W33",
+      "end": "to",
+      "hole": "R1 bot-35",
+      "strip": "R1/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W34",
+      "end": "from",
+      "hole": "R1 a51",
+      "strip": "R1/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "R1-U3.7"
+      ]
+    },
+    {
+      "wire": "W34",
+      "end": "to",
+      "hole": "R1 bot-51",
+      "strip": "R1/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W35",
+      "end": "from",
+      "hole": "R2 a19",
+      "strip": "R2/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "R2-U1.7"
+      ]
+    },
+    {
+      "wire": "W35",
+      "end": "to",
+      "hole": "R2 bot-19",
+      "strip": "R2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W36",
+      "end": "from",
+      "hole": "R2 a35",
+      "strip": "R2/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "R2-U2.7"
+      ]
+    },
+    {
+      "wire": "W36",
+      "end": "to",
+      "hole": "R2 bot-35",
+      "strip": "R2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W37",
+      "end": "from",
+      "hole": "R2 a51",
+      "strip": "R2/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "R2-U3.7"
+      ]
+    },
+    {
+      "wire": "W37",
+      "end": "to",
+      "hole": "R2 bot-51",
+      "strip": "R2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W38",
+      "end": "from",
+      "hole": "R3 a19",
+      "strip": "R3/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U1.7"
+      ]
+    },
+    {
+      "wire": "W38",
+      "end": "to",
+      "hole": "R3 bot-19",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W39",
+      "end": "from",
+      "hole": "R3 a35",
+      "strip": "R3/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U2.7"
+      ]
+    },
+    {
+      "wire": "W39",
+      "end": "to",
+      "hole": "R3 bot-35",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W40",
+      "end": "from",
+      "hole": "R3 a51",
+      "strip": "R3/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U3.7"
+      ]
+    },
+    {
+      "wire": "W40",
+      "end": "to",
+      "hole": "R3 bot-51",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W41",
+      "end": "from",
+      "hole": "R4 a19",
+      "strip": "R4/a-e19",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U1.7"
+      ]
+    },
+    {
+      "wire": "W41",
+      "end": "to",
+      "hole": "R4 bot-19",
+      "strip": "R4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W42",
+      "end": "from",
+      "hole": "R4 a35",
+      "strip": "R4/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U2.7"
+      ]
+    },
+    {
+      "wire": "W42",
+      "end": "to",
+      "hole": "R4 bot-35",
+      "strip": "R4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W43",
+      "end": "from",
+      "hole": "R4 a51",
+      "strip": "R4/a-e51",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U3.7"
+      ]
+    },
+    {
+      "wire": "W43",
+      "end": "to",
+      "hole": "R4 bot-51",
+      "strip": "R4/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W44",
+      "end": "from",
+      "hole": "L1 a13",
+      "strip": "L1/a-e13",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.5"
+      ]
+    },
+    {
+      "wire": "W44",
+      "end": "to",
+      "hole": "L1 bot-13",
+      "strip": "L1/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W45",
+      "end": "from",
+      "hole": "L1 a57",
+      "strip": "L1/a-e57",
+      "net": "GND",
+      "parts_on_strip": [
+        "RST.1e"
+      ]
+    },
+    {
+      "wire": "W45",
+      "end": "to",
+      "hole": "L1 bot-57",
+      "strip": "L1/bot-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-M.2"
+      ]
+    },
+    {
+      "wire": "W46",
+      "end": "from",
+      "hole": "L2 a15",
+      "strip": "L2/a-e15",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.4"
+      ]
+    },
+    {
+      "wire": "W46",
+      "end": "to",
+      "hole": "L2 bot-15",
+      "strip": "L2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W47",
+      "end": "from",
+      "hole": "L2 a16",
+      "strip": "L2/a-e16",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.5"
+      ]
+    },
+    {
+      "wire": "W47",
+      "end": "to",
+      "hole": "L2 bot-16",
+      "strip": "L2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W48",
+      "end": "from",
+      "hole": "L2 a17",
+      "strip": "L2/a-e17",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.6"
+      ]
+    },
+    {
+      "wire": "W48",
+      "end": "to",
+      "hole": "L2 bot-17",
+      "strip": "L2/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W49",
+      "end": "from",
+      "hole": "L3 a11",
+      "strip": "L3/a-e11",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.3"
+      ]
+    },
+    {
+      "wire": "W49",
+      "end": "to",
+      "hole": "L3 bot-11",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W50",
+      "end": "from",
+      "hole": "L3 a12",
+      "strip": "L3/a-e12",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.4"
+      ]
+    },
+    {
+      "wire": "W50",
+      "end": "to",
+      "hole": "L3 bot-12",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W51",
+      "end": "from",
+      "hole": "L3 a13",
+      "strip": "L3/a-e13",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.5"
+      ]
+    },
+    {
+      "wire": "W51",
+      "end": "to",
+      "hole": "L3 bot-13",
+      "strip": "L3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W52",
+      "end": "from",
+      "hole": "L4 a17",
+      "strip": "L4/a-e17",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.5"
+      ]
+    },
+    {
+      "wire": "W52",
+      "end": "to",
+      "hole": "L4 bot-17",
+      "strip": "L4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W53",
+      "end": "from",
+      "hole": "L1 j10",
+      "strip": "L1/f-j10",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.13"
+      ]
+    },
+    {
+      "wire": "W53",
+      "end": "to",
+      "hole": "L1 top-10",
+      "strip": "L1/top-L",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-IN.−"
+      ]
+    },
+    {
+      "wire": "W54",
+      "end": "from",
+      "hole": "L1 j12",
+      "strip": "L1/f-j12",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.11"
+      ]
+    },
+    {
+      "wire": "W54",
+      "end": "to",
+      "hole": "L1 top-12",
+      "strip": "L1/top-L",
+      "net": "GND",
+      "parts_on_strip": [
+        "C-IN.−"
+      ]
+    },
+    {
+      "wire": "W55",
+      "end": "from",
+      "hole": "L1 j39",
+      "strip": "L1/f-j39",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U3.13"
+      ]
+    },
+    {
+      "wire": "W55",
+      "end": "to",
+      "hole": "L1 top-39",
+      "strip": "L1/top-R",
+      "net": "GND",
+      "parts_on_strip": [
+        "R-M.2"
+      ]
+    },
+    {
+      "wire": "W56",
+      "end": "from",
+      "hole": "L2 c14",
+      "strip": "L2/a-e14",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.3"
+      ]
+    },
+    {
+      "wire": "W56",
+      "end": "to",
+      "hole": "L2 c17",
+      "strip": "L2/a-e17",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U1.6"
+      ]
+    },
+    {
+      "wire": "W57",
+      "end": "from",
+      "hole": "L3 b11",
+      "strip": "L3/a-e11",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.3"
+      ]
+    },
+    {
+      "wire": "W57",
+      "end": "to",
+      "hole": "L3 b14",
+      "strip": "L3/a-e14",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U1.6"
+      ]
+    },
+    {
+      "wire": "W58",
+      "end": "from",
+      "hole": "L4 b33",
+      "strip": "L4/a-e33",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U2.5"
+      ]
+    },
+    {
+      "wire": "W58",
+      "end": "to",
+      "hole": "L4 b36",
+      "strip": "L4/a-e36",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U2.8"
+      ]
+    },
+    {
+      "wire": "W59",
+      "end": "from",
+      "hole": "L1 h10",
+      "strip": "L1/f-j10",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.13"
+      ]
+    },
+    {
+      "wire": "W59",
+      "end": "to",
+      "hole": "L1 h14",
+      "strip": "L1/f-j14",
+      "net": "GND",
+      "parts_on_strip": [
+        "L1-U1.9"
+      ]
+    },
+    {
+      "wire": "W60",
+      "end": "from",
+      "hole": "L4 d32",
+      "strip": "L4/a-e32",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U2.4"
+      ]
+    },
+    {
+      "wire": "W60",
+      "end": "to",
+      "hole": "L4 d36",
+      "strip": "L4/a-e36",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U2.8"
+      ]
+    },
+    {
+      "wire": "W61",
+      "end": "from",
+      "hole": "L4 h14",
+      "strip": "L4/f-j14",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.13"
+      ]
+    },
+    {
+      "wire": "W61",
+      "end": "to",
+      "hole": "L4 h18",
+      "strip": "L4/f-j18",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.9"
+      ]
+    },
+    {
+      "wire": "W62",
+      "end": "from",
+      "hole": "R2 h48",
+      "strip": "R2/f-j48",
+      "net": "D0",
+      "parts_on_strip": [
+        "R2-U3.11"
+      ]
+    },
+    {
+      "wire": "W62",
+      "end": "to",
+      "hole": "L1 a39",
+      "strip": "L1/a-e39",
+      "net": "D0",
+      "parts_on_strip": [
+        "L1-U3.4"
+      ]
+    },
+    {
+      "wire": "W63",
+      "end": "from",
+      "hole": "R2 h47",
+      "strip": "R2/f-j47",
+      "net": "D0_BASE",
+      "parts_on_strip": [
+        "R2-U3.12"
+      ]
+    },
+    {
+      "wire": "W63",
+      "end": "to",
+      "hole": "R1 i48",
+      "strip": "R1/f-j48",
+      "net": "D0_BASE",
+      "parts_on_strip": [
+        "R1-U3.11"
+      ]
+    },
+    {
+      "wire": "W64",
+      "end": "from",
+      "hole": "L2 bot-37",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W64",
+      "end": "to",
+      "hole": "L3 j37",
+      "strip": "L3/f-j37",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U3.13"
+      ]
+    },
+    {
+      "wire": "W65",
+      "end": "from",
+      "hole": "L4 bot-16",
+      "strip": "L4/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W65",
+      "end": "to",
+      "hole": "L4 g16",
+      "strip": "L4/f-j16",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.11"
+      ]
+    },
+    {
+      "wire": "W66",
+      "end": "from",
+      "hole": "R1 h32",
+      "strip": "R1/f-j32",
+      "net": "D1",
+      "parts_on_strip": [
+        "R1-U2.11"
+      ]
+    },
+    {
+      "wire": "W66",
+      "end": "to",
+      "hole": "L1 d40",
+      "strip": "L1/a-e40",
+      "net": "D1",
+      "parts_on_strip": [
+        "L1-U3.5"
+      ]
+    },
+    {
+      "wire": "W67",
+      "end": "from",
+      "hole": "R2 j51",
+      "strip": "R2/f-j51",
+      "net": "D1_BASE",
+      "parts_on_strip": [
+        "R2-U3.8"
+      ]
+    },
+    {
+      "wire": "W67",
+      "end": "to",
+      "hole": "R1 j31",
+      "strip": "R1/f-j31",
+      "net": "D1_BASE",
+      "parts_on_strip": [
+        "R1-U2.12"
+      ]
+    },
+    {
+      "wire": "W68",
+      "end": "from",
+      "hole": "R1 i16",
+      "strip": "R1/f-j16",
+      "net": "D2",
+      "parts_on_strip": [
+        "R1-U1.11"
+      ]
+    },
+    {
+      "wire": "W68",
+      "end": "to",
+      "hole": "L1 i40",
+      "strip": "L1/f-j40",
+      "net": "D2",
+      "parts_on_strip": [
+        "L1-U3.12"
+      ]
+    },
+    {
+      "wire": "W69",
+      "end": "from",
+      "hole": "R3 bot-10",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W69",
+      "end": "to",
+      "hole": "R3 h15",
+      "strip": "R3/f-j15",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U1.12"
+      ]
+    },
+    {
+      "wire": "W70",
+      "end": "from",
+      "hole": "R3 bot-43",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W70",
+      "end": "to",
+      "hole": "R3 g46",
+      "strip": "R3/f-j46",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U3.13"
+      ]
+    },
+    {
+      "wire": "W71",
+      "end": "from",
+      "hole": "R3 bot-55",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W71",
+      "end": "to",
+      "hole": "R3 i47",
+      "strip": "R3/f-j47",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U3.12"
+      ]
+    },
+    {
+      "wire": "W72",
+      "end": "from",
+      "hole": "R3 bot-18",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W72",
+      "end": "to",
+      "hole": "R4 i30",
+      "strip": "R4/f-j30",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U2.13"
+      ]
+    },
+    {
+      "wire": "W73",
+      "end": "from",
+      "hole": "L4 j16",
+      "strip": "L4/f-j16",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.11"
+      ]
+    },
+    {
+      "wire": "W73",
+      "end": "to",
+      "hole": "L4 g18",
+      "strip": "L4/f-j18",
+      "net": "GND",
+      "parts_on_strip": [
+        "L4-U1.9"
+      ]
+    },
+    {
+      "wire": "W74",
+      "end": "from",
+      "hole": "R1 g19",
+      "strip": "R1/f-j19",
+      "net": "D2_BASE",
+      "parts_on_strip": [
+        "R1-U1.8"
+      ]
+    },
+    {
+      "wire": "W74",
+      "end": "to",
+      "hole": "R1 g15",
+      "strip": "R1/f-j15",
+      "net": "D2_BASE",
+      "parts_on_strip": [
+        "R1-U1.12"
+      ]
+    },
+    {
+      "wire": "W75",
+      "end": "from",
+      "hole": "L3 i41",
+      "strip": "L3/f-j41",
+      "net": "DOT_VALID",
+      "parts_on_strip": [
+        "L3-U3.9"
+      ]
+    },
+    {
+      "wire": "W75",
+      "end": "to",
+      "hole": "L3 g24",
+      "strip": "L3/f-j24",
+      "net": "DOT_VALID",
+      "parts_on_strip": [
+        "L3-U2.12"
+      ]
+    },
+    {
+      "wire": "W76",
+      "end": "from",
+      "hole": "L2 d35",
+      "strip": "L2/a-e35",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U2.7"
+      ]
+    },
+    {
+      "wire": "W76",
+      "end": "to",
+      "hole": "L2 g32",
+      "strip": "L2/f-j32",
+      "net": "GND",
+      "parts_on_strip": [
+        "L2-U2.11"
+      ]
+    },
+    {
+      "wire": "W77",
+      "end": "from",
+      "hole": "L3 d15",
+      "strip": "L3/a-e15",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L3-U1.7"
+      ]
+    },
+    {
+      "wire": "W77",
+      "end": "to",
+      "hole": "L3 g15",
+      "strip": "L3/f-j15",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L3-U1.10"
+      ]
+    },
+    {
+      "wire": "W78",
+      "end": "from",
+      "hole": "R3 bot-15",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W78",
+      "end": "to",
+      "hole": "R4 j15",
+      "strip": "R4/f-j15",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U1.12"
+      ]
+    },
+    {
+      "wire": "W79",
+      "end": "from",
+      "hole": "L3 i25",
+      "strip": "L3/f-j25",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L3-U2.11"
+      ]
+    },
+    {
+      "wire": "W79",
+      "end": "to",
+      "hole": "L3 i15",
+      "strip": "L3/f-j15",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L3-U1.10"
+      ]
+    },
+    {
+      "wire": "W80",
+      "end": "from",
+      "hole": "R3 bot-36",
+      "strip": "R3/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W80",
+      "end": "to",
+      "hole": "R4 i31",
+      "strip": "R4/f-j31",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U2.12"
+      ]
+    },
+    {
+      "wire": "W81",
+      "end": "from",
+      "hole": "L3 j25",
+      "strip": "L3/f-j25",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L3-U2.11"
+      ]
+    },
+    {
+      "wire": "W81",
+      "end": "to",
+      "hole": "L2 g31",
+      "strip": "L2/f-j31",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L2-U2.12"
+      ]
+    },
+    {
+      "wire": "W82",
+      "end": "from",
+      "hole": "R3 bot-11",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W82",
+      "end": "to",
+      "hole": "R4 j14",
+      "strip": "R4/f-j14",
+      "net": "GND",
+      "parts_on_strip": [
+        "R4-U1.13"
+      ]
+    },
+    {
+      "wire": "W83",
+      "end": "from",
+      "hole": "R3 bot-9",
+      "strip": "R3/bot-L",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W83",
+      "end": "to",
+      "hole": "R3 i14",
+      "strip": "R3/f-j14",
+      "net": "GND",
+      "parts_on_strip": [
+        "R3-U1.13"
+      ]
+    },
+    {
+      "wire": "W84",
+      "end": "from",
+      "hole": "USB VBUS1",
+      "strip": "USB VBUS1",
+      "net": "VCC",
+      "parts_on_strip": [
+        "USB.VBUS1"
+      ]
+    },
+    {
+      "wire": "W84",
+      "end": "to",
+      "hole": "STM32 5V",
+      "strip": "STM32 5V",
+      "net": "VCC",
+      "parts_on_strip": [
+        "STM32.5V"
+      ]
+    },
+    {
+      "wire": "W85",
+      "end": "from",
+      "hole": "USB VBUS2",
+      "strip": "USB VBUS2",
+      "net": "VCC",
+      "parts_on_strip": [
+        "USB.VBUS2"
+      ]
+    },
+    {
+      "wire": "W85",
+      "end": "to",
+      "hole": "L1 top+4",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W86",
+      "end": "from",
+      "hole": "L1 top+30",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W86",
+      "end": "to",
+      "hole": "L1 top+33",
+      "strip": "L1/top+R",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-RST.2"
+      ]
+    },
+    {
+      "wire": "W87",
+      "end": "from",
+      "hole": "L2 top+30",
+      "strip": "L2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W87",
+      "end": "to",
+      "hole": "L2 top+33",
+      "strip": "L2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W88",
+      "end": "from",
+      "hole": "L3 top+30",
+      "strip": "L3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W88",
+      "end": "to",
+      "hole": "L3 top+33",
+      "strip": "L3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W89",
+      "end": "from",
+      "hole": "L4 top+30",
+      "strip": "L4/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-N.1",
+        "R-C.1"
+      ]
+    },
+    {
+      "wire": "W89",
+      "end": "to",
+      "hole": "L4 top+33",
+      "strip": "L4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W90",
+      "end": "from",
+      "hole": "R1 top+30",
+      "strip": "R1/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W90",
+      "end": "to",
+      "hole": "R1 top+33",
+      "strip": "R1/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W91",
+      "end": "from",
+      "hole": "R2 top+30",
+      "strip": "R2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W91",
+      "end": "to",
+      "hole": "R2 top+33",
+      "strip": "R2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W92",
+      "end": "from",
+      "hole": "R3 top+30",
+      "strip": "R3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W92",
+      "end": "to",
+      "hole": "R3 top+33",
+      "strip": "R3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W93",
+      "end": "from",
+      "hole": "R4 top+30",
+      "strip": "R4/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W93",
+      "end": "to",
+      "hole": "R4 top+33",
+      "strip": "R4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W94",
+      "end": "from",
+      "hole": "L1 top+61",
+      "strip": "L1/top+R",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-RST.2"
+      ]
+    },
+    {
+      "wire": "W94",
+      "end": "to",
+      "hole": "R1 top+3",
+      "strip": "R1/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W95",
+      "end": "from",
+      "hole": "L2 top+61",
+      "strip": "L2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W95",
+      "end": "to",
+      "hole": "R2 top+3",
+      "strip": "R2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W96",
+      "end": "from",
+      "hole": "L3 top+61",
+      "strip": "L3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W96",
+      "end": "to",
+      "hole": "R3 top+3",
+      "strip": "R3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W97",
+      "end": "from",
+      "hole": "L4 top+61",
+      "strip": "L4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W97",
+      "end": "to",
+      "hole": "R4 top+3",
+      "strip": "R4/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W98",
+      "end": "from",
+      "hole": "R1 top+59",
+      "strip": "R1/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W98",
+      "end": "to",
+      "hole": "R2 top+59",
+      "strip": "R2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W99",
+      "end": "from",
+      "hole": "R2 top+60",
+      "strip": "R2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W99",
+      "end": "to",
+      "hole": "R3 top+60",
+      "strip": "R3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W100",
+      "end": "from",
+      "hole": "R3 top+59",
+      "strip": "R3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W100",
+      "end": "to",
+      "hole": "R4 top+59",
+      "strip": "R4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W101",
+      "end": "from",
+      "hole": "L1 j9",
+      "strip": "L1/f-j9",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U1.14"
+      ]
+    },
+    {
+      "wire": "W101",
+      "end": "to",
+      "hole": "L1 top+9",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W102",
+      "end": "from",
+      "hole": "L1 j22",
+      "strip": "L1/f-j22",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.14"
+      ]
+    },
+    {
+      "wire": "W102",
+      "end": "to",
+      "hole": "L1 top+22",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W103",
+      "end": "from",
+      "hole": "L1 j36",
+      "strip": "L1/f-j36",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U3.16"
+      ]
+    },
+    {
+      "wire": "W103",
+      "end": "to",
+      "hole": "L1 top+36",
+      "strip": "L1/top+R",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-RST.2"
+      ]
+    },
+    {
+      "wire": "W104",
+      "end": "from",
+      "hole": "L2 j12",
+      "strip": "L2/f-j12",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L2-U1.16"
+      ]
+    },
+    {
+      "wire": "W104",
+      "end": "to",
+      "hole": "L2 top+12",
+      "strip": "L2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W105",
+      "end": "from",
+      "hole": "L2 j29",
+      "strip": "L2/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L2-U2.14"
+      ]
+    },
+    {
+      "wire": "W105",
+      "end": "to",
+      "hole": "L2 top+29",
+      "strip": "L2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W106",
+      "end": "from",
+      "hole": "L2 j45",
+      "strip": "L2/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L2-U3.14"
+      ]
+    },
+    {
+      "wire": "W106",
+      "end": "to",
+      "hole": "L2 top+45",
+      "strip": "L2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W107",
+      "end": "from",
+      "hole": "L3 j9",
+      "strip": "L3/f-j9",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U1.16"
+      ]
+    },
+    {
+      "wire": "W107",
+      "end": "to",
+      "hole": "L3 top+9",
+      "strip": "L3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W108",
+      "end": "from",
+      "hole": "L3 j22",
+      "strip": "L3/f-j22",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U2.14"
+      ]
+    },
+    {
+      "wire": "W108",
+      "end": "to",
+      "hole": "L3 top+22",
+      "strip": "L3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W109",
+      "end": "from",
+      "hole": "L3 j36",
+      "strip": "L3/f-j36",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U3.14"
+      ]
+    },
+    {
+      "wire": "W109",
+      "end": "to",
+      "hole": "L3 top+36",
+      "strip": "L3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W110",
+      "end": "from",
+      "hole": "L4 j13",
+      "strip": "L4/f-j13",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L4-U1.14"
+      ]
+    },
+    {
+      "wire": "W110",
+      "end": "to",
+      "hole": "L4 top+13",
+      "strip": "L4/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-N.1",
+        "R-C.1"
+      ]
+    },
+    {
+      "wire": "W111",
+      "end": "from",
+      "hole": "L4 j29",
+      "strip": "L4/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L4-U2.16"
+      ]
+    },
+    {
+      "wire": "W111",
+      "end": "to",
+      "hole": "L4 top+29",
+      "strip": "L4/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-N.1",
+        "R-C.1"
+      ]
+    },
+    {
+      "wire": "W112",
+      "end": "from",
+      "hole": "L4 j45",
+      "strip": "L4/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L4-U3.14"
+      ]
+    },
+    {
+      "wire": "W112",
+      "end": "to",
+      "hole": "L4 top+45",
+      "strip": "L4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W113",
+      "end": "from",
+      "hole": "R1 j13",
+      "strip": "R1/f-j13",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R1-U1.14"
+      ]
+    },
+    {
+      "wire": "W113",
+      "end": "to",
+      "hole": "R1 top+13",
+      "strip": "R1/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W114",
+      "end": "from",
+      "hole": "R1 j29",
+      "strip": "R1/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R1-U2.14"
+      ]
+    },
+    {
+      "wire": "W114",
+      "end": "to",
+      "hole": "R1 top+29",
+      "strip": "R1/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W115",
+      "end": "from",
+      "hole": "R1 j45",
+      "strip": "R1/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R1-U3.14"
+      ]
+    },
+    {
+      "wire": "W115",
+      "end": "to",
+      "hole": "R1 top+45",
+      "strip": "R1/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W116",
+      "end": "from",
+      "hole": "R2 j13",
+      "strip": "R2/f-j13",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R2-U1.14"
+      ]
+    },
+    {
+      "wire": "W116",
+      "end": "to",
+      "hole": "R2 top+13",
+      "strip": "R2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W117",
+      "end": "from",
+      "hole": "R2 j29",
+      "strip": "R2/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R2-U2.14"
+      ]
+    },
+    {
+      "wire": "W117",
+      "end": "to",
+      "hole": "R2 top+29",
+      "strip": "R2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W118",
+      "end": "from",
+      "hole": "R2 j45",
+      "strip": "R2/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R2-U3.14"
+      ]
+    },
+    {
+      "wire": "W118",
+      "end": "to",
+      "hole": "R2 top+45",
+      "strip": "R2/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W119",
+      "end": "from",
+      "hole": "R3 j13",
+      "strip": "R3/f-j13",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R3-U1.14"
+      ]
+    },
+    {
+      "wire": "W119",
+      "end": "to",
+      "hole": "R3 top+13",
+      "strip": "R3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W120",
+      "end": "from",
+      "hole": "R3 j29",
+      "strip": "R3/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R3-U2.14"
+      ]
+    },
+    {
+      "wire": "W120",
+      "end": "to",
+      "hole": "R3 top+29",
+      "strip": "R3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W121",
+      "end": "from",
+      "hole": "R3 j45",
+      "strip": "R3/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R3-U3.14"
+      ]
+    },
+    {
+      "wire": "W121",
+      "end": "to",
+      "hole": "R3 top+45",
+      "strip": "R3/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W122",
+      "end": "from",
+      "hole": "R4 j13",
+      "strip": "R4/f-j13",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R4-U1.14"
+      ]
+    },
+    {
+      "wire": "W122",
+      "end": "to",
+      "hole": "R4 top+13",
+      "strip": "R4/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W123",
+      "end": "from",
+      "hole": "R4 j29",
+      "strip": "R4/f-j29",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R4-U2.14"
+      ]
+    },
+    {
+      "wire": "W123",
+      "end": "to",
+      "hole": "R4 top+29",
+      "strip": "R4/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W124",
+      "end": "from",
+      "hole": "R4 j45",
+      "strip": "R4/f-j45",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R4-U3.14"
+      ]
+    },
+    {
+      "wire": "W124",
+      "end": "to",
+      "hole": "R4 top+45",
+      "strip": "R4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W125",
+      "end": "from",
+      "hole": "L1 j23",
+      "strip": "L1/f-j23",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.13"
+      ]
+    },
+    {
+      "wire": "W125",
+      "end": "to",
+      "hole": "L1 top+23",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W126",
+      "end": "from",
+      "hole": "L1 j24",
+      "strip": "L1/f-j24",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.12"
+      ]
+    },
+    {
+      "wire": "W126",
+      "end": "to",
+      "hole": "L1 top+24",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W127",
+      "end": "from",
+      "hole": "L1 j25",
+      "strip": "L1/f-j25",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.11"
+      ]
+    },
+    {
+      "wire": "W127",
+      "end": "to",
+      "hole": "L1 top+25",
+      "strip": "L1/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "C-IN.+"
+      ]
+    },
+    {
+      "wire": "W128",
+      "end": "from",
+      "hole": "L2 j19",
+      "strip": "L2/f-j19",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L2-U1.9"
+      ]
+    },
+    {
+      "wire": "W128",
+      "end": "to",
+      "hole": "L2 top+19",
+      "strip": "L2/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W129",
+      "end": "from",
+      "hole": "L3 j16",
+      "strip": "L3/f-j16",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U1.9"
+      ]
+    },
+    {
+      "wire": "W129",
+      "end": "to",
+      "hole": "L3 top+16",
+      "strip": "L3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W130",
+      "end": "from",
+      "hole": "L1 a22",
+      "strip": "L1/a-e22",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.1"
+      ]
+    },
+    {
+      "wire": "W130",
+      "end": "to",
+      "hole": "L1 a25",
+      "strip": "L1/a-e25",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.4"
+      ]
+    },
+    {
+      "wire": "W131",
+      "end": "from",
+      "hole": "L1 h23",
+      "strip": "L1/f-j23",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.13"
+      ]
+    },
+    {
+      "wire": "W131",
+      "end": "to",
+      "hole": "L1 h26",
+      "strip": "L1/f-j26",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.10"
+      ]
+    },
+    {
+      "wire": "W132",
+      "end": "from",
+      "hole": "L1 d22",
+      "strip": "L1/a-e22",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.1"
+      ]
+    },
+    {
+      "wire": "W132",
+      "end": "to",
+      "hole": "L1 g22",
+      "strip": "L1/f-j22",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L1-U2.14"
+      ]
+    },
+    {
+      "wire": "W133",
+      "end": "from",
+      "hole": "L4 c34",
+      "strip": "L4/a-e34",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L4-U2.6"
+      ]
+    },
+    {
+      "wire": "W133",
+      "end": "to",
+      "hole": "L4 top+34",
+      "strip": "L4/top+R",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W134",
+      "end": "from",
+      "hole": "L1 j50",
+      "strip": "L1/f-j50",
+      "net": "VCC",
+      "parts_on_strip": [
+        "MORSE.1f"
+      ]
+    },
+    {
+      "wire": "W134",
+      "end": "to",
+      "hole": "L1 top+48",
+      "strip": "L1/top+R",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-RST.2"
+      ]
+    },
+    {
+      "wire": "W135",
+      "end": "from",
+      "hole": "L1 c24",
+      "strip": "L1/a-e24",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L1-U2.3"
+      ]
+    },
+    {
+      "wire": "W135",
+      "end": "to",
+      "hole": "L1 h43",
+      "strip": "L1/f-j43",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L1-U3.9"
+      ]
+    },
+    {
+      "wire": "W136",
+      "end": "from",
+      "hole": "L2 a13",
+      "strip": "L2/a-e13",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L2-U1.2"
+      ]
+    },
+    {
+      "wire": "W136",
+      "end": "to",
+      "hole": "L3 d10",
+      "strip": "L3/a-e10",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L3-U1.2"
+      ]
+    },
+    {
+      "wire": "W137",
+      "end": "from",
+      "hole": "L1 a24",
+      "strip": "L1/a-e24",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L1-U2.3"
+      ]
+    },
+    {
+      "wire": "W137",
+      "end": "to",
+      "hole": "L2 b13",
+      "strip": "L2/a-e13",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L2-U1.2"
+      ]
+    },
+    {
+      "wire": "W138",
+      "end": "from",
+      "hole": "L1 d24",
+      "strip": "L1/a-e24",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "L1-U2.3"
+      ]
+    },
+    {
+      "wire": "W138",
+      "end": "to",
+      "hole": "STM32 PA8",
+      "strip": "STM32 PA8",
+      "net": "CLK_4HZ",
+      "parts_on_strip": [
+        "STM32.PA8"
+      ]
+    },
+    {
+      "wire": "W139",
+      "end": "from",
+      "hole": "R1 j30",
+      "strip": "R1/f-j30",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "R1-U2.13"
+      ]
+    },
+    {
+      "wire": "W139",
+      "end": "to",
+      "hole": "L2 h31",
+      "strip": "L2/f-j31",
+      "net": "NOT_PRESS_QD",
+      "parts_on_strip": [
+        "L2-U2.12"
+      ]
+    },
+    {
+      "wire": "W140",
+      "end": "from",
+      "hole": "R1 d31",
+      "strip": "R1/a-e31",
+      "net": "D0_00N",
+      "parts_on_strip": [
+        "R1-U2.3"
+      ]
+    },
+    {
+      "wire": "W140",
+      "end": "to",
+      "hole": "R1 d48",
+      "strip": "R1/a-e48",
+      "net": "D0_00N",
+      "parts_on_strip": [
+        "R1-U3.4"
+      ]
+    },
+    {
+      "wire": "W141",
+      "end": "from",
+      "hole": "R3 d31",
+      "strip": "R3/a-e31",
+      "net": "D0_00_P1",
+      "parts_on_strip": [
+        "R3-U2.3"
+      ]
+    },
+    {
+      "wire": "W141",
+      "end": "to",
+      "hole": "R3 g34",
+      "strip": "R3/f-j34",
+      "net": "D0_00_P1",
+      "parts_on_strip": [
+        "R3-U2.9"
+      ]
+    },
+    {
+      "wire": "W142",
+      "end": "from",
+      "hole": "R3 c34",
+      "strip": "R3/a-e34",
+      "net": "D0_00_P2",
+      "parts_on_strip": [
+        "R3-U2.6"
+      ]
+    },
+    {
+      "wire": "W142",
+      "end": "to",
+      "hole": "R3 h33",
+      "strip": "R3/f-j33",
+      "net": "D0_00_P2",
+      "parts_on_strip": [
+        "R3-U2.10"
+      ]
+    },
+    {
+      "wire": "W143",
+      "end": "from",
+      "hole": "R1 a29",
+      "strip": "R1/a-e29",
+      "net": "D0_00_ST",
+      "parts_on_strip": [
+        "R1-U2.1"
+      ]
+    },
+    {
+      "wire": "W143",
+      "end": "to",
+      "hole": "R3 j35",
+      "strip": "R3/f-j35",
+      "net": "D0_00_ST",
+      "parts_on_strip": [
+        "R3-U2.8"
+      ]
+    },
+    {
+      "wire": "W144",
+      "end": "from",
+      "hole": "R4 c47",
+      "strip": "R4/a-e47",
+      "net": "D0_01A_P1",
+      "parts_on_strip": [
+        "R4-U3.3"
+      ]
+    },
+    {
+      "wire": "W144",
+      "end": "to",
+      "hole": "R4 h50",
+      "strip": "R4/f-j50",
+      "net": "D0_01A_P1",
+      "parts_on_strip": [
+        "R4-U3.9"
+      ]
+    },
+    {
+      "wire": "W145",
+      "end": "from",
+      "hole": "R4 d50",
+      "strip": "R4/a-e50",
+      "net": "D0_01A_P2",
+      "parts_on_strip": [
+        "R4-U3.6"
+      ]
+    },
+    {
+      "wire": "W145",
+      "end": "to",
+      "hole": "R4 g49",
+      "strip": "R4/f-j49",
+      "net": "D0_01A_P2",
+      "parts_on_strip": [
+        "R4-U3.10"
+      ]
+    },
+    {
+      "wire": "W146",
+      "end": "from",
+      "hole": "R1 b34",
+      "strip": "R1/a-e34",
+      "net": "D0_01N",
+      "parts_on_strip": [
+        "R1-U2.6"
+      ]
+    },
+    {
+      "wire": "W146",
+      "end": "to",
+      "hole": "R1 b49",
+      "strip": "R1/a-e49",
+      "net": "D0_01N",
+      "parts_on_strip": [
+        "R1-U3.5"
+      ]
+    },
+    {
+      "wire": "W147",
+      "end": "from",
+      "hole": "R1 a45",
+      "strip": "R1/a-e45",
+      "net": "D0_01_A",
+      "parts_on_strip": [
+        "R1-U3.1"
+      ]
+    },
+    {
+      "wire": "W147",
+      "end": "to",
+      "hole": "R4 j51",
+      "strip": "R4/f-j51",
+      "net": "D0_01_A",
+      "parts_on_strip": [
+        "R4-U3.8"
+      ]
+    },
+    {
+      "wire": "W148",
+      "end": "from",
+      "hole": "R1 a46",
+      "strip": "R1/a-e46",
+      "net": "D0_01_B",
+      "parts_on_strip": [
+        "R1-U3.2"
+      ]
+    },
+    {
+      "wire": "W148",
+      "end": "to",
+      "hole": "R4 j48",
+      "strip": "R4/f-j48",
+      "net": "D0_01_B",
+      "parts_on_strip": [
+        "R4-U3.11"
+      ]
+    },
+    {
+      "wire": "W149",
+      "end": "from",
+      "hole": "R1 c32",
+      "strip": "R1/a-e32",
+      "net": "D0_01_ST",
+      "parts_on_strip": [
+        "R1-U2.4"
+      ]
+    },
+    {
+      "wire": "W149",
+      "end": "to",
+      "hole": "R1 c47",
+      "strip": "R1/a-e47",
+      "net": "D0_01_ST",
+      "parts_on_strip": [
+        "R1-U3.3"
+      ]
+    },
+    {
+      "wire": "W150",
+      "end": "from",
+      "hole": "R1 i35",
+      "strip": "R1/f-j35",
+      "net": "D0_11N",
+      "parts_on_strip": [
+        "R1-U2.8"
+      ]
+    },
+    {
+      "wire": "W150",
+      "end": "to",
+      "hole": "R1 i49",
+      "strip": "R1/f-j49",
+      "net": "D0_11N",
+      "parts_on_strip": [
+        "R1-U3.10"
+      ]
+    },
+    {
+      "wire": "W151",
+      "end": "from",
+      "hole": "R1 h34",
+      "strip": "R1/f-j34",
+      "net": "D0_11_ST",
+      "parts_on_strip": [
+        "R1-U2.9"
+      ]
+    },
+    {
+      "wire": "W151",
+      "end": "to",
+      "hole": "R3 j32",
+      "strip": "R3/f-j32",
+      "net": "D0_11_ST",
+      "parts_on_strip": [
+        "R3-U2.11"
+      ]
+    },
+    {
+      "wire": "W152",
+      "end": "from",
+      "hole": "R1 d50",
+      "strip": "R1/a-e50",
+      "net": "D0_OR_P1",
+      "parts_on_strip": [
+        "R1-U3.6"
+      ]
+    },
+    {
+      "wire": "W152",
+      "end": "to",
+      "hole": "R1 j47",
+      "strip": "R1/f-j47",
+      "net": "D0_OR_P1",
+      "parts_on_strip": [
+        "R1-U3.12"
+      ]
+    },
+    {
+      "wire": "W153",
+      "end": "from",
+      "hole": "R1 j46",
+      "strip": "R1/f-j46",
+      "net": "D0_OR_P2",
+      "parts_on_strip": [
+        "R1-U3.13"
+      ]
+    },
+    {
+      "wire": "W153",
+      "end": "to",
+      "hole": "R1 j51",
+      "strip": "R1/f-j51",
+      "net": "D0_OR_P2",
+      "parts_on_strip": [
+        "R1-U3.8"
+      ]
+    },
+    {
+      "wire": "W154",
+      "end": "from",
+      "hole": "L3 d23",
+      "strip": "L3/a-e23",
+      "net": "NOT_QC",
+      "parts_on_strip": [
+        "L3-U2.2"
+      ]
+    },
+    {
+      "wire": "W154",
+      "end": "to",
+      "hole": "L2 a30",
+      "strip": "L2/a-e30",
+      "net": "NOT_QC",
+      "parts_on_strip": [
+        "L2-U2.2"
+      ]
+    },
+    {
+      "wire": "W155",
+      "end": "from",
+      "hole": "R2 c31",
+      "strip": "R2/a-e31",
+      "net": "D1_00N",
+      "parts_on_strip": [
+        "R2-U2.3"
+      ]
+    },
+    {
+      "wire": "W155",
+      "end": "to",
+      "hole": "R2 c45",
+      "strip": "R2/a-e45",
+      "net": "D1_00N",
+      "parts_on_strip": [
+        "R2-U3.1"
+      ]
+    },
+    {
+      "wire": "W156",
+      "end": "from",
+      "hole": "R3 d47",
+      "strip": "R3/a-e47",
+      "net": "D1_00_P1",
+      "parts_on_strip": [
+        "R3-U3.3"
+      ]
+    },
+    {
+      "wire": "W156",
+      "end": "to",
+      "hole": "R3 g50",
+      "strip": "R3/f-j50",
+      "net": "D1_00_P1",
+      "parts_on_strip": [
+        "R3-U3.9"
+      ]
+    },
+    {
+      "wire": "W157",
+      "end": "from",
+      "hole": "R3 c50",
+      "strip": "R3/a-e50",
+      "net": "D1_00_P2",
+      "parts_on_strip": [
+        "R3-U3.6"
+      ]
+    },
+    {
+      "wire": "W157",
+      "end": "to",
+      "hole": "R3 h49",
+      "strip": "R3/f-j49",
+      "net": "D1_00_P2",
+      "parts_on_strip": [
+        "R3-U3.10"
+      ]
+    },
+    {
+      "wire": "W158",
+      "end": "from",
+      "hole": "R2 a29",
+      "strip": "R2/a-e29",
+      "net": "D1_00_ST",
+      "parts_on_strip": [
+        "R2-U2.1"
+      ]
+    },
+    {
+      "wire": "W158",
+      "end": "to",
+      "hole": "R3 j51",
+      "strip": "R3/f-j51",
+      "net": "D1_00_ST",
+      "parts_on_strip": [
+        "R3-U3.8"
+      ]
+    },
+    {
+      "wire": "W159",
+      "end": "from",
+      "hole": "R2 b34",
+      "strip": "R2/a-e34",
+      "net": "D1_01N",
+      "parts_on_strip": [
+        "R2-U2.6"
+      ]
+    },
+    {
+      "wire": "W159",
+      "end": "to",
+      "hole": "R2 a46",
+      "strip": "R2/a-e46",
+      "net": "D1_01N",
+      "parts_on_strip": [
+        "R2-U3.2"
+      ]
+    },
+    {
+      "wire": "W160",
+      "end": "from",
+      "hole": "R2 d48",
+      "strip": "R2/a-e48",
+      "net": "D1_10N",
+      "parts_on_strip": [
+        "R2-U3.4"
+      ]
+    },
+    {
+      "wire": "W160",
+      "end": "to",
+      "hole": "R2 h35",
+      "strip": "R2/f-j35",
+      "net": "D1_10N",
+      "parts_on_strip": [
+        "R2-U2.8"
+      ]
+    },
+    {
+      "wire": "W161",
+      "end": "from",
+      "hole": "R2 a49",
+      "strip": "R2/a-e49",
+      "net": "D1_11N",
+      "parts_on_strip": [
+        "R2-U3.5"
+      ]
+    },
+    {
+      "wire": "W161",
+      "end": "to",
+      "hole": "R2 h32",
+      "strip": "R2/f-j32",
+      "net": "D1_11N",
+      "parts_on_strip": [
+        "R2-U2.11"
+      ]
+    },
+    {
+      "wire": "W162",
+      "end": "from",
+      "hole": "R4 d31",
+      "strip": "R4/a-e31",
+      "net": "D1_11_P1",
+      "parts_on_strip": [
+        "R4-U2.3"
+      ]
+    },
+    {
+      "wire": "W162",
+      "end": "to",
+      "hole": "R4 h34",
+      "strip": "R4/f-j34",
+      "net": "D1_11_P1",
+      "parts_on_strip": [
+        "R4-U2.9"
+      ]
+    },
+    {
+      "wire": "W163",
+      "end": "from",
+      "hole": "R4 d34",
+      "strip": "R4/a-e34",
+      "net": "D1_11_P2",
+      "parts_on_strip": [
+        "R4-U2.6"
+      ]
+    },
+    {
+      "wire": "W163",
+      "end": "to",
+      "hole": "R4 g33",
+      "strip": "R4/f-j33",
+      "net": "D1_11_P2",
+      "parts_on_strip": [
+        "R4-U2.10"
+      ]
+    },
+    {
+      "wire": "W164",
+      "end": "from",
+      "hole": "R2 i15",
+      "strip": "R2/f-j15",
+      "net": "D1_11_ST",
+      "parts_on_strip": [
+        "R2-U1.12"
+      ]
+    },
+    {
+      "wire": "W164",
+      "end": "to",
+      "hole": "R2 i31",
+      "strip": "R2/f-j31",
+      "net": "D1_11_ST",
+      "parts_on_strip": [
+        "R2-U2.12"
+      ]
+    },
+    {
+      "wire": "W165",
+      "end": "from",
+      "hole": "R2 g31",
+      "strip": "R2/f-j31",
+      "net": "D1_11_ST",
+      "parts_on_strip": [
+        "R2-U2.12"
+      ]
+    },
+    {
+      "wire": "W165",
+      "end": "to",
+      "hole": "R4 j35",
+      "strip": "R4/f-j35",
+      "net": "D1_11_ST",
+      "parts_on_strip": [
+        "R4-U2.8"
+      ]
+    },
+    {
+      "wire": "W166",
+      "end": "from",
+      "hole": "R2 b47",
+      "strip": "R2/a-e47",
+      "net": "D1_OR_P1",
+      "parts_on_strip": [
+        "R2-U3.3"
+      ]
+    },
+    {
+      "wire": "W166",
+      "end": "to",
+      "hole": "R2 i50",
+      "strip": "R2/f-j50",
+      "net": "D1_OR_P1",
+      "parts_on_strip": [
+        "R2-U3.9"
+      ]
+    },
+    {
+      "wire": "W167",
+      "end": "from",
+      "hole": "R2 c50",
+      "strip": "R2/a-e50",
+      "net": "D1_OR_P2",
+      "parts_on_strip": [
+        "R2-U3.6"
+      ]
+    },
+    {
+      "wire": "W167",
+      "end": "to",
+      "hole": "R2 g49",
+      "strip": "R2/f-j49",
+      "net": "D1_OR_P2",
+      "parts_on_strip": [
+        "R2-U3.10"
+      ]
+    },
+    {
+      "wire": "W168",
+      "end": "from",
+      "hole": "L3 j14",
+      "strip": "L3/f-j14",
+      "net": "X2",
+      "parts_on_strip": [
+        "L3-U1.11"
+      ]
+    },
+    {
+      "wire": "W168",
+      "end": "to",
+      "hole": "L2 h30",
+      "strip": "L2/f-j30",
+      "net": "X2",
+      "parts_on_strip": [
+        "L2-U2.13"
+      ]
+    },
+    {
+      "wire": "W169",
+      "end": "from",
+      "hole": "R1 a13",
+      "strip": "R1/a-e13",
+      "net": "D2_00N",
+      "parts_on_strip": [
+        "R1-U1.1"
+      ]
+    },
+    {
+      "wire": "W169",
+      "end": "to",
+      "hole": "R2 d15",
+      "strip": "R2/a-e15",
+      "net": "D2_00N",
+      "parts_on_strip": [
+        "R2-U1.3"
+      ]
+    },
+    {
+      "wire": "W170",
+      "end": "from",
+      "hole": "R4 d15",
+      "strip": "R4/a-e15",
+      "net": "D2_00_P1",
+      "parts_on_strip": [
+        "R4-U1.3"
+      ]
+    },
+    {
+      "wire": "W170",
+      "end": "to",
+      "hole": "R4 h18",
+      "strip": "R4/f-j18",
+      "net": "D2_00_P1",
+      "parts_on_strip": [
+        "R4-U1.9"
+      ]
+    },
+    {
+      "wire": "W171",
+      "end": "from",
+      "hole": "R4 a18",
+      "strip": "R4/a-e18",
+      "net": "D2_00_P2",
+      "parts_on_strip": [
+        "R4-U1.6"
+      ]
+    },
+    {
+      "wire": "W171",
+      "end": "to",
+      "hole": "R4 g17",
+      "strip": "R4/f-j17",
+      "net": "D2_00_P2",
+      "parts_on_strip": [
+        "R4-U1.10"
+      ]
+    },
+    {
+      "wire": "W172",
+      "end": "from",
+      "hole": "R2 a13",
+      "strip": "R2/a-e13",
+      "net": "D2_00_ST",
+      "parts_on_strip": [
+        "R2-U1.1"
+      ]
+    },
+    {
+      "wire": "W172",
+      "end": "to",
+      "hole": "R4 j19",
+      "strip": "R4/f-j19",
+      "net": "D2_00_ST",
+      "parts_on_strip": [
+        "R4-U1.8"
+      ]
+    },
+    {
+      "wire": "W173",
+      "end": "from",
+      "hole": "R1 b14",
+      "strip": "R1/a-e14",
+      "net": "D2_01N",
+      "parts_on_strip": [
+        "R1-U1.2"
+      ]
+    },
+    {
+      "wire": "W173",
+      "end": "to",
+      "hole": "R2 c18",
+      "strip": "R2/a-e18",
+      "net": "D2_01N",
+      "parts_on_strip": [
+        "R2-U1.6"
+      ]
+    },
+    {
+      "wire": "W174",
+      "end": "from",
+      "hole": "R1 a16",
+      "strip": "R1/a-e16",
+      "net": "D2_10N",
+      "parts_on_strip": [
+        "R1-U1.4"
+      ]
+    },
+    {
+      "wire": "W174",
+      "end": "to",
+      "hole": "R2 j19",
+      "strip": "R2/f-j19",
+      "net": "D2_10N",
+      "parts_on_strip": [
+        "R2-U1.8"
+      ]
+    },
+    {
+      "wire": "W175",
+      "end": "from",
+      "hole": "R3 d15",
+      "strip": "R3/a-e15",
+      "net": "D2_10_P1",
+      "parts_on_strip": [
+        "R3-U1.3"
+      ]
+    },
+    {
+      "wire": "W175",
+      "end": "to",
+      "hole": "R3 g18",
+      "strip": "R3/f-j18",
+      "net": "D2_10_P1",
+      "parts_on_strip": [
+        "R3-U1.9"
+      ]
+    },
+    {
+      "wire": "W176",
+      "end": "from",
+      "hole": "R3 d18",
+      "strip": "R3/a-e18",
+      "net": "D2_10_P2",
+      "parts_on_strip": [
+        "R3-U1.6"
+      ]
+    },
+    {
+      "wire": "W176",
+      "end": "to",
+      "hole": "R3 h17",
+      "strip": "R3/f-j17",
+      "net": "D2_10_P2",
+      "parts_on_strip": [
+        "R3-U1.10"
+      ]
+    },
+    {
+      "wire": "W177",
+      "end": "from",
+      "hole": "R2 g18",
+      "strip": "R2/f-j18",
+      "net": "D2_10_ST",
+      "parts_on_strip": [
+        "R2-U1.9"
+      ]
+    },
+    {
+      "wire": "W177",
+      "end": "to",
+      "hole": "R3 j19",
+      "strip": "R3/f-j19",
+      "net": "D2_10_ST",
+      "parts_on_strip": [
+        "R3-U1.8"
+      ]
+    },
+    {
+      "wire": "W178",
+      "end": "from",
+      "hole": "R1 a17",
+      "strip": "R1/a-e17",
+      "net": "D2_11N",
+      "parts_on_strip": [
+        "R1-U1.5"
+      ]
+    },
+    {
+      "wire": "W178",
+      "end": "to",
+      "hole": "R2 j16",
+      "strip": "R2/f-j16",
+      "net": "D2_11N",
+      "parts_on_strip": [
+        "R2-U1.11"
+      ]
+    },
+    {
+      "wire": "W179",
+      "end": "from",
+      "hole": "R1 c15",
+      "strip": "R1/a-e15",
+      "net": "D2_OR_P1",
+      "parts_on_strip": [
+        "R1-U1.3"
+      ]
+    },
+    {
+      "wire": "W179",
+      "end": "to",
+      "hole": "R1 j18",
+      "strip": "R1/f-j18",
+      "net": "D2_OR_P1",
+      "parts_on_strip": [
+        "R1-U1.9"
+      ]
+    },
+    {
+      "wire": "W180",
+      "end": "from",
+      "hole": "R1 d18",
+      "strip": "R1/a-e18",
+      "net": "D2_OR_P2",
+      "parts_on_strip": [
+        "R1-U1.6"
+      ]
+    },
+    {
+      "wire": "W180",
+      "end": "to",
+      "hole": "R1 h17",
+      "strip": "R1/f-j17",
+      "net": "D2_OR_P2",
+      "parts_on_strip": [
+        "R1-U1.10"
+      ]
+    },
+    {
+      "wire": "W181",
+      "end": "from",
+      "hole": "L3 a26",
+      "strip": "L3/a-e26",
+      "net": "DASH_QC",
+      "parts_on_strip": [
+        "L3-U2.5"
+      ]
+    },
+    {
+      "wire": "W181",
+      "end": "to",
+      "hole": "L3 g13",
+      "strip": "L3/f-j13",
+      "net": "DASH_QC",
+      "parts_on_strip": [
+        "L3-U1.12"
+      ]
+    },
+    {
+      "wire": "W182",
+      "end": "from",
+      "hole": "L2 a29",
+      "strip": "L2/a-e29",
+      "net": "DASH_QC",
+      "parts_on_strip": [
+        "L2-U2.1"
+      ]
+    },
+    {
+      "wire": "W182",
+      "end": "to",
+      "hole": "L3 d26",
+      "strip": "L3/a-e26",
+      "net": "DASH_QC",
+      "parts_on_strip": [
+        "L3-U2.5"
+      ]
+    },
+    {
+      "wire": "W183",
+      "end": "from",
+      "hole": "L3 b27",
+      "strip": "L3/a-e27",
+      "net": "DASH_VALID",
+      "parts_on_strip": [
+        "L3-U2.6"
+      ]
+    },
+    {
+      "wire": "W183",
+      "end": "to",
+      "hole": "L3 b39",
+      "strip": "L3/a-e39",
+      "net": "DASH_VALID",
+      "parts_on_strip": [
+        "L3-U3.4"
+      ]
+    },
+    {
+      "wire": "W184",
+      "end": "from",
+      "hole": "R2 j46",
+      "strip": "R2/f-j46",
+      "net": "X2",
+      "parts_on_strip": [
+        "R2-U3.13"
+      ]
+    },
+    {
+      "wire": "W184",
+      "end": "to",
+      "hole": "R1 j14",
+      "strip": "R1/f-j14",
+      "net": "X2",
+      "parts_on_strip": [
+        "R1-U1.13"
+      ]
+    },
+    {
+      "wire": "W185",
+      "end": "from",
+      "hole": "R2 a14",
+      "strip": "R2/a-e14",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "R2-U1.2"
+      ]
+    },
+    {
+      "wire": "W185",
+      "end": "to",
+      "hole": "R2 c30",
+      "strip": "R2/a-e30",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "R2-U2.2"
+      ]
+    },
+    {
+      "wire": "W186",
+      "end": "from",
+      "hole": "R1 a30",
+      "strip": "R1/a-e30",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "R1-U2.2"
+      ]
+    },
+    {
+      "wire": "W186",
+      "end": "to",
+      "hole": "R2 d30",
+      "strip": "R2/a-e30",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "R2-U2.2"
+      ]
+    },
+    {
+      "wire": "W187",
+      "end": "from",
+      "hole": "L2 b47",
+      "strip": "L2/a-e47",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "L2-U3.3"
+      ]
+    },
+    {
+      "wire": "W187",
+      "end": "to",
+      "hole": "R2 b14",
+      "strip": "R2/a-e14",
+      "net": "IN_00",
+      "parts_on_strip": [
+        "R2-U1.2"
+      ]
+    },
+    {
+      "wire": "W188",
+      "end": "from",
+      "hole": "R2 d17",
+      "strip": "R2/a-e17",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "R2-U1.5"
+      ]
+    },
+    {
+      "wire": "W188",
+      "end": "to",
+      "hole": "R2 b33",
+      "strip": "R2/a-e33",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "R2-U2.5"
+      ]
+    },
+    {
+      "wire": "W189",
+      "end": "from",
+      "hole": "R1 b33",
+      "strip": "R1/a-e33",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "R1-U2.5"
+      ]
+    },
+    {
+      "wire": "W189",
+      "end": "to",
+      "hole": "R2 d33",
+      "strip": "R2/a-e33",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "R2-U2.5"
+      ]
+    },
+    {
+      "wire": "W190",
+      "end": "from",
+      "hole": "L2 c50",
+      "strip": "L2/a-e50",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "L2-U3.6"
+      ]
+    },
+    {
+      "wire": "W190",
+      "end": "to",
+      "hole": "R2 b17",
+      "strip": "R2/a-e17",
+      "net": "IN_01",
+      "parts_on_strip": [
+        "R2-U1.5"
+      ]
+    },
+    {
+      "wire": "W191",
+      "end": "from",
+      "hole": "R2 h17",
+      "strip": "R2/f-j17",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "R2-U1.10"
+      ]
+    },
+    {
+      "wire": "W191",
+      "end": "to",
+      "hole": "R2 i33",
+      "strip": "R2/f-j33",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "R2-U2.10"
+      ]
+    },
+    {
+      "wire": "W192",
+      "end": "from",
+      "hole": "L2 j51",
+      "strip": "L2/f-j51",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "L2-U3.8"
+      ]
+    },
+    {
+      "wire": "W192",
+      "end": "to",
+      "hole": "R2 j17",
+      "strip": "R2/f-j17",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "R2-U1.10"
+      ]
+    },
+    {
+      "wire": "W193",
+      "end": "from",
+      "hole": "R1 g50",
+      "strip": "R1/f-j50",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "R1-U3.9"
+      ]
+    },
+    {
+      "wire": "W193",
+      "end": "to",
+      "hole": "R2 j33",
+      "strip": "R2/f-j33",
+      "net": "IN_10",
+      "parts_on_strip": [
+        "R2-U2.10"
+      ]
+    },
+    {
+      "wire": "W194",
+      "end": "from",
+      "hole": "R2 j14",
+      "strip": "R2/f-j14",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "R2-U1.13"
+      ]
+    },
+    {
+      "wire": "W194",
+      "end": "to",
+      "hole": "R2 h30",
+      "strip": "R2/f-j30",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "R2-U2.13"
+      ]
+    },
+    {
+      "wire": "W195",
+      "end": "from",
+      "hole": "R1 g33",
+      "strip": "R1/f-j33",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "R1-U2.10"
+      ]
+    },
+    {
+      "wire": "W195",
+      "end": "to",
+      "hole": "R2 j30",
+      "strip": "R2/f-j30",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "R2-U2.13"
+      ]
+    },
+    {
+      "wire": "W196",
+      "end": "from",
+      "hole": "L2 i48",
+      "strip": "L2/f-j48",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "L2-U3.11"
+      ]
+    },
+    {
+      "wire": "W196",
+      "end": "to",
+      "hole": "R2 i14",
+      "strip": "R2/f-j14",
+      "net": "IN_11",
+      "parts_on_strip": [
+        "R2-U1.13"
+      ]
+    },
+    {
+      "wire": "W197",
+      "end": "from",
+      "hole": "L1 a12",
+      "strip": "L1/a-e12",
+      "net": "MORSE_IN",
+      "parts_on_strip": [
+        "L1-U1.4"
+      ]
+    },
+    {
+      "wire": "W197",
+      "end": "to",
+      "hole": "L1 a23",
+      "strip": "L1/a-e23",
+      "net": "MORSE_IN",
+      "parts_on_strip": [
+        "L1-U2.2"
+      ]
+    },
+    {
+      "wire": "W198",
+      "end": "from",
+      "hole": "L1 b23",
+      "strip": "L1/a-e23",
+      "net": "MORSE_IN",
+      "parts_on_strip": [
+        "L1-U2.2"
+      ]
+    },
+    {
+      "wire": "W198",
+      "end": "to",
+      "hole": "L3 a36",
+      "strip": "L3/a-e36",
+      "net": "MORSE_IN",
+      "parts_on_strip": [
+        "L3-U3.1"
+      ]
+    },
+    {
+      "wire": "W199",
+      "end": "from",
+      "hole": "L3 d37",
+      "strip": "L3/a-e37",
+      "net": "MORSE_PREV",
+      "parts_on_strip": [
+        "L3-U3.2"
+      ]
+    },
+    {
+      "wire": "W199",
+      "end": "to",
+      "hole": "L3 h27",
+      "strip": "L3/f-j27",
+      "net": "MORSE_PREV",
+      "parts_on_strip": [
+        "L3-U2.9"
+      ]
+    },
+    {
+      "wire": "W200",
+      "end": "from",
+      "hole": "L1 a26",
+      "strip": "L1/a-e26",
+      "net": "MORSE_PREV",
+      "parts_on_strip": [
+        "L1-U2.5"
+      ]
+    },
+    {
+      "wire": "W200",
+      "end": "to",
+      "hole": "L3 j27",
+      "strip": "L3/f-j27",
+      "net": "MORSE_PREV",
+      "parts_on_strip": [
+        "L3-U2.9"
+      ]
+    },
+    {
+      "wire": "W201",
+      "end": "from",
+      "hole": "L1 b52",
+      "strip": "L1/a-e52",
+      "net": "MORSE_RAW",
+      "parts_on_strip": [
+        "MORSE.2e",
+        "C-M.1"
+      ]
+    },
+    {
+      "wire": "W201",
+      "end": "to",
+      "hole": "L1 c9",
+      "strip": "L1/a-e9",
+      "net": "MORSE_RAW",
+      "parts_on_strip": [
+        "L1-U1.1"
+      ]
+    },
+    {
+      "wire": "W202",
+      "end": "from",
+      "hole": "L1 a10",
+      "strip": "L1/a-e10",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L1-U1.2"
+      ]
+    },
+    {
+      "wire": "W202",
+      "end": "to",
+      "hole": "L1 d11",
+      "strip": "L1/a-e11",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L1-U1.3"
+      ]
+    },
+    {
+      "wire": "W203",
+      "end": "from",
+      "hole": "L1 b10",
+      "strip": "L1/a-e10",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L1-U1.2"
+      ]
+    },
+    {
+      "wire": "W203",
+      "end": "to",
+      "hole": "L2 d12",
+      "strip": "L2/a-e12",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L2-U1.1"
+      ]
+    },
+    {
+      "wire": "W204",
+      "end": "from",
+      "hole": "L2 a12",
+      "strip": "L2/a-e12",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L2-U1.1"
+      ]
+    },
+    {
+      "wire": "W204",
+      "end": "to",
+      "hole": "L3 j26",
+      "strip": "L3/f-j26",
+      "net": "NOT_MORSE",
+      "parts_on_strip": [
+        "L3-U2.10"
+      ]
+    },
+    {
+      "wire": "W205",
+      "end": "from",
+      "hole": "R1 g14",
+      "strip": "R1/f-j14",
+      "net": "X2",
+      "parts_on_strip": [
+        "R1-U1.13"
+      ]
+    },
+    {
+      "wire": "W205",
+      "end": "to",
+      "hole": "L2 j30",
+      "strip": "L2/f-j30",
+      "net": "X2",
+      "parts_on_strip": [
+        "L2-U2.13"
+      ]
+    },
+    {
+      "wire": "W206",
+      "end": "from",
+      "hole": "L2 bot-41",
+      "strip": "L2/bot-R",
+      "net": "GND",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W206",
+      "end": "to",
+      "hole": "L3 j38",
+      "strip": "L3/f-j38",
+      "net": "GND",
+      "parts_on_strip": [
+        "L3-U3.12"
+      ]
+    },
+    {
+      "wire": "W207",
+      "end": "from",
+      "hole": "L3 top+23",
+      "strip": "L3/top+L",
+      "net": "VCC",
+      "parts_on_strip": []
+    },
+    {
+      "wire": "W207",
+      "end": "to",
+      "hole": "L3 j23",
+      "strip": "L3/f-j23",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U2.13"
+      ]
+    },
+    {
+      "wire": "W208",
+      "end": "from",
+      "hole": "L2 c18",
+      "strip": "L2/a-e18",
+      "net": "NOT_QD",
+      "parts_on_strip": [
+        "L2-U1.7"
+      ]
+    },
+    {
+      "wire": "W208",
+      "end": "to",
+      "hole": "L2 g18",
+      "strip": "L2/f-j18",
+      "net": "NOT_QD",
+      "parts_on_strip": [
+        "L2-U1.10"
+      ]
+    },
+    {
+      "wire": "W209",
+      "end": "from",
+      "hole": "L2 d18",
+      "strip": "L2/a-e18",
+      "net": "NOT_QD",
+      "parts_on_strip": [
+        "L2-U1.7"
+      ]
+    },
+    {
+      "wire": "W209",
+      "end": "to",
+      "hole": "L2 d32",
+      "strip": "L2/a-e32",
+      "net": "NOT_QD",
+      "parts_on_strip": [
+        "L2-U2.4"
+      ]
+    },
+    {
+      "wire": "W210",
+      "end": "from",
+      "hole": "L2 i35",
+      "strip": "L2/f-j35",
+      "net": "NOT_X0",
+      "parts_on_strip": [
+        "L2-U2.8"
+      ]
+    },
+    {
+      "wire": "W210",
+      "end": "to",
+      "hole": "L2 j49",
+      "strip": "L2/f-j49",
+      "net": "NOT_X0",
+      "parts_on_strip": [
+        "L2-U3.10"
+      ]
+    },
+    {
+      "wire": "W211",
+      "end": "from",
+      "hole": "L2 b46",
+      "strip": "L2/a-e46",
+      "net": "NOT_X0",
+      "parts_on_strip": [
+        "L2-U3.2"
+      ]
+    },
+    {
+      "wire": "W211",
+      "end": "to",
+      "hole": "L2 g49",
+      "strip": "L2/f-j49",
+      "net": "NOT_X0",
+      "parts_on_strip": [
+        "L2-U3.10"
+      ]
+    },
+    {
+      "wire": "W212",
+      "end": "from",
+      "hole": "L2 a45",
+      "strip": "L2/a-e45",
+      "net": "NOT_X1",
+      "parts_on_strip": [
+        "L2-U3.1"
+      ]
+    },
+    {
+      "wire": "W212",
+      "end": "to",
+      "hole": "L2 a48",
+      "strip": "L2/a-e48",
+      "net": "NOT_X1",
+      "parts_on_strip": [
+        "L2-U3.4"
+      ]
+    },
+    {
+      "wire": "W213",
+      "end": "from",
+      "hole": "L2 b34",
+      "strip": "L2/a-e34",
+      "net": "NOT_X1",
+      "parts_on_strip": [
+        "L2-U2.6"
+      ]
+    },
+    {
+      "wire": "W213",
+      "end": "to",
+      "hole": "L2 b45",
+      "strip": "L2/a-e45",
+      "net": "NOT_X1",
+      "parts_on_strip": [
+        "L2-U3.1"
+      ]
+    },
+    {
+      "wire": "W214",
+      "end": "from",
+      "hole": "L3 d40",
+      "strip": "L3/a-e40",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L3-U3.5"
+      ]
+    },
+    {
+      "wire": "W214",
+      "end": "to",
+      "hole": "L3 h40",
+      "strip": "L3/f-j40",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L3-U3.10"
+      ]
+    },
+    {
+      "wire": "W215",
+      "end": "from",
+      "hole": "L2 c31",
+      "strip": "L2/a-e31",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L2-U2.3"
+      ]
+    },
+    {
+      "wire": "W215",
+      "end": "to",
+      "hole": "L2 i17",
+      "strip": "L2/f-j17",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L2-U1.11"
+      ]
+    },
+    {
+      "wire": "W216",
+      "end": "from",
+      "hole": "L2 a31",
+      "strip": "L2/a-e31",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L2-U2.3"
+      ]
+    },
+    {
+      "wire": "W216",
+      "end": "to",
+      "hole": "L3 i40",
+      "strip": "L3/f-j40",
+      "net": "PAUSE_QD",
+      "parts_on_strip": [
+        "L3-U3.10"
+      ]
+    },
+    {
+      "wire": "W217",
+      "end": "from",
+      "hole": "L3 a38",
+      "strip": "L3/a-e38",
+      "net": "PRESS_CLR_N",
+      "parts_on_strip": [
+        "L3-U3.3"
+      ]
+    },
+    {
+      "wire": "W217",
+      "end": "to",
+      "hole": "L3 a9",
+      "strip": "L3/a-e9",
+      "net": "PRESS_CLR_N",
+      "parts_on_strip": [
+        "L3-U1.1"
+      ]
+    },
+    {
+      "wire": "W218",
+      "end": "from",
+      "hole": "L3 b22",
+      "strip": "L3/a-e22",
+      "net": "PULSE",
+      "parts_on_strip": [
+        "L3-U2.1"
+      ]
+    },
+    {
+      "wire": "W218",
+      "end": "to",
+      "hole": "L3 b25",
+      "strip": "L3/a-e25",
+      "net": "PULSE",
+      "parts_on_strip": [
+        "L3-U2.4"
+      ]
+    },
+    {
+      "wire": "W219",
+      "end": "from",
+      "hole": "L3 c25",
+      "strip": "L3/a-e25",
+      "net": "PULSE",
+      "parts_on_strip": [
+        "L3-U2.4"
+      ]
+    },
+    {
+      "wire": "W219",
+      "end": "to",
+      "hole": "L3 i28",
+      "strip": "L3/f-j28",
+      "net": "PULSE",
+      "parts_on_strip": [
+        "L3-U2.8"
+      ]
+    },
+    {
+      "wire": "W220",
+      "end": "from",
+      "hole": "L1 d37",
+      "strip": "L1/a-e37",
+      "net": "Q0",
+      "parts_on_strip": [
+        "L1-U3.2"
+      ]
+    },
+    {
+      "wire": "W220",
+      "end": "to",
+      "hole": "L4 c29",
+      "strip": "L4/a-e29",
+      "net": "Q0",
+      "parts_on_strip": [
+        "L4-U2.1"
+      ]
+    },
+    {
+      "wire": "W221",
+      "end": "from",
+      "hole": "L1 a42",
+      "strip": "L1/a-e42",
+      "net": "Q1",
+      "parts_on_strip": [
+        "L1-U3.7"
+      ]
+    },
+    {
+      "wire": "W221",
+      "end": "to",
+      "hole": "L4 d30",
+      "strip": "L4/a-e30",
+      "net": "Q1",
+      "parts_on_strip": [
+        "L4-U2.2"
+      ]
+    },
+    {
+      "wire": "W222",
+      "end": "from",
+      "hole": "L1 j42",
+      "strip": "L1/f-j42",
+      "net": "Q2",
+      "parts_on_strip": [
+        "L1-U3.10"
+      ]
+    },
+    {
+      "wire": "W222",
+      "end": "to",
+      "hole": "L4 b31",
+      "strip": "L4/a-e31",
+      "net": "Q2",
+      "parts_on_strip": [
+        "L4-U2.3"
+      ]
+    },
+    {
+      "wire": "W223",
+      "end": "from",
+      "hole": "L1 c36",
+      "strip": "L1/a-e36",
+      "net": "RST_N",
+      "parts_on_strip": [
+        "L1-U3.1"
+      ]
+    },
+    {
+      "wire": "W223",
+      "end": "to",
+      "hole": "L1 c59",
+      "strip": "L1/a-e59",
+      "net": "RST_N",
+      "parts_on_strip": [
+        "RST.2e"
+      ]
+    },
+    {
+      "wire": "W224",
+      "end": "from",
+      "hole": "L4 a46",
+      "strip": "L4/a-e46",
+      "net": "S0",
+      "parts_on_strip": [
+        "L4-U3.2"
+      ]
+    },
+    {
+      "wire": "W224",
+      "end": "to",
+      "hole": "R4 a45",
+      "strip": "R4/a-e45",
+      "net": "S0",
+      "parts_on_strip": [
+        "R4-U3.1"
+      ]
+    },
+    {
+      "wire": "W225",
+      "end": "from",
+      "hole": "R3 a13",
+      "strip": "R3/a-e13",
+      "net": "S1",
+      "parts_on_strip": [
+        "R3-U1.1"
+      ]
+    },
+    {
+      "wire": "W225",
+      "end": "to",
+      "hole": "R3 a29",
+      "strip": "R3/a-e29",
+      "net": "S1",
+      "parts_on_strip": [
+        "R3-U2.1"
+      ]
+    },
+    {
+      "wire": "W226",
+      "end": "from",
+      "hole": "R2 a32",
+      "strip": "R2/a-e32",
+      "net": "S1",
+      "parts_on_strip": [
+        "R2-U2.4"
+      ]
+    },
+    {
+      "wire": "W226",
+      "end": "to",
+      "hole": "R3 d29",
+      "strip": "R3/a-e29",
+      "net": "S1",
+      "parts_on_strip": [
+        "R3-U2.1"
+      ]
+    },
+    {
+      "wire": "W227",
+      "end": "from",
+      "hole": "L4 c48",
+      "strip": "L4/a-e48",
+      "net": "S1",
+      "parts_on_strip": [
+        "L4-U3.4"
+      ]
+    },
+    {
+      "wire": "W227",
+      "end": "to",
+      "hole": "R3 c13",
+      "strip": "R3/a-e13",
+      "net": "S1",
+      "parts_on_strip": [
+        "R3-U1.1"
+      ]
+    },
+    {
+      "wire": "W228",
+      "end": "from",
+      "hole": "R4 a29",
+      "strip": "R4/a-e29",
+      "net": "S2",
+      "parts_on_strip": [
+        "R4-U2.1"
+      ]
+    },
+    {
+      "wire": "W228",
+      "end": "to",
+      "hole": "R4 a46",
+      "strip": "R4/a-e46",
+      "net": "S2",
+      "parts_on_strip": [
+        "R4-U3.2"
+      ]
+    },
+    {
+      "wire": "W229",
+      "end": "from",
+      "hole": "R3 a45",
+      "strip": "R3/a-e45",
+      "net": "S2",
+      "parts_on_strip": [
+        "R3-U3.1"
+      ]
+    },
+    {
+      "wire": "W229",
+      "end": "to",
+      "hole": "R4 d46",
+      "strip": "R4/a-e46",
+      "net": "S2",
+      "parts_on_strip": [
+        "R4-U3.2"
+      ]
+    },
+    {
+      "wire": "W230",
+      "end": "from",
+      "hole": "L4 b50",
+      "strip": "L4/a-e50",
+      "net": "S2",
+      "parts_on_strip": [
+        "L4-U3.6"
+      ]
+    },
+    {
+      "wire": "W230",
+      "end": "to",
+      "hole": "R4 b29",
+      "strip": "R4/a-e29",
+      "net": "S2",
+      "parts_on_strip": [
+        "R4-U2.1"
+      ]
+    },
+    {
+      "wire": "W231",
+      "end": "from",
+      "hole": "R2 g34",
+      "strip": "R2/f-j34",
+      "net": "S2",
+      "parts_on_strip": [
+        "R2-U2.9"
+      ]
+    },
+    {
+      "wire": "W231",
+      "end": "to",
+      "hole": "R3 d45",
+      "strip": "R3/a-e45",
+      "net": "S2",
+      "parts_on_strip": [
+        "R3-U3.1"
+      ]
+    },
+    {
+      "wire": "W232",
+      "end": "from",
+      "hole": "R3 a14",
+      "strip": "R3/a-e14",
+      "net": "S3",
+      "parts_on_strip": [
+        "R3-U1.2"
+      ]
+    },
+    {
+      "wire": "W232",
+      "end": "to",
+      "hole": "R3 a30",
+      "strip": "R3/a-e30",
+      "net": "S3",
+      "parts_on_strip": [
+        "R3-U2.2"
+      ]
+    },
+    {
+      "wire": "W233",
+      "end": "from",
+      "hole": "R3 b30",
+      "strip": "R3/a-e30",
+      "net": "S3",
+      "parts_on_strip": [
+        "R3-U2.2"
+      ]
+    },
+    {
+      "wire": "W233",
+      "end": "to",
+      "hole": "R3 b46",
+      "strip": "R3/a-e46",
+      "net": "S3",
+      "parts_on_strip": [
+        "R3-U3.2"
+      ]
+    },
+    {
+      "wire": "W234",
+      "end": "from",
+      "hole": "L4 j51",
+      "strip": "L4/f-j51",
+      "net": "S3",
+      "parts_on_strip": [
+        "L4-U3.8"
+      ]
+    },
+    {
+      "wire": "W234",
+      "end": "to",
+      "hole": "R3 b14",
+      "strip": "R3/a-e14",
+      "net": "S3",
+      "parts_on_strip": [
+        "R3-U1.2"
+      ]
+    },
+    {
+      "wire": "W235",
+      "end": "from",
+      "hole": "R4 a13",
+      "strip": "R4/a-e13",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U1.1"
+      ]
+    },
+    {
+      "wire": "W235",
+      "end": "to",
+      "hole": "R4 a30",
+      "strip": "R4/a-e30",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U2.2"
+      ]
+    },
+    {
+      "wire": "W236",
+      "end": "from",
+      "hole": "R4 b30",
+      "strip": "R4/a-e30",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U2.2"
+      ]
+    },
+    {
+      "wire": "W236",
+      "end": "to",
+      "hole": "R4 b48",
+      "strip": "R4/a-e48",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U3.4"
+      ]
+    },
+    {
+      "wire": "W237",
+      "end": "from",
+      "hole": "R3 c16",
+      "strip": "R3/a-e16",
+      "net": "S4",
+      "parts_on_strip": [
+        "R3-U1.4"
+      ]
+    },
+    {
+      "wire": "W237",
+      "end": "to",
+      "hole": "R3 i31",
+      "strip": "R3/f-j31",
+      "net": "S4",
+      "parts_on_strip": [
+        "R3-U2.12"
+      ]
+    },
+    {
+      "wire": "W238",
+      "end": "from",
+      "hole": "R3 a16",
+      "strip": "R3/a-e16",
+      "net": "S4",
+      "parts_on_strip": [
+        "R3-U1.4"
+      ]
+    },
+    {
+      "wire": "W238",
+      "end": "to",
+      "hole": "R4 c13",
+      "strip": "R4/a-e13",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U1.1"
+      ]
+    },
+    {
+      "wire": "W239",
+      "end": "from",
+      "hole": "L4 g49",
+      "strip": "L4/f-j49",
+      "net": "S4",
+      "parts_on_strip": [
+        "L4-U3.10"
+      ]
+    },
+    {
+      "wire": "W239",
+      "end": "to",
+      "hole": "R4 d13",
+      "strip": "R4/a-e13",
+      "net": "S4",
+      "parts_on_strip": [
+        "R4-U1.1"
+      ]
+    },
+    {
+      "wire": "W240",
+      "end": "from",
+      "hole": "R3 b17",
+      "strip": "R3/a-e17",
+      "net": "S5",
+      "parts_on_strip": [
+        "R3-U1.5"
+      ]
+    },
+    {
+      "wire": "W240",
+      "end": "to",
+      "hole": "R3 a32",
+      "strip": "R3/a-e32",
+      "net": "S5",
+      "parts_on_strip": [
+        "R3-U2.4"
+      ]
+    },
+    {
+      "wire": "W241",
+      "end": "from",
+      "hole": "R4 a14",
+      "strip": "R4/a-e14",
+      "net": "S5",
+      "parts_on_strip": [
+        "R4-U1.2"
+      ]
+    },
+    {
+      "wire": "W241",
+      "end": "to",
+      "hole": "R4 a49",
+      "strip": "R4/a-e49",
+      "net": "S5",
+      "parts_on_strip": [
+        "R4-U3.5"
+      ]
+    },
+    {
+      "wire": "W242",
+      "end": "from",
+      "hole": "R3 a17",
+      "strip": "R3/a-e17",
+      "net": "S5",
+      "parts_on_strip": [
+        "R3-U1.5"
+      ]
+    },
+    {
+      "wire": "W242",
+      "end": "to",
+      "hole": "R4 c14",
+      "strip": "R4/a-e14",
+      "net": "S5",
+      "parts_on_strip": [
+        "R4-U1.2"
+      ]
+    },
+    {
+      "wire": "W243",
+      "end": "from",
+      "hole": "L4 h47",
+      "strip": "L4/f-j47",
+      "net": "S5",
+      "parts_on_strip": [
+        "L4-U3.12"
+      ]
+    },
+    {
+      "wire": "W243",
+      "end": "to",
+      "hole": "R4 d14",
+      "strip": "R4/a-e14",
+      "net": "S5",
+      "parts_on_strip": [
+        "R4-U1.2"
+      ]
+    },
+    {
+      "wire": "W244",
+      "end": "from",
+      "hole": "R4 c16",
+      "strip": "R4/a-e16",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U1.4"
+      ]
+    },
+    {
+      "wire": "W244",
+      "end": "to",
+      "hole": "R4 c32",
+      "strip": "R4/a-e32",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U2.4"
+      ]
+    },
+    {
+      "wire": "W245",
+      "end": "from",
+      "hole": "R4 d32",
+      "strip": "R4/a-e32",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U2.4"
+      ]
+    },
+    {
+      "wire": "W245",
+      "end": "to",
+      "hole": "R4 h47",
+      "strip": "R4/f-j47",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U3.12"
+      ]
+    },
+    {
+      "wire": "W246",
+      "end": "from",
+      "hole": "R3 b48",
+      "strip": "R3/a-e48",
+      "net": "S6",
+      "parts_on_strip": [
+        "R3-U3.4"
+      ]
+    },
+    {
+      "wire": "W246",
+      "end": "to",
+      "hole": "R4 i47",
+      "strip": "R4/f-j47",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U3.12"
+      ]
+    },
+    {
+      "wire": "W247",
+      "end": "from",
+      "hole": "L4 b14",
+      "strip": "L4/a-e14",
+      "net": "S6",
+      "parts_on_strip": [
+        "L4-U1.2"
+      ]
+    },
+    {
+      "wire": "W247",
+      "end": "to",
+      "hole": "R4 b16",
+      "strip": "R4/a-e16",
+      "net": "S6",
+      "parts_on_strip": [
+        "R4-U1.4"
+      ]
+    },
+    {
+      "wire": "W248",
+      "end": "from",
+      "hole": "R3 c33",
+      "strip": "R3/a-e33",
+      "net": "S7",
+      "parts_on_strip": [
+        "R3-U2.5"
+      ]
+    },
+    {
+      "wire": "W248",
+      "end": "to",
+      "hole": "R3 h30",
+      "strip": "R3/f-j30",
+      "net": "S7",
+      "parts_on_strip": [
+        "R3-U2.13"
+      ]
+    },
+    {
+      "wire": "W249",
+      "end": "from",
+      "hole": "R3 a33",
+      "strip": "R3/a-e33",
+      "net": "S7",
+      "parts_on_strip": [
+        "R3-U2.5"
+      ]
+    },
+    {
+      "wire": "W249",
+      "end": "to",
+      "hole": "R3 c49",
+      "strip": "R3/a-e49",
+      "net": "S7",
+      "parts_on_strip": [
+        "R3-U3.5"
+      ]
+    },
+    {
+      "wire": "W250",
+      "end": "from",
+      "hole": "R4 a17",
+      "strip": "R4/a-e17",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U1.5"
+      ]
+    },
+    {
+      "wire": "W250",
+      "end": "to",
+      "hole": "R4 a33",
+      "strip": "R4/a-e33",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U2.5"
+      ]
+    },
+    {
+      "wire": "W251",
+      "end": "from",
+      "hole": "R4 c33",
+      "strip": "R4/a-e33",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U2.5"
+      ]
+    },
+    {
+      "wire": "W251",
+      "end": "to",
+      "hole": "R4 g46",
+      "strip": "R4/f-j46",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U3.13"
+      ]
+    },
+    {
+      "wire": "W252",
+      "end": "from",
+      "hole": "R3 a49",
+      "strip": "R3/a-e49",
+      "net": "S7",
+      "parts_on_strip": [
+        "R3-U3.5"
+      ]
+    },
+    {
+      "wire": "W252",
+      "end": "to",
+      "hole": "R4 j46",
+      "strip": "R4/f-j46",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U3.13"
+      ]
+    },
+    {
+      "wire": "W253",
+      "end": "from",
+      "hole": "L4 a16",
+      "strip": "L4/a-e16",
+      "net": "S7",
+      "parts_on_strip": [
+        "L4-U1.4"
+      ]
+    },
+    {
+      "wire": "W253",
+      "end": "to",
+      "hole": "R4 b17",
+      "strip": "R4/a-e17",
+      "net": "S7",
+      "parts_on_strip": [
+        "R4-U1.5"
+      ]
+    },
+    {
+      "wire": "W254",
+      "end": "from",
+      "hole": "L2 i34",
+      "strip": "L2/f-j34",
+      "net": "X0",
+      "parts_on_strip": [
+        "L2-U2.9"
+      ]
+    },
+    {
+      "wire": "W254",
+      "end": "to",
+      "hole": "L2 i46",
+      "strip": "L2/f-j46",
+      "net": "X0",
+      "parts_on_strip": [
+        "L2-U3.13"
+      ]
+    },
+    {
+      "wire": "W255",
+      "end": "from",
+      "hole": "L2 c49",
+      "strip": "L2/a-e49",
+      "net": "X0",
+      "parts_on_strip": [
+        "L2-U3.5"
+      ]
+    },
+    {
+      "wire": "W255",
+      "end": "to",
+      "hole": "L2 h46",
+      "strip": "L2/f-j46",
+      "net": "X0",
+      "parts_on_strip": [
+        "L2-U3.13"
+      ]
+    },
+    {
+      "wire": "W256",
+      "end": "from",
+      "hole": "L2 a49",
+      "strip": "L2/a-e49",
+      "net": "X0",
+      "parts_on_strip": [
+        "L2-U3.5"
+      ]
+    },
+    {
+      "wire": "W256",
+      "end": "to",
+      "hole": "L3 j42",
+      "strip": "L3/f-j42",
+      "net": "X0",
+      "parts_on_strip": [
+        "L3-U3.8"
+      ]
+    },
+    {
+      "wire": "W257",
+      "end": "from",
+      "hole": "L2 h47",
+      "strip": "L2/f-j47",
+      "net": "X1",
+      "parts_on_strip": [
+        "L2-U3.12"
+      ]
+    },
+    {
+      "wire": "W257",
+      "end": "to",
+      "hole": "L2 h50",
+      "strip": "L2/f-j50",
+      "net": "X1",
+      "parts_on_strip": [
+        "L2-U3.9"
+      ]
+    },
+    {
+      "wire": "W258",
+      "end": "from",
+      "hole": "L2 c33",
+      "strip": "L2/a-e33",
+      "net": "X1",
+      "parts_on_strip": [
+        "L2-U2.5"
+      ]
+    },
+    {
+      "wire": "W258",
+      "end": "to",
+      "hole": "L2 g47",
+      "strip": "L2/f-j47",
+      "net": "X1",
+      "parts_on_strip": [
+        "L2-U3.12"
+      ]
+    },
+    {
+      "wire": "W259",
+      "end": "from",
+      "hole": "L2 a33",
+      "strip": "L2/a-e33",
+      "net": "X1",
+      "parts_on_strip": [
+        "L2-U2.5"
+      ]
+    },
+    {
+      "wire": "W259",
+      "end": "to",
+      "hole": "L3 c41",
+      "strip": "L3/a-e41",
+      "net": "X1",
+      "parts_on_strip": [
+        "L3-U3.6"
+      ]
+    },
+    {
+      "wire": "W260",
+      "end": "from",
+      "hole": "L4 d45",
+      "strip": "L4/a-e45",
+      "net": "Y0N",
+      "parts_on_strip": [
+        "L4-U3.1"
+      ]
+    },
+    {
+      "wire": "W260",
+      "end": "to",
+      "hole": "L4 g30",
+      "strip": "L4/f-j30",
+      "net": "Y0N",
+      "parts_on_strip": [
+        "L4-U2.15"
+      ]
+    },
+    {
+      "wire": "W261",
+      "end": "from",
+      "hole": "L4 c47",
+      "strip": "L4/a-e47",
+      "net": "Y1N",
+      "parts_on_strip": [
+        "L4-U3.3"
+      ]
+    },
+    {
+      "wire": "W261",
+      "end": "to",
+      "hole": "L4 h31",
+      "strip": "L4/f-j31",
+      "net": "Y1N",
+      "parts_on_strip": [
+        "L4-U2.14"
+      ]
+    },
+    {
+      "wire": "W262",
+      "end": "from",
+      "hole": "L4 d47",
+      "strip": "L4/a-e47",
+      "net": "Y1N",
+      "parts_on_strip": [
+        "L4-U3.3"
+      ]
+    },
+    {
+      "wire": "W262",
+      "end": "to",
+      "hole": "R2 a16",
+      "strip": "R2/a-e16",
+      "net": "Y1N",
+      "parts_on_strip": [
+        "R2-U1.4"
+      ]
+    },
+    {
+      "wire": "W263",
+      "end": "from",
+      "hole": "L4 d49",
+      "strip": "L4/a-e49",
+      "net": "Y2N",
+      "parts_on_strip": [
+        "L4-U3.5"
+      ]
+    },
+    {
+      "wire": "W263",
+      "end": "to",
+      "hole": "L4 j32",
+      "strip": "L4/f-j32",
+      "net": "Y2N",
+      "parts_on_strip": [
+        "L4-U2.13"
+      ]
+    },
+    {
+      "wire": "W264",
+      "end": "from",
+      "hole": "L4 j33",
+      "strip": "L4/f-j33",
+      "net": "Y3N",
+      "parts_on_strip": [
+        "L4-U2.12"
+      ]
+    },
+    {
+      "wire": "W264",
+      "end": "to",
+      "hole": "L4 j50",
+      "strip": "L4/f-j50",
+      "net": "Y3N",
+      "parts_on_strip": [
+        "L4-U3.9"
+      ]
+    },
+    {
+      "wire": "W265",
+      "end": "from",
+      "hole": "L4 j34",
+      "strip": "L4/f-j34",
+      "net": "Y4N",
+      "parts_on_strip": [
+        "L4-U2.11"
+      ]
+    },
+    {
+      "wire": "W265",
+      "end": "to",
+      "hole": "L4 g48",
+      "strip": "L4/f-j48",
+      "net": "Y4N",
+      "parts_on_strip": [
+        "L4-U3.11"
+      ]
+    },
+    {
+      "wire": "W266",
+      "end": "from",
+      "hole": "L4 i35",
+      "strip": "L4/f-j35",
+      "net": "Y5N",
+      "parts_on_strip": [
+        "L4-U2.10"
+      ]
+    },
+    {
+      "wire": "W266",
+      "end": "to",
+      "hole": "L4 i46",
+      "strip": "L4/f-j46",
+      "net": "Y5N",
+      "parts_on_strip": [
+        "L4-U3.13"
+      ]
+    },
+    {
+      "wire": "W267",
+      "end": "from",
+      "hole": "L4 c13",
+      "strip": "L4/a-e13",
+      "net": "Y6N",
+      "parts_on_strip": [
+        "L4-U1.1"
+      ]
+    },
+    {
+      "wire": "W267",
+      "end": "to",
+      "hole": "L4 i36",
+      "strip": "L4/f-j36",
+      "net": "Y6N",
+      "parts_on_strip": [
+        "L4-U2.9"
+      ]
+    },
+    {
+      "wire": "W268",
+      "end": "from",
+      "hole": "L4 f3",
+      "strip": "L4/f-j3",
+      "net": "Y6N",
+      "parts_on_strip": [
+        "LED-N.K"
+      ]
+    },
+    {
+      "wire": "W268",
+      "end": "to",
+      "hole": "L4 b13",
+      "strip": "L4/a-e13",
+      "net": "Y6N",
+      "parts_on_strip": [
+        "L4-U1.1"
+      ]
+    },
+    {
+      "wire": "W269",
+      "end": "from",
+      "hole": "L4 a15",
+      "strip": "L4/a-e15",
+      "net": "Y7N",
+      "parts_on_strip": [
+        "L4-U1.3"
+      ]
+    },
+    {
+      "wire": "W269",
+      "end": "to",
+      "hole": "L4 a35",
+      "strip": "L4/a-e35",
+      "net": "Y7N",
+      "parts_on_strip": [
+        "L4-U2.7"
+      ]
+    },
+    {
+      "wire": "W270",
+      "end": "from",
+      "hole": "L4 f8",
+      "strip": "L4/f-j8",
+      "net": "Y7N",
+      "parts_on_strip": [
+        "LED-C.K"
+      ]
+    },
+    {
+      "wire": "W270",
+      "end": "to",
+      "hole": "L4 d15",
+      "strip": "L4/a-e15",
+      "net": "Y7N",
+      "parts_on_strip": [
+        "L4-U1.3"
+      ]
+    },
+    {
+      "wire": "W271",
+      "end": "from",
+      "hole": "L4 top+24",
+      "strip": "L4/top+L",
+      "net": "VCC",
+      "parts_on_strip": [
+        "R-N.1",
+        "R-C.1"
+      ]
+    },
+    {
+      "wire": "W271",
+      "end": "to",
+      "hole": "L3 c24",
+      "strip": "L3/a-e24",
+      "net": "VCC",
+      "parts_on_strip": [
+        "L3-U2.3"
+      ]
+    }
+  ],
+  "cut_list": {
+    "rows": 266,
+    "total_cut_mm": 17166.78
+  }
+}

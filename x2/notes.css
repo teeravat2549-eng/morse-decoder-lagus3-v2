@@ -90,3 +90,14 @@ body{background:white}body>header,main{display:none}#print{display:block}
 .bar{padding:9px 0}.notice{margin:10px 0}.heading{margin:15px 0}
 }
 @media print{.sheet .lines p{margin:9px 0}.sheet .stamp{font-size:15px}}
+
+nav{gap:6px 20px;justify-content:space-between}nav a{font-size:13px}nav b{font-size:15px}
+.page iframe{display:block;width:100%;height:760px;background:white;border:1px solid var(--line);border-radius:12px}
+#diagramWindow{height:62vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}
+#diagramWindow img{max-width:none;display:block}
+#gateSelect{max-width:100%}
+#tab-present summary,#tab-video14 .tools a{cursor:pointer;font-weight:650}
+#tab-video14 .tools a{padding:6px 10px}#tab-video14 .tools a[aria-current]{background:#5639a0;color:white;border-radius:6px}
+#tab-hw .formula{overflow-wrap:anywhere;white-space:normal}
+#tab-hw select,#tab-woner select{padding:8px;font:inherit}
+@media(max-width:680px){nav{gap:0 10px;justify-content:flex-start}nav a{font-size:12px;padding:6px 0}nav b{font-size:13px}.page iframe{height:660px}}

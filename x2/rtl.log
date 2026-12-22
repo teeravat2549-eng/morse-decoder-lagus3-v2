@@ -1,0 +1,11 @@
+# vsim -c -novopt -t 1ps work.tb_morse_decoder -do "run -all; quit -f" -l rtl.log 
+# Start time: 09:47:55 on Dec 22,2026
+# Loading sv_std.std
+# Loading work.tb_morse_decoder
+# Loading work.morse_decoder
+# run -all
+# RTL vs ModelSim BDF edges=16567 mismatch=0
+# ** Note: $finish    : tb_morse_decoder.v(23)
+#    Time: 1656700 ns  Iteration: 0  Instance: /tb_morse_decoder
+# End time: 09:47:56 on Dec 22,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

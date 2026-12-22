@@ -1,0 +1,74 @@
+{
+  "contacts": {
+    "wires": 271,
+    "occupied_holes_and_module_pads": 910,
+    "nets_including_supply_and_passives": 91
+  },
+  "wire_endpoints": 542,
+  "plan_clearance": {
+    "segments": 1524,
+    "segment_footprint_pairs": 36576,
+    "jacket_radius_mm": 0.65,
+    "minimum_surface_gap_mm": 1.63,
+    "nearest_wire_segment_package": [
+      "W76",
+      4,
+      "L2-U2"
+    ]
+  },
+  "devices": 36,
+  "bdf_vs_board_register_vectors": 5184,
+  "loads": {
+    "CLK_4HZ": {
+      "inputs": 4,
+      "high_mA": 0.12,
+      "low_mA": 2.4
+    },
+    "Y6N": {
+      "inputs": 1,
+      "high_mA": 0.02,
+      "low_mA": 4.084
+    },
+    "Y7N": {
+      "inputs": 1,
+      "high_mA": 0.02,
+      "low_mA": 4.084
+    },
+    "X2": {
+      "inputs": 3,
+      "high_mA": 0.06,
+      "low_mA": 1.2
+    },
+    "NOT_PRESS_QD": {
+      "inputs": 4,
+      "high_mA": 0.1,
+      "low_mA": 2.0
+    },
+    "PULSE": {
+      "inputs": 2,
+      "high_mA": 0.04,
+      "low_mA": 0.8
+    },
+    "S7": {
+      "inputs": 6,
+      "high_mA": 0.12,
+      "low_mA": 2.4
+    }
+  },
+  "VCD": [
+    {
+      "settled_samples": 778,
+      "rising_edges": 388,
+      "outputs_per_sample": 9
+    },
+    {
+      "settled_samples": 778,
+      "rising_edges": 388,
+      "outputs_per_sample": 9
+    }
+  ],
+  "cut_list": {
+    "rows": 266,
+    "total_cut_mm": 17166.78
+  }
+}

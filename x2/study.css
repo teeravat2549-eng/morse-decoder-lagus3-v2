@@ -1,0 +1,90 @@
+body{--sea:#086b62;--accent:#5536a1}
+.revision{font:700 12px var(--mono);letter-spacing:.4px;background:#eeebfb;color:#5636ab;padding:5px 9px;border-radius:5px}
+.page :is(.study,.reference-table .tools,.pair-grid,.panel,.map-grid>div,.split>*,.between>*){min-width:0;max-width:100%}
+.page :is(a,.formula,summary,p,li,code,h3,output,.tools,label){overflow-wrap:anywhere}
+.study :is(p,li){line-height:1.8}
+.study li{margin-bottom:.55em}
+.study input,.study select{font:inherit;border:1px solid #aab6cc;background:#fff;border-radius:7px;padding:.36em .65em;color:#18263b;max-width:100%}
+.study output,#whichQ{color:var(--sea);font-weight:700}
+.study small{color:#626c83;font-weight:600}
+.study .tools{margin:12px 0;max-width:100%}
+.reference-table{max-height:510px;margin:10px 0;border:1px solid #d6ddeb;border-radius:8px}
+.reference-table table{font:500 15px/1.6 'Leelawadee UI',Tahoma,system-ui,sans-serif;min-width:550px;text-align:left;white-space:normal}
+.reference-table :is(td,th){text-align:left;padding:9px 12px;border-width:0 0 1px;line-height:1.65;word-break:normal;overflow-wrap:break-word}
+.reference-table th{position:sticky;top:0;z-index:1;background:#edeff9;color:#24314c;white-space:nowrap}
+.reference-table td:first-child{font-weight:650;color:#263c5b}
+.reference-table tbody tr:nth-child(even){background:#f8f9fc}
+.reference-table tbody tr:hover{background:#f2f3ff}
+.study table button{font:600 14px var(--mono);white-space:nowrap;text-align:left;min-height:34px}
+:is(.study,.page) button[aria-pressed=true]{background:#543797;color:white;border-color:#543797}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #eb9939;outline-offset:2px}
+#termChoices button{font:600 15px var(--mono)}
+.sheets,.pair-grid,.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sheets{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));margin:12px 0}
+.sheets img,.panel-image{display:block;margin:6px 0;border:1px solid #cbd3e2;width:100%;height:auto}
+.study-map{table-layout:fixed;min-width:0;font-size:16px}
+.study-map td,.study-map th{padding:6px 0;text-align:center}
+.study-map th{font-size:12px}
+.study-map td small{display:block;font:11px var(--mono);color:#778397}
+.study-map td.one{background:#eeeafb;color:#5536a1}
+.study-map td.hit{background:#006f67;color:white}
+.study-map .hit small{color:#cefff4}
+#scopeHistory{font:14px var(--mono);background:#f8fafd;padding:10px;border-radius:9px;margin-bottom:10px}
+#scopeHistory svg{display:block}
+#log{max-height:340px}
+#stepPlan{background:#ebf4f3;border-left:3px solid #08756d;padding:13px 16px;border-radius:6px;color:#0a564f;font-size:15px}
+#stepPlan a{white-space:nowrap}
+.package{text-align:center;padding:17px 0}
+.dip{display:grid;grid-template-columns:1fr 1fr;margin:26px auto 12px;position:relative;max-width:450px;isolation:isolate}
+.dip:before{content:"";position:absolute;inset:-9px calc(50% - 34px);border-radius:7px;background:radial-gradient(circle at top,#fff 0 11px,transparent 12px),#243148;z-index:-1}
+.dip a{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:39px;font:600 clamp(10px,1.5vw,14px) var(--mono);letter-spacing:-.12px}
+.dip a b{display:block;width:49px;text-align:center;color:#fff;font-size:14px}
+.dip>div+div a{justify-content:flex-start}
+.dip a:hover b{color:#ffd66b}
+#partTable table{min-width:260px}
+#partTable .reference-table{max-height:438px}
+#tab-woner img#diagramImg{object-fit:fill}
+#tab-breadboard iframe{height:clamp(690px,85vh,980px)}
+#tab-sim .tools #hold{touch-action:none;user-select:none}
+#tab-video14 .tools a{line-height:1.6}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ .pair-grid,.map-grid{grid-template-columns:1fr}
+ .page .reference-table table{font-size:14px}
+ .tools button,.study a{max-width:100%}
+ .dip a{font-size:11px}
+ .dip a b{width:39px}
+ .page .tools{gap:8px}
+ .page .tools label{max-width:100%}
+ .bar .actions{gap:7px;font-size:13px}
+ #stepPlan .between{gap:4px}
+ .bar .brand{font-size:18px}
+ .page h1{font-size:23px}
+ #diagramWindow{height:56vh}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+@media(max-width:740px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 7px}header nav a{white-space:normal;line-height:1.3;align-content:center}header nav b{font-size:12px}.bar .actions{width:100%;justify-content:space-between}.bar .actions a{font-size:12px}.brand span{display:none}}
+@media(max-width:366px){header nav b{font-size:11px}header nav a{font-size:10px}.bar .actions{justify-content:flex-start}}
+
+.tracing-surface{position:relative;width:100%;max-width:none;aspect-ratio:3640/3000}
+#netOverlay{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;max-width:none}
+#wirePath{background:#fff9ed;padding:6px 12px;border-radius:10px;margin-bottom:8px;border-left:3px solid #c44305}
+#wirePath p{font-size:14px;margin:0 0 4px}
+#wirePath .tools,.trace-picker{gap:6px;margin:7px 0}
+#wirePath button,.trace-picker button,.net-register button{font:600 13px/1.5 var(--mono);max-width:100%;padding:5px 9px}
+#tab-woner .study{margin:14px 0}
+.net-register .reference-table :is(td,th){vertical-align:top}
+.net-register td button{margin:2px}
+.recording-list li{margin-bottom:9px}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:9px;margin:16px 0}
+.chapters-grid label{display:flex;align-items:center;gap:7px;font-size:14px;min-width:0}
+.chapters-grid input{flex:0 0 88px;min-width:0;width:88px;font:600 14px/1.5 var(--mono)}
+.chapters-grid input[aria-invalid=true]{border-color:#b53116;background:#fff3ed}
+#chapterText{display:block;width:100%;font:14px/1.75 'Leelawadee UI',Tahoma,sans-serif;padding:12px;border-radius:8px;border:1px solid #afbdd3;resize:vertical}
+#chapterStatus{font-size:14px;line-height:1.7}
+#tab-video14 details{max-width:100%}
+@media(max-width:520px){#tab-woner #wirePicker{max-width:80%}.trace-picker{gap:6px;flex-wrap:wrap}}
+
+#diagramWindow .tracing-surface{cursor:grab;user-select:none}#diagramWindow.panning .tracing-surface{cursor:grabbing}#diagramWindow:focus-visible{outline:3px solid #a9741f}

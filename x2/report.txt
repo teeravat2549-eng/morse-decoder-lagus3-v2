@@ -1,0 +1,12 @@
+Functional model full edges 2573 mismatches 0
+   750 ns hold          4   X_pre=000 pulse=0   Count_post=0100 X_post=000 Q_post=000 NC=00
+  1050 ns hold          7   X_pre=000 pulse=0   Count_post=0111 X_post=000 Q_post=000 NC=00
+  1150 ns hold          8   X_pre=000 pulse=0   Count_post=1000 X_post=100 Q_post=000 NC=00
+  1250 ns hold          9   X_pre=100 pulse=0   Count_post=1000 X_post=100 Q_post=101 NC=00
+  1950 ns hold         16   X_pre=100 pulse=0   Count_post=1000 X_post=100 Q_post=101 NC=00
+248850 ns press1024  1024   X_pre=100 pulse=0   Count_post=1000 X_post=100 Q_post=101 NC=00
+  3750 ns seven_off     1   X_pre=010 pulse=1   Count_post=0000 X_post=000 Q_post=001 NC=00
+  7250 ns eight         8   X_pre=000 pulse=0   Count_post=1000 X_post=100 Q_post=110 NC=10
+  7350 ns eight_off     1   X_pre=100 pulse=0   Count_post=0000 X_post=000 Q_post=101 NC=00
+  8150 ns eight_off     9   X_pre=011 pulse=0   Count_post=0000 X_post=011 Q_post=000 NC=00
+PASS 36 hold lengths 1..32,40,64,256,1024 + one-edge gaps + restart

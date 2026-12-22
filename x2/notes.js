@@ -7,8 +7,6 @@ const codes=['000','001','010','011','1xx'];
 const name=x=>names[Math.min(x,4)];
 const legend='<b>X2 X1 X0</b>'+codes.map((c,i)=>'<b>'+c+' '+name(i)+'</b>').join('');
 $('.legend').innerHTML=legend;
-const ref=n=>'<a href="../notes-page-'+n+'.jpg?rev=ver2" target="_blank" rel="noopener">เทียบลายมือหน้า '+n+' ↗</a>';
-$('.notice').insertAdjacentHTML('afterend','<div class="tools">ต้นฉบับ ver2 · 2 บิต '+[4,5,6,7].map(ref).join('')+'</div>');
 const ink='#1c263a',orange='#ac510c',red='#bc2337',violet='#5934ab',teal='#08756d';
 const xy=[[120,145],[310,145],[500,145],[690,145],[880,145],[205,390],[500,390],[880,390]];
 // Each entry is one directed path, including the part shared with other arrows.
@@ -67,7 +65,7 @@ const meaning=[
 ];
 const lines=(lo,hi)=>'<div class="lines">'+states.slice(lo,hi).map(q=>'<p><b>S'+q+' / '+leds(q)+'</b> '+meaning[q]+'</p>').join('')+'</div>';
 const minText='เริ่มแยก S6 และ S7 ตามไฟ ในกลุ่มไฟดับ ลอง END จะแยก S2 กับ S4 ออกมาได้ จากนั้นลอง DOT แล้ว END เพื่อแยก S1 กับ S3 สุดท้าย DASH, DOT, END ทำให้ S0 เปิด N แต่ S5 ยังไม่เปิดไฟ จึงต้องเก็บครบ 8 สถานะ ใช้ D flip-flop 3 ตัว';
-$('#guide').innerHTML='<article><h3>2.1 &nbsp; ทำไมย่อ OVERLONG เป็น 1xx</h3><p>ถ้ายังกดที่ขอบ 9 ภาคจับเวลาในแบบจำลองส่ง 100 เพราะยังไม่ปล่อยเพื่อรับ DOT หรือ DASH และยังไม่มี END</p><p>ลองป้อน 101, 110 หรือ 111 เพื่อทดสอบ FSM ได้ด้วย ทั้งสี่รหัสมี X2 = 1 เหมือนกัน จึงให้ไป S5 (Trap) ทุกกรณี แม้แต่ 111 ก็ไม่ถือเป็น END เพราะ END ต้องเป็น 011</p>'+lines(0,8)+'</article>'+
+$('#guide').innerHTML='<article><h3>2.1 &nbsp; ทำไมย่อ OVERLONG เป็น 1xx</h3><p>หลังขอบกดที่ 8 ภาคจับเวลาส่ง 100 รอให้ FSM อ่านที่ขอบถัดไป เพราะยังไม่ปล่อยเพื่อรับ DOT หรือ DASH และยังไม่มี END</p><p>ลองป้อน 101, 110 หรือ 111 เพื่อทดสอบ FSM ได้ด้วย ทั้งสี่รหัสมี X2 = 1 เหมือนกัน จึงให้ไป S5 (Trap) ทุกกรณี แม้แต่ 111 ก็ไม่ถือเป็น END เพราะ END ต้องเป็น 011</p>'+lines(0,8)+'</article>'+
  '<article><h3>2.2 &nbsp; นับให้ครบ 8 กรณีต่อวง</h3><p>000, 001, 010, 011 รวม 4 กรณี ส่วน 1xx คลุม 100, 101, 110, 111 อีก 4 กรณี จึงมี 2³ = 8 กรณีต่อวง ทั้งหมด 8 × 8 = 64 คู่ ดูได้ใน <a href="#tab-kmap">State Table</a></p></article>'+
  '<article><h3>2.3 &nbsp; ยุบสถานะได้อีกไหม</h3><p>'+minText+'</p><p>RST_N = 0 กลับ S0 ได้จากทุกวง มีลำดับก่อน X และไม่รวมอยู่ใน 8 รหัส</p></article>';
 let sequence,index,player,selected;
@@ -75,11 +73,14 @@ function pause(){clearInterval(player);player=null;$('#play').textContent='▶ �
 function show(){
   const s=sequence[index], q=s.q;
   $('#snapshot').innerHTML=[['ปุ่ม · หลังขอบ',s.down?'กด '+s.press:'พัก '+s.gap],['X ที่รับ',bits(s.x)+' '+name(s.x)],['Q → D ก่อนขอบ',bits(s.before)+' → '+bits(q)],['หลังขอบ · N,C','S'+q+' / '+leds(q)]].map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('');
+  const binary=n=>n.toString(2).padStart(4,'0');
+  $('#pins').textContent='QD QC QB QA หลังขอบ　•　PRESS '+binary(s.press)+'　•　PAUSE '+binary(s.gap);
   $('#ticks').innerHTML=sequence.map((f,i)=>'<button data-index="'+i+'" class="'+(f.down?'down':'up')+'" aria-pressed="'+(i===index)+'" aria-label="ขอบ '+(i+1)+(f.down?' กด':' ปล่อย')+'">'+(i+1)+'</button>').join('');
   $('#position').textContent='ขอบ '+(index+1)+' / '+sequence.length;
   $('#prev').disabled=index===0;$('#next').disabled=index===sequence.length-1;
-  $('#reason').textContent=s.x>=4?'OVERLONG · ยังกดอยู่ที่ขอบ 9 หรือหลังจากนั้น X2 = 1 เข้า S5 (Trap) ไฟดับทั้งคู่':
-    s.press===8?'ครบ 8 ขอบแล้ว ยังไม่ตัดสิน ปล่อยก่อนขอบหน้าจะได้ DASH ถ้ายังกดที่ขอบหน้าจะเข้า S5':
+  $('#reason').textContent=s.x>=4?(s.down?'รับ OVERLONG จาก QD เดิมที่เป็น 1 · เข้า S5 และค้างตัวนับที่ 1000':'ขอบปล่อยแรกหลัง OVERLONG · QD ยังเป็น 1 ก่อนขอบ จึงเข้า S5 ไม่ส่งสัญลักษณ์ซ้ำ หลังขอบเริ่มนับพักที่ 1'):
+    s.press===8?'หลังขอบกดที่ 8 · QD = X2 เพิ่งขึ้นเป็น 1 ตัวนับหยุดที่ 1000 ขอบนี้รับ WAIT จึงยังอยู่ S'+q+' · ขอบหน้าจะรับ 100 แม้ปล่อยทันที':
+    s.press===7?'ครบ 7 ขอบ (0111) แล้ว QD ยังเป็น 0 ปล่อยได้ DASH กดต่ออีกขอบจะสร้าง X2 = 1':
     s.x===3?'รับ END แล้ว '+(q===6?'ไฟ N ติด':q===7?'ไฟ C ติด':'กลับหรือคงที่ S0'):
     s.gap===8?'พักครบ 8 ขอบ เพิ่งเตรียม 011 ถ้ายังปล่อยที่ขอบหน้า FSM จึงรับ END':
     s.x?'ปล่อยแล้ว รับ '+name(s.x)+' ที่ขอบนี้'+(q===2?' ต้องรอดูว่าจะจบเป็น N หรือไปต่อเป็น C':''):
@@ -88,7 +89,7 @@ function show(){
   if($('#next').disabled)pause();
 }
 function choose(k){
-  pause();selected=k;sequence=demo(k);index=['8','9'].includes(k)?8:0;
+  pause();selected=k;sequence=demo(k);index=['7','8','held'].includes(k)?7:k==='edge'?25:0;
   $$('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===selected));show();
 }
 $$('[data-case]').forEach(b=>b.onclick=()=>choose(b.dataset.case));
@@ -101,14 +102,15 @@ choose('8');
 let historyQ=[initial()],timer,held=false;
 const last=()=>historyQ.at(-1);
 function showSim(){
- const s=last();
+ const s=last();let edgeNumber=0;
  $('#graph').innerHTML=diagram('main',s.before,s.x,s.q);
  const graph=$('#graph');
  if(graph.scrollWidth>graph.clientWidth)graph.scrollLeft=xy[s.q][0]/1025*graph.scrollWidth-graph.clientWidth/2;
  $('#undo').disabled=historyQ.length<2;
- $('#transition').textContent=(s.x===undefined?'เริ่มที่ S'+s.q:'S'+s.before+'  →  '+bits(s.x)+' '+name(s.x)+'  →  S'+s.q)+'　 Q = '+bits(s.q)+'　 LED N,C = '+leds(s.q);
- $('#count').textContent='กด '+s.press+' · พัก '+s.gap+'　'+(s.gap===8?'เตรียม END':'');
- $('#log').innerHTML=historyQ.length===1?'':'<table><thead><tr><th>↑</th><th>ปุ่ม</th><th>Q ก่อน</th><th>X</th><th>D</th><th>Q หลัง</th><th>N,C</th></tr></thead><tbody>'+historyQ.slice(1).map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+(f.down===undefined?'ป้อน X':f.down?'กด':'ปล่อย')+'</td><td>'+bits(f.before)+'</td><td>'+bits(f.x)+' '+name(f.x)+'</td><td>'+bits(f.q)+'</td><td>S'+f.q+'</td><td>'+leds(f.q)+'</td></tr>').reverse().join('')+'</tbody></table>';
+ $('#transition').textContent=(s.asyncReset?'RST_N = 0 · S'+s.before+' → S0 · ตัวนับยังอยู่ที่เดิม':s.x===undefined?'เริ่มที่ S'+s.q:'S'+s.before+'  →  '+bits(s.x)+' '+name(s.x)+'  →  S'+s.q)+'　 Q = '+bits(s.q)+'　 LED N,C = '+leds(s.q);
+ $('#count').textContent='กด '+s.press+' · พัก '+s.gap+'　'+(s.press===8?'QD = 1 · เตรียม 100':s.gap===8?'เตรียม END':'');
+ $('#log').innerHTML=historyQ.length===1?'':'<table><thead><tr><th>↑</th><th>ปุ่ม</th><th>Q ก่อน</th><th>X</th><th>D</th><th>Q หลัง</th><th>N,C</th></tr></thead><tbody>'+historyQ.slice(1).map((f,i)=>f.asyncReset?'<tr><td>RST</td><td>เคลียร์ Q</td><td>'+bits(f.before)+'</td><td>—</td><td>—</td><td>S0</td><td>00</td></tr>':'<tr><td>'+(++edgeNumber)+'</td><td>'+(f.down===undefined?'ป้อน X':f.down?'กด':'ปล่อย')+'</td><td>'+bits(f.before)+'</td><td>'+bits(f.x)+' '+name(f.x)+'</td><td>'+bits(f.q)+'</td><td>S'+f.q+'</td><td>'+leds(f.q)+'</td></tr>').reverse().join('')+'</tbody></table>';
+ window.drawHistory?.(historyQ);
 }
 function stopKey(){clearInterval(timer);timer=null;held=false}
 function reset(q){stopKey();historyQ=[initial(q)];$('#start').value=q;showSim()}
@@ -116,6 +118,9 @@ $('#start').innerHTML=states.map(i=>'<option value="'+i+'">S'+i+'　'+labels[i]+
 $('#start').onchange=e=>reset(+e.target.value);
 $('#undo').onclick=()=>{stopKey();if(historyQ.length>1)historyQ.pop();showSim()};
 $('#reset').onclick=()=>reset(0);
+$('#asyncReset').onclick=()=>{
+ stopKey();const old=last();historyQ.push({...old,before:old.q,q:0,x:undefined,asyncReset:true});showSim()
+};
 $('#symbols').innerHTML=states.map(i=>'<button data-x="'+i+'" class="'+(i>=4?'error':'')+'">'+bits(i)+' '+name(i)+'</button>').join('');
 $$('[data-x]').forEach(b=>b.onclick=()=>{
  stopKey();const x=+b.dataset.x,before=last().q;
@@ -125,6 +130,8 @@ function sample(down){historyQ.push(tick(last(),down));showSim()}
 $('#press').onclick=()=>{stopKey();sample(true)};
 $('#release').onclick=()=>{stopKey();sample(false)};
 const hold=$('#hold');
+window.addEventListener('blur',stopKey);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopKey()});
 function startHold(){if(!held)historyQ[historyQ.length-1]={...last(),gap:0};held=true;if(!timer)timer=setInterval(()=>{
  sample(held);if(!held&&last().x===3)stopKey();
 },250)}
@@ -216,18 +223,19 @@ $('#bigger').onclick=()=>zoom(2);$('#smaller').onclick=()=>zoom(-2);
 function openTab(){
  stopKey();pause();
  const hash=location.hash.slice(1);
- const step=hash==='v14-s2'?2:1;
- const current=$$('.page').find(el=>el.id===hash)?.id||(['v14-s1','v14-s2'].includes(hash)?'tab-video14':'tab-overview');
+ const matched=/^v14-s([1-9]|1[0-4])$/.exec(hash),step=matched?+matched[1]:1;
+ const current=$$('.page').find(el=>el.id===hash)?.id||(matched?'tab-video14':'tab-overview');
  $$('.page').forEach(el=>el.hidden=el.id!==current);
  $$('nav a,#tab-video14 .tools a').forEach(a=>{
  if([current,'v14-s'+step].includes(a.hash.slice(1)))a.setAttribute('aria-current','page');
  else a.removeAttribute('aria-current')
  });
  if(current==='tab-video14'){
- $('#speech').innerHTML='<h2>Step '+step+' · '+(step===1?'Overall System':'State Diagram')+'</h2>'+
+ $('#speech').innerHTML='<h2>Step '+step+' · '+stepTitles[step-1]+'</h2>'+
  chapters[step-1].map(([cue,s],i)=>'<article><h3>'+String(i+1).padStart(2,'0')+'　'+cue+'</h3><p>'+s+'</p></article>').join('')+
- (step===1?'<a href="#v14-s2">ไป Step 2 →</a>':'<a href="#tab-kmap">เปิดตารางสำหรับ Step 3 →</a>');
+ (step<14?'<a href="#v14-s'+(step+1)+'">ไป Step '+(step+1)+' →</a>':'<a href="#tab-overview">กลับไปเริ่มต้น</a>');
  }
+ for(const frame of $$('iframe[data-src]'))if(!frame.closest('.page').hidden&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',openTab);openTab();
@@ -240,10 +248,12 @@ for(const [id,selector] of [['graph','#diagramPaper'],['matrix','#tablePaper']])
 $('#print').innerHTML='<div class="sheet"><div class="paperhead"><strong>Mini Project &nbsp; / &nbsp; LAGUS3</strong><b>04</b></div>'+
  $('.intro').outerHTML+'<div class="legend">'+legend+'</div><h2>State Diagram &nbsp; · &nbsp; S / LED N,C</h2>'+
  diagram('pdf')+'<div class="caption"><span>สีส้มไป S5</span><span>สีแดงรับ END กลับ S0</span><span>เส้นประเริ่มตัวใหม่</span></div>'+
- '<p><b>4 Hz</b> &nbsp; ปล่อยหลัง 1–3 ขอบเป็น DOT หลัง 4–8 ขอบเป็น DASH ค้างถึงขอบ 9 เข้า S5 ทันที<br>พักครบ 8 ขอบเตรียม END รับที่ขอบถัดไปถ้ายังปล่อยอยู่ · RST_N = 0 กลับ S0 จากทุกวง</p>'+
- lines(0,6)+'<div class="stamp">000 รอที่เดิมทุกวง · 1xx = 100, 101, 110, 111 ไป S5 ทุกวง · 8 × 8 = 64 คู่</div><h2>2.3 &nbsp; State minimization</h2><p>'+minText+'</p></div>'+
+ '<p><b>4 Hz</b> &nbsp; ปล่อยหลัง 1–3 ขอบเป็น DOT หลัง 4–7 เป็น DASH ขอบ 8 ยก QD ขอบถัดไปเข้า S5<br>พักครบ 8 ขอบเตรียม END รับที่ขอบถัดไปถ้ายังปล่อยอยู่ · RST_N = 0 กลับ S0 จากทุกวง</p>'+
+ lines(0,6)+'<div class="stamp">OVERLONG = PRESS ≥ 8 CLK↑ @ 4 Hz (ราว 1.75–2.00 s) · 1xx → S5 ทุกวง · 8 × 8 = 64 คู่</div><h2>2.3 &nbsp; State minimization</h2><p>'+minText+'</p></div>'+
  '<div class="sheet"><div class="paperhead"><strong>State Table</strong><b>05</b></div>'+lines(6,8)+
  '<h2>Present State Q &nbsp; → &nbsp; Next State D</h2>'+matrix([0,1,2,3,4],true)+$('#tablePaper .caption').outerHTML+
  '<p>ไฟ N/C อ่านจาก Q ปัจจุบัน ส่วน D จะกลายเป็น Q ที่ขอบขึ้นถัดไปเมื่อ RST_N = 1<br>1xx คือ OVERLONG รวม 4 ค่าอินพุต ทุกช่องให้ D = 101 ซึ่งเป็นรหัสของ S5 (Trap)</p>'+
  '<h2>Boolean &nbsp; · &nbsp; จากช่องที่ไฮไลต์</h2><p>'+help+'</p>'+formulas+
  '<div class="stamp">ตัวอย่าง S2 รับ 011 จึงได้ D = 110 ตอนนี้ไฟยังเป็น 00 หลังขอบขึ้นจึงเข้า S6 แล้วเปิดไฟ N<br>ถ้า S2 รับ 1xx ได้ D = 101 หลังขอบขึ้นเข้า S5 ไฟทั้งคู่ดับ</div></div>';
+
+if(location.protocol==="file:") document.querySelector('.actions a[href="../#tab-overview"]').href="https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/#tab-overview";

@@ -9,22 +9,22 @@ const Morse = (() => {
   const leds = q => q===6?'10':q===7?'01':'00';
   const next = (q,x) => x & 4 ? 5 : normal[q][x];
   const initial = (q=0) => ({q,press:0,gap:0});
-  function tick({q,press,gap},down) {
-    // The ninth held edge must sample X2=1. A release after eight
-    // must still be decoded as DASH, so qualify count 8 with down.
-    const x = down ? (press>=8?4:0)
-      : press>=9 ? 0 : press>=4 ? 2 : press ? 1 : gap>=8 ? 3 : 0;
-    return {before:q,x,down,q:next(q,x),
-      press:down?Math.min(9,press+1):0,gap:down?0:Math.min(8,gap+1)};
+  function tick({q,press,gap},down,rst=1) {
+    // QD reflects the count before this rising edge, including the first release.
+    if (!rst) q=0;
+    const overlong = press===8;
+    const x = overlong ? 4 : down ? 0 : press>=4 ? 2 : press ? 1 : gap>=8 ? 3 : 0;
+    return {before:q,x,down,q:rst?next(q,x):0,
+      press:down?Math.min(8,press+1):0,gap:down?0:Math.min(8,gap+1)};
   }
   function run(samples,q=0) {
     let state=initial(q);
     return samples.map(down => (state=tick(state,down)));
   }
   const examples = {
-    '8': [8,-10], '9':[10,-10], N:[4,-2,2,-10], C:[4,-2,2,-2,4,-2,2,-10],
+    '7': [7,-10], '8':[8,-10], N:[4,-2,2,-10], C:[4,-2,2,-2,4,-2,2,-10],
     K:[4,-2,2,-2,4,-10], extra:[4,-2,2,-2,4,-2,2,-2,2,-10],
-    clear:[4,-2,2,-10,9,-10,4,-2,2,-10]
+    held:[16,-10], edge:[4,-2,2,-10,8,-10], clear:[4,-2,2,-10,10,-10,4,-2,2,-10]
   };
   function demo(key) {
     return run(examples[key].flatMap(n=>Array(Math.abs(n)).fill(n>0)));
