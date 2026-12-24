@@ -20,7 +20,7 @@
  const address=(t,withID=true)=>{
   if(!t.leg)return '';
   const hash=encodeURIComponent(t.chip.id+' '+t.leg.label);
-  return `<a href="eight.html#${hash}" class="q-dip" target="_blank" rel="noopener" title="เปิดผังบอร์ดที่ ${t.chip.id} ขา ${t.leg.label} · ${t.leg.hole}">${withID?t.chip.id+' ':''}ขา ${t.leg.label} · ${t.leg.hole} ↗</a>`
+  return `<a href="eight.html?rev=x2-board-2412d#${hash}" class="q-dip" target="_blank" rel="noopener" title="เปิดผังบอร์ดที่ ${t.chip.id} ขา ${t.leg.label} · ${t.leg.hole}">${withID?t.chip.id+' ':''}ขา ${t.leg.label} · ${t.leg.hole} ↗</a>`
  };
  const lineColor=n=>['S6','STATE_DECODER.Y6N'].includes(n.name)?'ledn':['S7','STATE_DECODER.Y7N'].includes(n.name)?'ledc':['X2','PULSE','NOT_PRESS_QD'].includes(n.name)?'timed':'';
  function partColor(p){
@@ -266,7 +266,7 @@ const landmarkGroups={
   const context=mode==='safe'?'<div class="q-guide">ตามสองทางจาก QD ของ PRESS_COUNT<br>เส้นตรง '+wireButton('X2')+' เข้า OR ของ D0 และ D2 ส่วนเส้นที่กลับขั้ว '+wireButton('NOT_PRESS_QD')+' เข้า AND ของ D1 พอ X2 = 1 จึงได้ D = 101</div>':'';
   const pinTop=at?`<div class="q-activepin"><div><b>${at.id}</b> ${bit(at.net)}</div>
     <p>${role(at)}${at.net.segments.length?'':' · ขาออกนี้ไม่ได้ต่อสาย'}</p>${address(at)}</div>`:'';
-  const mapButton=physical?`<a class="q-boardref" href="eight.html#${encodeURIComponent(physical.chip.id+' '+(at?.leg||p.outs.find(t=>t.leg&&t.net.segments.length)?.leg||physical.leg).label)}" target="_blank" rel="noopener">${physical.chip.id} · ${physical.chip.label} ↗</a>`:'';
+  const mapButton=physical?`<a class="q-boardref" href="eight.html?rev=x2-board-2412d#${encodeURIComponent(physical.chip.id+' '+(at?.leg||p.outs.find(t=>t.leg&&t.net.segments.length)?.leg||physical.leg).label)}" target="_blank" rel="noopener">${physical.chip.id} · ${physical.chip.label} ↗</a>`:'';
   // Keep the pin buttons in the same panel as the source, so an off-screen net is still navigable.
   $('gateInfo').innerHTML=`<div class="q-tags"><span>${p.group}</span>${mapButton}</div>
    <div class="q-head"><h2>${p.id}</h2><code>${p.type}</code></div>

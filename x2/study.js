@@ -119,13 +119,13 @@ append('tab-woner',`<article class="study"><small>04　/　QUARTUS 19.1</small><
 <p>เลือกชื่อสัญญาณเพื่อเลื่อนไปยังตัวที่สร้างสัญญาณนั้นในแผนผังด้านบน ชื่อขาในสัญลักษณ์ Quartus อาจเรียงต่างจากไอซีจริง ใช้เลขในตารางเมื่อต่อ DIP</p>
 ${table(['สัญญาณ','สัญลักษณ์ใน BDF','IC บนบอร์ด','สิ่งที่ต้องดู'],signalList.map(([n,part,id,tip])=>[signalLinks(n,part),part,id,tip]))}
 ${fold('ดูภาพซูมที่ดึงจากไฟล์ BDF นี้',[['counter','QD ก่อนเข้า NOT และทางป้อนกลับ'],['timing-block','7474, 74161 และ AND3 ที่รับการปล่อย'],['next-state','เกตเพิ่มที่ D0, D1, D2']].map(([id,cap])=>`<p>${cap}</p><a href="${id}.png?rev=round2-a716c252"><img loading="lazy" class="panel-image" src="${id}.png?rev=round2-a716c252" alt="${cap}"></a>`).join(''))}
-${fold('ลองทำใน Quartus ตามลำดับนี้',`<ol><li>แตกไฟล์ Quartus ทั้งชุดลงโฟลเดอร์ใหม่ เปิด LAGUS3.qpf แล้วเปิด LAGUS3.bdf ซึ่งเป็นวงจรหลัก</li><li>สาธิตในสำเนา เริ่มจาก X1 และ X0 สร้าง IN_010 ด้วย X1 AND ¬X0 ไล่เข้า B0.IN3 แล้วต่อ OR2 ชื่อ D0 ส่งขา OUT ไปที่ 1D ของ 74175 วางด้วย Symbol Tool และลาก Orthogonal Node Line ให้ปลายชนขาจริง ตรวจจุดแยกที่มี junction</li><li>เปิด Processing → Start Compilation ดูว่าเลือก LAGUS3 เป็น top-level และไม่มี error เปิด Waveform.vwf เทียบกับกราฟในแท็บ 6</li><li>หากต้องการรันผลซ้ำ ใช้ PowerShell ที่รากโปรเจกต์ เรียก <code>./verification/run.ps1 -Compile</code> แล้ว <code>./verification/simulate.ps1</code> เมื่อติดตั้ง Quartus 19.1 Lite, ModelSim ASE และ Python 3 ตามคู่มือ การรันจะสร้างไฟล์ผลจำลองในสำเนานั้น</li></ol><p>RTL และ testbench ในแท็บ 5 มีไว้ตรวจเทียบ วงจรส่งตาม Step 6 ใช้ schematic ใน BDF และใช้ 74138 เป็น Decoder เท่านั้น</p>`)}
+${fold('ลองทำใน Quartus ตามลำดับนี้',`<ol><li>แตกไฟล์ Quartus ทั้งชุดลงโฟลเดอร์ใหม่ เปิด LAGUS3.qpf แล้วเปิด LAGUS3.bdf ซึ่งเป็นวงจรหลัก</li><li>สาธิตในสำเนา เริ่มจาก X1 และ X0 สร้าง IN_010 ด้วย X1 AND ¬X0 ไล่เข้า B0.IN3 แล้วต่อ OR2 ชื่อ D0 ออกขาทดสอบ D0 ก่อน ใน Step 6–7 ป้อน Q กับ X เอง พอถึง Step 8 จึงต่อ D0.OUT ไป 1D ของ 74175 และป้อน Q กลับ วางด้วย Symbol Tool และลาก Orthogonal Node Line ให้ปลายชนขาจริง ตรวจจุดแยกที่มี junction</li><li>เปิด Processing → Start Compilation ดูว่าเลือก LAGUS3 เป็น top-level และไม่มี error เปิด Waveform.vwf เทียบกับกราฟในแท็บ 6</li><li>หากต้องการรันผลซ้ำ ใช้ PowerShell ที่รากโปรเจกต์ เรียก <code>./verification/run.ps1 -Compile</code> แล้ว <code>./verification/simulate.ps1</code> เมื่อติดตั้ง Quartus 19.1 Lite, ModelSim ASE และ Python 3 ตามคู่มือ การรันจะสร้างไฟล์ผลจำลองในสำเนานั้น</li></ol><p>RTL และ testbench ในแท็บ 5 มีไว้ตรวจเทียบ วงจรส่งตาม Step 6 ใช้ schematic ใน BDF และใช้ 74138 เป็น Decoder เท่านั้น</p>`)}
 ${fold('เทียบกับภาพลายมือรุ่นก่อน หน้า 4–7',`<p>สี่ภาพนี้เก็บไว้ให้เทียบวิธีวาดของเดิม ใช้ตารางสามบิตในแท็บ 3 กับไฟล์ PDF ของ X2 เมื่อลงรายละเอียดรุ่นปัจจุบัน</p><div class="sheets">${[4,5,6,7].map(n=>`<a href="archive/notes-page-${n}.jpg"><img src="archive/notes-page-${n}.jpg" loading="lazy" alt="ต้นฉบับลายมือหน้า ${n}">หน้า ${n}</a>`).join('')}</div>`)}
 </article>`);
 const icById=id=>records.ic.find(z=>z.id===id);
 const dip=id=>{
  const z=icById(id),mid=z.pins.length/2;
- return `<div class="package"><strong>${z.id} · ${z.label}</strong><div class="dip"><div>${z.pins.slice(0,mid).map(t=>`<a href="eight.html#${id}%20${t.label}">${t.net}<b>${t.label}</b></a>`).join('')}</div><div>${z.pins.slice(mid).reverse().map(t=>`<a href="eight.html#${id}%20${t.label}"><b>${t.label}</b>${t.net}</a>`).join('')}</div></div><p>${z.role} · รอยบากด้านบน</p></div>`
+ return `<div class="package"><strong>${z.id} · ${z.label}</strong><div class="dip"><div>${z.pins.slice(0,mid).map(t=>`<a href="eight.html?rev=x2-board-2412d#${id}%20${t.label}">${t.net}<b>${t.label}</b></a>`).join('')}</div><div>${z.pins.slice(mid).reverse().map(t=>`<a href="eight.html?rev=x2-board-2412d#${id}%20${t.label}"><b>${t.label}</b>${t.net}</a>`).join('')}</div></div><p>${z.role} · รอยบากด้านบน</p></div>`
 };
 append('tab-hw',`<article class="study">
 <h2>อ่านขา IC จากด้านบน</h2>
@@ -133,7 +133,7 @@ append('tab-hw',`<article class="study">
 <div class="tools"><label>เลือกตำแหน่ง <select id="pickPart">${records.ic.map(z=>`<option value="${z.id}">${z.id} · ${z.label}</option>`).join('')}</select></label>${link('QD-pins.csv','↓ รายการทุกขา')}</div>
 <div class="pair-grid"><div id="partPicture"></div><div id="partTable"></div></div>
 ${fold('เหตุผลที่ AND3 ตัวเดียวทำได้สามหน้าที่',table(['ขาเข้า L3-U2','ขาออก','เหตุผล'],[['9 · PREV, 10 · ¬M, 11 · ¬X2','8 · PULSE','ต้องเพิ่งปล่อย และยังนับไม่ถึง 8'],['1 · PULSE, 2 · ¬QC, 13 · VCC','12 · DOT_VALID','ขาที่ผูก 1 ไม่เปลี่ยนค่าของอีกสองอินพุต'],['3 · VCC, 4 · PULSE, 5 · QC','6 · DASH_VALID','เมื่อ QC = 1 และมี PULSE เท่านั้นจึงเป็นขีด']])+'<p>ขา 7 ลง GND ขา 14 ต่อ VCC ถ้าใช้ 74LS08 ที่ตำแหน่งนี้ ขา 3 จะเป็นขาออก ห้ามเดินสายใหม่โดยยังใส่ชิปเดิมอยู่ ดู '+link('https://www.ti.com/lit/ds/symlink/sn74ls11.pdf','ผังขา 74LS11 ของ TI')+'</p>')}
-${fold('ไฟ LED ที่ Active Low กับค่าในตาราง',`<p>เมื่อ Q = 110, 74138 ขา 9 (Y6N) เป็น 0 กระแสไหลจาก +5 V ผ่าน 1.5 kΩ เข้าขา A ของ N ออกจาก K ไปที่ขา 9 ส่วน C ใช้ Y7N ขา 7 เมื่อ Q = 111 ในตารางเขียน LED = 1 เมื่อดวงนั้นสว่าง ดังนั้น LED_N = ¬Y6N และ LED_C = ¬Y7N</p><p>ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls138.pdf','การเลือกเอาต์พุตของ 74LS138')} และ ${link('eight.html#W268','W268 ไป N')} หรือ ${link('eight.html#W270','W270 ไป C')}</p>`)}
+${fold('ไฟ LED ที่ Active Low กับค่าในตาราง',`<p>เมื่อ Q = 110, 74138 ขา 9 (Y6N) เป็น 0 กระแสไหลจาก +5 V ผ่าน 1.5 kΩ เข้าขา A ของ N ออกจาก K ไปที่ขา 9 ส่วน C ใช้ Y7N ขา 7 เมื่อ Q = 111 ในตารางเขียน LED = 1 เมื่อดวงนั้นสว่าง ดังนั้น LED_N = ¬Y6N และ LED_C = ¬Y7N</p><p>ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls138.pdf','การเลือกเอาต์พุตของ 74LS138')} และ ${link('eight.html?rev=x2-board-2412d#W268','W268 ไป N')} หรือ ${link('eight.html?rev=x2-board-2412d#W270','W270 ไป C')}</p>`)}
 ${fold('การต่อจริงและเงื่อนไขทดสอบ',`<p>PA8 ต่อผ่าน W138 จาก Blue Pill สร้างขอบขึ้น 4 Hz ให้ L1-U2 ขา 3, L1-U3 ขา 9 และ L2-U1 กับ L3-U1 ขา 2 ใช้ GND ร่วมและจ่าย 5 V ให้ LS ส่วน PA8 เป็นสัญญาณ 3.3 V ตรวจระดับสูงอย่างน้อย 2.0 V และต่ำไม่เกิน 0.8 V ที่ขารับ LS ทุกจุด พร้อมดูว่าขอบสะอาดที่บอร์ดจริง ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf','74LS161A')} · ${link('https://www.ti.com/lit/ds/symlink/sn74ls74a.pdf','74LS74A')} · ${link('https://www.ti.com/lit/ds/symlink/sn74ls175.pdf','74LS175')}</p><p>หลังแฟลชให้ถอดคอมพิวเตอร์และ ST-LINK ใช้หัวชาร์จ 5 V แหล่งเดียว วัดรางขณะมีโหลด พิจารณาเพิ่มเซรามิก 100 nF ใกล้ขาไฟไอซีหากประกอบจริง ผังหลักมี 100 nF ที่ปุ่มกับ 100 µF ที่ไฟเข้า จึงควรตรวจสัญญาณรบกวนใกล้ไอซีที่อยู่ไกลด้วย</p>`)}
 </article>`);
 get('pickPart').onchange=()=>{const id=get('pickPart').value;get('partPicture').innerHTML=dip(id);get('partTable').innerHTML=table(['ขา','รูเสียบ','เน็ต'],icById(id).pins.map(t=>[t.label,t.hole,t.net]))};
@@ -175,20 +175,20 @@ let qi=0;
 function question(n){qi=n%exercises.length;get('whichQ').textContent=(qi+1)+' / '+exercises.length;get('quizPrompt').textContent=exercises[qi][0];get('quizA').textContent=exercises[qi][1];get('quizA').hidden=true;get('revealQ').textContent='เปิดแนวตอบ'}
 get('revealQ').onclick=()=>{get('quizA').hidden=!get('quizA').hidden;get('revealQ').textContent=get('quizA').hidden?'เปิดแนวตอบ':'ปิดแนวตอบ'};
 get('anotherQ').onclick=()=>question(qi+1);get('randomQ').onclick=()=>question(qi+1+Math.floor(Math.random()*(exercises.length-1)));question(0);
-const wire=(id,text=id)=>link('eight.html#'+id,text);
+const wire=(id,text=id)=>link('eight.html?rev=x2-board-2412d#'+id,text);
 append('tab-breadboard',`<article class="study"><small>08　/　ตรวจผังก่อนตัด</small><h2>จาก L3-U1 ไปยังสัญญาณ X2</h2>
 <p>ดู ${wire('W168','W168 จาก QD')} ก่อน แล้วแยกเป็นสองทาง ทางตรงผ่าน ${wire('W205')} และ ${wire('W184')} ให้ D2 กับ D0 เป็น 1 ทางกลับด้านผ่าน ${wire('W81')}, ${wire('W79')}, ${wire('W77')} และ ${wire('W139')} เพื่อหยุด PRESS ปิด PULSE และบังคับ D1 เป็น 0</p>
-<div class="tools">${wire('changes','เทียบกับเว็บหลัก')}${wire('shopping','รายการซื้อ')}${wire('assembly','ขาไอซีทุกตัว')}${wire('cut-choices','เลือกจัมเปอร์ราง')}${wire('commission','เช็กก่อนจ่ายไฟ')}${link('QD-endpoints.json','ผลตรวจปลายสาย')}</div>
+<div class="tools">${wire('changes','เทียบกับเว็บหลัก 59 เส้น')}${wire('x2-route-changes','เทียบ X2 รุ่นก่อน 27 เส้น')}${wire('render-set','ภาพ Blender')}${wire('field-notes','เช็กขาไฟและสัญญาณ')}${wire('shopping','รายการซื้อ')}${wire('assembly','ขาไอซีทุกตัว')}${wire('cut-choices','เลือกจัมเปอร์ราง')}${wire('commission','เช็กก่อนจ่ายไฟ')}${link('QD-endpoints.json?rev=x2-board-2412d','ผลตรวจปลายสาย')}</div>
 ${table(['สิ่งที่นับ','ผัง X2 · รางแยกกลาง'],[
 ['สายแข็ง + สายลอย','266 + 5 = 271 เส้น มี 81 เส้นแข็งที่เชื่อมคนละแผ่น'],
 ['ความยาวตามใบตัด',records.cut.toLocaleString('en-US')+' มม. รวมเผื่อปลายข้างละ 6 มม. ก่อนเผื่อการทดลองดัด'],
-['กรณีรางถึงกันครบ','จัมเปอร์กลางราง 17 เส้นเลือกตามผลวัดได้ ถ้าต่อถึงกันทั้งหมดจะเหลือสายแข็ง 249 เส้น'],
-['หลบตัวถัง','ตรวจ 1,524 ท่อนกับไอซี 24 ตัว สายแข็งสูงสุดที่แกน 4 มม. ระยะระหว่างแกนใกล้สุด 1.6 มม. ใช้ฉนวนเส้นผ่านศูนย์กลาง 1.3 มม. ในโมเดล'],
-['ลำดับเสียบ','8 คู่มีช่วงซ้อนแนวในภาพบน รวมจุดตัดและช่วงซ้อนแล้ว 286 คู่ อยู่ต่างระดับ ไม่มีวงบังคับให้ย้อนสอดถ้าวางตามลำดับ'],
-['การเชื่อมต่อ','542 ปลายสาย เทียบสถานะ register กับ BDF 5,184 ชุด ตรวจผลกับ VCD 778 จุดเวลา']
+['กรณีรางถึงกันครบ','วัดจัมเปอร์กลางราง 17 จุด ถ้าต่อถึงกันทั้งหมดจะเหลือสายแข็ง 249 เส้น รวม 16,566.88 มม.'],
+['หลบตัวถัง','ตรวจ 1,490 ท่อนกับไอซี 24 ตัว สายแข็งสูงสุดที่แกน 4 มม. ระยะระหว่างแกนใกล้สุด 1.6 มม. ใช้ฉนวนเส้นผ่านศูนย์กลาง 1.3 มม. ในโมเดล'],
+['ลำดับเสียบ','8 คู่มีช่วงซ้อนแนวในภาพบน รวมจุดตัดและช่วงซ้อนแล้ว 273 คู่ อยู่ต่างระดับ ไม่มีวงบังคับให้ย้อนสอดถ้าวางตามลำดับ'],
+['การเชื่อมต่อ','542 ปลายสาย เทียบสถานะ register กับ BDF 5,184 ชุด ตรวจผลกับ VCD 778 จุดเวลา และเทียบผล ModelSim ที่ขอบขึ้น 16,567 ขอบ']
 ])}
 ${fold('สายที่แกนขึ้นถึง 4 มม. · '+records.high.length+' เส้น','<div class="tools">'+records.high.map(n=>wire(n)).join('')+'</div>')}
-<p>ลองดัดจัมเปอร์สั้น สายออกข้างไอซี และสายข้ามรอยต่ออย่างละเส้นด้วยสายจริงก่อนตัดทั้งชุด ระยะปอกและโค้งต้องวัดกับบอร์ดของคุณ สายลอยของ STM32 และ USB แยกไว้จากใบตัด</p></article>`);
+<p>ก่อนตัด W222 ลองวาง C-IN 100 µF ที่ L1 โดยยกก้นตัวถังราว 3 มม. ให้ขั้ว + เข้า top+6 และขั้ว − เข้า top-6 จากนั้นลองดัดจัมเปอร์สั้น สายออกข้างไอซี และสายข้ามรอยต่ออย่างละเส้นด้วยสายจริงก่อนตัดทั้งชุด ระยะปอกและโค้งต้องวัดกับบอร์ดของคุณ สายลอยของ STM32 และ USB แยกไว้จากใบตัด</p></article>`);
 
 
 const demoSteps=[
@@ -201,15 +201,15 @@ const demoSteps=[
  ['ป้อน Q กับ X แยกกัน ลองต่อผิดสองจุดแล้วไล่หาต้นเหตุ','#tab-hw'],
  ['เพิ่ม 74175 ดู D ก่อนขอบและ Q หลังขอบทุกครั้ง','#tab-timing'],
  ['ชี้ทาง Y6N, Y7N ไป LED แล้วทดสอบแยก S6 กับ S7','#tab-breadboard'],
- ['อาจารย์ยกเลิกการทดสอบความถี่สูง ข้ามไป Step 11 ได้','#v14-s11'],
+ ['เก็บเลขบท 10 ไว้บน YouTube พูดแจ้งยกเลิก แล้วปูเข้ารหัสถูก','#v14-s11'],
  ['แสดงผลรหัสรายตัวและการค้างไฟ ใช้กราฟ C ต่อด้วย N','#tab-timing'],
  ['แยกรหัสผิด จบก่อน เกินความยาว และกดค้าง','#tab-timing'],
  ['แสดงผลตั้งแต่ A ถึง Z แบบไม่รีเซ็ตระหว่างตัว','#tab-timing'],
- ['ชี้จุดวัด RAW และสัญญาณหลัง Schmitt แล้วใส่ค่าที่เห็นจริง','#tab-breadboard']
+ ['เทียบผลพัลส์จำลอง 3 แบบ แล้ววัดขา 1 กับ 4 ของ L1-U1 บนบอร์ดจริง','X2-proof.html?rev=x2-board-2412d#button-test']
 ];
 function stepNote(){
  const n=+(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1),entry=demoSteps[n-1]||demoSteps[0];
- get('stepPlan').innerHTML=`<div class="between"><span>${entry[0]}</span><a href="${entry[1]}">${n===10?'ข้ามขั้นนี้':'เปิดหน้าประกอบ'} ↗</a></div>`
+ get('stepPlan').innerHTML=`<div class="between"><span>${entry[0]}</span><a href="${entry[1]}">${n===10?'ไป Step 11':'เปิดหน้าประกอบ'} ↗</a></div>`
 }
 stepNote();window.addEventListener('hashchange',stepNote);
 })();

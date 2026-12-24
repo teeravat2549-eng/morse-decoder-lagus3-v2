@@ -42,7 +42,7 @@ const home=process.argv[2]||require('url').pathToFileURL(process.cwd()+'/').href
       }
       return {matched:used.size,segments:total,maxDeltaMm:err,missing};
     });
-    console.log('3D WebGL',results);assert.equal(results.matched,271);assert.equal(results.segments,1524);
+    console.log('3D WebGL',results);assert.equal(results.matched,271);assert.equal(results.segments,1490);
     await p.locator('#angles button').first().click();
     await p.locator('#assembly a[href="#L3-U2%208"]').evaluate(e=>e.click());
     assert.match(await p.innerText('#wire-inspector'),/MORSE_PREV ∧ NOT_MORSE ∧ NOT_PRESS_QD/);
@@ -55,7 +55,7 @@ const home=process.argv[2]||require('url').pathToFileURL(process.cwd()+'/').href
       }
       return ids.size;
     });
-    console.log('PULSE & changed wires',links);assert.equal(links,38);
+    console.log('PULSE & changed wires',links);assert.equal(links,59);
     await p.locator('[data-studio=sim]').click();
     await p.selectOption('#scenario','eight');
     const scrub=n=>p.locator('#scrub').evaluate((el,n)=>{el.value=n;el.dispatchEvent(new Event('input'))},n);

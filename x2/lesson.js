@@ -217,15 +217,67 @@ traceFrame.addEventListener('load',()=>viewAt(requestedTime));
 el('edgeChoices').onclick=e=>{if(e.target.dataset.edge!==undefined)edgePair(+e.target.dataset.edge)};
 el('edgeMove').onclick=e=>{if(e.target.dataset.waveNs!==undefined){viewAt(+e.target.dataset.waveNs);traceFrame.scrollIntoView({block:'nearest'})}};
 edgePair(VCD_EDGES.findIndex(a=>a[0]===24550));
+window.CLEAR_SAMPLES=[[2600, 0, 0, 0, 1, 0, 7, 3], [2650, 1, 0, 0, 1, 0, 7, 3], [2700, 0, 1, 0, 1, 0, 7, 0], [2750, 1, 1, 0, 1, 0, 7, 0], [2800, 0, 1, 0, 1, 0, 7, 0], [2850, 1, 1, 0, 1, 0, 7, 0], [2900, 0, 1, 0, 1, 0, 7, 0], [2950, 1, 1, 0, 1, 0, 7, 0], [3000, 0, 1, 0, 1, 0, 7, 0], [3050, 1, 1, 0, 1, 0, 7, 0], [3100, 0, 0, 1, 1, 0, 7, 2], [3150, 1, 0, 0, 0, 0, 1, 0], [3200, 0, 1, 0, 0, 0, 1, 0]];
+// Short window of trace.csv. The three cursors are real transition times, not wall time.
+const clearTimes=[2700,3100,3150];
+const clearLabels=['เริ่มกด','ปล่อยปุ่ม','รับ DASH'];
+const clearNotes=[
+ 'M ขึ้นเป็น 1 ก่อนขอบกดแรก ถึงจะเริ่มส่ง N แล้ว ไฟ C ยังค้างอยู่ที่ S7',
+ 'นับได้ 4 ขอบแล้วปล่อย จึงมี PULSE และ X = 010 รอให้ฟลิปฟลอปรับค่า ไฟ C ยังติด',
+ 'ก่อนขอบ X = 010 หลังขอบ Q เปลี่ยนเป็น S1 ไฟ C ดับ และ X กลับเป็น 000 จึงเห็น WAIT ที่ตำแหน่งนี้'
+];
+function clearGraph(id,withCursor=false){
+ const rows=window.CLEAR_SAMPLES;
+ const labels=['CLK','Morse_In','PULSE','LED_C','LED_N'];
+ const color=['#55728b','#096976','#8a3e9a','#155bbd','#157149'];
+ const x=ns=>105+(ns-2600)*.94;
+ const plot=labels.map((name,r)=>{
+    const y=25+36*r;
+    let last=-1,d='';
+    for(const row of rows){
+      const v=row[1+r];
+      if(last!==v){d+=(d?'H'+x(row[0])+'V':'M'+x(row[0])+' ')+(y+17*(1-v));last=v}
+    }
+    return '<text x="5" y="'+(y+15)+'">'+name+'</text><path d="M105 '+(y+17)+' H669" stroke="#dce7eb" stroke-dasharray="4 6"/><path data-signal="'+name+'" d="'+d+'H669" stroke="'+color[r]+'" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+ }).join('');
+ const guides=clearTimes.map((ns,i)=>'<g data-tick="'+ns+'"><path d="M'+x(ns)+' 17V195" stroke="#96aeb6" stroke-dasharray="4 4"/><text x="'+x(ns)+'" y="214" text-anchor="middle">'+(i+1)+'</text></g>').join('');
+ const panel=document.createElement('article');
+ panel.className='lesson panel ac-example';
+ panel.setAttribute('aria-label','เทียบจังหวะ Auto-Clear เมื่อส่ง C ต่อด้วย N');
+ panel.innerHTML=`<div class="ac-top"><div><small>MODELSIM　/　C → N</small><h2>ไฟ C ดับตรงขอบไหน</h2></div>
+   <a href="${withCursor?'trace.csv':'#tab-timing'}">${withCursor?'ดูข้อมูล trace.csv ↓':'เปิด Waveform ↗'}</a></div>
+   <div class="ac-body">
+    <svg viewBox="0 0 684 222" role="img" aria-label="กราฟ 2600 ถึง 3200 นาโนวินาที เมื่อกดตอน 2700 และปล่อยตอน 3100 ไฟ C ยังติด ดับเมื่อรับ DASH ที่ 3150">
+     <rect x="199" y="14" width="376" height="181" rx="5" fill="#e7f6f1"/>${plot}${guides}<path class="ac-needle" d="M0 13V196" stroke="#ae4223" stroke-width="3"/></svg>
+    <div class="ac-control">${clearTimes.map((ns,i)=>'<button data-ns="'+ns+'"><span>'+(i+1)+' · '+clearLabels[i]+'</span><b>'+ns.toLocaleString('en-US')+' ns</b></button>').join('')}</div>
+   </div>
+   <output aria-live="polite"></output>
+   <p class="proof-foot">Auto-Clear ใน Round 2 อิงขอบรับสัญลักษณ์แรกหลังปล่อย ไฟอ่านจาก Q · NC เรียง N แล้ว C · กราฟนี้ใช้คาบ 100 ns ส่วน PA8 ที่ 4 Hz มีคาบ 250 ms</p>`;
+ const target=el(id);
+ if(withCursor)el('edgePanel').before(panel);
+ else target.querySelector('.round-intro').after(panel);
+ function update(i,send){
+   const ns=clearTimes[i],row=rows.find(r=>r[0]===ns),[t,clk,m,pulse,c,n,q,xv]=row;
+   panel.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+   panel.querySelectorAll('[data-tick]').forEach((g,k)=>g.classList.toggle('now',i===k));
+   panel.querySelector('.ac-needle').setAttribute('transform','translate('+x(t)+' 0)');
+   panel.querySelector('output').innerHTML='<b>'+t.toLocaleString('en-US')+' ns　X '+bit(xv)+'　S'+q+'　NC '+n+c+'</b><span>'+clearNotes[i]+'</span>';
+   if(send&&withCursor){edgePair(VCD_EDGES.findIndex(a=>a[0]===3150),false);viewAt(ns)}
+ }
+ panel.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>update(i,true)));
+ update(0,false);
+}
+clearGraph('tab-overview');
+clearGraph('tab-timing',true);
 el('quizStudy').insertAdjacentHTML('beforebegin',`<div class="lesson" id="reviewMore"><h2>ตอบโดยชี้หลักฐาน</h2>
  ${[
  ['ทำไมใช้ 3 บิตทั้งที่มีปุ่มเดียว','ผมต้องแยกห้าเหตุการณ์ สองบิตมีได้สี่รหัส ผมเลยใช้ QD ที่ขึ้นตอนครบแปดขอบเป็นบิตเพิ่ม ลองชี้ทาง QD ก่อนเข้า NOT และทางป้อนกลับ ENP กับ ENT','tab-overview'],
  ['ลืมคูณ ¬X2 ที่ D1 จะผิดกรณีไหน','ผมลอง S2 รับ 100 ถ้าตัด AND ทิ้ง B1 ยังเป็น 1 จากทางรอ ทำให้ D เป็น 111 แทน 101 ลองสลับ X2 ที่ S2 ระหว่าง 000 กับ 100','tab-hw'],
  ['ทำไม K-map เขียนคนละรูปกับที่ต่อจริง','ผมอ่านจากตารางชุดเดียวกัน บนกระดาษผมจับกลุ่มให้เหลือ SOP สั้น บนบอร์ดมี 74138 ถอด S อยู่แล้ว ผมเลยใช้ S ซ้ำ ตรวจค่าครบ 64 คู่ได้เท่ากัน','tab-kmap'],
  ['ปล่อยก่อนขอบถัดไปทำไมยังเข้า Trap','ผมใช้ M บวก PREV คุมขาล้าง PRESS จึงเก็บ QD ไว้ถึงขอบรับค่า ลองหยุดกราฟที่ 24,549 ns แล้วเทียบกับ 24,550 ns','tab-timing'],
- ['ทำไมเห็นไฟเดิมตอนเริ่มกด','ไฟผูกกับ Q ตอนเพิ่งกด Q ยังไม่เปลี่ยน ผมต้องรอรับจุดหรือขีดหลังปล่อย หรือรับ OVERLONG ถ้ากดค้าง เลยไม่มีเส้นตรงจากปุ่มไปล้างไฟ','tab-sim']
+ ['ทำไมเห็นไฟเดิมตอนเริ่มกด','ไฟผูกกับ Q ตอนเพิ่งกด Q ยังไม่เปลี่ยน ผมต้องรอรับจุดหรือขีดหลังปล่อย หรือรับ OVERLONG ถ้ากดค้าง ในกราฟ C ต่อ N ให้เทียบ 2,700 เริ่มกด · 3,100 ปล่อย · 3,150 ns รับ DASH','tab-timing']
  ].map(([q,a,h])=>`<details><summary>${q}</summary><p>${a}</p><a href="#${h}">ดูหลักฐาน ↗</a></details>`).join('')}</div>`);
-el('tab-breadboard').querySelector('iframe').insertAdjacentHTML('beforebegin',`<details class="lesson"><summary>ก่อนปรับผังรอบต่อไป ให้ลอง 4 จุดนี้บนบอร์ด</summary>
+el('tab-breadboard').querySelector('iframe').insertAdjacentHTML('afterend',`<details class="lesson"><summary>ก่อนต่อจริง ลองวัด 4 จุดนี้บนบอร์ด</summary>
  <ol><li>ขณะถอดไฟ ตรวจครึ่งรางและรูที่ต่อถึงกัน ตรวจ +5 V กับ GND แล้ววัดไฟที่ปลายรางเมื่อจ่ายไฟ</li>
  <li>ดู CLK ขา PA8 ที่ปลายสายพร้อมกราวด์ร่วม ตรวจคาบจริงและระดับสัญญาณที่อินพุต IC วัด MORSE_RAW เทียบกับ Morse_In</li>
  <li>วัดที่ L3-U1 ขา 12 (QC) กับขา 11 (QD) เทียบกด 7 และ 8 ขอบ ตรวจว่าหลัง 8 ไม่มี PULSE ที่ L3-U2 ขา 8 แม้ปล่อยทันที</li>
@@ -235,17 +287,17 @@ el('tab-breadboard').querySelector('iframe').insertAdjacentHTML('beforebegin',`<
 
 // One cue at a time keeps the spoken words separate from the drawing instructions.
 const tasks=[
- ['วาดสดจากหน้าว่าง','โจทย์ข้อ 42 · ตัวอย่าง 2 และ 4 ขอบ · แผนผังสองส่วน'],
- ['วาดสดจากหน้าว่าง','8 วง · ลูกศรปกติ 4 แบบ · 1xx จากทุกวง · เหตุผลที่ยุบเพิ่มไม่ได้'],
+ ['วาดสดจากหน้าว่าง','92 mod 50 = 42 · แยกสองส่วน · วาด Counter ทั้งคู่กับ 7474 และการส่ง X ให้จบที่นี่'],
+ ['วาดสดจากหน้าว่าง','2.1 ที่มาของรหัส · 2.2 นับ 8 รหัสต่อวง · 2.3 รวมทางผิดแล้วแยกสถานะด้วยผลที่ต่างกัน'],
  ['กรอกสดจากตารางว่างข้างรูป','ชี้ลูกศรก่อนกรอก D แยก NC ของแถว Q'],
  ['เขียนให้เห็นที่มา','ตารางไฮไลต์ · แยก B · ย่อ D · K-map 5 ชุดสำหรับรายงาน'],
  ['วาดเกตทีละส่วน','74138 และเกตพื้นฐาน ห้ามใช้ MUX หรือ DEMUX'],
- ['สาธิตใน Quartus','สร้าง schematic ในสำเนา แล้วเทียบ BDF รอบสอง ใช้ภาพนิ่งช่วยสรุปหลังสาธิต'],
+ ['สาธิตใน Quartus','สาธิตเฉพาะ Left ในไฟล์ฝึก ป้อน Q และ X เอง ดู D กับ LED ก่อนต่อ 74175 ใน Step 8'],
  ['ทดสอบ Left Box','ป้อน Q และ X แยกกัน · ตามหาจุดผิด 2 จุด · คืนสายแล้วทดสอบซ้ำ'],
  ['เพิ่มตัวจำสถานะ','D ก่อนขอบ · Q หลังขอบ · รีเซ็ตเฉพาะ 74175'],
  ['ทำภาคแสดงผล','ทดสอบ S6 กับ S7 · แยก Part 1 ออกจาก Right Box'],
- ['ยกเลิก','ข้ามการทดสอบความถี่สูง'],
- ['เปิดกราฟกับผล single','เวลา 2,550 / 3,150 / 4,250 / 5,050 ns แล้วดู A–Z ทีละตัว'],
+ ['แจ้งยกเลิก','คง Chapter 10 · อธิบายว่าจะทดสอบรหัสอะไรต่อ โดยไม่ต้องทดสอบความถี่สูง'],
+ ['เปิดกราฟกับผล single','ดู C → N → จุดเดี่ยว หยุดที่ 2,700 / 3,100 / 3,150 ns แล้วดู A–Z ทีละตัว'],
  ['ซูมขอบที่ผิด','K · จุดเกิน · 7 กับ 8 ขอบ · กดแทรกก่อน END'],
  ['เปิดผล stream','แถว C → D และ N → O · อ่านหมายเลขขอบจาก QD-AZ.csv'],
  ['เก็บภาพจากบอร์ดจริง','ขา 1 กับ 4 ของ L1-U1 · CLK · จดค่าที่วัดจริงก่อนพูด']
@@ -262,9 +314,8 @@ function rehearse(){
  if(!nodes.length)return;
  const [heading,hint]=tasks[section-1];
  el('scriptCue').innerHTML=`<b>${heading}</b>　${hint}`;
- const skip=section===10;
- el('promptTools').hidden=skip;
- nodes.forEach((n,i)=>{n.hidden=skip||solo&&i!==currentCue;n.querySelector('p').hidden=silent;});
+ el('promptTools').hidden=false;
+ nodes.forEach((n,i)=>{n.hidden=solo&&i!==currentCue;n.querySelector('p').hidden=silent;});
  el('oneCue').setAttribute('aria-pressed',solo);
  el('oneCue').textContent=solo?'แสดงทุกช่วง':'ซ้อมทีละช่วง';
  el('cueOnly').setAttribute('aria-pressed',silent);
@@ -273,7 +324,7 @@ function rehearse(){
  el('cueProgress').textContent=(solo?currentCue+1+' / ':'ทั้งหมด ')+nodes.length+' ช่วง';
  el('backCue').hidden=el('forwardCue').hidden=!solo;
  el('backCue').disabled=currentCue===0;el('forwardCue').disabled=currentCue===nodes.length-1;
- if(skip)el('speech').querySelector('h2').textContent='Step 10 · ยกเลิกการทดสอบความถี่สูง';
+
 }
 el('oneCue').onclick=()=>{solo=!solo;currentCue=0;rehearse()};
 el('backCue').onclick=()=>{currentCue--;rehearse()};

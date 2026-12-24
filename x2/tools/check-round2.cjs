@@ -175,7 +175,7 @@ const ref=['0510','1250','2536','3450','4557','5550','6516','7517'];
      await p.click('#tab-video14 a[href="#v14-s'+i+'"]');
      await p.waitForFunction(n=>document.querySelector('#speech h2').textContent.startsWith('Step '+n+' '),i);
      await fit();
-     if(i===10){assert.equal(await p.locator('#speech article:visible').count(),0);continue}
+     if(i===10){assert.equal(await p.locator('#speech article:visible').count(),1);assert.match(await p.locator('#speech p').innerText(),/ยกเลิก/);continue}
      const count=await p.locator('#speech article').count();
      await p.click('#oneCue');
      for(let k=0;k<count;k++){

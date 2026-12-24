@@ -221,7 +221,8 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const eight = boards.length===8, revision=eight?"x2r2":"wire22-v7";
+    const eight = boards.length===8, revision=eight?"x2r2-2412":"wire22-v7";
+    if(eight)window.X2Inspect.mapContacts(model,records);
     const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ${eight?'แยกสายลอย USB และ STM32 ออกจากใบตัด':`ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม.`} ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = rigid.filter(r=>r.shortFlats);
     const bendCount = rigid.reduce((sum,r)=>sum+r.sections.length-1,0);
@@ -248,7 +249,7 @@
       <div class="sx-stage" data-el="stage"><svg data-el="scene" role="img" aria-label="ผังอุปกรณ์ จุดเสียบ และแนวเดินสายตามพิกัดจริง"></svg></div>
       <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
-      <details class="sx-list" open><summary>รายการสาย · ตัด ${rigid.length} เส้น${eight?" + สายลอย "+loose.length+" เส้น":""}</summary>
+      <details class="sx-list"><summary>รายการสาย · ตัด ${rigid.length} เส้น${eight?" + สายลอย "+loose.length+" เส้น":""}</summary>
       <div class="sx-meta"><p>${base}</p>${eight?'<p>ตัวอย่างขาไฟ <button data-sample="W101">W101 · VCC</button> <button data-sample="W20">W20 · GND</button> และ <button data-sample="W193">W193 · IN_10 เข้า OR</button></p>':'<p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · หลบ LED</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p>'}<p class="sx-note">${printedNotes}</p></div>
       <details class="sx-meta"><summary>สายที่ควรทาบก่อนตัด</summary>
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
@@ -271,12 +272,12 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey=eight?'lagus3-eight-x2r2':'lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-x2r2-2412':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
     const previousKey=eight?'lagus3-eight-wire22-8f':'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     // Recheck the union of all edits since the saved layout, including skipped releases.
-    const rechecks=new Map([[storageKey,new Set()],[previousKey,revised]]);
+    const rechecks=new Map([[storageKey,new Set()],...(eight?[['lagus3-eight-x2r2',new Set(window.X2_RECHECK)]]:[]),[previousKey,revised]]);
     let done = new Set(), review=[];
     try {
       const source=[...rechecks.keys()].find(k=>localStorage.getItem(k)!==null);
@@ -302,8 +303,8 @@
     });
     const sleeves=(model.obstacles||[]).filter(o=>String(o.id).startsWith('socket-')).map(o=>({...o,kind:'sleeve',label:o.id.slice(7)}));
     const partGeometry = [...parts,...sleeves].map(p=>{
-      const x1=Math.min(p.x1,p.x2),x2=Math.max(p.x1,p.x2),z1=Math.min(p.z1,p.z2),z2=Math.max(p.z1,p.z2),h=p.height ?? 4;
-      const type=partType(p),color=type==='led'?(p.id==='LED-N'?'#198653':'#1269b4'):partColors[type],corners=block(x1,z1,x2,z2,.3,h);
+      const x1=Math.min(p.x1,p.x2),x2=Math.max(p.x1,p.x2),z1=Math.min(p.z1,p.z2),z2=Math.max(p.z1,p.z2),mount=p.standoff||0,h=(p.height ?? 4)+mount;
+      const type=partType(p),color=type==='led'?(p.id==='LED-N'?'#198653':'#1269b4'):partColors[type],corners=block(x1,z1,x2,z2,mount||.3,h);
       const pins=(p.pins||[]).filter(pin=>Number.isFinite(pin.x)&&Number.isFinite(pin.z)).map(pin=>({
         ...pin, path:window.sixLeadPath(p,pin)
       }));
@@ -349,7 +350,7 @@
       liveLayer.appendChild(circle);
       return [{circle,key,color,pos:[id==='STM32'?p.x2-3:(p.x1+p.x2)/2,p.h+.25,(p.z1+p.z2)/2],radius:id==='STM32'?1:1.35}];
     });
-    let bench=null, playback=null, studio=null, accentNets=new Set(), pinSpot=null;
+    let inspection=null, bench=null, playback=null, studio=null, accentNets=new Set(), pinSpot=null;
     function refreshLive() {
       liveLayer.setAttribute('visibility',(bench||playback)?'visible':'hidden');
       if(!bench&&!playback)return;
@@ -410,12 +411,69 @@
       const notch=dip&&mode==='top'?dotAt([p.x1+.35,p.h,(p.z1+p.z2)/2],1.1*scale,'#090e17','#454853'):'';
       return pins+body+notch+partDetails(p);
     }
-    const wireColor=r=>r.wire.net==='CLK_4HZ'?'#bd8300':r.wire.net==='GND'?palette.ground:r.wire.net==='VCC'?palette.power:palette[r.category];
+    const wireColor=r=>eight?window.X2Inspect.color(r.wire.net):r.wire.net==='CLK_4HZ'?'#bd8300':r.wire.net==='GND'?palette.ground:r.wire.net==='VCC'?palette.power:palette[r.category];
     function wireSvg(r,active,context) {
       const color=active?'#164de5':wireColor(r), width=Math.max(active?2.7:.75,scale*2*wireRadius);
       const base='<path data-w="'+esc(r.wire.id)+'" d="'+pathD(r.path)+'" fill="none" stroke="'+color+'" stroke-width="'+px(width)+'" stroke-opacity="'+(context?.14:.88)+'" stroke-linecap="round" stroke-linejoin="round"/>';
       if(active&&scale>4)return base+'<path d="'+pathD(r.path)+'" fill="none" stroke="#90beff" stroke-width="'+px(width*.21)+'" stroke-linejoin="round" opacity=".55"/>';
       return base;
+    }
+    // The dashed bands represent connected spring strips. They never enter the cut list.
+    function terminalOverlay(r){
+      const ends=[r.path[0],r.path.at(-1)], ids=[r.wire.fromLabel,r.wire.toLabel];
+      const coords=ends.map(project), path=r.path.map(project);
+      const sizes=[],bands=[],tags=[], dots=[];
+      const bodies=partGeometry.filter(t=>t.type==='ic').map(p=>{
+        const v=p.corners.map(project);
+        return [Math.min(...v.map(q=>q[0])),Math.min(...v.map(q=>q[1])),
+          Math.max(...v.map(q=>q[0])),Math.max(...v.map(q=>q[1]))];
+      });
+      const overlap=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*
+        Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+      for(const [i,[x,y]] of coords.entries()){
+        const strip=r.terminals[i].strip, m=strip.match(/^([LR][1-4])\/(a-e|f-j)(\d+)$/);
+        if(m && mode==='top' && scale>=2.15){
+          const b=boards.find(o=>o.id===m[1]);
+          const z=m[2]==='a-e'?layout.rows.e:layout.rows.j;
+          const cx=b.x+layout.firstColumnX+layout.pitch*(+m[3]-1);
+          const bounds=[[-1.07,-1.07],[1.07,-1.07],[1.07,11.23],[-1.07,11.23]].map(([dx,dz])=>[cx+dx,.03,b.z+z+dz]);
+          bands.push(`<polygon data-terminal-strip="${strip}" points="${pts(bounds)}" stroke="#007466" stroke-width="1.5" stroke-dasharray="4 2" fill="#18bf92" fill-opacity=".18" stroke-linejoin="round"/>`);
+        }
+        const radius=between(scale*.69,4.3,10);
+        dots.push(dotAt(ends[i],radius+1.1,'white','#143c9f'),dotAt(ends[i],radius-.9,'#134ce2'));
+        if(x<-3||y<-3||x>viewW+3||y>viewH+3)continue;
+        const tag=(i?'B':'A')+'   '+ids[i];
+        const wid=Math.max(64,tag.length*7.4+15),H=24;
+        // Prefer labels beside the terminal. Penalize screen edges, the wire,
+        // the other terminal, its tag, and IC bodies in that order.
+        const other=coords[1-i], choices=[];
+        for(const [u,v] of [[1,-1],[-1,-1],[1,1],[-1,1],[1,0],[-1,0],[0,-1],[0,1]]){
+          const cx=between(x+u*(wid/2+18),wid/2+5,viewW-wid/2-5);
+          const cy=between(y+v*33,H/2+4,viewH-H/2-4);
+          const rect=[cx-wid/2,cy-H/2,cx+wid/2,cy+H/2];
+          let cost=choices.length*1.4;
+          for(const box of bodies)cost+=overlap(rect,box)*.2;
+          for(const box of sizes)cost+=overlap(rect,box)*60;
+          for(const [a,b] of [other,[x,y]])cost+=overlap(rect,[a-radius,b-radius,a+radius,b+radius])*90;
+          for(let j=1;j<path.length;j++){
+            const [a,b]=path[j-1],[c,d]=path[j];
+            const n=Math.min(40,Math.ceil(Math.hypot(a-c,b-d)/9));
+            for(let k=0;k<n;k++){
+              const xx=a+(c-a)*k/n,yy=b+(d-b)*k/n;
+              if(xx>rect[0]-3&&xx<rect[2]+3&&yy>rect[1]-3&&yy<rect[3]+3)cost+=31;
+            }
+          }
+          choices.push({cx,cy,rect,cost});
+        }
+        const {cx,cy,rect}=choices.sort((a,b)=>a.cost-b.cost)[0];
+        sizes.push(rect);
+        tags.push(`<g data-terminal-tag="${i?'B':'A'}" pointer-events="none">
+          <path d="M${x} ${y} L${cx} ${cy}" stroke="white" stroke-width="4"/>
+          <path d="M${x} ${y} L${cx} ${cy}" stroke="#133985" stroke-width="1.5"/>
+          <rect x="${rect[0]}" y="${rect[1]}" width="${wid}" height="24" rx="5" fill="#102e5c" stroke="white" stroke-width="1.25"/>
+          <text x="${cx}" y="${cy+4.3}" font-weight="700" font-size="12.2" fill="#fff" text-anchor="middle">${esc(tag)}</text></g>`);
+      }
+      return bands.join('')+wireSvg(r,true,false)+tags.join('')+dots.join('');
     }
     function selectedOverlay(r) {
       const a=r.path[0],b=r.path[r.path.length-1], out=[];
@@ -510,10 +568,10 @@
         const side=material('#49534c'),top=material(p.color);
         const x=(p.x1+p.x2)/2,z=(p.z1+p.z2)/2;
         if(p.type==='led'||p.id==='C-IN'){
-          const led=p.type==='led',radius=led?2.2:2.45;
+          const led=p.type==='led',radius=led?2.2:(p.x2-p.x1)/2;
           const mat=material(led?(p.id==='LED-N'?'#259552':'#156ac7'):'#263c4d');
-          const cap=led?radius:0;
-          mesh(new T.CylinderGeometry(radius,radius,p.h-cap-1,24),mat,x,(p.h-cap+1)/2,z);
+          const cap=led?radius:0, bottom=p.standoff||1;
+          mesh(new T.CylinderGeometry(radius,radius,p.h-cap-bottom,32),mat,x,(p.h-cap+bottom)/2,z);
           if(led)mesh(new T.SphereGeometry(radius,20,10,0,Math.PI*2,0,Math.PI/2),mat,x,p.h-cap,z);
           else mesh(new T.CylinderGeometry(2.28,2.28,.06,20),material('#b7bdcc'),x,p.h,z);
         }else if(p.type==='button'){
@@ -561,6 +619,9 @@
       for(const obj of web.resources) obj.dispose();
       web.renderer.dispose();web.renderer.domElement.remove();web=null;
     }
+    function inView(r) {
+      return visible.has(r) && (String(r.wire.id)===selected || (!isolate && (!r.loose||showLoose)));
+    }
     function paintWebGL() {
       if (mode==='orbit') startWebGL();
       if (!web) return false;
@@ -575,14 +636,16 @@
       camera.lookAt(...aim);camera.updateProjectionMatrix();
       for(const [r,m] of meshes) {
         const active=String(r.wire.id)===selected;
-        m.visible=visible.has(r)&&(!isolate||active)&&(!r.loose||showLoose||active);
+        m.visible=inView(r);
         m.material=materials.get(active?'#164de5':selected?'#c5cfc2':wireColor(r));
       }
       renderer.render(scene,camera);return true;
     }
     function paint() {
       frame=0;if(disposed || !el.stage.isConnected) return;
-      calibrate();el.scene.setAttribute('viewBox','0 0 '+viewW+' '+viewH);
+      calibrate();
+      inspection?.refresh(playback && [viewW,viewH,panX,panY,yaw,pitch,scale,mode,showLoose].join(','));
+      el.scene.setAttribute('viewBox','0 0 '+viewW+' '+viewH);
       const gl=paintWebGL(), out=[];
       if (!gl) {
         for(const b of [...boardGeometry].sort((a,b)=>depth(a.corners[0])-depth(b.corners[0]))) out.push(drawBoard(b));
@@ -591,7 +654,7 @@
         for(const p of partGeometry) layers.push({d:depth([(p.x1+p.x2)/2,p.h,(p.z1+p.z2)/2]),markup:drawPart(p)});
         for(const r of matches) {
           const active=String(r.wire.id)===selected;
-          if (isolate || active || (r.loose&&!showLoose)) continue;
+          if (active || !inView(r)) continue;
           for(let i=1;i<r.path.length;i++) {
             const p0=r.path[i-1],p1=r.path[i];
             layers.push({d:(depth(p0)+depth(p1))/2,markup:wireSvg({...r,path:[p0,p1]},false,Boolean(selected))});
@@ -601,9 +664,9 @@
       }
       out.push(diagramLabels());
       const r=byId.get(selected);
-      if(r && visible.has(r)) out.push(wireSvg(r,true,false),selectedOverlay(r));
+      if(r && visible.has(r)) out.push(eight?terminalOverlay(r):wireSvg(r,true,false)+selectedOverlay(r));
       if(pinSpot)out.push(dotAt([pinSpot.x,0,pinSpot.z],6,'#ffb300','#052957'));
-      for(const r of records)if(accentNets.has(r.wire.net) && (!r.loose||showLoose||r.wire.id===selected)){
+      for(const r of matches)if(accentNets.has(r.wire.net) && inView(r)){
         out.push('<path class="sx-flow" data-net="'+esc(r.wire.net)+'" d="'+pathD(r.path)+'" stroke-width="'+Math.max(2,scale*1.25)+'" />');
       }
       if(studio)studio.zoom(magnification);
@@ -649,6 +712,7 @@
       for(const row of el.rows.rows) row.setAttribute('aria-current',String(row.dataset.id===selected));
     }
     function select(id) {
+      inspection?.clear(true);
       selected=String(id || '');
       if (!byId.has(selected) || !visible.has(byId.get(selected))) selected='';
       if(!selected) isolate=false;
@@ -660,7 +724,10 @@
       matches=records.filter(r=>(board===null || r.fromBoard===board || r.toBoard===board) &&
         (!el.span.value || el.span.value===r.span) && queries.every(q=>r.search.includes(q)));
       visible=new Set(matches);
-      if(!visible.has(byId.get(selected))) {selected='';isolate=false;}
+      // A playback frame can reuse the exact camera even when the visible routes change.
+      inspection?.clear(true);
+      if(selected&&!visible.has(byId.get(selected))) select('');
+      studio?.filtered(id=>visible.has(byId.get(id)));
       el.wire.innerHTML='<option value="">— ทุกสายที่ตรงกับตัวกรอง —</option>'+matches.map(({wire:w})=>'<option value="'+esc(w.id)+'">'+esc(w.id)+' · '+esc(w.net)+'</option>').join('');
       el.wire.value=selected;
       el.rows.innerHTML=matches.map(r=>{
@@ -714,7 +781,10 @@
       if(id) studio.pick(id);
     }
     const pointers=new Map();let origin=null,moved=false;
-    const point=e=>{const rect=el.scene.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];};
+    const point=e=>{
+      const rect=el.scene.getBoundingClientRect();
+      return [(e.clientX-rect.left)*viewW/rect.width,(e.clientY-rect.top)*viewH/rect.height];
+    };
     el.scene.addEventListener('pointerdown',e=>{
       if(e.button!==0 && e.pointerType==='mouse') return;
       const p=point(e);el.scene.setPointerCapture(e.pointerId);pointers.set(e.pointerId,p);
@@ -735,7 +805,9 @@
     });
     function endPointer(e) {
       if(!pointers.has(e.pointerId)) return;
-      if(e.type==='pointerup' && !moved && pointers.size===1) {
+      if(e.type==='pointerup' && !moved && pointers.size===1 && inspection) {
+        inspection.inspect(...point(e),e.pointerType==='touch');
+      } else if(e.type==='pointerup' && !moved && pointers.size===1 && !playback) {
         const id=e.target.closest?.('[data-w]')?.dataset.w;
         if(id) studio.pick(id); else nearest(...point(e));
       }
@@ -815,7 +887,7 @@
       }
       if(target.dataset.line) {select(target.dataset.line);el.stage.scrollIntoView({block:'center'});return;}
       switch(target.dataset.act) {
-        case 'isolate': isolate=!isolate;updateToolbar();schedule();break;
+        case 'isolate': inspection?.clear(true);isolate=!isolate;updateToolbar();schedule();break;
         case 'focus': focusWire();break;
         case 'reset': reset();break;
         case 'plus': zoom(1.5,viewW/2,viewH/2);break;
@@ -839,8 +911,16 @@
       try {localStorage.setItem(storageKey,JSON.stringify([...done]));}catch{}
       updateToolbar();studio?.progress();
     });
+    let savedView;
+    function snapshot(){if(!savedView)savedView={yaw,pitch,mode,magnification,panX,panY}}
+    function restoreCamera(){
+      cancelFlight();
+      if(savedView)({yaw,pitch,mode,magnification,panX,panY}=savedView);
+      else reset();
+      savedView=null;updateToolbar();schedule();
+    }
     const observer=new ResizeObserver(schedule);observer.observe(el.stage);
-    host.sixDispose=()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();host.removeEventListener('click',handleClick);delete window.update3DLeds;delete window.update3DLiveFlow;releaseWebGL();};
+    host.sixDispose=()=>{inspection?.dispose();disposed=true;cancelAnimationFrame(frame);observer.disconnect();host.removeEventListener('click',handleClick);delete window.update3DLeds;delete window.update3DLiveFlow;releaseWebGL();};
     window.addEventListener('load',schedule,{once:true});
     filter();
     let flight=0;
@@ -861,14 +941,31 @@
       };
       animate(start);
     }
-    studio=window.createStudio({host,el,model,records,done,storageKey,rechecks,revised,review,filter,select,fly,esc,
-      toggleLeads(){showLoose=!showLoose;schedule();return showLoose},
+    studio=window.createStudio({host,el,model,records,done,storageKey,rechecks,revised,review,filter,select,fly,esc,snapshot,restoreCamera,forget(){savedView=null},
+      toggleLeads(){inspection?.clear(true);showLoose=!showLoose;schedule();return showLoose},
       mode(v){cancelFlight();mode=v;updateToolbar();reset()},
       pin(p){pinSpot=p;schedule()},
       show(s,nets=[]){
         playback=s;accentNets=new Set(nets);schedule();
       },
       restore(){filter();select(selected)},
+    });
+    if(eight)inspection=window.X2Inspect.mount({
+      el,host,esc,project,depth,point,
+      view:()=>({width:viewW,height:viewH,scale,selected}),
+      active:()=>matches.filter(inView),
+      pick:(id,hits)=>studio.pick(id,false,hits),
+      unlock:()=>studio.unlock(),
+      pin(x,y){
+        if(scale<4)return;
+        let best;
+        for(const part of partGeometry)for(const pin of part.pins){
+          const [a,b]=project([pin.x,0,pin.z]);
+          const d=Math.hypot(x-a,y-b);
+          if(d<Math.max(4,scale*.86)&&(!best||d<best.d))best={d,open:()=>studio.inspect(part,pin)};
+        }
+        return best;
+      }
     });
     studio.init();
   }

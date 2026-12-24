@@ -1,0 +1,25 @@
+{
+  "contacts": {
+    "wires": 271,
+    "occupied_holes_and_module_pads": 910,
+    "nets_including_supply_and_passives": 91
+  },
+  "rail_configurations_checked": 19,
+  "forced_fsm_inputs": 64,
+  "captured_counter_edges": 2573,
+  "release_boundary_cases": 112,
+  "checked_edges": 16567,
+  "pre_edge_input_histogram": {
+    "000": 8531,
+    "001": 661,
+    "010": 419,
+    "011": 2020,
+    "100": 4936
+  },
+  "source_sha256": {
+    "LAGUS3.bdf": "a716c252cea0c0e346f02aaa7355fbae08f64f87c5191f05bb6224d6d1026381",
+    "regression.mem": "5dce26c719c5a575aaa3f3060fbc8bde73eb348cd3a818ce2e4909a977f76fcb",
+    "observed.txt": "7264dfcf4b6f33c4d0b3e007ec32541acfea3fb7fa090b28f5223e507afb7091",
+    "edges.csv": "577dbd8a61b3eefd41937ae4e0240fa6d0f2135e6b15e7289377cd3dd14213e1"
+  }
+}

@@ -1,0 +1,169 @@
+/* X2 workbench. Keep the board unobstructed until a lead is selected. */
+body #six-planner .studio-room{background-color:#e7edf0;background-image:radial-gradient(#a0b4c75e .72px,transparent .9px);background-size:17px 17px}
+body #six-planner .sx-stage svg.peek{cursor:pointer}
+body #six-planner:not([data-space=sim]) .transport,body #six-planner [hidden],body #six-planner:not([data-space=wire]) #close-guide{display:none!important}
+body #six-planner :focus-visible,.field :focus-visible{outline:3px solid #df8820;outline-offset:3px}
+.studio-status>span{display:flex;gap:12px;flex-wrap:wrap}
+.studio-status>span>span{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.studio-status>span i{width:10px;height:10px;margin:0}
+#six-planner .how-pick{color:#006f6b}
+#six-planner[data-space=wire] .how-pick{display:none}
+#six-planner #board-nav{position:relative;top:0;left:0;background:#fff;border-bottom:1px solid var(--line);display:flex;padding:6px 10px;gap:5px;justify-content:center}
+body #six-planner #board-nav button{padding:6px 11px;margin:0}
+body #six-planner #board-nav button:nth-child(5){margin-left:12px}
+#six-planner .sx-stage{contain:layout paint}
+#wire-peek{position:absolute;top:0;left:0;z-index:2;width:min(325px,calc(100% - 14px));color:#123248;background:#fff;box-shadow:0 4px 22px #08283726,0 1px 4px #08283726;pointer-events:none;border-radius:12px;overflow:hidden;font:500 14px/1.45 'Segoe UI',Tahoma,sans-serif;text-align:left}
+#wire-peek>header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#005e5c;color:#fff;font:bold 15px/1.4 system-ui;letter-spacing:.1px;text-align:left}
+#wire-peek>header b{color:#fff;font-size:18px}
+#wire-peek>header small{margin-left:auto;font:500 13px/1.5 'Segoe UI',Tahoma,sans-serif;color:#fff}
+#wire-peek>div{padding:9px 14px;display:grid;gap:2px;border-bottom:1px solid #e4ebef}
+#wire-peek>div b{color:#005b58;font-weight:700}
+#wire-peek>footer{padding:8px 14px;font-size:12px;color:#455976;background:#f6f9fa;text-align:left}
+#six-planner #wire-inspector .lock-row{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:#506781;font-weight:600;margin:0 0 9px}
+body #six-planner #wire-inspector .lock-row button{padding:6px 9px;gap:8px;font-size:13px;color:#153855}
+.lock-row kbd{font:12px monospace;background:#eff3f6;padding:1px 3px;border-radius:3px}
+body #six-planner #wire-inspector .point{text-align:left;font-size:16px;line-height:1.45;padding:10px 4px}
+#six-planner #wire-inspector .point span{flex:1}
+body #six-planner .studio-room #wire-inspector button.point[data-wirelink] b{width:auto;padding:5px 9px;border-radius:8px}
+#six-planner #wire-inspector .point small{display:block;font-size:13.5px;font-weight:500}
+#six-planner #wire-inspector .point b{display:grid;place-items:center;padding:0;width:27px;height:27px;font:700 14px system-ui}
+#wire-inspector button.point:hover{background:#f0f6ff!important}
+#six-planner #wire-inspector :is(.wire-why,.short-bend){background:#e5f4f0;color:#084e49;padding:10px 12px;line-height:1.6;border-radius:8px;font-size:14px;margin:4px 0 8px}
+#six-planner #wire-inspector .short-bend{color:#713b0a;background:#fff2dc}
+#six-planner #wire-inspector :is(#near-wires,.strip-links){display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:13px;color:#465b6c;margin-bottom:8px}
+#six-planner #wire-inspector :is(#near-wires,.strip-links) button{font-size:13px;padding:4px 7px}
+#six-planner #wire-inspector #cross-note{font-size:14px;line-height:1.6}
+#six-planner #wire-inspector #cross-note p{font-size:13px;margin:8px 0}
+body #six-planner[data-space=wire] .sx-stage{height:clamp(450px,calc(100svh - 275px),960px)}
+body #six-planner .studio-room aside#wire-inspector{max-height:max(496px,calc(100svh - 230px));overscroll-behavior:contain}
+body #six-planner :is(.studio-tools,.studio-bar) button:hover:not([aria-pressed=true]){background:#e8f2f2;color:#014749}
+body #six-planner .studio-bar button:focus-visible{outline-offset:1px}
+@media(min-width:1200px){body #six-planner #lookup{width:clamp(230px,20vw,360px)}}
+@media(max-width:1200px){
+  #six-planner .studio-status{font-size:13px}
+  #six-planner .studio-status>span{gap:8px}
+}
+@media(max-width:780px){
+  body #six-planner .studio-bar{padding:9px 12px 4px}
+  body #six-planner .studio-tools{gap:6px;padding:7px 10px}
+  body #six-planner .studio-bar .studio-options small{display:none}
+  body #six-planner #angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}
+  body #six-planner #angles #toggle-leads{grid-column:span 2}
+  body #six-planner #angles button{padding-left:2px;padding-right:2px}
+  body #six-planner #angles button{white-space:nowrap}
+  body #six-planner #lenses button{padding:5px 7px}
+  body #six-planner #wire-inspector #near-wires{min-height:34px}
+  body #six-planner #lenses{width:100%;justify-content:flex-start}
+  body #six-planner #lenses :is([data-act=plus],[data-act=minus]){min-width:42px}
+  body #six-planner #board-nav{padding:6px;gap:4px}
+  body #six-planner #board-nav button{flex:1;font-size:13px;padding:4px 5px}
+  body #six-planner #board-nav button:nth-child(5){margin-left:6px}
+  body #six-planner[data-space=wire] .sx-stage{height:clamp(245px,37svh,440px)}
+  body #six-planner .studio-room aside#wire-inspector{max-height:none;overflow:visible;border:0;padding:12px 16px}
+  body #six-planner #wire-inspector .lock-row{float:right}
+  body #six-planner #wire-inspector .lock-row :is(span,kbd){display:none}
+  body #six-planner #wire-inspector h2{font-size:23px}
+  body #six-planner #wire-inspector .point{font-size:15px;padding:7px 1px}
+  body #six-planner .studio-status{gap:8px;padding:10px}
+  body #six-planner .studio-status>span{order:3;font-size:12px;gap:8px}
+  .studio-status #zoom{display:none}
+  body #six-planner .how-pick{width:100%}
+  body #six-planner #lookup{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#six-planner button,#six-planner .sx-stage{transition:none!important}}
+
+
+/* Field reference and verified Blender views. */
+main.container .field{box-shadow:none;padding:clamp(16px,2.4vw,34px);color:#102a43;border:1px solid #d9e4ec;line-height:1.6;scroll-margin:15px}
+.field .field-index{font:700 13px/1.45 'Segoe UI',sans-serif;letter-spacing:.02em;color:#07726e}
+main.container .field h2{font:700 clamp(21px,2vw,28px)/1.35 'Segoe UI',Tahoma,sans-serif;margin:4px 0;color:#102a43;border:0;padding:0}
+main.container .field h3{font:700 18px/1.45 'Segoe UI',Tahoma,sans-serif;margin:0 0 5px;color:#0c3b50}
+.field p{margin:7px 0 13px;font-size:16px}
+.field .minor,.field figcaption{color:#4d6172;font-size:14px;margin-top:8px}
+.field-head,.field-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.field-head{margin-bottom:18px}
+.field a,.field a:visited{color:#006563;text-decoration:underline;text-underline-offset:3px}
+.field .field-link,.field .field-link:visited,.field button{display:inline-block;background:white;border:1px solid #c2d2db;border-radius:7px;padding:9px 13px;font:600 14px/1.4 'Segoe UI',Tahoma,sans-serif;color:#074954;text-decoration:none;cursor:pointer}
+.field button:hover,.field .field-link:hover{background:#f0f9f9;border-color:#07726e}
+.field button[aria-pressed=true]{background:#006b69;border-color:#006b69;color:#fff}
+.render-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(14px,2.8vw,40px);align-items:start}
+.render-grid figure{margin:0}
+.field #render-zoom{display:block;position:relative;cursor:zoom-in;width:100%;overflow:hidden;padding:0;border-radius:10px;background:#e9f0f4}
+.field #render-zoom img{display:block;width:100%;height:auto;aspect-ratio:20/13;margin:0;border:0;box-shadow:none}
+.field #render-zoom span{position:absolute;right:12px;bottom:12px;padding:6px 11px;background:#0a2236df;color:white;border-radius:6px}
+.render-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.render-tabs button{text-align:left}
+.view-caption{padding:18px 2px 8px}
+.render-stats{margin:0}
+.render-stats div{display:flex;justify-content:space-between;border-top:1px solid #d7e2ea;padding:6px 0;font-size:15px}
+.render-stats dd{font-weight:700;font-variant-numeric:tabular-nums;margin:0}
+#render-lightbox{border:0;max-width:96vw;max-height:96svh;width:fit-content;padding:0;color:#132c42;overscroll-behavior:contain;border-radius:12px}
+#render-lightbox::backdrop{background:#102337cc}
+#render-lightbox div{position:sticky;left:0;top:0;background:white;display:flex;padding:10px 16px;align-items:center;justify-content:space-between;z-index:2;gap:12px}
+#render-lightbox img{display:block;margin:auto;max-width:94vw;max-height:74svh;width:auto;height:auto;cursor:zoom-in}
+#render-lightbox img.actual{width:1900px;max-width:none;max-height:none;cursor:zoom-out}
+#render-lightbox p{margin:12px 18px;max-width:80ch}
+.diff-band,.scope-info{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}
+.diff-band div,.scope-info div{font-size:14px;padding:14px 16px;background:#eff5f8;color:#41566a}
+.diff-band strong{display:block;color:#103d52;font-size:clamp(16px,1.28vw,21px);margin-top:5px;font-variant-numeric:tabular-nums}
+.scope-info{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scope-info div{padding:0 18px 0 0;color:#263f52;background:none}
+.scope-info div+div{padding-left:16px;border-left:1px solid #d7e2ea}
+.field .field-tip{padding:15px 18px;background:#fff5e4;color:#614010;border-left:4px solid #da9313;font-size:15px}
+.field details{margin:12px 0;padding:0}
+.field summary{padding:12px 14px;color:#10344b;background:#eff5f8;cursor:pointer;font-weight:700}
+.field-scroll{overflow:auto;max-height:62svh;scroll-padding-top:46px}
+.field-scroll table{min-width:690px;width:100%;margin:0;border-collapse:separate;border-spacing:0;font-size:14px}
+.field-scroll :is(th,td){padding:10px;text-align:left;background:white;color:#13283f;border:0;border-bottom:1px solid #dce7ef;font-variant-numeric:tabular-nums}
+.field-scroll th{position:sticky;top:0;background:#12384e;color:white}
+.field-scroll tr:hover td{background:#f0f9f9}
+.field-scroll :is(a,td:first-child){white-space:nowrap}
+.field-scroll #signal-check td:nth-child(2){min-width:210px}
+@media(max-width:950px){
+  .render-grid,.scope-info{grid-template-columns:1fr}
+  .render-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scope-info div+div{padding-left:0;border:0}
+  .diff-band{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+  .render-tabs{grid-template-columns:1fr 1fr}
+  .diff-band div{padding:11px}
+  .field p{font-size:15px}
+  .render-grid figcaption{font-size:13px}
+  .field-scroll td:first-child{position:sticky;left:0;box-shadow:3px 0 5px #1326350e}
+  .field-scroll th{z-index:1}
+  .field-scroll th:first-child{left:0;z-index:2}
+}
+@media print{.field-scroll{overflow:visible;max-height:none}.field-scroll th{position:static}.field-scroll tr{break-inside:avoid}}
+#six-planner #board-nav{max-width:none}
+#six-planner #near-wires summary{cursor:pointer;font-size:13px}
+#six-planner #near-wires details{padding:0}
+@media(min-width:781px) and (max-width:1230px){
+ body #six-planner[data-space=wire] .studio-tools{padding:8px 10px}
+ body #six-planner[data-space=wire] .studio-tools button{padding:7px 9px}
+ body #six-planner[data-space=wire] .studio-tools #lookup{width:196px}
+}
+@media(max-width:780px){
+  body #six-planner .studio-bar{gap:3px;padding:5px 10px 3px}
+  body #six-planner .studio-tools{gap:4px;padding:5px 9px}
+  body #six-planner[data-space=wire] .sx-stage{height:clamp(218px,32svh,380px)}
+  body #six-planner[data-space=sim] .sx-stage{height:clamp(210px,30svh,370px)}
+  body #six-planner .studio-room #monitor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px}
+  body #six-planner .studio-room #monitor h2{font-size:19px;margin:0;width:100%}
+  body #six-planner #monitor>strong{font-size:15px;width:100%}
+  #monitor .transition-read{order:0;font-size:19px;padding:6px 14px;margin:4px 0}
+  #monitor .lamps{order:0;margin:0;font-size:17px}
+  #monitor .lamps i{width:18px;height:18px}
+  #monitor .cut,#monitor small{width:100%;order:2;margin:0;padding:4px 0;font-size:14px}
+  #six-planner .studio-room .transport{gap:5px;padding:8px 10px;background:#0b1729}
+  #six-planner .transport #scrub{min-width:38%}
+  #six-planner .transport button{min-width:40px}
+  #six-planner #rate{margin-left:auto}
+  body #six-planner .studio-room #monitor>small{font-size:13px}
+  #six-planner .studio-room #position{font-size:14px}
+  #six-planner #scenario{max-width:77vw}
+  body #six-planner #wire-inspector .lock-row{margin:0}
+  body #six-planner #wire-inspector h2{font-size:21px;margin-bottom:6px}
+  #six-planner #wire-inspector #near-wires{min-height:0;margin-bottom:5px}
+  body #six-planner #wire-inspector .point small{font-size:13px}
+}

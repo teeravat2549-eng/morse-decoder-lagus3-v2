@@ -11,7 +11,7 @@ async function board(b,site,refs){
    const bad=[],seen=new Set();
    for(const ref of refs){
      const [chip,pin]=ref.split(' ');
-     const [,,n,hole,,name]=pins.find(a=>a[0]===chip&&a[2]===pin);
+     const [,,n,hole,signal,name]=pins.find(a=>a[0]===chip&&a[2]===pin);
      let promise=null;
      if(decodeURIComponent(location.hash.slice(1))!==ref){
       promise=new Promise(resolve=>addEventListener('hashchange',resolve,{once:true}));
@@ -20,7 +20,7 @@ async function board(b,site,refs){
      const title=document.querySelector('#wire-inspector h2')?.innerText;
      const sub=document.querySelector('#wire-inspector h3')?.innerText;
      const net=document.querySelector('#wire-inspector b')?.innerText;
-     if(!title?.startsWith(chip)||!sub?.includes('ขา '+n+' · '+hole)||net!==name)bad.push([ref,title,sub,hole,net,name]);
+     if(!title?.startsWith(chip)||sub!=='ขา '+n+' '+signal+' · '+hole||net!==name)bad.push([ref,title,sub,hole,signal,net,name]);
      seen.add(chip);
    }
    return {bad,chips:seen.size}

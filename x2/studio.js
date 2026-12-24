@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'r2-1222a':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'X2 · 2412':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     if(r.loose)return 8;
@@ -91,6 +91,11 @@ window.createStudio = api => {
   $('[data-act=focus]').textContent='ดูสาย';
   $('#board-nav').innerHTML=model.boards.map(b=>`<button data-board="${b.id}">${b.id}</button>`).join('');
   if(eight){
+    const legend=$('.studio-status span');
+    legend.innerHTML=Object.entries(window.X2Inspect.colors).map(([label,color])=>`<span><i style="background:${color}"></i>${label}</span>`).join('');
+    $('.studio-status').insertAdjacentHTML('afterbegin','<strong class="how-pick">ชี้เพื่อดูรู · คลิกหรือแตะเพื่อล็อกสาย</strong>');
+    $('#lenses').insertAdjacentHTML('beforeend','<button id="close-guide" data-release>กลับไปดูผัง</button>');
+    $('#group').add(new Option('เปลี่ยนจาก X2 รุ่นก่อน · '+window.X2_RECHECK.length+' เส้น','x2edit'));
     $('#group').add(new Option('เฉพาะขาไฟ IC · 48 เส้น','feed'));
     $('#group').add(new Option('ปรับใน QD · '+api.revised.size+' เส้น','revised'));
     $('#group').add(new Option('R3 และ R4 · รวมสายผ่านแผ่น','r34'));
@@ -137,6 +142,7 @@ window.createStudio = api => {
       if($('#todo').checked && done.has(r.wire.id))return false;
       if(group==='thread')return !!r.thread;
       if(group==='feed')return !!r.wire.supplyPin;
+      if(group==='x2edit')return window.X2_RECHECK.includes(r.wire.id);
       if(group==='revised')return api.revised.has(r.wire.id);
       if(group==='r34')return crossesPair(r);
       return group===''||phase(r)===Number(group);
@@ -225,6 +231,7 @@ window.createStudio = api => {
     const seg=r.sections[k-1];
     $('#bend-text').textContent=step?`ท่อน ${k}/${r.sections.length} · ${seg.direction} ${seg.n.toFixed(2)} มม. · ถึง ${r.sections.slice(0,k).reduce((a,b)=>a+b.n,0).toFixed(2)} มม. จาก A`:'รวมขาเสียบทั้งสองด้าน · ปรับระยะตามสายตัวอย่าง';
   }
+  let near=[];
   function renderWire(r){
     wire=r;api.pin(null);side.scrollTop=0;
     const w=r.wire;
@@ -238,6 +245,8 @@ window.createStudio = api => {
       <div id="bend-text"></div><div class="wire-step"><button id="back" aria-label="สายก่อนหน้า">←</button><button id="done"></button><button id="forward" aria-label="สายถัดไป">→</button></div>
       <div id="cross-note"></div>
       ${r.loose?'':`<details><summary>ระยะดัดสะสมจาก A</summary>${r.marks} มม.<p>${r.instructions}</p></details>`}`;
+    if(eight)window.X2Inspect.guide({r,side,near,esc});
+    near=[];
     const note=$('#cross-note');
     if(eight && w.supplyPin){
       note.textContent=w.supplyPin.replace('.', ' ขา ')+' · '+(w.net==='VCC'?'ขึ้นราง + ด้านบน':'ลงราง − ด้านล่าง')+' ตรงคอลัมน์เดียวกัน';
@@ -298,18 +307,19 @@ window.createStudio = api => {
     el.search.value=el.span.value=el.board.value='';
     filter();select('');api.pin(null);
   }
-  function pick(id,inGroup=false){
+  function pick(id,inGroup=false,candidates=[]){
     if(!record(id))return;
     if(!inGroup){$('#group').value='';$('#todo').checked=false}
-    if(current!=='wire')switchTo('wire',false);
-    if(el.search.value||el.span.value||el.board.value)clearFilter();select(id);
+    if(current!=='wire')switchTo('wire',false,true);
+    if(!candidates.length&&(el.search.value||el.span.value||el.board.value))clearFilter();
+    near=candidates;select(id);
   }
   function inspect(part,p){
     if(current!=='wire')switchTo('wire',false);
     clearFilter();api.pin(p);fly([[p.x,0,p.z]]);
     const net=p.net,ws=net==='NC'?[]:records.filter(r=>r.wire.net===net);
     const nodes=net==='NC'?[]:model.parts.flatMap(t=>t.pins.filter(j=>j.net===net).map(j=>`${t.id} · ${j.label}`));
-    side.innerHTML=`<h2>${part.id} <small>${part.label}</small></h2><h3>ขา ${p.label} · ${p.hole||''}</h3><b>${net}</b>
+    side.innerHTML=`<h2>${part.id} <small>${part.label}</small></h2><h3>ขา ${p.label} ${eight?window.X2Inspect.pinName(part,p):''} · ${p.hole||''}</h3><b>${net}</b>
       <p>${net==='PULSE'?'MORSE_PREV ∧ NOT_MORSE ∧ NOT_PRESS_QD':net==='DOT_VALID'?'PULSE ∧ NOT_QC':net==='DASH_VALID'?'PULSE ∧ DASH_QC':net==='X2'?'PRESS_COUNT.QD · ยกหลังขอบที่ 8 และรับที่ขอบถัดไป':net==='NOT_PRESS_QD'?'¬X2 · ใช้หยุดนับ กันพัลส์ และบังคับ D1 = 0 เมื่อกดครบ 8':net==='DASH_QC'?'QC ดิบ · ดู DASH_VALID หลัง AND กับ PULSE ด้วย':net==='PAUSE_QD'?'QD ของช่วงปล่อย · สร้าง END ให้รับที่ขอบถัดไป':''}</p>
       ${ws.map(r=>`<button data-wirelink="${r.wire.id}">${r.wire.id}</button>`).join('')}
       <p>${nodes.join('<br>')}</p>`;
@@ -353,6 +363,12 @@ window.createStudio = api => {
     <button id="play" aria-label="เล่นหรือหยุด">▶</button><button id="next-edge" title="ถัดไป">│▶</button>
     <select id="rate" aria-label="ความเร็ว">${[.25,.5,1,2].map(r=>`<option value="${r}" ${r===.5?'selected':''}>${r}×</option>`)}</select>
     <input id="scrub" type="range" min="0" aria-label="ขอบ Clock"><output id="position"></output></div>`;
+  const compactView=matchMedia('(max-width:780px)');
+  const transport=$('.transport');
+  function placeTransport(){
+    (compactView.matches?$('.surface'):player).append(transport);
+  }
+  compactView.addEventListener('change',placeTransport);placeTransport();
   function graph(){
     // Keep the selected edge visible even when a phone cannot fit ten clock periods.
     const compact=$('#scope').clientWidth<570, span=compact?5:10;
@@ -410,19 +426,43 @@ window.createStudio = api => {
   $('#phase-read').onclick=e=>{before=!before;e.target.textContent=before?'ก่อนขอบ ↑':'หลังขอบ ↑';renderFrame()};
   scenario.onchange=()=>{frames=Lab.run(scenario.value);seek(0)};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  function switchTo(name,initial=true){
+  let resumeSpace='overview';
+  function unlock(){
+    if(current!=='wire')return;
+    stop();list.hidden=true;current=host.dataset.space=resumeSpace;
+    $$('[data-studio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.studio===current));
+    $('#group').value='';$('#todo').checked=false;input.value='';
+    // Preserve the user's board filter when returning from a hit on the canvas.
+    select('');api.pin(null);api.restoreCamera();
+    if(current==='sim')renderFrame();
+    if(/^#(W\d+|[RL][1-4]-U\d+%20\d+|r34|revised|x2edit)$/.test(location.hash))
+      history.replaceState(null,'',location.pathname+location.search);
+  }
+  function switchTo(name,initial=true,stay=false){
+    if(current!=='wire'&&name==='wire'){
+      resumeSpace=current;
+      if(eight)$('#close-guide').textContent=current==='sim'?'กลับไปขอบเดิม':'กลับไปดูผัง';
+      api.snapshot();
+    }
+    if(name!=='wire')api.forget();
     stop();current=name;host.dataset.space=name;list.hidden=true;
     $$('[data-studio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.studio===name));
-    api.show(null);clearFilter();api.mode(name==='wire'?'top':'orbit');
+    api.show(null);
+    if(!stay){clearFilter();api.mode(name==='wire'?'top':'orbit');}
+    else api.pin(null);
     if(name==='wire'&&initial)pick(wire.wire.id,true);
     if(name==='sim')renderFrame();
   }
   host.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     const d=b.dataset;
+    if('release' in d){unlock();return}
     if(d.studio)switchTo(d.studio);
     if(d.lookup){results[+d.lookup].action();list.hidden=true}
-    if(d.wirelink)pick(d.wirelink,chosen().includes(record(d.wirelink)));
+    if(d.wirelink){
+      const hits=b.closest('#near-wires')?[wire.wire.id,...$$('#near-wires [data-wirelink]').map(btn=>btn.dataset.wirelink)]:[];
+      pick(d.wirelink,chosen().includes(record(d.wirelink)),hits);
+    }
     if(d.board){
       $('#group').value='';
       $('#todo').checked=false;
@@ -440,11 +480,12 @@ window.createStudio = api => {
     if(val==='sim')switchTo('sim');
     if(eight&&val==='r34')showPair();
     if(eight&&val==='revised')beginGroup('revised');
+    if(eight&&val==='x2edit')beginGroup('x2edit');
     const [id,num]=val.split(' '),part=model.parts.find(t=>t.id===id);
     const pin=part?.pins.find(p=>String(p.label)===num);
     if(pin)inspect(part,pin);
   }
-  if(eight)for(const link of document.querySelectorAll('a[href="#r34"],a[href="#revised"],a[href="#sim"]')){
+  if(eight)for(const link of document.querySelectorAll('a[href="#r34"],a[href="#x2edit"],a[href="#revised"],a[href="#sim"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
@@ -454,7 +495,7 @@ window.createStudio = api => {
     };
   }
   // The guide is below the planner. Re-select even when its link is already the current hash.
-  for(const link of document.querySelectorAll('#cut-choices a[href^="#W"], #dash-d0 a[href^="#W"], #changes a[href^="#W"], #assembly a[href^="#"]')){
+  for(const link of document.querySelectorAll('#x2-overlap a[href^="#W"], #x2-delta a[href^="#W"], #bench-audit a[href^="#"], #cut-choices a[href^="#W"], #dash-d0 a[href^="#W"], #changes a[href^="#W"], #assembly a[href^="#"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
@@ -466,12 +507,23 @@ window.createStudio = api => {
   window.addEventListener('hashchange',route);
   return {
     init(){switchTo('overview');progress();route()},
+    filtered(isVisible){
+      const nearby=$('#near-wires');
+      if(nearby&&[...nearby.querySelectorAll('[data-wirelink]')].some(b=>!isVisible(b.dataset.wirelink)))nearby.remove();
+    },
     selected(r){
-      if(!r)return;
+      if(!r){
+        if(side.querySelector('#done')){
+          near=[];
+          side.innerHTML='<p>เลือกสายที่เห็นบนผังหรือเลือกจากรายการ เพื่อเปิดจุดเสียบและขั้นตอนดัด</p>';
+          $$('[data-board]').forEach(b=>b.setAttribute('aria-pressed','false'));
+        }
+        return;
+      }
       if(current!=='wire'){pick(r.wire.id);return}
       renderWire(r);fly(r.path);
     },
-    pick,inspect,progress,
+    pick,inspect,progress,unlock,
     zoom(m){$('#zoom').textContent=Math.round(m*100)+'%'}
   };
 };

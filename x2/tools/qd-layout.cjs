@@ -50,8 +50,8 @@ below.forEach((deps,i)=>{for(const j of deps)if(order.indexOf(i+1)<order.indexOf
 assert.deepEqual(thread.map(String).sort(),QD_ORDER.pairs.map(String).sort());
 assert.equal(thread.length,0);
 assert.equal(overlaps.size,8);
-assert.equal(crosses.size,286);
-assert.equal(SIX_REVISED_WIRES.length,38);
+assert.equal(crosses.size,273);
+assert.equal(SIX_REVISED_WIRES.length,59);
 for(const [id,a,b] of [['W73','j16','g18'],['W268','f3','b13'],['W270','f8','d15']]){
   const wire=wires.find(w=>w.id===id);
   assert.deepEqual([wire.fromLabel,wire.toLabel],['L4 '+a,'L4 '+b]);
@@ -77,3 +77,17 @@ const optional=redundant(true);
 assert.equal(optional.length,17);
 assert.ok(!optional.includes('W16'));
 console.log('PASS board clearance, 48 power feeds, 271 ordered wires, 0 marked threading pairs, split rail bridges');
+
+// The trace at the upper edge of L1 carries Q2 past the input capacitor.
+const cap=SIX_MODEL.parts.find(p=>p.id==='C-IN'), standoff=cap.standoff||0;
+assert.equal(standoff,3,'C-IN body must leave 3 mm above the board');
+assert.deepEqual(cap.pins.map(p=>[p.net,p.hole]),[['VCC','L1 top+6'],['GND','L1 top-6']]);
+for(const pin of cap.pins)assert(sixLeadPath(cap,pin).at(-1)[1]>=standoff,'Open capacitor lead');
+const cSeg=SIX_PATHS[221].slice(1).map(([x,h,z],k)=>{
+  const [X,H,Z]=SIX_PATHS[221][k],gap=(u,l,r)=>Math.max(0,l-u,u-r);
+  const radial=Math.max(0,Math.hypot(gap(17.78,Math.min(x,X),Math.max(x,X)),gap(3.81,Math.min(z,Z),Math.max(z,Z)))-2.5);
+  const dh=Math.max(0,standoff-Math.max(h,H),Math.min(h,H)-standoff-cap.height);
+  return Math.hypot(radial,dh)-.65;
+});
+assert.ok(Math.min(...cSeg)>1.64);
+console.log('C-IN bottom',standoff,'mm · W222 jacket to capacitor',Math.min(...cSeg).toFixed(3),'mm');

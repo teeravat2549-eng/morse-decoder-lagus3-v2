@@ -24,6 +24,7 @@
   }
   function sixLeadPath(part,pin) {
     if (Array.isArray(pin.path)) return pin.path;
+    if (part.standoff) return [[pin.x,.06,pin.z],[pin.x,part.standoff+.06,pin.z]];
     const clamp = (v,a,b) => Math.max(Math.min(a,b),Math.min(Math.max(a,b),v));
     return [[pin.x,.06,pin.z],[pin.x,1,pin.z],
       [clamp(pin.x,part.x1,part.x2),1,clamp(pin.z,part.z1,part.z2)]];

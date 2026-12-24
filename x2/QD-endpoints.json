@@ -6,8 +6,8 @@
   },
   "wire_endpoints": 542,
   "plan_clearance": {
-    "segments": 1524,
-    "segment_footprint_pairs": 36576,
+    "segments": 1490,
+    "segment_footprint_pairs": 35760,
     "jacket_radius_mm": 0.65,
     "minimum_surface_gap_mm": 1.63,
     "nearest_wire_segment_package": [
@@ -105,7 +105,7 @@
       "strip": "L1/top-L",
       "net": "GND",
       "parts_on_strip": [
-        "C-IN.−"
+        "C-IN.\u2212"
       ]
     },
     {
@@ -311,7 +311,7 @@
       "strip": "L1/top-L",
       "net": "GND",
       "parts_on_strip": [
-        "C-IN.−"
+        "C-IN.\u2212"
       ]
     },
     {
@@ -331,7 +331,7 @@
       "strip": "L1/top-L",
       "net": "GND",
       "parts_on_strip": [
-        "C-IN.−"
+        "C-IN.\u2212"
       ]
     },
     {
@@ -1005,7 +1005,7 @@
       "strip": "L1/top-L",
       "net": "GND",
       "parts_on_strip": [
-        "C-IN.−"
+        "C-IN.\u2212"
       ]
     },
     {
@@ -1025,7 +1025,7 @@
       "strip": "L1/top-L",
       "net": "GND",
       "parts_on_strip": [
-        "C-IN.−"
+        "C-IN.\u2212"
       ]
     },
     {
@@ -1191,7 +1191,7 @@
     {
       "wire": "W63",
       "end": "from",
-      "hole": "R2 h47",
+      "hole": "R2 j47",
       "strip": "R2/f-j47",
       "net": "D0_BASE",
       "parts_on_strip": [
@@ -1201,7 +1201,7 @@
     {
       "wire": "W63",
       "end": "to",
-      "hole": "R1 i48",
+      "hole": "R1 h48",
       "strip": "R1/f-j48",
       "net": "D0_BASE",
       "parts_on_strip": [
@@ -2538,7 +2538,7 @@
     {
       "wire": "W136",
       "end": "from",
-      "hole": "L2 a13",
+      "hole": "L2 c13",
       "strip": "L2/a-e13",
       "net": "CLK_4HZ",
       "parts_on_strip": [
@@ -2838,7 +2838,7 @@
     {
       "wire": "W151",
       "end": "from",
-      "hole": "R1 h34",
+      "hole": "R1 g34",
       "strip": "R1/f-j34",
       "net": "D0_11_ST",
       "parts_on_strip": [
@@ -2848,7 +2848,7 @@
     {
       "wire": "W151",
       "end": "to",
-      "hole": "R3 j32",
+      "hole": "R3 i32",
       "strip": "R3/f-j32",
       "net": "D0_11_ST",
       "parts_on_strip": [
@@ -2868,7 +2868,7 @@
     {
       "wire": "W152",
       "end": "to",
-      "hole": "R1 j47",
+      "hole": "R1 h47",
       "strip": "R1/f-j47",
       "net": "D0_OR_P1",
       "parts_on_strip": [
@@ -3008,7 +3008,7 @@
     {
       "wire": "W159",
       "end": "to",
-      "hole": "R2 a46",
+      "hole": "R2 b46",
       "strip": "R2/a-e46",
       "net": "D1_01N",
       "parts_on_strip": [
@@ -3408,7 +3408,7 @@
     {
       "wire": "W179",
       "end": "to",
-      "hole": "R1 j18",
+      "hole": "R1 i18",
       "strip": "R1/f-j18",
       "net": "D2_OR_P1",
       "parts_on_strip": [
@@ -3448,7 +3448,7 @@
     {
       "wire": "W181",
       "end": "to",
-      "hole": "L3 g13",
+      "hole": "L3 h13",
       "strip": "L3/f-j13",
       "net": "DASH_QC",
       "parts_on_strip": [
@@ -3788,7 +3788,7 @@
     {
       "wire": "W198",
       "end": "to",
-      "hole": "L3 a36",
+      "hole": "L3 c36",
       "strip": "L3/a-e36",
       "net": "MORSE_IN",
       "parts_on_strip": [
@@ -4015,7 +4015,7 @@
     {
       "wire": "W210",
       "end": "from",
-      "hole": "L2 i35",
+      "hole": "L2 j35",
       "strip": "L2/f-j35",
       "net": "NOT_X0",
       "parts_on_strip": [
@@ -4035,7 +4035,7 @@
     {
       "wire": "W211",
       "end": "from",
-      "hole": "L2 b46",
+      "hole": "L2 d46",
       "strip": "L2/a-e46",
       "net": "NOT_X0",
       "parts_on_strip": [
@@ -4095,7 +4095,7 @@
     {
       "wire": "W214",
       "end": "from",
-      "hole": "L3 d40",
+      "hole": "L3 c40",
       "strip": "L3/a-e40",
       "net": "PAUSE_QD",
       "parts_on_strip": [
@@ -4105,7 +4105,7 @@
     {
       "wire": "W214",
       "end": "to",
-      "hole": "L3 h40",
+      "hole": "L3 g40",
       "strip": "L3/f-j40",
       "net": "PAUSE_QD",
       "parts_on_strip": [
@@ -4135,7 +4135,7 @@
     {
       "wire": "W216",
       "end": "from",
-      "hole": "L2 a31",
+      "hole": "L2 b31",
       "strip": "L2/a-e31",
       "net": "PAUSE_QD",
       "parts_on_strip": [
@@ -4145,7 +4145,7 @@
     {
       "wire": "W216",
       "end": "to",
-      "hole": "L3 i40",
+      "hole": "L3 j40",
       "strip": "L3/f-j40",
       "net": "PAUSE_QD",
       "parts_on_strip": [
@@ -4345,7 +4345,7 @@
     {
       "wire": "W226",
       "end": "to",
-      "hole": "R3 d29",
+      "hole": "R3 b29",
       "strip": "R3/a-e29",
       "net": "S1",
       "parts_on_strip": [
@@ -4785,7 +4785,7 @@
     {
       "wire": "W248",
       "end": "to",
-      "hole": "R3 h30",
+      "hole": "R3 g30",
       "strip": "R3/f-j30",
       "net": "S7",
       "parts_on_strip": [
@@ -5005,7 +5005,7 @@
     {
       "wire": "W259",
       "end": "to",
-      "hole": "L3 c41",
+      "hole": "L3 d41",
       "strip": "L3/a-e41",
       "net": "X1",
       "parts_on_strip": [
@@ -5035,7 +5035,7 @@
     {
       "wire": "W261",
       "end": "from",
-      "hole": "L4 c47",
+      "hole": "L4 b47",
       "strip": "L4/a-e47",
       "net": "Y1N",
       "parts_on_strip": [
@@ -5246,7 +5246,7 @@
     {
       "wire": "W271",
       "end": "to",
-      "hole": "L3 c24",
+      "hole": "L3 a24",
       "strip": "L3/a-e24",
       "net": "VCC",
       "parts_on_strip": [
@@ -5256,6 +5256,6 @@
   ],
   "cut_list": {
     "rows": 266,
-    "total_cut_mm": 17166.78
+    "total_cut_mm": 16927.62
   }
 }

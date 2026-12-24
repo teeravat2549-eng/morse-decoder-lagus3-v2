@@ -233,7 +233,7 @@ function openTab(){
  if(current==='tab-video14'){
  $('#speech').innerHTML='<h2>Step '+step+' · '+stepTitles[step-1]+'</h2>'+
  chapters[step-1].map(([cue,s],i)=>'<article data-cue="'+i+'"><h3>'+String(i+1).padStart(2,'0')+'　'+cue+'</h3><p>'+s+'</p></article>').join('')+
- (step<14?'<a href="#v14-s'+(step===9?11:step+1)+'">ไป Step '+(step===9?11:step+1)+' →</a>':'<a href="#tab-overview">กลับไปเริ่มต้น</a>');
+ (step<14?'<a href="#v14-s'+(step+1)+'">ไป Step '+(step+1)+' →</a>':'<a href="#tab-overview">กลับไปเริ่มต้น</a>');
  }
  for(const frame of $$('iframe[data-src]'))if(!frame.closest('.page').hidden&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
  window.scrollTo(0,0);

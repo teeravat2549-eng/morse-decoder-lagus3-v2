@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css?r2-1222a">
-<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=round2-a716c252"></script><script defer src="notes.js?rev=r2-1222a"></script>
+<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=x2-board-2412d"></script><script defer src="notes.js?rev=x2-board-2412d"></script>
 <script defer src="qd-data.js?rev=round2-a716c252"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?qview-1222"></script>
 <link rel="stylesheet" href="study.css?r2-1222a">
-<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?r2-1222a"></script><script defer src="study.js?rev=round2-a716c252"></script>
-<script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=round2-a716c252"></script><link rel="stylesheet" href="lesson.css?r2-1222a">
-<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=round2-a716c252"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?rev=x2-board-2412d"></script><script defer src="study.js?rev=x2-board-2412d"></script>
+<script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-board-2412d"></script><link rel="stylesheet" href="lesson.css?rev=x2-board-2412d">
+<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-board-2412d"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
 <link rel="stylesheet" href="quartus.css?qview-1222">
-<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=round2-a716c252"></script>
+<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-board-2412d"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -25,7 +25,7 @@
 <main>
 <div class="notice"><b>X2 X1 X0 · QD</b> <span>รอบสอง · หลังขอบกดที่ 8 ได้ X2 = 1 · ที่ขอบถัดไป FSM รับ 100 แม้ปล่อยแล้ว</span></div>
 <section id="tab-overview" class="page">
-<div class="tools x2-kit"><a href="X2-design.pdf?rev=round2-a716c252">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip?rev=round2-a716c252">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv" download>รายการอุปกรณ์ ↓</a></div>
+<div class="tools x2-kit"><a href="X2-design.pdf?rev=round2-a716c252">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip?rev=round2-a716c252">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv?rev=x2-board-2412d" download>รายการอุปกรณ์ ↓</a></div>
 <div class="heading"><div><small>01 &nbsp; / &nbsp; OVERALL SYSTEM</small><h1>จากปุ่มเดียว แยก N กับ C ได้ยังไง</h1></div><a href="#v14-s1">ซ้อมพูด Step 1 ↗</a></div>
 <div class="paper">
 <div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
@@ -155,18 +155,18 @@
 <article><h3>เดโมสั้น</h3><p>เริ่มจากขีดจุดที่ใช้ร่วมกัน วาดเส้นจากปุ่มถึง X แล้วเติม D และ Q วนกลับ จากนั้นลอง N ตามด้วยกดค้าง 8 ขอบ ขยายกราฟที่ 24,450 กับ 24,550 ns และแสดงว่าไฟอ่านจาก Q จบด้วยการรอ END ก่อนรับตัวใหม่</p></article>
 <div id="quizStudy"></div><div id="practiceList"></div></section>
 <section class="page" id="tab-breadboard" hidden>
-<div class="heading"><div><small>08　/　BREADBOARD</small><h1>24 IC บนบอร์ด 8 แผ่น</h1></div><a href="eight.html" target="_blank">เปิด 2D และ 3D เต็มจอ ↗</a></div>
-<div class="tools"><a href="eight.html#W168">ตามสาย X2</a><a href="eight.html#shopping">รายการประกอบ</a><a href="QD-BOM.csv" download>รายการซื้อ ↓</a><a href="eight.html#sim">จำลองการกด</a><a href="QD-order.csv" download>ลำดับเสียบ 271 เส้น</a> <a href="QD-pins.csv" download>ตารางขา IC</a><a href="LAGUS3-eight-wire-cuts.csv" download>ใบตัด 266 เส้น</a></div>
-<p>ผัง X2 ใช้ 74LS11N ที่ L3-U2 ไฟ N กับ C อยู่บน L4 ต่อจาก Y6N และ Y7N รางแยกกลางใช้สายแข็ง 266 เส้นและสายลอย 5 เส้น <b>เปลี่ยน IC ก่อนลง W271 เพราะขา 3 ของ 74LS08 เดิมเป็นเอาต์พุต</b> ดู <a href="eight.html#changes">จุดที่เปลี่ยนจากเว็บหลัก 38 เส้น</a> ก่อนหยิบสายเดิมมาใช้</p>
-<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=r2-1222a"></iframe>
+<div class="heading"><div><small>08　/　BREADBOARD · X2</small><h1>24 IC บนบอร์ด 8 แผ่น</h1></div><a href="eight.html?rev=x2-board-2412d" target="_blank" rel="noopener">เปิดผังเต็มจอ ↗</a></div>
+<div class="tools board-links"><a href="eight.html?rev=x2-board-2412d#W168">ตาม X2 · W168</a><a href="eight.html?rev=x2-board-2412d#sim">จำลองการกด</a><a href="eight.html?rev=x2-board-2412d#render-set">ภาพ Blender</a><a href="eight.html?rev=x2-board-2412d#field-notes">จุดวัด</a><a href="LAGUS3-eight-wire-cuts.csv?rev=x2-board-2412d" download>ใบตัด 266 เส้น ↓</a><a href="QD-order.csv?rev=x2-board-2412d" download>ลำดับเสียบ ↓</a><a href="QD-pins.csv" download>ขา IC ↓</a><a href="QD-BOM.csv?rev=x2-board-2412d" download>รายการซื้อ ↓</a></div>
+<p class="board-reminder"><b>L3-U2 ใช้ 74LS11N</b> ตรวจเบอร์ก่อนเสียบ W271 เพราะขา 3 ของ 74LS08 เป็นขาออก · <a href="eight.html?rev=x2-board-2412d#x2-route-changes">27 เส้นที่ปรับใน X2</a> · <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบประกอบ 5 หน้า ↓</a> · <a href="X2-proof.html?rev=x2-board-2412d">ผลทดสอบ</a></p>
+<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=x2-board-2412d" allowfullscreen></iframe>
 </section>
 
 <section id="tab-video14" class="page" hidden>
 <div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
-<div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
-<p><a href="QD-Speech.pdf?rev=round2-a716c252">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
+<div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10 · ยกเลิก</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
+<p><a href="QD-Speech.pdf?rev=x2-board-2412d">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบจดผลวัด Step 14 ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
 </section>
-<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=round2-a716c252">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=round2-a716c252">ชุด Quartus + ModelSim</a></footer>
+<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=x2-board-2412d">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=round2-a716c252">ชุด Quartus + ModelSim</a></footer>
 </main>
 <div id="print"></div>
 </body></html>

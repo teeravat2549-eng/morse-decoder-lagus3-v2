@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X2 · บันทึกผลทดสอบ Round 2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#122b42;font:16px/1.66 "Leelawadee UI",Tahoma,sans-serif}
+main{max-width:990px;margin:0 auto;padding:26px 20px 80px}a{color:#005e64;font-weight:650;text-underline-offset:3px}
+nav,.links{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;font-size:15px}
+h1{font-size:clamp(27px,4.2vw,40px);margin:.35em 0 .1em;line-height:1.3}h2{font-size:23px;line-height:1.38;margin:0 0 .4em}p{margin:.5em 0 1em}
+header{padding:28px 0 16px}header small{font:700 14px/1.55 Consolas,monospace;color:#067165;letter-spacing:.08em}
+article{background:white;padding:clamp(15px,3vw,30px);border-radius:12px;border:1px solid #d5e1eb;margin-bottom:18px}
+.code{overflow-wrap:anywhere;font-size:13px;color:#536574}.pass{font-weight:700;color:#006558}.pending{background:#fff2dd;border-left:4px solid #cd8122;padding:15px 18px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid #d8e2e7}
+th{font-weight:650;background:#143b4f;color:white}tr:nth-child(even){background:#f5f9fa}td:first-child{font-weight:700}
+.links{margin-top:16px;font-size:15px}.sc{overflow:auto}strong{color:#084960}
+@media(max-width:620px){main{padding:16px 10px}td,th{padding:9px 7px;font-size:14px}.tabs td:first-child{min-width:95px}.sc table{min-width:550px}}
+@media print{body{background:white}main{padding:0}article{break-inside:avoid;border:none;padding:5mm 0}a{text-decoration:none}tr{break-inside:avoid}}
+</style></head>
+<body><main><nav><a href="index.html?rev=x2-board-2412d#tab-breadboard">← กลับแท็บ 8</a><div class="links"><a href="eight.html?rev=x2-board-2412d">เปิดผัง</a><a href="X2-assembly.pdf?rev=x2-board-2412d">ใบงานประกอบ ↓</a><a href="QD-Speech.pdf?rev=x2-board-2412d">บทซ้อม 14 ขั้น ↓</a></div></nav>
+<header><small>LAGUS3　/　X2　·　24 DEC 2026</small>
+<h1>ผลทดสอบวงจร Round 2</h1>
+<p class="pass">เทียบลอจิกผังบอร์ดกับ Quartus และ ModelSim ครบ 16,567 ขอบ ไม่มีค่าต่างในชุดทดสอบนี้</p>
+<p>ทดสอบเชิงดิจิทัลด้วยไฟล์ LAGUS3.bdf รอบสอง โมเดลเบรดบอร์ดใช้ขา IC กับแถบโลหะที่ต่อถึงกัน การทดสอบชุดนี้ยังไม่รวมบอร์ดที่ประกอบจริง</p>
+<code class="code">BDF SHA-256　a716c252cea0c0e346f02aaa7355fbae08f64f87c5191f05bb6224d6d1026381</code></header>
+<article><h2>จังหวะที่ควรหยุดภาพให้ดู</h2>
+<p>ดูสัญญาณก่อนขอบขึ้นเพื่อรู้ว่า FSM กำลังรับอะไร แล้วดู Q กับไฟหลังขอบ เวลาในสองตารางมาจากคนละชุดทดสอบ ทั้งสองใช้คาบจำลอง 100 ns ส่วน PA8 ที่ 4 Hz ใช้คาบ 250 มิลลิวินาที</p>
+<h3>เริ่ม N ต่อจาก C · <a href="index.html?rev=x2-board-2412d#tab-timing">กราฟจาก VCD</a></h3>
+<div class="sc"><table><thead><tr><th>เวลา</th><th>ปุ่มและสัญญาณ</th><th>Q และไฟ NC</th><th>วิธีอ่าน</th></tr></thead><tbody>
+<tr><td>2,700 ns</td><td>กด · 000</td><td>S7 · 01</td><td>C ยังติด ยังวัดระยะกดอยู่</td></tr>
+<tr><td>3,100 ns</td><td>ปล่อย · 010</td><td>S7 · 01</td><td>DASH พร้อมแล้ว รอขอบรับ</td></tr>
+<tr><td>3,150 ns</td><td>รับ 010</td><td>S1 · 00</td><td>ดับ C พร้อมจำขีดแรกของ N</td></tr>
+</tbody></table></div>
+<p class="pending">ใบงานหน้า 1 และ 3 กล่าวถึงทั้งการเริ่มส่งและการรับสัญลักษณ์แรก รอบสองดับไฟที่ขอบรับ DOT/DASH หลังปล่อย ถ้าต้องดับตั้งแต่เริ่มกด พฤติกรรมสองแบบนี้ต่างกัน ตารางด้านบนอ้างอิงบันทึกการจำลองของ Round 2</p>
+<h3>ปล่อยทันทีหลังขอบที่ 8 · <a href="edges.csv">อ่านจาก edges.csv</a></h3>
+<div class="sc"><table><thead><tr><th>เวลา</th><th>X ก่อนขอบ</th><th>ค่าหลังขอบ</th><th>Q และ NC</th></tr></thead><tbody>
+<tr><td>7,250 ns</td><td>000</td><td>PRESS = 8 แล้ว QD ขึ้นเป็น 1</td><td>S6 · 10</td></tr>
+<tr><td>7,350 ns</td><td>100</td><td>รับ OVERLONG · PULSE = 0 · PRESS กลับ 0</td><td>S5 · 00</td></tr>
+<tr><td>8,150 ns</td><td>011</td><td>รับ END หลัง PAUSE ครบ 8 ขอบและยังปล่อยอยู่</td><td>S0 · 00</td></tr>
+</tbody></table></div><p>ถ้ากดค้างต่อ ตัวนับหยุดที่ 8 และ FSM อยู่ S5 จนรับ END หรือ RST สัญญาณ X2 มีลำดับก่อน X1 X0 จึงได้ D2 D1 D0 = 101 เมื่อ X เป็น 1xx</p>
+<div class="links"><a href="trace.csv">จุดเวลาใน VCD</a><a href="LAGUS3.msim.vcd" download>ไฟล์ VCD</a><a href="report.txt">ชุดตัวนับ 2,573 ขอบ</a><a href="eight.html?rev=x2-board-2412d#sim">ทดลองกดทีละขอบ</a></div></article>
+<article id="button-test">
+<h2>Step 14 · ถ้าปุ่มเด้งจนถึงอินพุตดิจิทัล</h2>
+<p>ส่ง N เหมือนกันสามครั้งใน ModelSim ทุกครั้งรับจุดสุดท้ายที่ 950 ns แล้วอยู่ S2 ทดสอบโดยเพิ่มพัลส์ 20 ns ที่ Morse_In หลังปล่อยปุ่ม เพื่อเปรียบเทียบผลของจังหวะที่ต่างกัน คาบ Clock ในชุดนี้คือ 100 ns</p>
+<picture><source media="(max-width:660px)" srcset="X2-button-small.svg"><img src="X2-button.svg" width="780" height="429" style="display:block;width:100%;height:auto" alt="พัลส์คั่นขอบทำให้ S2 ยาวขึ้นหนึ่งขอบ พัลส์คร่อมขอบทำให้รับจุดเกินและเปลี่ยนจาก S2 เป็น S5"></picture>
+<p><a href="X2-button.svg">ขยายกราฟ ↗</a> ตัวเลข 0–2 ตรงกับหมายเลขชุดสัญญาณใน CSV และ VCD</p>
+<ol start="0"><li><strong>ปกติ</strong> ปล่อยต่อเนื่อง รับ END ที่ 1,750 ns เข้า S6 ไฟ N ติด</li>
+<li><strong>แทรกระหว่างขอบ 985–1,005 ns</strong> ไม่มีขอบขึ้นตอน M เป็น 1 จึงไม่มีสัญลักษณ์เพิ่ม แต่ M ล้าง PAUSE ได้ทันที ต้องเริ่มนับเวลาพักใหม่ รับ END ที่ 1,850 ns</li>
+<li><strong>คร่อมขอบ 1,040–1,060 ns</strong> วงจรนับตอน 1,050 ns แล้วรับจุดเกินที่ 1,150 ns เข้า S5 ไฟดับ รับ END ที่ 1,950 ns จึงกลับ S0</li></ol>
+<p>บนบอร์ดใช้ RC กับ 74HC14 สองขั้น เทียบขา 1 ที่จุด RC กับขา 4 หลัง Schmitt แล้วเทียบขา 4 กับ CLK จดจำนวนครั้งที่สัญญาณเปลี่ยนและผลต่อการนับ ถ้าไม่พบการเด้งในรอบนั้นให้รายงานตามที่วัดได้</p>
+<p class="pending">กราฟนี้จำลองสิ่งที่เกิดขึ้นเมื่อสัญญาณรบกวนมาถึง M แล้ว ไม่ได้จำลองหน้าสัมผัสหรือการกรองอนาล็อกของ RC เวลา 20 ns เป็นเงื่อนไขทดสอบดิจิทัล ส่วน 1 ms เป็นค่าคงตัวเวลาที่คำนวณจาก 10 kΩ × 100 nF ตอนปล่อย ทั้งสองค่าไม่ใช่ผลวัดปุ่มจริง</p>
+<div class="links"><a href="button.csv" download>ผล 3 × 22 ขอบ</a><a href="button.vcd" download>VCD ปุ่ม</a><a href="tools/button_test.v" download>ชุดกระตุ้นจำลอง</a><a href="tools/button_test.do" download>คำสั่ง ModelSim</a><a href="index.html?rev=x2-board-2412d#v14-s14">บทซ้อม 14</a></div>
+</article>
+<article><h2>สิ่งที่ตรวจในเก้าแท็บ</h2>
+<table class="tabs"><thead><tr><th>บท</th><th>เกณฑ์และหลักฐาน</th></tr></thead><tbody>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-overview">01 Overall</a></td><td>ใบงานหน้า 2 ให้ 92 mod 50 = 42 ได้ C กับ N ปุ่ม Morse มีหนึ่งปุ่ม ส่วน RST ล้าง 74LS175 แยกต่างหาก เปรียบเทียบจังหวะเริ่มกดกับขอบรับในกราฟ</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-sim">02 Diagram</a></td><td>ตรวจ 8 สถานะ Moore ขีด–จุดเป็น S2 ซึ่งยังต่อเป็น C ได้ ต้องรับ END จึงยืนยัน N ส่วน S5 คงสถานะเมื่อยังไม่ได้ END และยังไม่รีเซ็ต</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-kmap">03 Table</a></td><td>ตรวจ 8 × 8 = 64 คู่ที่ขอบเขต FSM รวม 100–111 ทุกค่าต้องได้ 101 ออกแบบให้การกดเกินสร้าง 100 ส่วน 101–111 เป็นการบังคับอินพุตทดสอบโดยตรง ตรวจ K-map แท็บนี้ครบ 320 ค่าและ 23 กลุ่ม</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-woner">04 Quartus</a></td><td>ไล่ 59 สัญลักษณ์กับ 12 ขาภายนอก ตรวจเกตปลาย D0 D1 D2 และเส้น 379 ท่อน เทียบ <a href="LAGUS3.bdf">ไฟล์ BDF</a> กับ <a href="QD-nets.csv">รายชื่อเน็ต</a> แบบต่อจริงใช้ 74LS11N ที่ L3-U2</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-hw">05 สมการ</a></td><td>เทียบอินพุต D0 D1 D2 และเอาต์พุต LED_N LED_C กับตาราง แยกสมการลดรูปจากการเลือกใช้เกตร่วม B0 OR X2, B1 AND ¬X2 และ B2 OR X2</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-timing">06 Waveform</a></td><td>เทียบ VCD ทั้ง 778 จุดเวลา รวม 388 ขอบขึ้น กับ 9 เอาต์พุต บันทึกเวลาใน trace.csv แยกจากเลขขอบการทดสอบ <a href="QD-AZ.csv">A–Z</a> ที่ตรวจทีละตัวและต่อเนื่องรวม 1,224 ขอบ</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-present">07 ซ้อมตอบ</a></td><td>ตรวจบทซ้อมตอบเรื่อง C กับ N, X2 และ Auto-Clear เทียบจังหวะกด 7 และ 8 ขอบกับกราฟในแท็บ 6</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-breadboard">08 Board</a></td><td>ตรวจ 271 เส้น 542 ปลาย 344 ขา IC และ 91 เน็ตในแบบ รวมขาไฟ 48 ขา รางแยกหรือถึงกันทั้งชุดและเว้นสะพานทีละจุด ผังไม่พบรูเสียบซ้ำ ขาอินพุตลอย หรือสายแข็งพาด IC</td></tr>
+<tr><td><a href="index.html?rev=x2-board-2412d#tab-video14">09 Video</a></td><td>จัดบท 14 ขั้นให้วาด Counter ใน Step 1 แยกทดสอบ Left ใน 6–7 เพิ่ม 74175 ใน 8 ไล่ไฟใน 9 คงข้อ 10 ที่ยกเลิก แยกการจำลอง 11–13 กับการวัดจริงใน 14</td></tr>
+</tbody></table>
+<p>เทียบใบงาน 3 หน้ากับภาพคำสั่งวิดีโอ 148606–148614 ครบ 14 ขั้น รวมข้อ 2.3 การลดสถานะ ข้อ 7 การหาจุดต่อผิดสองจุด และข้อ 14 ผลของหน้าสัมผัสเด้งกับวิธีแก้ คงบทที่ 10 เพื่อแจ้งยกเลิก แล้วแยก A–Z รายตัวในข้อ 11 จากการป้อนต่อเนื่องในข้อ 13 <a href="index.html?rev=x2-board-2412d#v14-s1">เปิดรายการส่งและเวลาบทในแท็บ 9</a></p></article>
+<article><h2>ตรวจซ้ำได้จากไฟล์ไหน</h2>
+<p>Quartus Prime Lite 19.1 คอมไพล์ผ่าน 0 ข้อผิดพลาด 3 คำเตือนเกี่ยวกับสิทธิ์ LogicLock และการกำหนดขา FPGA ที่ยังไม่ครบ ผล <a href="LAGUS3.sta.summary">Timing Analyzer</a> สำหรับคาบจำลอง 100 ns ใช้ดูทางเดินภายใน การกำหนดขาภายนอกและข้อกำหนดเวลา I/O ยังไม่ครบ จึงยังรับรองเวลาใช้งานจริงไม่ได้</p>
+<p>ModelSim จำลอง netlist จาก BDF 16,567 ขอบ ตรวจ 1,425 จุดตามชุดทดสอบ เทียบผล RTL และวงจรที่ถอดจากขา IC แยกกัน เทียบค่าตัวนับก่อนและหลังทั้ง <a href="edges.csv">2,573 ขอบ</a> รวมการกดค้าง 1,024 ขอบ ทดสอบลอจิกสถานะภายในอีก 5,184 ชุด และตรวจตัวจำลองในเว็บด้วย 8 สถานะ × ระยะกด 0–256 ขอบ ครบ 2,056 ชุด</p>
+<p>กดแล้วปล่อยโดยไม่ข้ามขอบขึ้นจะไม่มี DOT หรือ DASH แต่ถ้าปุ่มหลังวงจรกรองขึ้นจริงอาจล้างตัวนับช่วงพักได้ RST ล้างเฉพาะสถานะ ดังนั้นให้ปล่อย Morse ผ่านขอบขึ้นขณะค้าง RST ก่อนเริ่มรอบใหม่</p>
+<div class="links"><a href="QD-validation.txt">ผล Quartus</a><a href="checks.log">ผล 1,425 จุด</a><a href="rtl.log">ผล RTL</a><a href="X2-replay.json">เทียบผังกับ ModelSim</a><a href="observed.txt">ผลรายขอบ</a><a href="regression.mem">อินพุตทดสอบ</a><a href="QD-inspection.json?rev=x2-board-2412d">ตรวจผัง</a><a href="QD-endpoints.json?rev=x2-board-2412d">ปลายสายทั้งหมด</a></div>
+<p>หลังดาวน์โหลดโฟลเดอร์ x2 สามารถใช้ Python 3.10 ขึ้นไปและ Node.js รัน <code>python tools/replay-board.py</code> เพื่ออ่านชุดผลจำลองที่เก็บไว้เทียบกับผังอีกครั้ง</p>
+<p class="pending"><b>ต้องตรวจของจริงก่อนสาธิต</b> วัดรางขณะถอดไฟ ลองดัดสามชิ้น ทาบ W222 กับ C-IN ตรวจไฟที่ขา IC ทั้ง 24 ตัว รูปคลื่นปุ่มและขอบ Clock ไฟ N/C และลองรหัสที่อาจารย์สุ่ม ใช้ <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบประกอบ 5 หน้า</a> หรือ <a href="X2-probes.csv?rev=x2-board-2412d">ตารางจดผลวัด</a></p>
+</article>
+</main></body></html>
