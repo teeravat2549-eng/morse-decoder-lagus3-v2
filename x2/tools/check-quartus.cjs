@@ -72,6 +72,19 @@ async function check(browser,width){
   assert(a>view.x&&a<view.x+view.width&&b>view.y&&b<view.y+view.height,'fit wire at '+x+','+y)
  }
  await snap('branch');
+ // The leader for PRESS_COUNT must not point through the other 74161.
+ assert.ok(await $('#diagramImg').evaluate(svg=>{
+  for(const [source,target] of [['PRESS_COUNT','[data-object="PAUSE_COUNT"] .q-area'],['PRESS_NOT','[data-landmark="PRESS_COUNT"] rect']]){
+   const line=svg.querySelector('[data-landmark="'+source+'"] line');
+   if(!line)return false;
+   const r=svg.querySelector(target).getBoundingClientRect(),m=line.getScreenCTM();
+   for(let i=0;i<=20;i++){
+    const {x,y}=line.getPointAtLength(i*line.getTotalLength()/20).matrixTransform(m);
+    if(x>r.left&&x<r.right&&y>r.top&&y<r.bottom)return false;
+   }
+  }
+  return true
+ }),'ambiguous PRESS_COUNT leader at '+width);
  await $('#qBack').click();
  assert.equal(await $('#wirePicker').inputValue(),'X2');
  await $('#wirePath [data-pin="PRESS_NOT.IN"]').click();
@@ -147,6 +160,45 @@ async function check(browser,width){
  await snap('values');
 
  await $('#caseSelect').selectOption('');
+ // At overview scale the two AND2s must be distinguishable without zooming.
+ const labels=async()=>$('#qLandmarks text:visible').allTextContents();
+ const caption=async(id)=>$('[data-object="'+id+'"] :is(.q-kind,.q-id,.q-mini):visible, [data-landmark="'+id+'"] text:visible').allTextContents();
+ const switchTo=async name=>{
+  const button=p.getByRole('button',{name,exact:true});
+  if(touch)await button.tap();else await button.click();
+  assert.equal(await button.getAttribute('aria-pressed'),'true');
+ };
+ await $('[data-view="timing"]').click();
+ for(const gate of ['DASH_PULSE','DOT_PULSE']){
+  assert.ok((await labels()).includes(gate),'missing readable '+gate+' in timing view');
+  assert.ok((await $('[data-landmark="'+gate+'"] text').boundingBox()).height>=10);
+ }
+ const viewBox=()=>$('#diagramImg').getAttribute('viewBox');
+ await $('#fitCircuit').click();
+ for(const id of ['DASH_PULSE','DOT_PULSE','PRESS_COUNT','PAUSE_COUNT'])
+  assert.ok((await labels()).includes(id),'missing '+id+' at fit-all');
+ await $('[data-view="timing"]').click();
+ const timing=await viewBox();
+ await switchTo('ชนิดเกต/IC');
+ assert.equal(await viewBox(),timing);
+ for(const gate of ['DASH_PULSE','DOT_PULSE'])assert.deepEqual(await caption(gate),['AND2']);
+ assert.deepEqual(await caption('PRESS_COUNT'),['74161']);
+ await $('#wirePicker').selectOption('PULSE');
+ await $('#qFitWire').click();
+ const trace=await viewBox();
+ await switchTo('ชื่อในวงจร');
+ assert.equal(await viewBox(),trace);
+ assert.equal(await $('#wirePicker').inputValue(),'PULSE');
+ assert.deepEqual(await caption('DOT_PULSE'),['DOT_PULSE']);
+ await $('#gateSelect').selectOption({label:'DASH_PULSE · AND2'});
+ assert.deepEqual(await caption('DASH_PULSE'),['DASH_PULSE']);
+ await switchTo('ชนิดเกต/IC');
+ assert.deepEqual(await caption('DASH_PULSE'),['AND2']);
+ await p.reload({waitUntil:'load'});
+ assert.equal(await p.getByRole('button',{name:'ชนิดเกต/IC',exact:true}).getAttribute('aria-pressed'),'true');
+ await $('[data-view="timing"]').click();
+ assert.deepEqual(await caption('DOT_PULSE'),['AND2']);
+ await switchTo('ชื่อในวงจร');
  for(const v of ['timing','decode','logic','safe','state','led','full','memory']){
   await p.click('#qDesk [data-view="'+v+'"]');
   assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1));

@@ -18,6 +18,10 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
 #tab-woner .q-controls select,.q-navigate button{background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--muted) 34%,transparent);border-radius:7px;padding:6px 9px;font:600 14px/1.5 var(--mono);min-height:35px;letter-spacing:-.22px;min-width:0}
 #qDesk .q-controls select{flex:1.4 1 180px;max-width:none}
 #qDesk #wirePicker{flex:1 1 135px}
+#qCaption{display:flex;gap:2px;padding:2px;border:1px solid var(--edge);background:var(--bg);border-radius:8px}
+#qCaption button{flex:1 0 auto;min-height:30px;padding:3px 9px;border:0;border-radius:5px;background:transparent;color:var(--muted);white-space:nowrap;font:600 14px/1.35 'Leelawadee UI',Tahoma,sans-serif}
+#qDesk #qCaption button[aria-pressed=true]{background:var(--pick);color:var(--bg)}
+#qDesk #qCaption button:focus-visible{outline-color:currentColor}
 .q-controls select option{background:var(--sheet);color:var(--text)}
 .q-navigate{gap:4px;flex-wrap:nowrap;margin-left:auto}
 .q-navigate button{padding:3px 4px;min-width:34px;font:600 18px/1.4 system-ui;display:grid;place-items:center}
@@ -55,7 +59,10 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
 #diagramImg .q-shape{stroke:var(--tint);stroke-width:1.36}
 #diagramImg .q-kind,#diagramImg .q-id{paint-order:stroke;stroke:var(--bg);stroke-width:1.8;fill:var(--tint);font-weight:700}
 #diagramImg .selected :is(.q-kind,.q-id,.q-mini){fill:var(--pick)}
-#diagramImg .q-mini{display:none}
+#diagramImg .q-mini{display:none;font-family:var(--mono)}
+#diagramImg[data-caption=name] .q-switchable .q-kind,
+#diagramImg[data-caption=type] .q-switchable .q-id,
+#diagramImg .q-object.q-tagged .q-mini{display:none}
 #diagramImg #qSockets .q-unused{fill:var(--bg);stroke:var(--wire);stroke-width:1}
 #diagramImg .q-in{--dir:var(--in)}
 #diagramImg .q-out{--dir:var(--out)}
@@ -68,7 +75,9 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
 #diagramImg #qFocus circle,#diagramImg #qPreview circle{fill:var(--pick);stroke:var(--bg);stroke-width:1}
 #diagramImg #qFocus .q-ring{fill:none;stroke:var(--pick);stroke-width:1.2}
 #diagramImg #qPreview rect,#diagramImg #qPreview path{fill:none;stroke:var(--pick);stroke-width:2.75}
-#diagramImg:is([data-scale=map],[data-scale=mid]) :is(.q-detail,#qLabels){display:none}
+#diagramImg:is([data-scale=map],[data-scale=mid]) :is(.q-object:not(.q-tagged) .q-detail,#qLabels){display:none}
+#diagramImg .q-tagged .q-detail text{display:none}
+#diagramImg .q-tagged .q-shape :is(path,circle){vector-effect:non-scaling-stroke;stroke-width:1}
 #diagramImg:is([data-scale=map],[data-scale=mid]) .q-mini{display:block}
 #diagramImg:is([data-scale=map],[data-scale=mid]) .q-area{stroke:var(--tint);stroke-width:1;fill:color-mix(in srgb,var(--tint) 20%,var(--bg));fill-opacity:1}
 #diagramImg:is([data-scale=map],[data-scale=mid]) .selected .q-area{stroke:var(--pick);stroke-width:2}
@@ -179,6 +188,8 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
  .q-views button{font-size:13px;padding:5px 7px;border-color:#e1e5ef}
  .q-controls{padding:8px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
  #tab-woner .q-controls select{font-size:13px;padding:6px 5px;width:100%}
+ #qCaption{grid-column:1/-1}
+ #qCaption button{min-height:32px}
  .q-navigate{grid-column:1/-1;justify-content:space-between;width:100%}
  .q-navigate button{flex:1}
  .q-foot{font-size:12px;gap:3px 8px}
@@ -190,6 +201,10 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
  .q-meaning,#qInspect #wirePath p{font-size:14px}
  #qPorts .q-peer{padding:5px 2px}
  #qInspect .q-route button{padding:6px}
+}
+@media(min-width:520px) and (max-width:1279px){
+ #tab-woner .q-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(237px,1fr)}
+ #qCaption,.q-navigate{grid-column:auto;justify-self:start;width:auto}
 }
 @media(pointer:coarse){
  .q-finger{display:inline}.q-mouse{display:none}
@@ -203,6 +218,8 @@ main:has(#tab-woner:not([hidden])){width:min(1420px,95%)}
 #diagramImg #qPreview .q-cross-y{stroke:var(--in)}
 
 #diagramImg #qLandmarks rect{stroke:var(--tint);stroke-opacity:.65;fill:var(--bg)}
+#diagramImg #qLandmarks line{stroke:var(--tint);stroke-width:1.2;stroke-dasharray:2 3;pointer-events:none}
+#diagramImg #qLandmarks .q-current{--tint:var(--pick)}
 #diagramImg #qLandmarks text{fill:var(--tint);font:700 12px var(--mono);letter-spacing:-.1px}
 #diagramImg #qPreview .q-over-in{stroke:var(--in)}
 #diagramImg #qPreview .q-over-out{stroke:var(--out)}

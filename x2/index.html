@@ -10,8 +10,8 @@
 <script defer src="groups.js?r2-1222a"></script><script defer src="records.js?rev=x2-board-2412d"></script><script defer src="study.js?rev=x2-board-2412d"></script>
 <script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-board-2412d"></script><link rel="stylesheet" href="lesson.css?rev=x2-board-2412d">
 <script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-board-2412d"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
-<link rel="stylesheet" href="quartus.css?qview-1222">
-<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-board-2412d"></script>
+<link rel="stylesheet" href="quartus.css?rev=x2-labels-2512">
+<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-labels-2512"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -92,6 +92,10 @@
    <div class="q-controls">
     <select id="gateSelect" aria-label="ค้นหาชิ้นส่วนใน BDF"></select>
     <select id="wirePicker" aria-label="ชื่อเน็ตใน BDF"><option value="">ตามสาย…</option></select>
+    <div id="qCaption" role="group" aria-label="ป้ายกำกับบนผัง">
+     <button type="button" data-caption="name" aria-pressed="true" title="ชื่อที่ตั้งใน Quartus เช่น DASH_PULSE และ PRESS_COUNT">ชื่อในวงจร</button>
+     <button type="button" data-caption="type" aria-pressed="false" title="ชนิดเกตและเบอร์ IC เช่น AND2 และ 74161">ชนิดเกต/IC</button>
+    </div>
     <div class="q-navigate">
      <button id="qBack" aria-label="ย้อนกลับจุดที่ดูก่อนหน้า" title="ย้อนกลับจุดก่อนหน้า" disabled>↶</button>
      <button id="bdfMinus" aria-label="ย่อผัง" title="ย่อผัง">−</button>

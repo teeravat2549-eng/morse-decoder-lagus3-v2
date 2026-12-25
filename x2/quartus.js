@@ -49,6 +49,20 @@
   [276,2670,976,216,'ledn','Right Box   /   LED'],
  ];
  const label=([s,x,y,angle,sz],attr)=>`<text transform="translate(${x} ${y}) rotate(${angle})" style="font-size:${sz}px" ${attr}>${esc(s)}</text>`;
+ // Ports and supply symbols keep their electrical names in both views.
+ const switchable=p=>!['INPUT','OUTPUT','VCC','GND'].includes(p.type);
+ const caption=p=>switchable(p)?(svg.dataset.caption==='type'?p.type:p.id):p.name||p.type;
+ const captionKey='lagus3.x2.quartus.caption';
+ function setCaption(value){
+  svg.dataset.caption=value==='type'?'type':'name';
+  for(const b of $('qCaption').children)b.setAttribute('aria-pressed',String(b.dataset.caption===svg.dataset.caption));
+  for(const p of parts){
+   const [x,y,r,b]=p.rect,vertical=p.type==='INPUT',w=vertical?b-y:r-x,h=vertical?r-x:b-y;
+   const text=nodes.get(p.id).querySelector('.q-mini'),title=caption(p);
+   text.textContent=title;
+   text.style.fontSize=Math.min(p.type.startsWith('74')?24:17,h*.72,w*1.45/title.length)+'px';
+  }
+ }
  function shape(p){
   const [x,y,r,b]=p.rect,w=r-x,h=b-y,ic=p.type.startsWith('74');
   const lines=drawing.shapes[drawing.icons[p.id]];
@@ -56,12 +70,11 @@
    const term=p.id+'.'+a[0],known=terminals.has(term);
    return label(a,known?`class="q-leg" data-contact="${term}"`:`class="${a[0]===p.id?'q-id':'q-kind'}"`)
   }).join('');
-  const title=p.name||p.type;
   const mini=w<h&&p.type==='INPUT'?`translate(${(x+r)/2} ${(y+b)/2}) rotate(-90)`:`translate(${(x+r)/2} ${(y+b)/2})`;
-  return `<g class="q-object ${partColor(p)} ${ic?'q-ic':''}" data-object="${p.id}">
+  return `<g class="q-object ${partColor(p)} ${ic?'q-ic':''} ${switchable(p)?'q-switchable':''}" data-object="${p.id}">
     <rect class="q-area" x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h,15)/4}"/>
     <g class="q-detail"><g class="q-shape" transform="translate(${x} ${y})">${lines}</g>${tags}</g>
-    <text class="q-mini" transform="${mini}" style="font-size:${ic?22:Math.max(8,Math.min(h*.8,w*1.32/title.length,15))}px">${title}</text>
+    <text class="q-mini" transform="${mini}"></text>
    </g>`
  }
  svg.innerHTML=`<g class="q-regions">${regions.map(([x,y,w,h,cl,s])=>`<g class="${cl}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22"/><text x="${x+20}" y="${y-38}">${s}</text></g>`).join('')}</g>
@@ -73,6 +86,16 @@
  <g id="qSockets">${contacts.map(t=>`<circle cx="${t.x}" cy="${t.y}" r="2.7" data-contact="${t.id}" class="${!t.net.segments.length?'q-unused':t.out?'q-out':'q-in'}"/>`).join('')}</g>
  <g id="qFocus"></g><g id="qLevels"></g><g id="qPreview"></g><g id="qLandmarks"></g>`;
  const nodes=new Map([...svg.querySelectorAll('[data-object]')].map(n=>[n.dataset.object,n]));
+ let preference;
+ try{preference=localStorage.getItem(captionKey)}catch{}
+ setCaption(preference);
+ $('qCaption').onclick=e=>{
+  const value=e.target.dataset.caption;
+  if(!value||value===svg.dataset.caption)return;
+  setCaption(value);
+  try{localStorage.setItem(captionKey,value)}catch{}
+  hideTip();landmarks()
+ };
  const wires=new Map([...svg.querySelectorAll('[data-bus]')].map(n=>[n.dataset.bus,n]));
  const sockets=new Map([...$('qSockets').children].map(n=>[n.dataset.contact,n]));
  let current=byId.get('PRESS_COUNT'),chosen=null,activePin=null,mode='',values=null;
@@ -80,7 +103,7 @@
  let camera={x:3316,y:1004,k:1.8},width=0,height=0;
 const landmarkGroups={
   full:['PRESS_COUNT','RX_FF','PAUSE_COUNT','STATE_DECODER','STATE_FF','D0','D1','D2','LED_N','LED_C'],
-  timing:['PRESS_COUNT','PAUSE_COUNT','RX_FF','RELEASE_PULSE','PRESS_NOT','CODE_X1','CODE_X0'],
+  timing:['PRESS_COUNT','PAUSE_COUNT','RX_FF','DASH_PULSE','DOT_PULSE','RELEASE_PULSE','PRESS_NOT','CODE_X1','CODE_X0'],
   memory:['RX_FF','PRESS_COUNT','STATE_FF','PAUSE_COUNT'],
   decode:['STATE_DECODER','S6_N','S7_N','S1_N'],
   logic:['B0','B1','B2','IN_010_GATE','STATE_DECODER','D0','D1','D2'],
@@ -97,30 +120,83 @@ const landmarkGroups={
  function landmarks(){
   const group=$('qLandmarks');
   const {k,x:cx,y:cy}=camera;
+  for(const el of svg.querySelectorAll('.q-tagged'))el.classList.remove('q-tagged');
   if(k>=1.08){group.replaceChildren();return}
-  const labels=mode==='wire'?ends(chosen).map(t=>t.part.id):landmarkGroups[mode]||[current.id,...landmarkGroups.full];
+  const focus=chosen?ends(chosen).map(t=>t.part.id):['DASH_PULSE','DOT_PULSE',...(landmarkGroups[mode]||landmarkGroups.full)];
+  const labels=new Set([current.id,...focus]);
+  const priority=labels.size;
+  // Preserve context at fit-all, then reveal more names as space opens up.
+  if(!chosen&&k>=.22)for(const p of parts){
+   if(switchable(p)&&parseFloat(nodes.get(p.id).querySelector('.q-mini').style.fontSize)*k<11)labels.add(p.id)
+  }
   const bounds=p=>{
    const [x,y,r,b]=p.rect;
    return [width/2+(x-cx)*k,height/2+(y-cy)*k,width/2+(r-cx)*k,height/2+(b-cy)*k]
   };
   const blocked=parts.map(bounds);
+  const obstacles=[...blocked];
+  if(chosen)for(const i of chosen.segments){
+   const [x,y,u,v]=data.connectors[i];
+   blocked.push(bounds({rect:[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)]}))
+  }
   const marks=[];
-  for(const id of new Set(labels)){
+  let ordinal=0;
+  for(const id of labels){
+   const important=ordinal++<priority;
    const p=byId.get(id),[x,y,r,b]=bounds(p),mx=(x+r)/2,my=(y+b)/2;
    if(mx<0||mx>width||my<0||my>height)continue;
-   const w=id.length*7.15+14,h=21;
+   const compact=k<.18,title=caption(p),w=title.length*(compact?6.6:7.2)+(compact?9:14),h=compact?18:21;
    const opts=[[r+7,my-h/2],[x-7-w,my-h/2],[mx-w/2,y-7-h],[mx-w/2,b+7],
     [r+5,y-h-6],[x-5-w,y-h-6],[r+5,b+6],[x-5-w,b+6]];
    if(mx<width/2)opts.unshift(opts.splice(1,1)[0]);
+   if(id==='DASH_PULSE'||id==='DOT_PULSE'){
+    const top=id==='DASH_PULSE'?y-h-5:b+5;
+    for(const offset of [-.8,-.2,-.5])opts.unshift([mx+w*offset,top])
+   }
    opts.push([Math.max(6,Math.min(width-w-7,mx-w/2)),y-h-6],[Math.max(6,Math.min(width-w-7,mx-w/2)),b+6]);
-   const fit=opts.find(([a,c])=>a>=5&&c>=5&&a+w<=width-5&&c+h<=height-5&&
-    !blocked.some(([x0,y0,x1,y1])=>a<x1+3&&a+w>x0-3&&c<y1+3&&c+h>y0-3));
+   // In a dense overview, look beyond the immediate neighbours for the
+   // active view's labels. Leave all gate bodies and other labels clickable.
+   let fallback;
+   const available=([a,c])=>{
+    if(a<5||c<5||a+w>width-5||c+h>height-5||
+     blocked.some(([x0,y0,x1,y1])=>a<x1+3&&a+w>x0-3&&c<y1+3&&c+h>y0-3))return false;
+    // Prefer a clear corridor from the part to the edge of its caption.
+    const ax=Math.max(a,Math.min(a+w,mx)),ay=Math.max(c,Math.min(c+h,my));
+    const left=Math.min(mx,ax),right=Math.max(mx,ax),top=Math.min(my,ay),bottom=Math.max(my,ay);
+    if(obstacles.some(([x0,y0,x1,y1],i)=>i!==p.index&&left<x1&&right>x0&&top<y1&&bottom>y0)){
+     fallback??=[a,c];return false
+    }
+    return true
+   };
+   let fit=opts.find(available);
+   if(!fit&&important){
+    // Look to either side before extending a leader past a stacked counter.
+    for(let shift=6;shift<=48&&!fit;shift+=6){
+     fit=[x-w-6,r+6].flatMap(a=>[[a,my-h/2-shift],[a,my-h/2+shift]]).find(available)
+    }
+   }
+   if(!fit&&important){
+    const offsets=[0,-.3,.3,-.5,.5,-.65,.65];
+    for(let gap=5;gap<=80&&!fit;gap+=4){
+     for(const dx of offsets){
+      const left=Math.max(6,Math.min(width-w-6,mx+w*(dx-.5)));
+      const above=[left,y-gap-h],below=[left,b+gap];
+      fit=(id==='DOT_PULSE'?[below,above]:[above,below]).find(available);
+      if(fit)break
+     }
+    }
+   }
+   fit??=fallback;
    if(!fit)continue;
    const [a,c]=fit;
-   blocked.push([a,c,a+w,c+h]);
+   const box=[a,c,a+w,c+h];
+   blocked.push(box);obstacles.push(box);
+   nodes.get(id).classList.add('q-tagged');
    const sx=(a-width/2)/k+cx,sy=(c-height/2)/k+cy;
-   marks.push('<g data-landmark="'+id+'" class="'+partColor(p)+'" transform="translate('+sx+' '+sy+') scale('+(1/k)+')">'+
-     '<rect width="'+w+'" height="'+h+'" rx="5"/><text x="'+w/2+'" y="11">'+id+'</text></g>')
+   const ax=Math.max(a,Math.min(a+w,mx)),ay=Math.max(c,Math.min(c+h,my));
+   marks.push('<g data-landmark="'+id+'" class="'+partColor(p)+(p===current?' q-current':'')+'" transform="translate('+sx+' '+sy+') scale('+(1/k)+')">'+
+     '<line x1="'+(Math.max(x,Math.min(r,ax))-a)+'" y1="'+(Math.max(y,Math.min(b,ay))-c)+'" x2="'+(ax-a)+'" y2="'+(ay-c)+'"/>'+
+     '<rect width="'+w+'" height="'+h+'" rx="5"/><text x="'+w/2+'" y="'+(h/2+.5)+'" style="font-size:'+(compact?11:12)+'px">'+esc(title)+'</text></g>')
   }
   group.innerHTML=marks.join('')
  }
@@ -146,7 +222,9 @@ const landmarkGroups={
   const min=Math.min(width/3640,height/3000);
   if(mode){
    const [x,y,w,h]=mode==='wire'?wireBounds(chosen):views[mode];
-   camera={x:x+w/2,y:y+h/2,k:Math.min(width/w,height/h)*.97}
+   // Leave room for endpoint labels above and below a fitted wire.
+   const room=mode==='wire'?Math.max(height*.75,height-60):height;
+   camera={x:x+w/2,y:y+h/2,k:Math.min(width/w,room/h)*.97}
   }
   camera.k=Math.max(min*.97,Math.min(camera.k,5));
   const w=width/camera.k,h=height/camera.k;
@@ -303,6 +381,7 @@ const landmarkGroups={
   else if(view){mode=view;frame()}
   else if(recenter)focusPart(p);
   else if(mode==='led'||mode==='wire'||mode==='safe'){mode='';frame()}
+  else if(camera.k<1.08)landmarks();
   $('qBack').disabled=!previous.length;
   paint();drawReadings();inspect();panel.scrollTop=0;
   $('qJump').hidden=false;
