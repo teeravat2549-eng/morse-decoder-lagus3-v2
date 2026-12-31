@@ -205,7 +205,7 @@ const demoSteps=[
  ['แสดงผลรหัสรายตัวและการค้างไฟ ใช้กราฟ C ต่อด้วย N','#tab-timing'],
  ['แยกรหัสผิด จบก่อน เกินความยาว และกดค้าง','#tab-timing'],
  ['แสดงผลตั้งแต่ A ถึง Z แบบไม่รีเซ็ตระหว่างตัว','#tab-timing'],
- ['เทียบผลพัลส์จำลอง 3 แบบ แล้ววัดขา 1 กับ 4 ของ L1-U1 บนบอร์ดจริง','X2-proof.html?rev=x2-board-2412d#button-test']
+ ['เทียบก่อนและหลังผ่าน RC กับ Schmitt แล้วดูผลที่ขอบ 4 Hz · เก็บขา 1 และ 4 ของ L1-U1 ไว้วัดตอนประกอบ','debounce.html']
 ];
 function stepNote(){
  const n=+(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1),entry=demoSteps[n-1]||demoSteps[0];

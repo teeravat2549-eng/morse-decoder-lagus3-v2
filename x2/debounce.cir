@@ -1,0 +1,26 @@
+LAGUS3 | compare unfiltered and filtered copies of the same contact
+* 5 V supply. Contact effective on resistance 2 ohm assumed.
+Vcc vcc 0 5
+Vkey key 0 PWL(0 0 0.99999m 0 1m 5 1.29999m 5 1.3m 0 1.69999m 0 1.7m 5 4.99999m 5 5m 0 5.39999m 0 5.4m 5 5.69999m 5 5.7m 0)
+.model contact sw(Ron=2 Roff=1e12 Vt=2.5 Vh=0.01)
+Sraw vcc raw key 0 contact
+Rraw raw 0 10k
+Sfiltered vcc rc key 0 contact
+Rpulldown rc 0 10k
+Cm rc 0 100n
+* Two behavioral Schmitt inverters. VT+ 2.7667 V, VT- 1.7333 V.
+* Vt is center and Vh half-width. Output loads implement ideal logic levels only.
+.model sch sw(Ron=1 Roff=1e12 Vt=2.25 Vh=0.516667)
+S1 inv 0 rc 0 sch
+R1 vcc inv 1k
+S2 m 0 inv 0 sch
+R2 vcc m 1k
+.options method=gear reltol=1e-5
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2u 12m 0 1u
+wrdata wave.txt v(raw) v(rc) v(inv) v(m)
+quit
+.endc
+.end

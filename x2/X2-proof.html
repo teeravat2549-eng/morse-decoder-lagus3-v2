@@ -14,7 +14,7 @@ th{font-weight:650;background:#143b4f;color:white}tr:nth-child(even){background:
 @media(max-width:620px){main{padding:16px 10px}td,th{padding:9px 7px;font-size:14px}.tabs td:first-child{min-width:95px}.sc table{min-width:550px}}
 @media print{body{background:white}main{padding:0}article{break-inside:avoid;border:none;padding:5mm 0}a{text-decoration:none}tr{break-inside:avoid}}
 </style></head>
-<body><main><nav><a href="index.html?rev=x2-board-2412d#tab-breadboard">← กลับแท็บ 8</a><div class="links"><a href="eight.html?rev=x2-board-2412d">เปิดผัง</a><a href="X2-assembly.pdf?rev=x2-board-2412d">ใบงานประกอบ ↓</a><a href="QD-Speech.pdf?rev=x2-board-2412d">บทซ้อม 14 ขั้น ↓</a></div></nav>
+<body><main><nav><a href="index.html?rev=x2-board-2412d#tab-breadboard">← กลับแท็บ 8</a><div class="links"><a href="eight.html?rev=x2-board-2412d">เปิดผัง</a><a href="X2-assembly.pdf?rev=x2-board-2412d">ใบงานประกอบ ↓</a><a href="QD-Speech.pdf?rev=x2-video-1231">บทซ้อม 14 ขั้น ↓</a></div></nav>
 <header><small>LAGUS3　/　X2　·　24 DEC 2026</small>
 <h1>ผลทดสอบวงจร Round 2</h1>
 <p class="pass">เทียบลอจิกผังบอร์ดกับ Quartus และ ModelSim ครบ 16,567 ขอบ ไม่มีค่าต่างในชุดทดสอบนี้</p>
@@ -65,7 +65,7 @@ th{font-weight:650;background:#143b4f;color:white}tr:nth-child(even){background:
 <p>Quartus Prime Lite 19.1 คอมไพล์ผ่าน 0 ข้อผิดพลาด 3 คำเตือนเกี่ยวกับสิทธิ์ LogicLock และการกำหนดขา FPGA ที่ยังไม่ครบ ผล <a href="LAGUS3.sta.summary">Timing Analyzer</a> สำหรับคาบจำลอง 100 ns ใช้ดูทางเดินภายใน การกำหนดขาภายนอกและข้อกำหนดเวลา I/O ยังไม่ครบ จึงยังรับรองเวลาใช้งานจริงไม่ได้</p>
 <p>ModelSim จำลอง netlist จาก BDF 16,567 ขอบ ตรวจ 1,425 จุดตามชุดทดสอบ เทียบผล RTL และวงจรที่ถอดจากขา IC แยกกัน เทียบค่าตัวนับก่อนและหลังทั้ง <a href="edges.csv">2,573 ขอบ</a> รวมการกดค้าง 1,024 ขอบ ทดสอบลอจิกสถานะภายในอีก 5,184 ชุด และตรวจตัวจำลองในเว็บด้วย 8 สถานะ × ระยะกด 0–256 ขอบ ครบ 2,056 ชุด</p>
 <p>กดแล้วปล่อยโดยไม่ข้ามขอบขึ้นจะไม่มี DOT หรือ DASH แต่ถ้าปุ่มหลังวงจรกรองขึ้นจริงอาจล้างตัวนับช่วงพักได้ RST ล้างเฉพาะสถานะ ดังนั้นให้ปล่อย Morse ผ่านขอบขึ้นขณะค้าง RST ก่อนเริ่มรอบใหม่</p>
-<div class="links"><a href="QD-validation.txt">ผล Quartus</a><a href="checks.log">ผล 1,425 จุด</a><a href="rtl.log">ผล RTL</a><a href="X2-replay.json">เทียบผังกับ ModelSim</a><a href="observed.txt">ผลรายขอบ</a><a href="regression.mem">อินพุตทดสอบ</a><a href="QD-inspection.json?rev=x2-board-2412d">ตรวจผัง</a><a href="QD-endpoints.json?rev=x2-board-2412d">ปลายสายทั้งหมด</a></div>
+<div class="links"><a href="QD-validation.txt?rev=x2-video-1231">ผล Quartus</a><a href="checks.log">ผล 1,425 จุด</a><a href="rtl.log">ผล RTL</a><a href="X2-replay.json">เทียบผังกับ ModelSim</a><a href="observed.txt">ผลรายขอบ</a><a href="regression.mem">อินพุตทดสอบ</a><a href="QD-inspection.json?rev=x2-board-2412d">ตรวจผัง</a><a href="QD-endpoints.json?rev=x2-board-2412d">ปลายสายทั้งหมด</a></div>
 <p>หลังดาวน์โหลดโฟลเดอร์ x2 สามารถใช้ Python 3.10 ขึ้นไปและ Node.js รัน <code>python tools/replay-board.py</code> เพื่ออ่านชุดผลจำลองที่เก็บไว้เทียบกับผังอีกครั้ง</p>
 <p class="pending"><b>ต้องตรวจของจริงก่อนสาธิต</b> วัดรางขณะถอดไฟ ลองดัดสามชิ้น ทาบ W222 กับ C-IN ตรวจไฟที่ขา IC ทั้ง 24 ตัว รูปคลื่นปุ่มและขอบ Clock ไฟ N/C และลองรหัสที่อาจารย์สุ่ม ใช้ <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบประกอบ 5 หน้า</a> หรือ <a href="X2-probes.csv?rev=x2-board-2412d">ตารางจดผลวัด</a></p>
 </article>

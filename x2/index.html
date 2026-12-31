@@ -4,12 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css?r2-1222a">
-<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=x2-board-2412d"></script><script defer src="notes.js?rev=x2-board-2412d"></script>
-<script defer src="qd-data.js?rev=round2-a716c252"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?qview-1222"></script>
+<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=x2-video-1231"></script><script defer src="notes.js?rev=x2-board-2412d"></script>
+<script defer src="qd-data.js?rev=round2-a716c252"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?rev=x2-video-1231"></script>
 <link rel="stylesheet" href="study.css?r2-1222a">
-<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?rev=x2-board-2412d"></script><script defer src="study.js?rev=x2-board-2412d"></script>
+<script defer src="groups.js?r2-1222a"></script><script defer src="records.js?rev=x2-board-2412d"></script><script defer src="study.js?rev=x2-video-1231"></script>
 <script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-board-2412d"></script><link rel="stylesheet" href="lesson.css?rev=x2-board-2412d">
-<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-board-2412d"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-video-1231"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
 <link rel="stylesheet" href="quartus.css?rev=x2-labels-2512">
 <script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-labels-2512"></script>
 </head>
@@ -31,7 +31,7 @@
 <div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
 <div class="marks"><div>N &nbsp;<u>− ·</u>&nbsp; <em>END</em></div><div>C &nbsp;<u>− ·</u> − · <em>END</em></div></div></div>
 <div class="flow">
-<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">ขอบกด 8 → QD = X2 = 1</p></div>
+<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">ขอบกด 8 → QD = X2 = 1</p><a href="debounce.html" target="_blank" rel="noopener">ดูสัญญาณก่อนเข้า 7474 ↗</a></div>
 <div class="connector">X2 X1 X0<br>⟶</div>
 <div><small>PART 2 &nbsp; / &nbsp; MOORE FSM และภาคแสดงผล</small>
 <div class="boxes"><div><b>Left Box</b>รับ X และ Q<br>หา D พร้อมถอดรหัส Q</div><strong>D →</strong><div><b>Middle Box</b>74175 เก็บ D เป็น Q<br>ตอนขอบขึ้น</div></div>
@@ -126,6 +126,11 @@
  <div class="q-footer"><p id="gateNote" aria-live="polite"></p><a href="#tab-timing">ดู Waveform ↗</a></div>
 </div>
 <div id="qWalk"></div>
+<details class="lesson-box" id="quartusDemo">
+ <summary>ฝึก Step 6–9 ใน Quartus · แยกจากวงจรหลัก</summary>
+ <p>เปิด Demo.qpf แล้วเริ่มที่ Left โดยป้อน Q กับ X เอง 64 คู่ ใช้ไฟล์ Fault ทีละชุดเพื่อฝึกหาจุดผิดในโปรแกรมเท่านั้น คืนสายก่อนเพิ่ม 74175 แล้วดู D ก่อนขอบ เทียบ Q และไฟหลังขอบใน Middle</p>
+ <div class="tools"><a href="QuartusDemo.zip" download>ชุดฝึก BDF + VWF + VCD ↓</a><a href="left-check.csv" download>ผลทั้ง 4 รอบ ↓</a><a href="#v14-s7">ซ้อมชี้จุดผิด ↗</a></div>
+</details>
 <details class="study net-register"><summary id="networkTitle">ค้นหาชื่อสายและชื่อขาใน BDF</summary>
  <p id="qCounts"></p>
  <div class="tools"><label>ค้นหาชื่อขา สัญญาณ หรือหน้าที่ <input type="search" id="netSearch" placeholder="เช่น STATE_FF.1D หรือ ไฟ" size="26"></label><output id="matches"></output><a download href="QD-nets.csv?rev=round2-a716c252">ตาราง CSV ↓</a></div>
@@ -168,7 +173,15 @@
 <section id="tab-video14" class="page" hidden>
 <div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
 <div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10 · ยกเลิก</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
-<p><a href="QD-Speech.pdf?rev=x2-board-2412d">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบจดผลวัด Step 14 ↓</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><div id="stepPlan"></div><div id="speech"></div>
+<p><a href="QD-Speech.pdf?rev=x2-video-1231">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-board-2412d">ใบจดผลหลังประกอบ ↓</a> · <a href="debounce.html">ทดลองปุ่มเด้ง Step 14</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><details id="recordKit" class="lesson-box">
+ <summary>ชุดซ้อมก่อนอัด · เปิดไฟล์ตามบท</summary>
+ <p><b>บท 1–5</b> ซ้อมลำดับการวาด เก็บเอกสารออกจากจอก่อนเริ่มวาดสดในบท 1–3</p>
+ <div class="tools"><a href="cues.md" download>ลำดับการวาด ↓</a><a href="submission.md" download>รายการตรวจส่ง ↓</a></div>
+ <p><b>บท 6–9</b> เปิด Demo.qpf ในชุดฝึก ชี้จุดผิด 2 จุดแยกกันที่ 950 และ 250 ns แล้วคืนสายก่อนเพิ่ม 74175 ไฟล์ Fault1 และ Fault2 ตั้งใจต่อผิดเพื่อสาธิตในโปรแกรมเท่านั้น</p>
+ <div class="tools"><a href="QuartusDemo.zip" download>โครงการฝึก Quartus ↓</a><a href="left-check.csv" download>Left · ผิด 0 / 2 / 8 / 0 จาก 64 คู่ต่อรอบ ↓</a></div>
+ <p><b>บท 10–14</b> เก็บบท 10 แจ้งยกเลิก แยกเวลาใน VCD หน่วย ns ออกจากเลขขอบ A–Z และการจำลองปุ่มที่ 4 Hz</p>
+ <div class="tools"><a href="markers.csv" download>จุดหยุดกราฟ บท 10–13 ↓</a><a href="debounce.html" target="_blank" rel="noopener">ก่อนและหลังกรอง ↗</a><a href="debounce.cir" download>วงจร ngspice ↓</a><a href="replay.csv" download>ตัวอย่าง 4 Hz ↓</a></div>
+</details><div id="stepPlan"></div><div id="speech"></div>
 </section>
 <footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=x2-board-2412d">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=round2-a716c252">ชุด Quartus + ModelSim</a></footer>
 </main>

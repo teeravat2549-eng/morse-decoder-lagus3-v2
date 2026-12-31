@@ -35,5 +35,13 @@ Functional model full edges 2573 mismatches 0
 
 Use trace.csv for VCD timestamps. QD-AZ.csv uses regression edge indices.
 At 24450 ns X rises to 100 after the edge. At 24549 ns Q=110 X=100. At 24550 ns Q=101 X=000.
-The tests of the two injected faults use the in-memory combinational gate model, not a physically altered circuit.
+In QD-left.csv the tests of the two injected faults use the in-memory combinational gate model, not a physically altered circuit.
 See verification/ in LAGUS3_Quartus.zip for scripts and results.
+
+Video rehearsal (separate QuartusDemo.zip project)
+Left / Fault1 / Fault2 / Restored: four actual BDF functional simulations, D mismatches 0/2/8/0 out of 64 each, see left-check.csv.
+At t=950 ns Fault1 gives 000 instead of 010. At t=250 ns Fault2 gives 000 instead of 001.
+Middle.vcd and Middle.csv: 20 samples of X, Q, D and NC. Fault files are for isolated simulation only.
+markers.csv distinguishes LAGUS3.msim.vcd (100 ns period) from regression indices in QD-AZ.csv.
+Step 14: debounce.html, debounce.cir and replay.csv. ngspice transient model and ModelSim sampled at 4 Hz (10 runs x 20 edges).
+These are simulations, separate from the 100 ns digital example and from real hardware measurements. No board measurements or timing sign-off.

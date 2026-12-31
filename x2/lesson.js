@@ -150,7 +150,7 @@ el('probeResult').insertAdjacentHTML('afterend',`<div class="lesson-box" id="gat
  <details id="probeDetails"><summary>ดูครบ 64 คู่และตามหาสายผิด 2 จุด</summary><div class="scroller"><table id="testRows"><thead><tr><th>m</th><th>Q</th><th>X</th><th>B</th><th>D ตาราง</th><th>D เกต</th><th>NC ก่อน</th><th>สลับ S1</th><th>IN3 เป็น 0</th></tr></thead><tbody>
  ${fact.map(r=>'<tr>'+r.map((c,i)=>i===0?`<td><button data-key="${c}">m${c}</button></td>`:`<td class="${i>6&&c!==r[4]?'mismatch':''}">${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>
  <p>คอลัมน์ท้ายสองช่องเป็นค่า D หลังจำลองจุดผิดครั้งละหนึ่งจุด สีส้มคือค่าไม่ตรงกับตาราง กดหมายเลข m เพื่อตรวจซ้ำโดยคงจุดผิดที่เลือกไว้</p></details>
- <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a></div>`);
+ <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a><a href="left-check.csv" download>เทียบผล ModelSim 4 รอบ ↓</a><a href="QuartusDemo.zip" download>ชุดฝึกแยกจากวงจรหลัก ↓</a></div>`);
 function syncProbe(){
  const q=+el('probeQ').value,x=+el('probeX').value,f=+el('fault').value;
  const [m,qs,xs,bs,d,actual,nc,bad1,bad2]=fact[8*q+x];
@@ -185,12 +185,12 @@ el('qWalk').insertAdjacentHTML('afterend',`<details class="lesson" id="sourceDet
 <p>ลองเลือก IN_010 ตามไป B0.IN3 แล้วเลือก B0.OUT ตามไป D0.IN2 ขา IN1 ของ D0 รับ X2 แล้ว D0.OUT ส่งไปที่ STATE_FF.1D บนบอร์ดให้หาชื่อ IN_10 แทน IN_010 และ D0_BASE แทน B0.OUT</p>
 <p>พจน์ของ END ที่ต้องรวม S2, S4, S6, S7 ถูกวาดแยกสองชุดในไฟล์ ชื่อ D1_011_STATES และ D2_011_STATES บนบอร์ด OR กลุ่มนี้ครั้งเดียวที่ R4-U2 ขา 8 แล้วใช้ W165 กับ W164 ส่งต่อให้ AND ที่ R2-U2 และ R2-U1 ขา 12 ผลเท่ากัน</p>
 <p>Compile รอบสองมีคำเตือน 3 รายการ เรื่อง LogicLock และการกำหนดขา FPGA ตรวจหน้าที่ของวงจรได้ ส่วนการต่อพอร์ตออกบอร์ดจริงยังต้องตรวจแยก</p>
-<div class="tools"><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt?rev=round2-a716c252">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
+<div class="tools"><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt?rev=x2-video-1231">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
 // Use a short list of before/after pairs exported from the same VCD, not from the browser's counter.
 const traceFrame=document.querySelector('#tab-timing iframe');
 traceFrame.insertAdjacentHTML('beforebegin',`<div class="lesson panel" id="edgePanel"><small>06　/　อ่านขอบขึ้นจาก VCD</small>
  <h2>ตอนนี้ FSM รับค่าไหน</h2><p>เลขบนกราฟตรงขอบเป็นค่าหลังสัญญาณเปลี่ยนแล้ว ลองถอยไป 1 ns เพื่อดูค่า X ที่เข้าขอบนี้</p>
- <div class="tools" id="edgeChoices">${VCD_EDGES.map(([t,,label],i)=>`<button data-edge="${i}">${label}</button>`).join('')}</div>
+ <div class="tools"><a href="markers.csv" download>จุดหยุดบท 10–13 ↓</a><a href="#v14-s11">บท 11 · รหัสถูก</a><a href="#v14-s12">บท 12 · รหัสผิด</a><a href="#v14-s13">บท 13 · A–Z</a></div><div class="tools" id="edgeChoices">${VCD_EDGES.map(([t,,label],i)=>`<button data-edge="${i}">${label}</button>`).join('')}</div>
  <div id="edgePair" aria-live="polite"></div><div class="tools" id="edgeMove"></div>
  <p class="proof-foot">Q, X, PULSE และ NC อ่านจาก trace.csv ส่วน D คำนวณจากตารางเมื่อ RST_N = 1 เวลาที่เห็นเป็น ns ของการจำลอง</p></div>`);
 let point=0,requestedTime=24550;
@@ -300,7 +300,7 @@ const tasks=[
  ['เปิดกราฟกับผล single','ดู C → N → จุดเดี่ยว หยุดที่ 2,700 / 3,100 / 3,150 ns แล้วดู A–Z ทีละตัว'],
  ['ซูมขอบที่ผิด','K · จุดเกิน · 7 กับ 8 ขอบ · กดแทรกก่อน END'],
  ['เปิดผล stream','แถว C → D และ N → O · อ่านหมายเลขขอบจาก QD-AZ.csv'],
- ['เก็บภาพจากบอร์ดจริง','ขา 1 กับ 4 ของ L1-U1 · CLK · จดค่าที่วัดจริงก่อนพูด']
+ ['ทดลองปุ่มเด้งบนคอม','<a href="debounce.html" target="_blank" rel="noopener">เปิดกราฟ ngspice และ ModelSim 4 Hz</a> · <a href="X2-proof.html#button-test" target="_blank" rel="noopener">ดูพัลส์ดิจิทัลคาบ 100 ns</a>']
 ];
 el('speech').insertAdjacentHTML('beforebegin',`<div class="rehearse" id="rehearse">
  <div id="scriptCue"></div><div class="tools" id="promptTools">
@@ -308,12 +308,31 @@ el('speech').insertAdjacentHTML('beforebegin',`<div class="rehearse" id="rehears
  <span id="cueProgress" aria-live="polite"></span><button id="forwardCue">ถัดไป →</button><button id="cueOnly" aria-pressed="false">ลองพูดเอง</button>
  </div></div>`);
 let solo=false, currentCue=0, silent=false;
+const edgeLinks={11:[3150,4250,5050],12:[10050,12050,22350,24450,24550,25750]};
+el('scriptCue').addEventListener('click',e=>{
+ const key=e.target.closest('[data-jump-time]');
+ if(!key)return;
+ const ix=VCD_EDGES.findIndex(a=>a[0]===Number(key.dataset.jumpTime));
+ if(ix<0)return;
+ location.hash='tab-timing';
+ edgePair(ix);
+ requestAnimationFrame(()=>el('edgePanel').scrollIntoView({block:'start'}));
+});
 function rehearse(){
  const section=+(location.hash.match(/^#v14-s([1-9]|1[0-4])$/)?.[1]??1);
  const nodes=[...el('speech').querySelectorAll('article')];
  if(!nodes.length)return;
  const [heading,hint]=tasks[section-1];
- el('scriptCue').innerHTML=`<b>${heading}</b>　${hint}`;
+ const chapter=Number(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1);
+ const extra=[];
+ if(chapter>=6&&chapter<=9)extra.push('<a href="QuartusDemo.zip" download>ชุดฝึก Quartus ↓</a>');
+ if(chapter===7)extra.push('<a href="left-check.csv" download>ผลเทียบ 4 รอบ ↓</a>');
+ if(chapter>=10&&chapter<=13)extra.push('<a href="markers.csv" download>จุดหยุดกราฟ ↓</a>');
+ for(const time of edgeLinks[chapter]||[]){
+  const row=VCD_EDGES.find(a=>a[0]===time);
+  if(row)extra.push('<button type="button" data-jump-time="'+time+'">'+row[2]+' · '+time.toLocaleString('en-US')+' ns</button>');
+ }
+ el('scriptCue').innerHTML='<b>'+heading+'</b>　'+hint+(extra.length?'<div class="tools">'+extra.join('')+'</div>':'');
  el('promptTools').hidden=false;
  nodes.forEach((n,i)=>{n.hidden=solo&&i!==currentCue;n.querySelector('p').hidden=silent;});
  el('oneCue').setAttribute('aria-pressed',solo);
