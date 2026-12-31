@@ -28,7 +28,7 @@ async function aim(p,mode){
     const ext=[...SIX_PATHS.flat(),...[...SIX_MODEL.parts,...SIX_MODEL.obstacles.filter(p=>String(p.id).startsWith('socket-'))].flatMap(p=>[[p.x1,p.standoff||.3,p.z1],[p.x2,(p.height??4)+(p.standoff||0),p.z2]]),...SIX_MODEL.boards.flatMap(b=>[[b.x,-4,b.z],[b.x+165,0,b.z+55]])];
     const min=[0,1,2].map(i=>Math.min(...ext.map(q=>q[i]))),max=[0,1,2].map(i=>Math.max(...ext.map(q=>q[i])));
     const mid=min.map((u,i)=>(u+max[i])/2),dif=min.map((u,i)=>max[i]-u);
-    const c=Math.cos(-.39),s=Math.sin(-.39),u=Math.cos(.76),v=Math.sin(.76);
+    const c=Math.cos(-.39),s=Math.sin(-.39),u=Math.cos(1.18),v=Math.sin(1.18);
     const x=[c,0,s],y=[-s*v,-u,c*v],span=a=>a.reduce((t,w,i)=>t+Math.abs(w)*dif[i],0);
     const scale=Math.min((g.width-34)/span(x),(g.height-40)/span(y));
     const pos=SIX_PATHS[167][7].map((val,j)=>val*.56+SIX_PATHS[167][8][j]*.44);
@@ -70,21 +70,30 @@ try{
     await frames(p);
     assert.equal(await p.getAttribute('#six-planner','data-space'),'overview');
   }
-  assert.equal(await p.locator('#x2-overlap tbody tr').count(),8);
+  assert.equal(await p.locator('#x2-overlap tbody tr').count(),5);
   if(!phone){
     await p.click('[data-mode=top]');await p.click('[data-act=reset]');await frames(p);
-    const c=await p.evaluate(()=>{
-      const scene=document.querySelector('[data-el=scene]'),rect=scene.getBoundingClientRect();
-      const m=[...scene.querySelectorAll('[data-drawing] use')].map(u=>u.transform.baseVal.getItem(0).matrix).sort((a,b)=>a.e+a.f-b.e-b.f)[0];
-      return [rect.left+m.e+207.93*m.a,rect.top+m.f+91.44*m.d];
-    });
-    await p.mouse.move(...c);await frames(p);
-    assert.equal(await p.getAttribute('#wire-peek','data-id'),'W185','front wire at overlap');
-    await p.mouse.click(...c);await frames(p);
-    await p.click('#near-wires [data-wirelink=W173]');await frames(p);
-    assert.match(await p.textContent('#wire-inspector h2'),/^W173 /);
-    assert.equal(await p.locator('#near-wires [data-wirelink=W185]').count(),1);
-    await p.keyboard.press('Escape');
+    // Target the middle of each surviving projected overlap at R4 (pitch units).
+    // W173/W185 used to coincide in R2. Their old hit coordinate is empty in this layout.
+    const samples=[[101.5,79,245,163],[80,81,230,247],[83,82.5,253,250],[77,80,243,239],[78,79,242,238]];
+    for(const [x,z,front,back] of samples){
+      await p.click('[data-act=reset]');await frames(p);
+      const c=await p.evaluate(([x,z])=>{
+        const scene=document.querySelector('[data-el=scene]'),rect=scene.getBoundingClientRect();
+        const m=[...scene.querySelectorAll('[data-drawing] use')].map(u=>u.transform.baseVal.getItem(0).matrix).sort((a,b)=>a.e+a.f-b.e-b.f)[0];
+        return [rect.left+m.e+x*2.54*m.a,rect.top+m.f+z*2.54*m.d];
+      },[x,z]);
+      await p.mouse.move(...c);await frames(p);
+      assert.equal(await p.getAttribute('#wire-peek','data-id'),'W'+front,'front wire W'+front+' at overlap with W'+back);
+      await p.mouse.click(...c);await frames(p);
+      const more=p.locator('#near-wires details:not([open]) summary');
+      if(await more.count())await more.click();
+      await p.click('#near-wires [data-wirelink=W'+back+']');await frames(p);
+      assert.ok((await p.textContent('#wire-inspector h2')).startsWith('W'+back+' '));
+      assert.equal(await p.locator('#near-wires [data-wirelink=W'+front+']').count(),1);
+      await p.keyboard.press('Escape');await frames(p);
+    }
+    console.log('PASS top-view picking on five overlapping pairs, including lower wires');
   }
   await p.click('[data-studio=sim]');await p.selectOption('#scenario','eight');
   await p.locator('#scrub').evaluate(el=>{el.value=25;el.dispatchEvent(new Event('input'))});
@@ -125,7 +134,7 @@ try{
   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();
   await p.mouse.move(r.x+r.width/2+55,r.y+r.height/2+60,{steps:3});await p.mouse.up();await frames(p);
   assert.equal(await p.getAttribute('#six-planner','data-space'),'overview','panning must not open guide');
-  assert.equal(await p.locator('#x2-delta tbody tr').count(),27);
+  assert.equal(await p.locator('#x2-delta tbody tr').count(),93);
   await p.click('[data-mode=top]');await lookup('W168');await frames(p);
   assert.equal(await p.locator('[data-terminal-tag]').count(),2);
   assert.equal(await p.locator('[data-terminal-strip]').count(),2);
@@ -145,9 +154,9 @@ try{
   await p.click('#unlock-wire');await frames(p);
   assert.equal(await p.locator('#power-check tbody [data-package]').count(),24);
   assert.equal(await p.locator('#signal-check tbody tr').count()>=12,true);
-  assert.equal(await p.locator('#render-set [data-render]').count(),6);
+  assert.equal(await p.locator('#render-set [data-render]').count(),9);
   await p.locator('#render-set').scrollIntoViewIfNeeded();
-  for(const id of ['angle','top','detail','side','right-four','power']){
+  for(const id of ['angle','top','detail','side','inputs','bridge','decoder','right-four','power']){
     await p.click('[data-render="'+id+'"]');
     await p.locator('#render-set figure img').evaluate(a=>a.decode());
     assert.equal(await p.locator('#render-set figure img').evaluate(a=>a.naturalWidth>1000),true);
@@ -181,12 +190,18 @@ try{
     },pinRows);
     assert.equal(summary.contacts,542);assert.equal(summary.loose,5);assert.ok(summary.links>=300);
     console.log('Endpoints, loose leads and chip-pin annotations',summary);
-    await p.evaluate(()=>localStorage.setItem('lagus3-eight-x2r2',JSON.stringify(SIX_MODEL.wires.map(w=>w.id))));
+    await p.evaluate(()=>{localStorage.removeItem('lagus3-eight-x2r2-3112');localStorage.setItem('lagus3-eight-x2r2-2412',JSON.stringify(SIX_MODEL.wires.map(w=>w.id)))});
     await p.reload();await p.waitForSelector('[data-drawing]');
     const missing=await p.evaluate(()=>[...document.querySelectorAll('[data-id] input:not(:checked)')].map(e=>e.closest('[data-id]').dataset.id).sort());
-    assert.deepEqual(missing,await p.evaluate(()=>[...X2_RECHECK].sort()));assert.equal(missing.length,27);
+    assert.deepEqual(missing,await p.evaluate(()=>[...X2_RECHECK].sort()));assert.equal(missing.length,93);
+    for(const key of ['lagus3-eight-x2r2','lagus3-eight-wire22-8f','lagus3-eight-x2r2-3112']){
+      await p.evaluate(key=>{localStorage.clear();localStorage.setItem(key,JSON.stringify(SIX_MODEL.wires.map(w=>w.id)))},key);
+      await p.reload();await p.waitForSelector('[data-drawing]');
+      const gaps=await p.evaluate(()=>[...document.querySelectorAll('[data-id] input:not(:checked)')].map(e=>e.closest('[data-id]').dataset.id).sort());
+      assert.deepEqual(gaps,await p.evaluate(key=>key==='lagus3-eight-x2r2'?[...new Set([...X2_RECHECK_2412,...X2_RECHECK])].sort():key==='lagus3-eight-wire22-8f'?[...SIX_REVISED_WIRES].sort():[],key));
+    }
   }
-  assert.deepEqual(errors,[]);console.log('PASS',width,'2D + 3D, gestures, guides, migration (desktop), 6 renders, power and probes');await p.close();
+  assert.deepEqual(errors,[]);console.log('PASS',width,'2D + 3D, gestures, guides, migration (desktop), 9 renders, power and probes');await p.close();
  }
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

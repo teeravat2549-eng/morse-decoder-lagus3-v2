@@ -36,6 +36,11 @@ def cost(on):
 
 src = Path(__file__).resolve().parents[1] / 'groups.js'
 groups = json.loads(src.read_text(encoding='utf-8-sig').split('=',1)[1].strip().rstrip(';'))
+# Check the runtime data as well as the standalone reference, even offline.
+html=src.with_name('index.html').read_text(encoding='utf-8-sig')
+marker='<script id="kmap-data">'
+assert html.count(marker)==1
+assert html.split(marker,1)[1].split('</script>',1)[0].strip()==src.read_text(encoding='utf-8-sig').strip(), 'K-map page data out of sync'
 assert len(groups)==5
 for j,name in enumerate(['D0','D1','D2','LED_N','LED_C']):
     on = sum(1<<i for i in range(64) if reference(i//8,i%8,j))

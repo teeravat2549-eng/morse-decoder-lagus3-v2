@@ -45,3 +45,38 @@ Middle.vcd and Middle.csv: 20 samples of X, Q, D and NC. Fault files are for iso
 markers.csv distinguishes LAGUS3.msim.vcd (100 ns period) from regression indices in QD-AZ.csv.
 Step 14: debounce.html, debounce.cir and replay.csv. ngspice transient model and ModelSim sampled at 4 Hz (10 runs x 20 edges).
 These are simulations, separate from the 100 ns digital example and from real hardware measurements. No board measurements or timing sign-off.
+
+Round 2 / board revision 2026-12-31. Reference X2 0ce74065051c57922ea993e0f42b94b543862b69.
+Isolated Quartus 19.1 and ModelSim rerun, same LAGUS3.bdf SHA-256 as above.
+Full compile: 0 errors. Same diagnostics 292013, 15714 and 169085 (12 device pins not locked).
+This is functional simulation only. FPGA assignment / device timing is not signed off.
+BDF vs RTL: 16567 clock edges, 0 mismatches. 1425 checkpoints. Observed.txt SHA-256:
+7264dfcf4b6f33c4d0b3e007ec32541acfea3fb7fa090b28f5223e507afb7091
+Separate counter capture: 2573 edges / 36 press lengths (1..32, 40, 64, 256, 1024).
+Capture example 7250 ns: count 1000, QD=1 after edge. At 7350 ns on release, sampled X=100, Q=101.
+At 8150 ns, ninth sampled gap edge, X_pre=011, Q=000. Different run from trace.csv.
+ngspice 46: 7 transient cases, ModelSim replay 10 x 20 sampled edges. These are modeled switch contacts.
+
+Physical model. The unchanged 24 DIP packages have 344 pins. Wire endpoints=542 on 271 wires.
+19 rail configurations (split, individually joined, all 17 joined). W16 is always required.
+All 131072 optional bridge selections matched wire IDs, counts and lengths in the browser form.
+This is a filter check, distinct from the 19 circuit configurations above.
+Wire-by-wire opens on split rails: 271/271 detectable. Additional injected faults rejected: open X2 at W168,
+short X2 to D1, short VCC to GND. No hardware faults were inserted. See wire-verification.json.
+BDF vs board: 5184 vectors, 64 FSM inputs, 112 release boundary cases, 16567 regression clock edges.
+266 rigid + 5 loose. 185 on one board, 81 between boards. 48 straight IC power connections.
+93 routes changed (43 height only, 26 same endpoints with plan changes, 24 moved within strips).
+178 unchanged. Total axis length with 6 mm per leg: 16927.62 -> 16894.62 mm, before bend calibration.
+With all 17 optional rails physically verified continuous: 249 rigid wires, 16533.88 mm. Do not omit W16.
+Bends incl. ends 1054 -> 1033. Elevated wires 95 -> 90. Interior 1.6 mm steps 57 -> 3 (W235 W250 W253).
+Overlapping plan pairs 8 -> 5, 60.96 -> 35.56 mm. Place lower wire first, follow QD-order.csv.
+Max rigid axis 4 mm (W181 W224 W230 W235), 4.65 mm incl. insulation at assumed diameter 1.30 mm.
+1469 segments x 24 IC checks: 35256. Minimum projected clearance to package envelope 1.63 mm (W76).
+Blender 4.5.18 reopen check: 271 centerlines, 1033 bends, 344 DIP pins. Max deviation < 0.000017 mm.
+6634 rounded segments, smallest modeled gap between jackets approx. 0.30 mm. W222 to C-IN body 1.647 mm
+with 3 mm standoff and 5 mm diameter. Check W62 and W222 against the actual board edges before cutting.
+Chrome actual pointer hover and click at 1920 x 1300: 271/271 in top view and 271/271 in initial orbit view.
+Touch emulator 390 x 874: 271/271 locks and endpoints in each view, no neighbour substitution needed.
+Example checks from x2/: python tools/verify-strips.py, python tools/wire-cuts.py, python tools/check-assembly.py --eight,
+node tools/qd-test.cjs, node tools/check-guides.cjs, node tools/check-wire-picking.cjs (also with --touch).
+No bench measurements. Confirm rail continuity, switch orientation, wire fit, supply, reset and clock at the pins.

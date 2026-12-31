@@ -17,6 +17,13 @@ window.X2Inspect = (() => {
   const color=net=>colors[net]||(net==='CLK_4HZ'?colors.CLK:
     /^(X[012]|NOT_PRESS_QD)$/.test(net)?colors.X:/^[QS]\d$/.test(net)?colors['Q / S']:/^D[012]/.test(net)?colors.D:colors['อื่น ๆ']);
   function wireNotes({id,net,kind}){
+    if(id==='W16')return 'เชื่อมรางลบบนกับล่างที่ L1 ให้เก็บเส้นนี้ไว้แม้วัดพบว่ารางต่อถึงกันที่กึ่งกลาง';
+    if(id==='W62')return 'D0 เข้าขา 4 ของ L1-U3 ทาบช่วงริมขอบบนกับแผ่นจริงก่อนตัด แกนห่างขอบเพียง 0.65 มม.';
+    if(id==='W76')return 'แนวสายใกล้กรอบ L2-U2 ที่สุด เหลือช่อง 1.63 มม. ในแบบ ลองทาบก่อนเสียบ';
+    if(id==='W250')return 'วาง W250 ก่อน W253 ใกล้รู R4 a17 อย่ากดสะพานจนฉนวนเบียดกัน';
+    if(id==='W253')return 'ทาบข้ามรอยต่อ L4 ไป R4 แล้ววางเหนือ W250 ก่อนวาง W230 และ W224';
+    if(id==='W235')return 'เส้นนี้มีทั้งช่วงสูง 4 มม. และ 2.40 มม. ช่วงใกล้ R4 a30 ต้องลอดใต้ W224';
+    if(id==='W224')return 'วางหลัง W235 สายเส้นเดียวมีหลายระดับ เปิดดูระดับจาก A ไป B แล้วดัดทีละท่อน';
     if(id==='W222')return 'ลองทาบ W222 ข้าง C-IN ที่ L1 ก่อนตัด ยกเฉพาะก้นตัวถัง C-IN ราว 3 มม. ใช้รูเดิม ขา + ที่ top+6 และขา − ที่ top-6';
     if(id==='W271'||id==='W207')return 'ตรวจ L3-U2 ให้เป็น 74LS11N ก่อนต่อ +5 V เส้นนี้ ถ้าเสียบ 74LS08N ตำแหน่งขาเกตจะต่างกัน';
     if(id==='W85'||id==='W2')return 'ถอดไฟก่อนเสียบ ตรวจขั้ว C-IN กับรางที่ L1 และเว้นใต้ตัวถังราว 3 มม. ให้ W222 ผ่าน';
@@ -63,10 +70,35 @@ window.X2Inspect = (() => {
       r.search+=' '+r.terminals.map(t=>t.name).join(' ').toLowerCase();
     }
   }
+  // Unroll the X/Z turns while keeping height tied to the physical wire centerline.
+  // The vertical scale is enlarged. Cut marks (in the guide) include leg calibration.
+  function elevation(r) {
+    const path=r.path, marker=(v)=>Number(v.toFixed(2)).toString();
+    let distance=0;
+    const points=path.map(([x,h,z],i)=>{
+      if(i)distance+=Math.hypot(x-path[i-1][0],z-path[i-1][2]);
+      return [distance,h];
+    });
+    const coords=points.map(([u,h])=>[+(23+218*u/distance).toFixed(3),+(70-13*h).toFixed(2)]);
+    const heights=[...new Set(points.map(p=>p[1]).filter(Boolean))].sort((a,b)=>b-a);
+    const line=(tag,attrs)=>'<'+tag+' '+attrs+'></'+tag+'>';
+    const plot='<svg viewBox="0 0 278 95" role="img" aria-label="ระดับแกนสายจาก A ไป B หน่วยมิลลิเมตร">'+
+      heights.map(h=>'<path d="M21 '+(70-13*h)+'h225" stroke="#aed1d0" stroke-dasharray="3 3"/><text x="276" text-anchor="end" y="'+(74-13*h)+'">'+marker(h)+'</text>').join('')+
+      '<path d="M16 70h232" stroke="#738698"/>'+
+      line('polyline','points="'+coords.map(v=>v.join(',')).join(' ')+'" fill="none" stroke="#006a64" stroke-width="2.8" stroke-linejoin="round"')+
+      coords.slice(1,-1).map(([x,y],k)=>{
+        const delta=Math.abs(path[k+1][1]-path[k][1]);
+        if(k===0||delta<.001||delta>=2)return '';
+        return '<path stroke="#ab4804" d="M'+coords[k].join(' ')+' L'+x+' '+y+'" stroke-width="4" stroke-linecap="round"/>';
+      }).join('')+'<text x="14" y="88">A</text><text x="132" y="88" text-anchor="middle">ระยะราบ '+marker(distance)+' มม.</text><text x="246" y="88">B</text></svg>';
+    const legend='ดูลำดับความสูงในแบบตามแนวสายจาก A ไป B คลี่มุมเลี้ยวบนบอร์ดให้ตรงและขยายแกนตั้ง ตัวเลขด้านขวาวัดจากผิวบอร์ดถึงแกนสาย ใช้ระยะตัดและจุดดัดจากตาราง';
+    return '<details class="wire-profile" data-wire="'+r.wire.id+'"><summary>ดูระดับสายจาก A ไป B</summary>'+plot+'<small>'+legend+'</small></details>';
+  }
+
   function guide({r,side,near,esc}){
     const w=r.wire,note=wireNotes(w),head=side.querySelector('h2');
     const around=near.filter(id=>id!==w.id);
-    head.insertAdjacentHTML('beforebegin',`<div class="lock-row"><span>คู่มือเดินสาย</span><button type="button" id="unlock-wire" data-release>ปลดล็อก <kbd>Esc</kbd></button></div>`);
+    head.insertAdjacentHTML('beforebegin',`<div class="lock-row"><span>คู่มือเดินสาย · ลำดับ ${window.QD_ORDER.order.indexOf(+w.id.slice(1))+1}</span><button type="button" id="unlock-wire" data-release>ปลดล็อก <kbd>Esc</kbd></button></div>`);
     head.insertAdjacentHTML('afterend',`<div id="near-wires"${around.length?'':' hidden'}>ใกล้จุดที่เลือก ${around.map(id=>`<button data-wirelink="${id}">${id}</button>`).join('')}</div>`);
     if(around.length>3){
       const container=side.querySelector('#near-wires');
@@ -84,9 +116,18 @@ window.X2Inspect = (() => {
     const last=side.querySelector('[data-end="1"]');
     last.insertAdjacentHTML('afterend',`${note?`<p class="wire-why">${esc(note)}</p>`:''}
       ${links.length?`<div class="strip-links">ต่ออยู่บนแถบเดียวกัน ${links.map(id=>`<button data-wirelink="${id}">${id}</button>`).join('')}</div>`:''}`);
-    if(!r.loose && r.shortRises>0)side.querySelector('#bend-text').insertAdjacentHTML('afterend',
-      `<p class="short-bend">ช่วงเปลี่ยนระดับสั้น ${r.shortRises} จุด ลองดัดตัวอย่างและดูมุมด้านข้างก่อนตัด</p>`);
     if(!r.loose){
+      const alerts=[];
+      let pos=0;
+      r.sections.forEach((segment,i)=>{
+        const delta=Math.abs(r.path[i+1][1]-r.path[i][1]);
+        if(i>0&&i<r.sections.length-1&&delta>.001&&delta<2){
+          alerts.push('ช่วงยก '+Number(delta.toFixed(2))+' มม. ตรงจุดดัด '+pos.toFixed(2)+'–'+(pos+segment.n).toFixed(2)+' มม. จากปลาย A ลองดัดก่อนตัดจริง');
+        }
+        pos+=segment.n;
+      });
+      side.querySelector('#bend-text').insertAdjacentHTML('afterend',
+        (alerts.length?'<p class="short-bend">'+alerts.join(' · ')+'</p>':'')+elevation(r));
       const steps=side.querySelector('#bend-step');
       steps.setAttribute('aria-controls','bend-text');
       side.querySelector('#bend-text').setAttribute('aria-live','polite');
@@ -207,6 +248,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     detail:['ไล่ W168 จาก QD ไปตัวกลับสัญญาณ','ปลาย A เสียบ L3 j14 แถบเดียวกับ L3-U1 ขา 11 ส่วนปลาย B เสียบ L2 h30 แถบเดียวกับ L2-U2 ขา 13 สายสีม่วงส่ง X2 ตอนกดครบ 8 ขอบ'],
     'right-four':['เช็กสายล่างก่อนวางสายบน','ช่วงรอยต่อ R3 และ R4 มีหลายเส้นผ่าน เลือกปุ่ม R3 + R4 ที่ผังด้านบน แล้วดูรายการสายใต้จุดไขว้ในคู่มือก่อนกดขาลงสุด'],
     power:['เว้นใต้ C-IN ให้ W222 ผ่าน','มองย้อนจากขอบบนของ L1 จึงเห็นตัวหนังสือกลับด้าน ลองทาบตัวถัง Ø5 มม. กับสายก่อนตัด ยกก้นตัวถังราว 3 มม. ขา + ลง top+6 และขา − ลง top-6'],
+    inputs:['ไล่สัญญาณจากปุ่มกับ CLK','วัดที่ L1-U1 ขา 1 ก่อนผ่าน Schmitt เทียบกับขา 4 ที่เป็นสัญญาณดิจิทัล จากนั้นตรวจ CLK จาก W138 ถึงขารับทั้งสี่จุด'],
+    bridge:['ยกกลางชั้นที่ R4','วาง W250 ก่อน W253 และ W235 ก่อน W224 จุดยกสั้น 1.6 มม. มีสามแห่ง เช็กระดับและระยะดัดในคู่มือประจำเส้น'],
+    decoder:['จาก Q ไปขับไฟ','W220, W221 และ W222 ส่ง Q0, Q1 และ Q2 มา L4-U2 ขา 1, 2, 3 ตรวจขา 9 สำหรับ N และขา 7 สำหรับ C เอาต์พุตที่เลือกเป็น 0'],
     side:['สายลอยแยกจากสายแข็ง','แกนสายแข็งสูงสุด 4 มม. เหนือผิวบอร์ด ระยะผิวฉนวนคิดจาก Ø1.30 มม. ลองดัดและดูช่องว่างบนของจริง โดยเฉพาะจุดที่ระดับต่างกันเพียง 1.6 มม.']
   };
   buttons.forEach(button=>button.onclick=()=>{
@@ -214,7 +258,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     for(const b of buttons)b.setAttribute('aria-pressed',b===button);
     [title.textContent,copy.textContent]=views[id];
     image.alt='ภาพจำลองวงจรจาก Blender · '+views[id][0];
-    image.src='assembly/'+id+'.webp';
+    image.src='assembly/'+id+'.webp?rev=x2-wire-1231';
   });
   const large=dialog.querySelector('img');
   area.querySelector('#render-zoom').onclick=()=>{

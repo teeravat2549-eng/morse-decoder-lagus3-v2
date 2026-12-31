@@ -36,7 +36,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),asser
             const [x,y,z]=pos;
             const j=2*n;
             const expectedX=base.e+base.a*(x-origin.x)+base.c*(z-origin.z);
-            const expectedY=base.f+base.b*(x-origin.x)+base.d*(z-origin.z)-y*Math.hypot(base.a,base.c)*(mode==='top'?0:Math.cos(.76));
+            const expectedY=base.f+base.b*(x-origin.x)+base.d*(z-origin.z)-y*Math.hypot(base.a,base.c)*(mode==='top'?0:Math.cos(1.18));
             if(Math.hypot(expectedX-line[j],expectedY-line[j+1])>.03)throw Error(w.id+' '+mode+' projection '+n+' '+[expectedX,expectedY,line[j],line[j+1]]);
           }
         }

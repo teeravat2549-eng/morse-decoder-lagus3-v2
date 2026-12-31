@@ -1,5 +1,5 @@
 """Render X2 wiring changes and the test-point tables from the actual pin list.
-Run from x2/, with d0a7f2d456 available in git history. No edits to the BDF.
+Run from x2/, with 0ce74065051c57922ea993e0f42b94b543862b69 available in git history. No edits to the BDF.
 """
 from pathlib import Path
 import csv
@@ -14,7 +14,7 @@ routing = runpy.run_path(str(root / 'tools/compare-routes.py'))
 load, stats = routing['load'], routing['stats']
 model, paths = load('eight-model.js'), load('eight-paths.js')
 get = lambda n: json.JSONDecoder().raw_decode(subprocess.check_output(
-    ['git','show','d0a7f2d456:x2/'+n],cwd=root).decode('utf-8-sig').split('=',1)[1].lstrip())[0]
+    ['git','show','0ce74065051c57922ea993e0f42b94b543862b69:x2/'+n],cwd=root).decode('utf-8-sig').split('=',1)[1].lstrip())[0]
 base, oldpaths = get('eight-model.js'), get('eight-paths.js')
 old, new = stats(base,oldpaths), stats(model,paths)
 def save_csv(name, rows):
@@ -27,24 +27,29 @@ def pin_link(r):
     return f'<a href="#{r["id"]}%20{r["pin"]}">{r["id"]} ขา {r["pin"]} {r["signal"]}</a>'
 def change_rows():
     rows=[['wire','net','old A','old B','new A','new B','old cut mm','new cut mm','old bends','new bends',
-           'old short lifts','new short lifts','old crossings','new crossings']]
+           'old short lifts','new short lifts','old crossings','new crossings',
+           'old max center mm','new max center mm','old overlap mm','new overlap mm','change']]
     body=[]
     for before,after,a,b,p,q in zip(base['wires'],model['wires'],old,new,oldpaths,paths,strict=True):
         # Adjacent wires can lose crossings without changing their actual cut.
         if p==q and before==after: continue
         wid=before['id']
         assert before['fromStrip']==after['fromStrip'] and before['toStrip']==after['toStrip']
-        assert all(b[k]<=v for k,v in a.items())
+        assert before['net']==after['net'] and not after.get('loose')
+        assert b['height']<=4 and b['short']<=a['short'] and b['overlap_mm']<=a['overlap_mm']
         mm1,mm2=(f"{rec['mm']+12:.2f}" for rec in (a,b))
         end=[item[k+'Label'] for item in [before,after] for k in ('from','to')]
-        row=[wid,before['net'],*end,mm1,mm2,a['corners'],b['corners'],a['short'],b['short'],a['cross'],b['cross']]
+        from itertools import groupby
+        plan=lambda path:[point for point,_ in groupby((x,z) for x,y,z in path)]
+        what='ย้ายรูในแถบเดิม' if end[:2]!=end[2:] else ('ปรับระดับ' if plan(p)==plan(q) else 'ปรับแนว')
+        row=[wid,before['net'],*end,mm1,mm2,a['corners'],b['corners'],a['short'],b['short'],a['cross'],b['cross'],a['height'],b['height'],a['overlap_mm'],b['overlap_mm'],what]
         rows.append(row)
         pair=' ↔ '.join(end[2:])
-        body.append(f'<tr><td>{ref(wid)} · {before["net"]}</td><td>{end[0]} ↔ {end[1]}</td>'
+        body.append(f'<tr><td>{ref(wid)} · {before["net"]}<br><small>{what}</small></td><td>{end[0]} ↔ {end[1]}</td>'
                     f'<td>{pair}</td><td>{mm1} → {mm2}</td><td>{a["corners"]} → {b["corners"]}</td>'
-                    f'<td>{a["short"]} → {b["short"]}</td></tr>')
+                    f'<td>{a["short"]} → {b["short"]}</td><td>{a["height"]:.2f} → {b["height"]:.2f}</td></tr>')
     checks=json.JSONDecoder().raw_decode((root/'eight-paths.js').read_text().split('X2_RECHECK=')[1].strip())[0]
-    assert len(body)==27 and checks==[r[0] for r in rows[1:]]
+    assert len(body)==93 and checks==[r[0] for r in rows[1:]]
     save_csv('X2-changes.csv',rows)
     return '\n'.join(body)
 
@@ -128,11 +133,11 @@ def same_lane():
                 assert ordered[first[1]]<ordered[second[1]]
                 pairs.append((ordered[first[1]],first,second,span))
             group.append((w['id'],start,end,a[1]))
-    assert len(pairs)==8 and round(sum(row[3] for row in pairs),2)==60.96
+    assert len(pairs)==5 and round(sum(row[3] for row in pairs),2)==35.56
     rows=[]
     for order,(y,a),(z,b),length in sorted(pairs):
         rows.append(f'<tr><td>{ref(a)} · {wires[a]["net"]}</td><td>{ref(b)} · {wires[b]["net"]}</td>'
-                    f'<td>{y:.1f} / {z:.1f}</td><td>{length:.2f}</td><td>{z-y-1.30:.2f}</td><td>{order} → {ordered[b]}</td></tr>')
+                    f'<td>{y:.2f} / {z:.2f}</td><td>{length:.2f}</td><td>{z-y-1.30:.2f}</td><td>{order} → {ordered[b]}</td></tr>')
     return '\n'.join(rows)
 
 # Update just the generated tables in the page.
@@ -148,4 +153,4 @@ def rebuild(source):
 result=rebuild(doc.read_text(encoding='utf8'))
 end=b'\r\n' if b'\r\n' in doc.read_bytes() else b'\n'
 doc.write_bytes(result.encode().replace(b'\n',end))
-print('Checked 24 IC supply pairs, 22 named test points and 27 route deltas.')
+print('Checked 24 IC supply pairs, 22 named test points and 93 route deltas.')

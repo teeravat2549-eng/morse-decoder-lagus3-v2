@@ -49,9 +49,9 @@ assert.deepEqual([...order].sort((a,b)=>a-b),wires.map((w,i)=>i+1));
 below.forEach((deps,i)=>{for(const j of deps)if(order.indexOf(i+1)<order.indexOf(j+1))thread.push([i+1,j+1])});
 assert.deepEqual(thread.map(String).sort(),QD_ORDER.pairs.map(String).sort());
 assert.equal(thread.length,0);
-assert.equal(overlaps.size,8);
-assert.equal(crosses.size,273);
-assert.equal(SIX_REVISED_WIRES.length,59);
+assert.equal(overlaps.size,5);
+assert.equal(crosses.size,266);
+assert.equal(SIX_REVISED_WIRES.length,112);
 for(const [id,a,b] of [['W73','j16','g18'],['W268','f3','b13'],['W270','f8','d15']]){
   const wire=wires.find(w=>w.id===id);
   assert.deepEqual([wire.fromLabel,wire.toLabel],['L4 '+a,'L4 '+b]);

@@ -71,7 +71,7 @@
     const shortestFlat = flatRuns.length ? Math.min(...flatRuns.map(s=>s.n)) : null;
     const shortFlats = flatRuns.filter(s=>s.n<=layout.pitch+EPS).length;
     const planTurns = flatRuns.slice(1).filter((s,i)=>s.direction!==flatRuns[i].direction).length;
-    const shortRises = betweenBends.filter(s=>s.axis===1 && s.n<=layout.pitch+EPS).length;
+    const shortRises = betweenBends.filter(s=>s.axis===1 && s.n<layout.pitch-EPS).length;
     // Divide the measured stock correction equally between the two sides of a bend.
     sections.forEach((section,i)=>{
       section.n+=bendOffset*((i>0?0.5:0)+(i+1<sections.length?0.5:0));
@@ -221,7 +221,7 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const eight = boards.length===8, revision=eight?"x2r2-2412":"wire22-v7";
+    const eight = boards.length===8, revision=eight?"x2r2-3112":"wire22-v7";
     if(eight)window.X2Inspect.mapContacts(model,records);
     const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ${eight?'แยกสายลอย USB และ STM32 ออกจากใบตัด':`ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม.`} ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = rigid.filter(r=>r.shortFlats);
@@ -255,10 +255,10 @@
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
       ${tight.length ? `<p>มีช่วงราบระหว่างมุมยาวไม่เกิน 2.54 มม. ${tight.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p>` : ''}
       ${shortest ? `<p>ช่วงราบสั้นที่สุด <button type="button" data-sample="${shortest.wire.id}">${shortest.wire.id} · ${mm(shortest.shortestFlat)} มม.</button></p>` : ''}
-      ${lowSteps.length ? `<details><summary>ช่วงยกสั้นไม่เกิน 2.54 มม. ใน ${lowSteps.length} เส้น</summary><p>${lowSteps.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p></details>` : ''}
+      ${lowSteps.length ? `<details><summary>ช่วงยกสั้นกว่าหนึ่งช่อง (2.54 มม.) ใน ${lowSteps.length} เส้น</summary><p>${lowSteps.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p></details>` : ''}
       <p>เลือกสายแล้วเปิดมุมด้านข้างเพื่อดูจุดยกข้ามสาย ทาบลวดม้วนที่จะใช้กับรู A/B ก่อนดัด</p></details>
       <details class="sx-meta"><summary>ลองดัด 3 เส้นและปรับใบตัดตามสายจริง</summary>
-      ${eight?'<p>ลองทาบ <button data-sample="W3">W3 สะพานกลาง</button> <button data-sample="W101">W101 ข้าง IC</button> และ <button data-sample="W11">W11 ข้ามรอยต่อ</button>':'<p>เลือก <button type="button" data-sample="W9">W9 สะพานราง 3 ช่อง</button> <button type="button" data-sample="W193">W193 ออกจากข้างไอซี</button> <button type="button" data-sample="W75">W75 ข้ามรอยต่อ L1–R1</button> ดูรู A/B และจุดดัดของแต่ละเส้นด้านบน'}</p>
+      ${eight?'<p>ลองทาบ <button data-sample="W3">W3 สะพานกลาง</button> <button data-sample="W101">W101 ข้าง IC</button> และ <button data-sample="W271">W271 ข้ามรอยต่อ</button>':'<p>เลือก <button type="button" data-sample="W9">W9 สะพานราง 3 ช่อง</button> <button type="button" data-sample="W193">W193 ออกจากข้างไอซี</button> <button type="button" data-sample="W75">W75 ข้ามรอยต่อ L1–R1</button> ดูรู A/B และจุดดัดของแต่ละเส้นด้านบน'}</p>
       <p>เริ่มด้วยลวดแกนเดี่ยว 22 AWG วัดฉนวนรวม หากเกิน 1.30 มม. ให้ตรวจระยะเบียดใหม่ ลองเสียบขาให้สุดพอดีโดยฉนวนอยู่ใกล้ผิวบอร์ด วัดความลึกจริง และทาบสายกับรูทั้งสองโดยไม่ดึงปลาย</p>
       <p>วัดความยาวลวดก่อนดัดตัวอย่างที่พอดี เทียบกับความยาวในแบบหลังใส่ค่าปลายจริง ส่วนต่างหารจำนวนมุมเป็นค่าชดเชยต่อมุม (+ เมื่อต้องใช้ลวดยาวขึ้น) ตรวจซ้ำกับทั้งสามเส้น ตัวเลขด้านล่างเริ่มจากค่าประมาณ รูปวงจรใช้พิกัดเดิม</p>
       <form method="get" class="sx-cal"><label>ขาเสียบบอร์ด (มม.) <input type="number" name="leg" min="1" max="12" step="0.01" required value="${boardLeg}"></label>
@@ -272,12 +272,15 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey=eight?'lagus3-eight-x2r2-2412':'lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-x2r2-3112':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
     const previousKey=eight?'lagus3-eight-wire22-8f':'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     // Recheck the union of all edits since the saved layout, including skipped releases.
-    const rechecks=new Map([[storageKey,new Set()],...(eight?[['lagus3-eight-x2r2',new Set(window.X2_RECHECK)]]:[]),[previousKey,revised]]);
+    const rechecks=new Map([[storageKey,new Set()],...(eight?[
+      ['lagus3-eight-x2r2-2412',new Set(window.X2_RECHECK)],
+      ['lagus3-eight-x2r2',new Set([...window.X2_RECHECK_2412,...window.X2_RECHECK])]
+    ]:[]),[previousKey,revised]]);
     let done = new Set(), review=[];
     try {
       const source=[...rechecks.keys()].find(k=>localStorage.getItem(k)!==null);
@@ -290,7 +293,7 @@
       }
     } catch {}
     let showLoose=true, mode='top', selected='', matches=records, visible=new Set(records), isolate=false;
-    let yaw=-.39, pitch=.76, magnification=1, panX=0, panY=0, frame=0, web=null, disposed=false;
+    let yaw=-.39, pitch=1.18, magnification=1, panX=0, panY=0, frame=0, web=null, disposed=false;
     let basis, viewW, viewH, fitScale, scale, center, minX,maxX,minV,maxV;
     const textures = new Map();
     const boardGeometry = boards.map((b,i)=>{
@@ -694,7 +697,7 @@
         if(r.shortestFlat!==null) {
           const spacing = document.createElement('p');
           spacing.textContent=(r.planTurns===0?'แนวตรงเมื่อมองจากด้านบน':'เลี้ยวในมุมบน '+r.planTurns+' ครั้ง')+' · ช่วงราบสั้นสุดระหว่างมุม '+mm(r.shortestFlat)+' มม.'+
-            (r.shortRises?' · มีช่วงขึ้นหรือลงสั้นไม่เกิน 2.54 มม. '+r.shortRises+' ช่วง ดูมุมด้านข้างก่อนดัด':'');
+            (r.shortRises?' · มีช่วงขึ้นหรือลงสั้นกว่า 2.54 มม. '+r.shortRises+' ช่วง ดูมุมด้านข้างก่อนดัด':'');
           el.info.appendChild(spacing);
         }
         ends.textContent='เผื่อเข้าหัวในความยาวตัดแล้ว · ปลาย A '+r.allowanceA+' มม. · ปลาย B '+r.allowanceB+' มม.';

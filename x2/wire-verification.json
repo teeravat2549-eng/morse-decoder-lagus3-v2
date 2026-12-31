@@ -1,0 +1,4687 @@
+{
+  "revision": "X2 Round 2 / 2026-12-31",
+  "scope": "Ideal metal strips. No hardware measurements.",
+  "files": {
+    "LAGUS3.bdf": "a716c252cea0c0e346f02aaa7355fbae08f64f87c5191f05bb6224d6d1026381",
+    "eight-model.js": "a89968482eec908ae34d23161bc2e0125eb8114cef7f715ff4c8397a6e889c06",
+    "eight-paths.js": "1f8ef3b5290897f03d69b777616a2609b8296536aa676be4b39fa280f5d407ad",
+    "LAGUS3-eight-wire-cuts.csv": "58dd92b0bbf28a7e188cb4ccd3f9451df327c146ef971cc4d91394af51490c40",
+    "QD-pins.csv": "650d185d8744746945186b9d9f0f743e8f0697a3c7460182b275696ba7611125",
+    "QD-order.csv": "69a677fcb7d34244193ad10b9d7f099159e5710f985f2ded652936d153562934"
+  },
+  "package_pinout_references": {
+    "74HC14N": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+    "74LS04N": "https://www.ti.com/lit/ds/symlink/sn74ls04.pdf",
+    "74LS32N": "https://www.ti.com/lit/ds/symlink/sn74ls32.pdf",
+    "74LS08N": "https://www.ti.com/lit/ds/symlink/sn74ls08.pdf",
+    "74LS11N": "https://www.ti.com/lit/ds/symlink/sn74ls11.pdf",
+    "74LS138N": "https://www.ti.com/lit/ds/symlink/sn74ls138.pdf",
+    "74LS175N": "https://www.ti.com/lit/ds/symlink/sn74ls175.pdf",
+    "74LS161AN": "https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf",
+    "74LS74AN": "https://www.ti.com/lit/ds/symlink/sn74ls74a.pdf"
+  },
+  "boards": 8,
+  "sockets": 6640,
+  "packages": 24,
+  "IC_pins": 344,
+  "unused_outputs": 29,
+  "occupied_including_module_pads": 910,
+  "nets": 91,
+  "rigid": 266,
+  "loose": 5,
+  "open_circuit_tests": 271,
+  "deliberate_faults_detected": [
+    "VCC-GND",
+    "X2 open",
+    "short to D1"
+  ],
+  "optional_after_continuity_test": [
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10",
+    "W15",
+    "W86",
+    "W87",
+    "W88",
+    "W89",
+    "W90",
+    "W91",
+    "W92",
+    "W93"
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "net": "GND",
+      "A": "USB GND1",
+      "B": "STM32 GND",
+      "A_devices": [
+        "USB.GND1"
+      ],
+      "B_devices": [
+        "STM32.GND"
+      ],
+      "step": 267,
+      "type": "detachable",
+      "reachable_strips": 77
+    },
+    {
+      "id": "W2",
+      "net": "GND",
+      "A": "USB GND2",
+      "B": "L1 top-4",
+      "A_devices": [
+        "USB.GND2"
+      ],
+      "B_devices": [
+        "C-IN.−"
+      ],
+      "step": 269,
+      "type": "detachable",
+      "reachable_strips": 77
+    },
+    {
+      "id": "W3",
+      "net": "GND",
+      "A": "L1 bot-30",
+      "B": "L1 bot-33",
+      "A_devices": [],
+      "B_devices": [
+        "C-M.2"
+      ],
+      "step": 1,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W4",
+      "net": "GND",
+      "A": "L2 bot-30",
+      "B": "L2 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 2,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W5",
+      "net": "GND",
+      "A": "L3 bot-30",
+      "B": "L3 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 3,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W6",
+      "net": "GND",
+      "A": "L4 bot-30",
+      "B": "L4 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 4,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W7",
+      "net": "GND",
+      "A": "R1 bot-30",
+      "B": "R1 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 5,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W8",
+      "net": "GND",
+      "A": "R2 bot-30",
+      "B": "R2 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 6,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W9",
+      "net": "GND",
+      "A": "R3 bot-30",
+      "B": "R3 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 7,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W10",
+      "net": "GND",
+      "A": "R4 bot-30",
+      "B": "R4 bot-33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 8,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W11",
+      "net": "GND",
+      "A": "L1 bot-61",
+      "B": "R1 bot-3",
+      "A_devices": [
+        "C-M.2"
+      ],
+      "B_devices": [],
+      "step": 9,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W12",
+      "net": "GND",
+      "A": "L2 bot-61",
+      "B": "R2 bot-3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 10,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W13",
+      "net": "GND",
+      "A": "L3 bot-61",
+      "B": "R3 bot-3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 11,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W14",
+      "net": "GND",
+      "A": "L4 bot-61",
+      "B": "R4 bot-3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 12,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W15",
+      "net": "GND",
+      "A": "L1 top-30",
+      "B": "L1 top-33",
+      "A_devices": [
+        "C-IN.−"
+      ],
+      "B_devices": [
+        "R-M.2"
+      ],
+      "step": 13,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W16",
+      "net": "GND",
+      "A": "L1 top-3",
+      "B": "L1 bot-3",
+      "A_devices": [
+        "C-IN.−"
+      ],
+      "B_devices": [],
+      "step": 14,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W17",
+      "net": "GND",
+      "A": "R1 bot-57",
+      "B": "R2 bot-57",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 15,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W18",
+      "net": "GND",
+      "A": "R2 bot-58",
+      "B": "R3 bot-58",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 16,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W19",
+      "net": "GND",
+      "A": "R3 bot-57",
+      "B": "R4 bot-57",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 17,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W20",
+      "net": "GND",
+      "A": "L1 a15",
+      "B": "L1 bot-15",
+      "A_devices": [
+        "L1-U1.7"
+      ],
+      "B_devices": [],
+      "step": 18,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W21",
+      "net": "GND",
+      "A": "L1 a28",
+      "B": "L1 bot-28",
+      "A_devices": [
+        "L1-U2.7"
+      ],
+      "B_devices": [],
+      "step": 19,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W22",
+      "net": "GND",
+      "A": "L1 a43",
+      "B": "L1 bot-43",
+      "A_devices": [
+        "L1-U3.8"
+      ],
+      "B_devices": [
+        "C-M.2"
+      ],
+      "step": 20,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W23",
+      "net": "GND",
+      "A": "L2 a19",
+      "B": "L2 bot-19",
+      "A_devices": [
+        "L2-U1.8"
+      ],
+      "B_devices": [],
+      "step": 21,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W24",
+      "net": "GND",
+      "A": "L2 a35",
+      "B": "L2 bot-35",
+      "A_devices": [
+        "L2-U2.7"
+      ],
+      "B_devices": [],
+      "step": 22,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W25",
+      "net": "GND",
+      "A": "L2 a51",
+      "B": "L2 bot-51",
+      "A_devices": [
+        "L2-U3.7"
+      ],
+      "B_devices": [],
+      "step": 23,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W26",
+      "net": "GND",
+      "A": "L3 a16",
+      "B": "L3 bot-16",
+      "A_devices": [
+        "L3-U1.8"
+      ],
+      "B_devices": [],
+      "step": 24,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W27",
+      "net": "GND",
+      "A": "L3 a28",
+      "B": "L3 bot-28",
+      "A_devices": [
+        "L3-U2.7"
+      ],
+      "B_devices": [],
+      "step": 25,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W28",
+      "net": "GND",
+      "A": "L3 a42",
+      "B": "L3 bot-42",
+      "A_devices": [
+        "L3-U3.7"
+      ],
+      "B_devices": [],
+      "step": 26,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W29",
+      "net": "GND",
+      "A": "L4 a19",
+      "B": "L4 bot-19",
+      "A_devices": [
+        "L4-U1.7"
+      ],
+      "B_devices": [],
+      "step": 27,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W30",
+      "net": "GND",
+      "A": "L4 a36",
+      "B": "L4 bot-36",
+      "A_devices": [
+        "L4-U2.8"
+      ],
+      "B_devices": [],
+      "step": 28,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W31",
+      "net": "GND",
+      "A": "L4 a51",
+      "B": "L4 bot-51",
+      "A_devices": [
+        "L4-U3.7"
+      ],
+      "B_devices": [],
+      "step": 29,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W32",
+      "net": "GND",
+      "A": "R1 a19",
+      "B": "R1 bot-19",
+      "A_devices": [
+        "R1-U1.7"
+      ],
+      "B_devices": [],
+      "step": 30,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W33",
+      "net": "GND",
+      "A": "R1 a35",
+      "B": "R1 bot-35",
+      "A_devices": [
+        "R1-U2.7"
+      ],
+      "B_devices": [],
+      "step": 31,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W34",
+      "net": "GND",
+      "A": "R1 a51",
+      "B": "R1 bot-51",
+      "A_devices": [
+        "R1-U3.7"
+      ],
+      "B_devices": [],
+      "step": 32,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W35",
+      "net": "GND",
+      "A": "R2 a19",
+      "B": "R2 bot-19",
+      "A_devices": [
+        "R2-U1.7"
+      ],
+      "B_devices": [],
+      "step": 33,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W36",
+      "net": "GND",
+      "A": "R2 a35",
+      "B": "R2 bot-35",
+      "A_devices": [
+        "R2-U2.7"
+      ],
+      "B_devices": [],
+      "step": 34,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W37",
+      "net": "GND",
+      "A": "R2 a51",
+      "B": "R2 bot-51",
+      "A_devices": [
+        "R2-U3.7"
+      ],
+      "B_devices": [],
+      "step": 35,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W38",
+      "net": "GND",
+      "A": "R3 a19",
+      "B": "R3 bot-19",
+      "A_devices": [
+        "R3-U1.7"
+      ],
+      "B_devices": [],
+      "step": 36,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W39",
+      "net": "GND",
+      "A": "R3 a35",
+      "B": "R3 bot-35",
+      "A_devices": [
+        "R3-U2.7"
+      ],
+      "B_devices": [],
+      "step": 37,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W40",
+      "net": "GND",
+      "A": "R3 a51",
+      "B": "R3 bot-51",
+      "A_devices": [
+        "R3-U3.7"
+      ],
+      "B_devices": [],
+      "step": 38,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W41",
+      "net": "GND",
+      "A": "R4 a19",
+      "B": "R4 bot-19",
+      "A_devices": [
+        "R4-U1.7"
+      ],
+      "B_devices": [],
+      "step": 39,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W42",
+      "net": "GND",
+      "A": "R4 a35",
+      "B": "R4 bot-35",
+      "A_devices": [
+        "R4-U2.7"
+      ],
+      "B_devices": [],
+      "step": 40,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W43",
+      "net": "GND",
+      "A": "R4 a51",
+      "B": "R4 bot-51",
+      "A_devices": [
+        "R4-U3.7"
+      ],
+      "B_devices": [],
+      "step": 41,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W44",
+      "net": "GND",
+      "A": "L1 a13",
+      "B": "L1 bot-13",
+      "A_devices": [
+        "L1-U1.5"
+      ],
+      "B_devices": [],
+      "step": 42,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W45",
+      "net": "GND",
+      "A": "L1 a57",
+      "B": "L1 bot-57",
+      "A_devices": [
+        "RST.1e"
+      ],
+      "B_devices": [
+        "C-M.2"
+      ],
+      "step": 43,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W46",
+      "net": "GND",
+      "A": "L2 a15",
+      "B": "L2 bot-15",
+      "A_devices": [
+        "L2-U1.4"
+      ],
+      "B_devices": [],
+      "step": 44,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W47",
+      "net": "GND",
+      "A": "L2 a16",
+      "B": "L2 bot-16",
+      "A_devices": [
+        "L2-U1.5"
+      ],
+      "B_devices": [],
+      "step": 45,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W48",
+      "net": "GND",
+      "A": "L2 a17",
+      "B": "L2 bot-17",
+      "A_devices": [
+        "L2-U1.6"
+      ],
+      "B_devices": [],
+      "step": 46,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W49",
+      "net": "GND",
+      "A": "L3 a11",
+      "B": "L3 bot-11",
+      "A_devices": [
+        "L3-U1.3"
+      ],
+      "B_devices": [],
+      "step": 47,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W50",
+      "net": "GND",
+      "A": "L3 a12",
+      "B": "L3 bot-12",
+      "A_devices": [
+        "L3-U1.4"
+      ],
+      "B_devices": [],
+      "step": 48,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W51",
+      "net": "GND",
+      "A": "L3 a13",
+      "B": "L3 bot-13",
+      "A_devices": [
+        "L3-U1.5"
+      ],
+      "B_devices": [],
+      "step": 49,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W52",
+      "net": "GND",
+      "A": "L4 a17",
+      "B": "L4 bot-17",
+      "A_devices": [
+        "L4-U1.5"
+      ],
+      "B_devices": [],
+      "step": 50,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W53",
+      "net": "GND",
+      "A": "L1 j10",
+      "B": "L1 top-10",
+      "A_devices": [
+        "L1-U1.13"
+      ],
+      "B_devices": [
+        "C-IN.−"
+      ],
+      "step": 51,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W54",
+      "net": "GND",
+      "A": "L1 j12",
+      "B": "L1 top-12",
+      "A_devices": [
+        "L1-U1.11"
+      ],
+      "B_devices": [
+        "C-IN.−"
+      ],
+      "step": 52,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W55",
+      "net": "GND",
+      "A": "L1 j39",
+      "B": "L1 top-39",
+      "A_devices": [
+        "L1-U3.13"
+      ],
+      "B_devices": [
+        "R-M.2"
+      ],
+      "step": 53,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W56",
+      "net": "GND",
+      "A": "L2 c14",
+      "B": "L2 c17",
+      "A_devices": [
+        "L2-U1.3"
+      ],
+      "B_devices": [
+        "L2-U1.6"
+      ],
+      "step": 54,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W57",
+      "net": "GND",
+      "A": "L3 b11",
+      "B": "L3 b14",
+      "A_devices": [
+        "L3-U1.3"
+      ],
+      "B_devices": [
+        "L3-U1.6"
+      ],
+      "step": 55,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W58",
+      "net": "GND",
+      "A": "L4 b33",
+      "B": "L4 b36",
+      "A_devices": [
+        "L4-U2.5"
+      ],
+      "B_devices": [
+        "L4-U2.8"
+      ],
+      "step": 56,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W59",
+      "net": "GND",
+      "A": "L1 h10",
+      "B": "L1 h14",
+      "A_devices": [
+        "L1-U1.13"
+      ],
+      "B_devices": [
+        "L1-U1.9"
+      ],
+      "step": 57,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W60",
+      "net": "GND",
+      "A": "L4 d32",
+      "B": "L4 d36",
+      "A_devices": [
+        "L4-U2.4"
+      ],
+      "B_devices": [
+        "L4-U2.8"
+      ],
+      "step": 58,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W61",
+      "net": "GND",
+      "A": "L4 h14",
+      "B": "L4 h18",
+      "A_devices": [
+        "L4-U1.13"
+      ],
+      "B_devices": [
+        "L4-U1.9"
+      ],
+      "step": 59,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W62",
+      "net": "D0",
+      "A": "R2 h48",
+      "B": "L1 a39",
+      "A_devices": [
+        "R2-U3.11"
+      ],
+      "B_devices": [
+        "L1-U3.4"
+      ],
+      "step": 254,
+      "type": "22 AWG",
+      "cut_mm": 375.52,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W63",
+      "net": "D0_BASE",
+      "A": "R2 j47",
+      "B": "R1 j48",
+      "A_devices": [
+        "R2-U3.12"
+      ],
+      "B_devices": [
+        "R1-U3.11"
+      ],
+      "step": 187,
+      "type": "22 AWG",
+      "cut_mm": 117.74,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W64",
+      "net": "GND",
+      "A": "L2 bot-37",
+      "B": "L3 j37",
+      "A_devices": [],
+      "B_devices": [
+        "L3-U3.13"
+      ],
+      "step": 165,
+      "type": "22 AWG",
+      "cut_mm": 37.12,
+      "bends": 2,
+      "peak_mm": 2.4,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W65",
+      "net": "GND",
+      "A": "L4 bot-11",
+      "B": "L4 g16",
+      "A_devices": [],
+      "B_devices": [
+        "L4-U1.11"
+      ],
+      "step": 166,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W66",
+      "net": "D1",
+      "A": "R1 h32",
+      "B": "L1 d40",
+      "A_devices": [
+        "R1-U2.11"
+      ],
+      "B_devices": [
+        "L1-U3.5"
+      ],
+      "step": 253,
+      "type": "22 AWG",
+      "cut_mm": 183.78,
+      "bends": 6,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W67",
+      "net": "D1_BASE",
+      "A": "R2 j51",
+      "B": "R1 j31",
+      "A_devices": [
+        "R2-U3.8"
+      ],
+      "B_devices": [
+        "R1-U2.12"
+      ],
+      "step": 188,
+      "type": "22 AWG",
+      "cut_mm": 160.92,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W68",
+      "net": "D2",
+      "A": "R1 i16",
+      "B": "L1 i40",
+      "A_devices": [
+        "R1-U1.11"
+      ],
+      "B_devices": [
+        "L1-U3.12"
+      ],
+      "step": 255,
+      "type": "22 AWG",
+      "cut_mm": 122.82,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W69",
+      "net": "GND",
+      "A": "R3 bot-10",
+      "B": "R3 h15",
+      "A_devices": [],
+      "B_devices": [
+        "R3-U1.12"
+      ],
+      "step": 60,
+      "type": "22 AWG",
+      "cut_mm": 56.78,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W70",
+      "net": "GND",
+      "A": "R3 bot-43",
+      "B": "R3 g46",
+      "A_devices": [],
+      "B_devices": [
+        "R3-U3.13"
+      ],
+      "step": 61,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W71",
+      "net": "GND",
+      "A": "R3 bot-55",
+      "B": "R3 i47",
+      "A_devices": [],
+      "B_devices": [
+        "R3-U3.12"
+      ],
+      "step": 62,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W72",
+      "net": "GND",
+      "A": "R3 bot-18",
+      "B": "R4 i30",
+      "A_devices": [],
+      "B_devices": [
+        "R4-U2.13"
+      ],
+      "step": 63,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W73",
+      "net": "GND",
+      "A": "L4 j16",
+      "B": "L4 g18",
+      "A_devices": [
+        "L4-U1.11"
+      ],
+      "B_devices": [
+        "L4-U1.9"
+      ],
+      "step": 167,
+      "type": "22 AWG",
+      "cut_mm": 29.5,
+      "bends": 3,
+      "peak_mm": 2.4,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W74",
+      "net": "D2_BASE",
+      "A": "R1 g19",
+      "B": "R1 g15",
+      "A_devices": [
+        "R1-U1.8"
+      ],
+      "B_devices": [
+        "R1-U1.12"
+      ],
+      "step": 64,
+      "type": "22 AWG",
+      "cut_mm": 23.76,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W75",
+      "net": "DOT_VALID",
+      "A": "L3 i41",
+      "B": "L3 g24",
+      "A_devices": [
+        "L3-U3.9"
+      ],
+      "B_devices": [
+        "L3-U2.12"
+      ],
+      "step": 198,
+      "type": "22 AWG",
+      "cut_mm": 72.02,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W76",
+      "net": "GND",
+      "A": "L2 d35",
+      "B": "L2 g32",
+      "A_devices": [
+        "L2-U2.7"
+      ],
+      "B_devices": [
+        "L2-U2.11"
+      ],
+      "step": 65,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W77",
+      "net": "NOT_PRESS_QD",
+      "A": "L3 d15",
+      "B": "L3 g15",
+      "A_devices": [
+        "L3-U1.7"
+      ],
+      "B_devices": [
+        "L3-U1.10"
+      ],
+      "step": 66,
+      "type": "22 AWG",
+      "cut_mm": 41.54,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W78",
+      "net": "GND",
+      "A": "R3 bot-15",
+      "B": "R4 j15",
+      "A_devices": [],
+      "B_devices": [
+        "R4-U1.12"
+      ],
+      "step": 67,
+      "type": "22 AWG",
+      "cut_mm": 33.92,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W79",
+      "net": "NOT_PRESS_QD",
+      "A": "L3 i25",
+      "B": "L3 i15",
+      "A_devices": [
+        "L3-U2.11"
+      ],
+      "B_devices": [
+        "L3-U1.10"
+      ],
+      "step": 184,
+      "type": "22 AWG",
+      "cut_mm": 42.2,
+      "bends": 2,
+      "peak_mm": 2.4,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W80",
+      "net": "GND",
+      "A": "R3 bot-36",
+      "B": "R4 i31",
+      "A_devices": [],
+      "B_devices": [
+        "R4-U2.12"
+      ],
+      "step": 68,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W81",
+      "net": "NOT_PRESS_QD",
+      "A": "L3 j25",
+      "B": "L2 g31",
+      "A_devices": [
+        "L3-U2.11"
+      ],
+      "B_devices": [
+        "L2-U2.12"
+      ],
+      "step": 173,
+      "type": "22 AWG",
+      "cut_mm": 82.18,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W82",
+      "net": "GND",
+      "A": "R3 bot-11",
+      "B": "R4 j14",
+      "A_devices": [],
+      "B_devices": [
+        "R4-U1.13"
+      ],
+      "step": 69,
+      "type": "22 AWG",
+      "cut_mm": 41.54,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W83",
+      "net": "GND",
+      "A": "R3 bot-9",
+      "B": "R3 i14",
+      "A_devices": [],
+      "B_devices": [
+        "R3-U1.13"
+      ],
+      "step": 70,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W84",
+      "net": "VCC",
+      "A": "USB VBUS1",
+      "B": "STM32 5V",
+      "A_devices": [
+        "USB.VBUS1"
+      ],
+      "B_devices": [
+        "STM32.5V"
+      ],
+      "step": 268,
+      "type": "detachable",
+      "reachable_strips": 56
+    },
+    {
+      "id": "W85",
+      "net": "VCC",
+      "A": "USB VBUS2",
+      "B": "L1 top+4",
+      "A_devices": [
+        "USB.VBUS2"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 270,
+      "type": "detachable",
+      "reachable_strips": 56
+    },
+    {
+      "id": "W86",
+      "net": "VCC",
+      "A": "L1 top+30",
+      "B": "L1 top+33",
+      "A_devices": [
+        "C-IN.+"
+      ],
+      "B_devices": [
+        "R-RST.2"
+      ],
+      "step": 71,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W87",
+      "net": "VCC",
+      "A": "L2 top+30",
+      "B": "L2 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 72,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W88",
+      "net": "VCC",
+      "A": "L3 top+30",
+      "B": "L3 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 73,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W89",
+      "net": "VCC",
+      "A": "L4 top+30",
+      "B": "L4 top+33",
+      "A_devices": [
+        "R-N.1",
+        "R-C.1"
+      ],
+      "B_devices": [],
+      "step": 74,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W90",
+      "net": "VCC",
+      "A": "R1 top+30",
+      "B": "R1 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 75,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W91",
+      "net": "VCC",
+      "A": "R2 top+30",
+      "B": "R2 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 76,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W92",
+      "net": "VCC",
+      "A": "R3 top+30",
+      "B": "R3 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 77,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W93",
+      "net": "VCC",
+      "A": "R4 top+30",
+      "B": "R4 top+33",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 78,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W94",
+      "net": "VCC",
+      "A": "L1 top+61",
+      "B": "R1 top+3",
+      "A_devices": [
+        "R-RST.2"
+      ],
+      "B_devices": [],
+      "step": 79,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W95",
+      "net": "VCC",
+      "A": "L2 top+61",
+      "B": "R2 top+3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 80,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W96",
+      "net": "VCC",
+      "A": "L3 top+61",
+      "B": "R3 top+3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 81,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W97",
+      "net": "VCC",
+      "A": "L4 top+61",
+      "B": "R4 top+3",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 82,
+      "type": "22 AWG",
+      "cut_mm": 31.38,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W98",
+      "net": "VCC",
+      "A": "R1 top+59",
+      "B": "R2 top+59",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 83,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W99",
+      "net": "VCC",
+      "A": "R2 top+60",
+      "B": "R3 top+60",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 84,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W100",
+      "net": "VCC",
+      "A": "R3 top+59",
+      "B": "R4 top+59",
+      "A_devices": [],
+      "B_devices": [],
+      "step": 85,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W101",
+      "net": "VCC",
+      "A": "L1 j9",
+      "B": "L1 top+9",
+      "A_devices": [
+        "L1-U1.14"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 86,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W102",
+      "net": "VCC",
+      "A": "L1 j22",
+      "B": "L1 top+22",
+      "A_devices": [
+        "L1-U2.14"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 87,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W103",
+      "net": "VCC",
+      "A": "L1 j36",
+      "B": "L1 top+36",
+      "A_devices": [
+        "L1-U3.16"
+      ],
+      "B_devices": [
+        "R-RST.2"
+      ],
+      "step": 88,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W104",
+      "net": "VCC",
+      "A": "L2 j12",
+      "B": "L2 top+12",
+      "A_devices": [
+        "L2-U1.16"
+      ],
+      "B_devices": [],
+      "step": 89,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W105",
+      "net": "VCC",
+      "A": "L2 j29",
+      "B": "L2 top+29",
+      "A_devices": [
+        "L2-U2.14"
+      ],
+      "B_devices": [],
+      "step": 90,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W106",
+      "net": "VCC",
+      "A": "L2 j45",
+      "B": "L2 top+45",
+      "A_devices": [
+        "L2-U3.14"
+      ],
+      "B_devices": [],
+      "step": 91,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W107",
+      "net": "VCC",
+      "A": "L3 j9",
+      "B": "L3 top+9",
+      "A_devices": [
+        "L3-U1.16"
+      ],
+      "B_devices": [],
+      "step": 92,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W108",
+      "net": "VCC",
+      "A": "L3 j22",
+      "B": "L3 top+22",
+      "A_devices": [
+        "L3-U2.14"
+      ],
+      "B_devices": [],
+      "step": 93,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W109",
+      "net": "VCC",
+      "A": "L3 j36",
+      "B": "L3 top+36",
+      "A_devices": [
+        "L3-U3.14"
+      ],
+      "B_devices": [],
+      "step": 94,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W110",
+      "net": "VCC",
+      "A": "L4 j13",
+      "B": "L4 top+13",
+      "A_devices": [
+        "L4-U1.14"
+      ],
+      "B_devices": [
+        "R-N.1",
+        "R-C.1"
+      ],
+      "step": 95,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W111",
+      "net": "VCC",
+      "A": "L4 j29",
+      "B": "L4 top+29",
+      "A_devices": [
+        "L4-U2.16"
+      ],
+      "B_devices": [
+        "R-N.1",
+        "R-C.1"
+      ],
+      "step": 96,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W112",
+      "net": "VCC",
+      "A": "L4 j45",
+      "B": "L4 top+45",
+      "A_devices": [
+        "L4-U3.14"
+      ],
+      "B_devices": [],
+      "step": 97,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W113",
+      "net": "VCC",
+      "A": "R1 j13",
+      "B": "R1 top+13",
+      "A_devices": [
+        "R1-U1.14"
+      ],
+      "B_devices": [],
+      "step": 98,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W114",
+      "net": "VCC",
+      "A": "R1 j29",
+      "B": "R1 top+29",
+      "A_devices": [
+        "R1-U2.14"
+      ],
+      "B_devices": [],
+      "step": 99,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W115",
+      "net": "VCC",
+      "A": "R1 j45",
+      "B": "R1 top+45",
+      "A_devices": [
+        "R1-U3.14"
+      ],
+      "B_devices": [],
+      "step": 100,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W116",
+      "net": "VCC",
+      "A": "R2 j13",
+      "B": "R2 top+13",
+      "A_devices": [
+        "R2-U1.14"
+      ],
+      "B_devices": [],
+      "step": 101,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W117",
+      "net": "VCC",
+      "A": "R2 j29",
+      "B": "R2 top+29",
+      "A_devices": [
+        "R2-U2.14"
+      ],
+      "B_devices": [],
+      "step": 102,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W118",
+      "net": "VCC",
+      "A": "R2 j45",
+      "B": "R2 top+45",
+      "A_devices": [
+        "R2-U3.14"
+      ],
+      "B_devices": [],
+      "step": 103,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W119",
+      "net": "VCC",
+      "A": "R3 j13",
+      "B": "R3 top+13",
+      "A_devices": [
+        "R3-U1.14"
+      ],
+      "B_devices": [],
+      "step": 104,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W120",
+      "net": "VCC",
+      "A": "R3 j29",
+      "B": "R3 top+29",
+      "A_devices": [
+        "R3-U2.14"
+      ],
+      "B_devices": [],
+      "step": 105,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W121",
+      "net": "VCC",
+      "A": "R3 j45",
+      "B": "R3 top+45",
+      "A_devices": [
+        "R3-U3.14"
+      ],
+      "B_devices": [],
+      "step": 106,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W122",
+      "net": "VCC",
+      "A": "R4 j13",
+      "B": "R4 top+13",
+      "A_devices": [
+        "R4-U1.14"
+      ],
+      "B_devices": [],
+      "step": 107,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W123",
+      "net": "VCC",
+      "A": "R4 j29",
+      "B": "R4 top+29",
+      "A_devices": [
+        "R4-U2.14"
+      ],
+      "B_devices": [],
+      "step": 108,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W124",
+      "net": "VCC",
+      "A": "R4 j45",
+      "B": "R4 top+45",
+      "A_devices": [
+        "R4-U3.14"
+      ],
+      "B_devices": [],
+      "step": 109,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W125",
+      "net": "VCC",
+      "A": "L1 j23",
+      "B": "L1 top+23",
+      "A_devices": [
+        "L1-U2.13"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 110,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W126",
+      "net": "VCC",
+      "A": "L1 j24",
+      "B": "L1 top+24",
+      "A_devices": [
+        "L1-U2.12"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 111,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W127",
+      "net": "VCC",
+      "A": "L1 j25",
+      "B": "L1 top+25",
+      "A_devices": [
+        "L1-U2.11"
+      ],
+      "B_devices": [
+        "C-IN.+"
+      ],
+      "step": 112,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W128",
+      "net": "VCC",
+      "A": "L2 j19",
+      "B": "L2 top+19",
+      "A_devices": [
+        "L2-U1.9"
+      ],
+      "B_devices": [],
+      "step": 113,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W129",
+      "net": "VCC",
+      "A": "L3 j16",
+      "B": "L3 top+16",
+      "A_devices": [
+        "L3-U1.9"
+      ],
+      "B_devices": [],
+      "step": 114,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W130",
+      "net": "VCC",
+      "A": "L1 a22",
+      "B": "L1 a25",
+      "A_devices": [
+        "L1-U2.1"
+      ],
+      "B_devices": [
+        "L1-U2.4"
+      ],
+      "step": 185,
+      "type": "22 AWG",
+      "cut_mm": 24.42,
+      "bends": 2,
+      "peak_mm": 2.4,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W131",
+      "net": "VCC",
+      "A": "L1 h23",
+      "B": "L1 h26",
+      "A_devices": [
+        "L1-U2.13"
+      ],
+      "B_devices": [
+        "L1-U2.10"
+      ],
+      "step": 115,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W132",
+      "net": "VCC",
+      "A": "L1 d22",
+      "B": "L1 g22",
+      "A_devices": [
+        "L1-U2.1"
+      ],
+      "B_devices": [
+        "L1-U2.14"
+      ],
+      "step": 116,
+      "type": "22 AWG",
+      "cut_mm": 36.46,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W133",
+      "net": "VCC",
+      "A": "L4 c34",
+      "B": "L4 top+34",
+      "A_devices": [
+        "L4-U2.6"
+      ],
+      "B_devices": [],
+      "step": 247,
+      "type": "22 AWG",
+      "cut_mm": 89.8,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W134",
+      "net": "VCC",
+      "A": "L1 j50",
+      "B": "L1 top+48",
+      "A_devices": [
+        "MORSE.1f"
+      ],
+      "B_devices": [
+        "R-RST.2"
+      ],
+      "step": 117,
+      "type": "22 AWG",
+      "cut_mm": 26.3,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W135",
+      "net": "CLK_4HZ",
+      "A": "L1 c24",
+      "B": "L1 g43",
+      "A_devices": [
+        "L1-U2.3"
+      ],
+      "B_devices": [
+        "L1-U3.9"
+      ],
+      "step": 118,
+      "type": "22 AWG",
+      "cut_mm": 77.1,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W136",
+      "net": "CLK_4HZ",
+      "A": "L2 c13",
+      "B": "L3 d10",
+      "A_devices": [
+        "L2-U1.2"
+      ],
+      "B_devices": [
+        "L3-U1.2"
+      ],
+      "step": 193,
+      "type": "22 AWG",
+      "cut_mm": 89.8,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W137",
+      "net": "CLK_4HZ",
+      "A": "L1 a24",
+      "B": "L2 b13",
+      "A_devices": [
+        "L1-U2.3"
+      ],
+      "B_devices": [
+        "L2-U1.2"
+      ],
+      "step": 182,
+      "type": "22 AWG",
+      "cut_mm": 94.88,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W138",
+      "net": "CLK_4HZ",
+      "A": "L1 d24",
+      "B": "STM32 PA8",
+      "A_devices": [
+        "L1-U2.3"
+      ],
+      "B_devices": [
+        "STM32.PA8"
+      ],
+      "step": 271,
+      "type": "detachable",
+      "reachable_strips": 5
+    },
+    {
+      "id": "W139",
+      "net": "NOT_PRESS_QD",
+      "A": "R1 i30",
+      "B": "L2 h31",
+      "A_devices": [
+        "R1-U2.13"
+      ],
+      "B_devices": [
+        "L2-U2.12"
+      ],
+      "step": 257,
+      "type": "22 AWG",
+      "cut_mm": 270.14,
+      "bends": 15,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W140",
+      "net": "D0_00N",
+      "A": "R1 d31",
+      "B": "R1 d48",
+      "A_devices": [
+        "R1-U2.3"
+      ],
+      "B_devices": [
+        "R1-U3.4"
+      ],
+      "step": 202,
+      "type": "22 AWG",
+      "cut_mm": 61.86,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W141",
+      "net": "D0_00_P1",
+      "A": "R3 d31",
+      "B": "R3 g34",
+      "A_devices": [
+        "R3-U2.3"
+      ],
+      "B_devices": [
+        "R3-U2.9"
+      ],
+      "step": 119,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W142",
+      "net": "D0_00_P2",
+      "A": "R3 c34",
+      "B": "R3 h33",
+      "A_devices": [
+        "R3-U2.6"
+      ],
+      "B_devices": [
+        "R3-U2.10"
+      ],
+      "step": 120,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W143",
+      "net": "D0_00_ST",
+      "A": "R1 a29",
+      "B": "R3 j35",
+      "A_devices": [
+        "R1-U2.1"
+      ],
+      "B_devices": [
+        "R3-U2.8"
+      ],
+      "step": 121,
+      "type": "22 AWG",
+      "cut_mm": 127.9,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W144",
+      "net": "D0_01A_P1",
+      "A": "R4 c47",
+      "B": "R4 h50",
+      "A_devices": [
+        "R4-U3.3"
+      ],
+      "B_devices": [
+        "R4-U3.9"
+      ],
+      "step": 122,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W145",
+      "net": "D0_01A_P2",
+      "A": "R4 d50",
+      "B": "R4 g49",
+      "A_devices": [
+        "R4-U3.6"
+      ],
+      "B_devices": [
+        "R4-U3.10"
+      ],
+      "step": 123,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W146",
+      "net": "D0_01N",
+      "A": "R1 b34",
+      "B": "R1 b49",
+      "A_devices": [
+        "R1-U2.6"
+      ],
+      "B_devices": [
+        "R1-U3.5"
+      ],
+      "step": 203,
+      "type": "22 AWG",
+      "cut_mm": 56.78,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W147",
+      "net": "D0_01_A",
+      "A": "R1 a45",
+      "B": "R4 j51",
+      "A_devices": [
+        "R1-U3.1"
+      ],
+      "B_devices": [
+        "R4-U3.8"
+      ],
+      "step": 124,
+      "type": "22 AWG",
+      "cut_mm": 183.78,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W148",
+      "net": "D0_01_B",
+      "A": "R1 a46",
+      "B": "R4 j48",
+      "A_devices": [
+        "R1-U3.2"
+      ],
+      "B_devices": [
+        "R4-U3.11"
+      ],
+      "step": 186,
+      "type": "22 AWG",
+      "cut_mm": 204.1,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W149",
+      "net": "D0_01_ST",
+      "A": "R1 c32",
+      "B": "R1 c47",
+      "A_devices": [
+        "R1-U2.4"
+      ],
+      "B_devices": [
+        "R1-U3.3"
+      ],
+      "step": 204,
+      "type": "22 AWG",
+      "cut_mm": 56.78,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W150",
+      "net": "D0_11N",
+      "A": "R1 i35",
+      "B": "R1 i49",
+      "A_devices": [
+        "R1-U2.8"
+      ],
+      "B_devices": [
+        "R1-U3.10"
+      ],
+      "step": 189,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W151",
+      "net": "D0_11_ST",
+      "A": "R1 g34",
+      "B": "R3 i32",
+      "A_devices": [
+        "R1-U2.9"
+      ],
+      "B_devices": [
+        "R3-U2.11"
+      ],
+      "step": 190,
+      "type": "22 AWG",
+      "cut_mm": 150.76,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W152",
+      "net": "D0_OR_P1",
+      "A": "R1 d50",
+      "B": "R1 h47",
+      "A_devices": [
+        "R1-U3.6"
+      ],
+      "B_devices": [
+        "R1-U3.12"
+      ],
+      "step": 191,
+      "type": "22 AWG",
+      "cut_mm": 72.02,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W153",
+      "net": "D0_OR_P2",
+      "A": "R1 j46",
+      "B": "R1 j51",
+      "A_devices": [
+        "R1-U3.13"
+      ],
+      "B_devices": [
+        "R1-U3.8"
+      ],
+      "step": 192,
+      "type": "22 AWG",
+      "cut_mm": 29.5,
+      "bends": 2,
+      "peak_mm": 2.4,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W154",
+      "net": "NOT_QC",
+      "A": "L3 d23",
+      "B": "L2 b30",
+      "A_devices": [
+        "L3-U2.2"
+      ],
+      "B_devices": [
+        "L2-U2.2"
+      ],
+      "step": 183,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 7,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W155",
+      "net": "D1_00N",
+      "A": "R2 c31",
+      "B": "R2 c45",
+      "A_devices": [
+        "R2-U2.3"
+      ],
+      "B_devices": [
+        "R2-U3.1"
+      ],
+      "step": 219,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W156",
+      "net": "D1_00_P1",
+      "A": "R3 d47",
+      "B": "R3 g50",
+      "A_devices": [
+        "R3-U3.3"
+      ],
+      "B_devices": [
+        "R3-U3.9"
+      ],
+      "step": 125,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W157",
+      "net": "D1_00_P2",
+      "A": "R3 c50",
+      "B": "R3 h49",
+      "A_devices": [
+        "R3-U3.6"
+      ],
+      "B_devices": [
+        "R3-U3.10"
+      ],
+      "step": 126,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W158",
+      "net": "D1_00_ST",
+      "A": "R2 a29",
+      "B": "R3 j51",
+      "A_devices": [
+        "R2-U2.1"
+      ],
+      "B_devices": [
+        "R3-U3.8"
+      ],
+      "step": 220,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W159",
+      "net": "D1_01N",
+      "A": "R2 b34",
+      "B": "R2 b46",
+      "A_devices": [
+        "R2-U2.6"
+      ],
+      "B_devices": [
+        "R2-U3.2"
+      ],
+      "step": 221,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W160",
+      "net": "D1_10N",
+      "A": "R2 d48",
+      "B": "R2 h35",
+      "A_devices": [
+        "R2-U3.4"
+      ],
+      "B_devices": [
+        "R2-U2.8"
+      ],
+      "step": 206,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W161",
+      "net": "D1_11N",
+      "A": "R2 a49",
+      "B": "R2 h32",
+      "A_devices": [
+        "R2-U3.5"
+      ],
+      "B_devices": [
+        "R2-U2.11"
+      ],
+      "step": 205,
+      "type": "22 AWG",
+      "cut_mm": 105.04,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W162",
+      "net": "D1_11_P1",
+      "A": "R4 d31",
+      "B": "R4 h34",
+      "A_devices": [
+        "R4-U2.3"
+      ],
+      "B_devices": [
+        "R4-U2.9"
+      ],
+      "step": 127,
+      "type": "22 AWG",
+      "cut_mm": 56.78,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W163",
+      "net": "D1_11_P2",
+      "A": "R4 d34",
+      "B": "R4 g33",
+      "A_devices": [
+        "R4-U2.6"
+      ],
+      "B_devices": [
+        "R4-U2.10"
+      ],
+      "step": 128,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W164",
+      "net": "D1_11_ST",
+      "A": "R2 i15",
+      "B": "R2 i31",
+      "A_devices": [
+        "R2-U1.12"
+      ],
+      "B_devices": [
+        "R2-U2.12"
+      ],
+      "step": 129,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W165",
+      "net": "D1_11_ST",
+      "A": "R2 g31",
+      "B": "R4 j35",
+      "A_devices": [
+        "R2-U2.12"
+      ],
+      "B_devices": [
+        "R4-U2.8"
+      ],
+      "step": 232,
+      "type": "22 AWG",
+      "cut_mm": 163.46,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W166",
+      "net": "D1_OR_P1",
+      "A": "R2 c47",
+      "B": "R2 i50",
+      "A_devices": [
+        "R2-U3.3"
+      ],
+      "B_devices": [
+        "R2-U3.9"
+      ],
+      "step": 130,
+      "type": "22 AWG",
+      "cut_mm": 61.86,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W167",
+      "net": "D1_OR_P2",
+      "A": "R2 d50",
+      "B": "R2 g49",
+      "A_devices": [
+        "R2-U3.6"
+      ],
+      "B_devices": [
+        "R2-U3.10"
+      ],
+      "step": 131,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W168",
+      "net": "X2",
+      "A": "L3 j14",
+      "B": "L2 h30",
+      "A_devices": [
+        "L3-U1.11"
+      ],
+      "B_devices": [
+        "L2-U2.13"
+      ],
+      "step": 211,
+      "type": "22 AWG",
+      "cut_mm": 135.52,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W169",
+      "net": "D2_00N",
+      "A": "R1 b13",
+      "B": "R2 c15",
+      "A_devices": [
+        "R1-U1.1"
+      ],
+      "B_devices": [
+        "R2-U1.3"
+      ],
+      "step": 132,
+      "type": "22 AWG",
+      "cut_mm": 87.26,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W170",
+      "net": "D2_00_P1",
+      "A": "R4 d15",
+      "B": "R4 h18",
+      "A_devices": [
+        "R4-U1.3"
+      ],
+      "B_devices": [
+        "R4-U1.9"
+      ],
+      "step": 133,
+      "type": "22 AWG",
+      "cut_mm": 51.7,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W171",
+      "net": "D2_00_P2",
+      "A": "R4 a18",
+      "B": "R4 g17",
+      "A_devices": [
+        "R4-U1.6"
+      ],
+      "B_devices": [
+        "R4-U1.10"
+      ],
+      "step": 217,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 7,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W172",
+      "net": "D2_00_ST",
+      "A": "R2 a13",
+      "B": "R4 j19",
+      "A_devices": [
+        "R2-U1.1"
+      ],
+      "B_devices": [
+        "R4-U1.8"
+      ],
+      "step": 233,
+      "type": "22 AWG",
+      "cut_mm": 163.46,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W173",
+      "net": "D2_01N",
+      "A": "R1 a14",
+      "B": "R2 d18",
+      "A_devices": [
+        "R1-U1.2"
+      ],
+      "B_devices": [
+        "R2-U1.6"
+      ],
+      "step": 134,
+      "type": "22 AWG",
+      "cut_mm": 87.26,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W174",
+      "net": "D2_10N",
+      "A": "R1 a16",
+      "B": "R2 j19",
+      "A_devices": [
+        "R1-U1.4"
+      ],
+      "B_devices": [
+        "R2-U1.8"
+      ],
+      "step": 135,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W175",
+      "net": "D2_10_P1",
+      "A": "R3 d15",
+      "B": "R3 g18",
+      "A_devices": [
+        "R3-U1.3"
+      ],
+      "B_devices": [
+        "R3-U1.9"
+      ],
+      "step": 136,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W176",
+      "net": "D2_10_P2",
+      "A": "R3 d18",
+      "B": "R3 h17",
+      "A_devices": [
+        "R3-U1.6"
+      ],
+      "B_devices": [
+        "R3-U1.10"
+      ],
+      "step": 137,
+      "type": "22 AWG",
+      "cut_mm": 46.62,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W177",
+      "net": "D2_10_ST",
+      "A": "R2 g18",
+      "B": "R3 j19",
+      "A_devices": [
+        "R2-U1.9"
+      ],
+      "B_devices": [
+        "R3-U1.8"
+      ],
+      "step": 138,
+      "type": "22 AWG",
+      "cut_mm": 74.56,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W178",
+      "net": "D2_11N",
+      "A": "R1 a17",
+      "B": "R2 h16",
+      "A_devices": [
+        "R1-U1.5"
+      ],
+      "B_devices": [
+        "R2-U1.11"
+      ],
+      "step": 171,
+      "type": "22 AWG",
+      "cut_mm": 74.56,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W179",
+      "net": "D2_OR_P1",
+      "A": "R1 c15",
+      "B": "R1 i18",
+      "A_devices": [
+        "R1-U1.3"
+      ],
+      "B_devices": [
+        "R1-U1.9"
+      ],
+      "step": 259,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W180",
+      "net": "D2_OR_P2",
+      "A": "R1 d18",
+      "B": "R1 h17",
+      "A_devices": [
+        "R1-U1.6"
+      ],
+      "B_devices": [
+        "R1-U1.10"
+      ],
+      "step": 139,
+      "type": "22 AWG",
+      "cut_mm": 46.62,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W181",
+      "net": "DASH_QC",
+      "A": "L3 a26",
+      "B": "L3 h13",
+      "A_devices": [
+        "L3-U2.5"
+      ],
+      "B_devices": [
+        "L3-U1.12"
+      ],
+      "step": 250,
+      "type": "22 AWG",
+      "cut_mm": 75.88,
+      "bends": 5,
+      "peak_mm": 4,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W182",
+      "net": "DASH_QC",
+      "A": "L2 a29",
+      "B": "L3 d26",
+      "A_devices": [
+        "L2-U2.1"
+      ],
+      "B_devices": [
+        "L3-U2.5"
+      ],
+      "step": 195,
+      "type": "22 AWG",
+      "cut_mm": 84.72,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W183",
+      "net": "DASH_VALID",
+      "A": "L3 b27",
+      "B": "L3 b39",
+      "A_devices": [
+        "L3-U2.6"
+      ],
+      "B_devices": [
+        "L3-U3.4"
+      ],
+      "step": 168,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W184",
+      "net": "X2",
+      "A": "R2 j46",
+      "B": "R1 j14",
+      "A_devices": [
+        "R2-U3.13"
+      ],
+      "B_devices": [
+        "R1-U1.13"
+      ],
+      "step": 260,
+      "type": "22 AWG",
+      "cut_mm": 160.92,
+      "bends": 11,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W185",
+      "net": "IN_00",
+      "A": "R2 a14",
+      "B": "R2 c30",
+      "A_devices": [
+        "R2-U1.2"
+      ],
+      "B_devices": [
+        "R2-U2.2"
+      ],
+      "step": 235,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W186",
+      "net": "IN_00",
+      "A": "R1 a30",
+      "B": "R2 d30",
+      "A_devices": [
+        "R1-U2.2"
+      ],
+      "B_devices": [
+        "R2-U2.2"
+      ],
+      "step": 262,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W187",
+      "net": "IN_00",
+      "A": "L2 b47",
+      "B": "R2 b14",
+      "A_devices": [
+        "L2-U3.3"
+      ],
+      "B_devices": [
+        "R2-U1.2"
+      ],
+      "step": 199,
+      "type": "22 AWG",
+      "cut_mm": 94.88,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W188",
+      "net": "IN_01",
+      "A": "R2 b17",
+      "B": "R2 b33",
+      "A_devices": [
+        "R2-U1.5"
+      ],
+      "B_devices": [
+        "R2-U2.5"
+      ],
+      "step": 236,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W189",
+      "net": "IN_01",
+      "A": "R1 a33",
+      "B": "R2 d33",
+      "A_devices": [
+        "R1-U2.5"
+      ],
+      "B_devices": [
+        "R2-U2.5"
+      ],
+      "step": 200,
+      "type": "22 AWG",
+      "cut_mm": 87.26,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W190",
+      "net": "IN_01",
+      "A": "L2 c50",
+      "B": "R2 a17",
+      "A_devices": [
+        "L2-U3.6"
+      ],
+      "B_devices": [
+        "R2-U1.5"
+      ],
+      "step": 234,
+      "type": "22 AWG",
+      "cut_mm": 120.28,
+      "bends": 7,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W191",
+      "net": "IN_10",
+      "A": "R2 h17",
+      "B": "R2 i33",
+      "A_devices": [
+        "R2-U1.10"
+      ],
+      "B_devices": [
+        "R2-U2.10"
+      ],
+      "step": 169,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W192",
+      "net": "IN_10",
+      "A": "L2 j51",
+      "B": "R2 j17",
+      "A_devices": [
+        "L2-U3.8"
+      ],
+      "B_devices": [
+        "R2-U1.10"
+      ],
+      "step": 207,
+      "type": "22 AWG",
+      "cut_mm": 97.42,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W193",
+      "net": "IN_10",
+      "A": "R1 g50",
+      "B": "R2 j33",
+      "A_devices": [
+        "R1-U3.9"
+      ],
+      "B_devices": [
+        "R2-U2.10"
+      ],
+      "step": 201,
+      "type": "22 AWG",
+      "cut_mm": 110.12,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W194",
+      "net": "IN_11",
+      "A": "R2 j14",
+      "B": "R2 h30",
+      "A_devices": [
+        "R2-U1.13"
+      ],
+      "B_devices": [
+        "R2-U2.13"
+      ],
+      "step": 170,
+      "type": "22 AWG",
+      "cut_mm": 79.64,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W195",
+      "net": "IN_11",
+      "A": "R1 g33",
+      "B": "R2 j30",
+      "A_devices": [
+        "R1-U2.10"
+      ],
+      "B_devices": [
+        "R2-U2.13"
+      ],
+      "step": 261,
+      "type": "22 AWG",
+      "cut_mm": 89.8,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W196",
+      "net": "IN_11",
+      "A": "L2 i48",
+      "B": "R2 i14",
+      "A_devices": [
+        "L2-U3.11"
+      ],
+      "B_devices": [
+        "R2-U1.13"
+      ],
+      "step": 208,
+      "type": "22 AWG",
+      "cut_mm": 97.42,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W197",
+      "net": "MORSE_IN",
+      "A": "L1 a12",
+      "B": "L1 a23",
+      "A_devices": [
+        "L1-U1.4"
+      ],
+      "B_devices": [
+        "L1-U2.2"
+      ],
+      "step": 140,
+      "type": "22 AWG",
+      "cut_mm": 61.86,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W198",
+      "net": "MORSE_IN",
+      "A": "L1 b23",
+      "B": "L3 c36",
+      "A_devices": [
+        "L1-U2.2"
+      ],
+      "B_devices": [
+        "L3-U3.1"
+      ],
+      "step": 141,
+      "type": "22 AWG",
+      "cut_mm": 155.84,
+      "bends": 6,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W199",
+      "net": "MORSE_PREV",
+      "A": "L3 d37",
+      "B": "L3 h27",
+      "A_devices": [
+        "L3-U3.2"
+      ],
+      "B_devices": [
+        "L3-U2.9"
+      ],
+      "step": 197,
+      "type": "22 AWG",
+      "cut_mm": 64.4,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W200",
+      "net": "MORSE_PREV",
+      "A": "L1 a26",
+      "B": "L3 i27",
+      "A_devices": [
+        "L1-U2.5"
+      ],
+      "B_devices": [
+        "L3-U2.9"
+      ],
+      "step": 172,
+      "type": "22 AWG",
+      "cut_mm": 122.82,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W201",
+      "net": "MORSE_RAW",
+      "A": "L1 b52",
+      "B": "L1 c9",
+      "A_devices": [
+        "MORSE.2e",
+        "C-M.1"
+      ],
+      "B_devices": [
+        "L1-U1.1"
+      ],
+      "step": 209,
+      "type": "22 AWG",
+      "cut_mm": 145.68,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W202",
+      "net": "NOT_MORSE",
+      "A": "L1 a10",
+      "B": "L1 d11",
+      "A_devices": [
+        "L1-U1.2"
+      ],
+      "B_devices": [
+        "L1-U1.3"
+      ],
+      "step": 174,
+      "type": "22 AWG",
+      "cut_mm": 37.12,
+      "bends": 4,
+      "peak_mm": 2.4,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W203",
+      "net": "NOT_MORSE",
+      "A": "L1 b10",
+      "B": "L2 d12",
+      "A_devices": [
+        "L1-U1.2"
+      ],
+      "B_devices": [
+        "L2-U1.1"
+      ],
+      "step": 142,
+      "type": "22 AWG",
+      "cut_mm": 84.72,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W204",
+      "net": "NOT_MORSE",
+      "A": "L2 a12",
+      "B": "L3 j26",
+      "A_devices": [
+        "L2-U1.1"
+      ],
+      "B_devices": [
+        "L3-U2.10"
+      ],
+      "step": 194,
+      "type": "22 AWG",
+      "cut_mm": 82.18,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W205",
+      "net": "X2",
+      "A": "R1 g14",
+      "B": "L2 j30",
+      "A_devices": [
+        "R1-U1.13"
+      ],
+      "B_devices": [
+        "L2-U2.13"
+      ],
+      "step": 256,
+      "type": "22 AWG",
+      "cut_mm": 196.48,
+      "bends": 12,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W206",
+      "net": "GND",
+      "A": "L2 bot-41",
+      "B": "L3 j38",
+      "A_devices": [],
+      "B_devices": [
+        "L3-U3.12"
+      ],
+      "step": 175,
+      "type": "22 AWG",
+      "cut_mm": 46.62,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 77
+    },
+    {
+      "id": "W207",
+      "net": "VCC",
+      "A": "L3 top+23",
+      "B": "L3 j23",
+      "A_devices": [],
+      "B_devices": [
+        "L3-U2.13"
+      ],
+      "step": 143,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 56
+    },
+    {
+      "id": "W208",
+      "net": "NOT_QD",
+      "A": "L2 c18",
+      "B": "L2 g18",
+      "A_devices": [
+        "L2-U1.7"
+      ],
+      "B_devices": [
+        "L2-U1.10"
+      ],
+      "step": 144,
+      "type": "22 AWG",
+      "cut_mm": 44.08,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W209",
+      "net": "NOT_QD",
+      "A": "L2 d18",
+      "B": "L2 d32",
+      "A_devices": [
+        "L2-U1.7"
+      ],
+      "B_devices": [
+        "L2-U2.4"
+      ],
+      "step": 212,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W210",
+      "net": "NOT_X0",
+      "A": "L2 j35",
+      "B": "L2 j49",
+      "A_devices": [
+        "L2-U2.8"
+      ],
+      "B_devices": [
+        "L2-U3.10"
+      ],
+      "step": 258,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W211",
+      "net": "NOT_X0",
+      "A": "L2 d46",
+      "B": "L2 g49",
+      "A_devices": [
+        "L2-U3.2"
+      ],
+      "B_devices": [
+        "L2-U3.10"
+      ],
+      "step": 176,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W212",
+      "net": "NOT_X1",
+      "A": "L2 a45",
+      "B": "L2 a48",
+      "A_devices": [
+        "L2-U3.1"
+      ],
+      "B_devices": [
+        "L2-U3.4"
+      ],
+      "step": 145,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W213",
+      "net": "NOT_X1",
+      "A": "L2 b34",
+      "B": "L2 b45",
+      "A_devices": [
+        "L2-U2.6"
+      ],
+      "B_devices": [
+        "L2-U3.1"
+      ],
+      "step": 146,
+      "type": "22 AWG",
+      "cut_mm": 41.54,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W214",
+      "net": "PAUSE_QD",
+      "A": "L3 c40",
+      "B": "L3 g40",
+      "A_devices": [
+        "L3-U3.5"
+      ],
+      "B_devices": [
+        "L3-U3.10"
+      ],
+      "step": 242,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W215",
+      "net": "PAUSE_QD",
+      "A": "L2 c31",
+      "B": "L2 i17",
+      "A_devices": [
+        "L2-U2.3"
+      ],
+      "B_devices": [
+        "L2-U1.11"
+      ],
+      "step": 210,
+      "type": "22 AWG",
+      "cut_mm": 74.56,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W216",
+      "net": "PAUSE_QD",
+      "A": "L2 b31",
+      "B": "L3 j40",
+      "A_devices": [
+        "L2-U2.3"
+      ],
+      "B_devices": [
+        "L3-U3.10"
+      ],
+      "step": 147,
+      "type": "22 AWG",
+      "cut_mm": 66.94,
+      "bends": 6,
+      "peak_mm": 0.8,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W217",
+      "net": "PRESS_CLR_N",
+      "A": "L3 a38",
+      "B": "L3 a9",
+      "A_devices": [
+        "L3-U3.3"
+      ],
+      "B_devices": [
+        "L3-U1.1"
+      ],
+      "step": 148,
+      "type": "22 AWG",
+      "cut_mm": 107.58,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W218",
+      "net": "PULSE",
+      "A": "L3 b22",
+      "B": "L3 b25",
+      "A_devices": [
+        "L3-U2.1"
+      ],
+      "B_devices": [
+        "L3-U2.4"
+      ],
+      "step": 149,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W219",
+      "net": "PULSE",
+      "A": "L3 c25",
+      "B": "L3 i28",
+      "A_devices": [
+        "L3-U2.4"
+      ],
+      "B_devices": [
+        "L3-U2.8"
+      ],
+      "step": 196,
+      "type": "22 AWG",
+      "cut_mm": 56.78,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W220",
+      "net": "Q0",
+      "A": "L1 d37",
+      "B": "L4 c29",
+      "A_devices": [
+        "L1-U3.2"
+      ],
+      "B_devices": [
+        "L4-U2.1"
+      ],
+      "step": 248,
+      "type": "22 AWG",
+      "cut_mm": 361.58,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W221",
+      "net": "Q1",
+      "A": "L1 a42",
+      "B": "L4 d30",
+      "A_devices": [
+        "L1-U3.7"
+      ],
+      "B_devices": [
+        "L4-U2.2"
+      ],
+      "step": 251,
+      "type": "22 AWG",
+      "cut_mm": 244.74,
+      "bends": 10,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W222",
+      "net": "Q2",
+      "A": "L1 j42",
+      "B": "L4 b31",
+      "A_devices": [
+        "L1-U3.10"
+      ],
+      "B_devices": [
+        "L4-U2.3"
+      ],
+      "step": 150,
+      "type": "22 AWG",
+      "cut_mm": 406.0,
+      "bends": 9,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W223",
+      "net": "RST_N",
+      "A": "L1 c36",
+      "B": "L1 c59",
+      "A_devices": [
+        "L1-U3.1"
+      ],
+      "B_devices": [
+        "RST.2e"
+      ],
+      "step": 151,
+      "type": "22 AWG",
+      "cut_mm": 72.02,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W224",
+      "net": "S0",
+      "A": "L4 a46",
+      "B": "R4 a45",
+      "A_devices": [
+        "L4-U3.2"
+      ],
+      "B_devices": [
+        "R4-U3.1"
+      ],
+      "step": 226,
+      "type": "22 AWG",
+      "cut_mm": 204.2,
+      "bends": 14,
+      "peak_mm": 4,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W225",
+      "net": "S1",
+      "A": "R3 a13",
+      "B": "R3 a29",
+      "A_devices": [
+        "R3-U1.1"
+      ],
+      "B_devices": [
+        "R3-U2.1"
+      ],
+      "step": 231,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W226",
+      "net": "S1",
+      "A": "R2 a32",
+      "B": "R3 b29",
+      "A_devices": [
+        "R2-U2.4"
+      ],
+      "B_devices": [
+        "R3-U2.1"
+      ],
+      "step": 222,
+      "type": "22 AWG",
+      "cut_mm": 94.88,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W227",
+      "net": "S1",
+      "A": "L4 d48",
+      "B": "R3 c13",
+      "A_devices": [
+        "L4-U3.4"
+      ],
+      "B_devices": [
+        "R3-U1.1"
+      ],
+      "step": 213,
+      "type": "22 AWG",
+      "cut_mm": 158.38,
+      "bends": 10,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W228",
+      "net": "S2",
+      "A": "R4 a29",
+      "B": "R4 a46",
+      "A_devices": [
+        "R4-U2.1"
+      ],
+      "B_devices": [
+        "R4-U3.2"
+      ],
+      "step": 152,
+      "type": "22 AWG",
+      "cut_mm": 77.1,
+      "bends": 6,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W229",
+      "net": "S2",
+      "A": "R3 a45",
+      "B": "R4 d46",
+      "A_devices": [
+        "R3-U3.1"
+      ],
+      "B_devices": [
+        "R4-U3.2"
+      ],
+      "step": 214,
+      "type": "22 AWG",
+      "cut_mm": 94.88,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W230",
+      "net": "S2",
+      "A": "L4 b50",
+      "B": "R4 b29",
+      "A_devices": [
+        "L4-U3.6"
+      ],
+      "B_devices": [
+        "R4-U2.1"
+      ],
+      "step": 216,
+      "type": "22 AWG",
+      "cut_mm": 131.76,
+      "bends": 6,
+      "peak_mm": 4,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W231",
+      "net": "S2",
+      "A": "R2 g34",
+      "B": "R3 d45",
+      "A_devices": [
+        "R2-U2.9"
+      ],
+      "B_devices": [
+        "R3-U3.1"
+      ],
+      "step": 218,
+      "type": "22 AWG",
+      "cut_mm": 120.28,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W232",
+      "net": "S3",
+      "A": "R3 a14",
+      "B": "R3 a30",
+      "A_devices": [
+        "R3-U1.2"
+      ],
+      "B_devices": [
+        "R3-U2.2"
+      ],
+      "step": 230,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 7,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W233",
+      "net": "S3",
+      "A": "R3 b30",
+      "B": "R3 b46",
+      "A_devices": [
+        "R3-U2.2"
+      ],
+      "B_devices": [
+        "R3-U3.2"
+      ],
+      "step": 223,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W234",
+      "net": "S3",
+      "A": "L4 j51",
+      "B": "R3 b14",
+      "A_devices": [
+        "L4-U3.8"
+      ],
+      "B_devices": [
+        "R3-U1.2"
+      ],
+      "step": 224,
+      "type": "22 AWG",
+      "cut_mm": 120.28,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W235",
+      "net": "S4",
+      "A": "R4 a13",
+      "B": "R4 a30",
+      "A_devices": [
+        "R4-U1.1"
+      ],
+      "B_devices": [
+        "R4-U2.2"
+      ],
+      "step": 225,
+      "type": "22 AWG",
+      "cut_mm": 81.62,
+      "bends": 9,
+      "peak_mm": 4,
+      "reachable_strips": 6
+    },
+    {
+      "id": "W236",
+      "net": "S4",
+      "A": "R4 b30",
+      "B": "R4 b48",
+      "A_devices": [
+        "R4-U2.2"
+      ],
+      "B_devices": [
+        "R4-U3.4"
+      ],
+      "step": 153,
+      "type": "22 AWG",
+      "cut_mm": 59.32,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 6
+    },
+    {
+      "id": "W237",
+      "net": "S4",
+      "A": "R3 c16",
+      "B": "R3 h31",
+      "A_devices": [
+        "R3-U1.4"
+      ],
+      "B_devices": [
+        "R3-U2.12"
+      ],
+      "step": 237,
+      "type": "22 AWG",
+      "cut_mm": 74.56,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 6
+    },
+    {
+      "id": "W238",
+      "net": "S4",
+      "A": "R3 a16",
+      "B": "R4 d13",
+      "A_devices": [
+        "R3-U1.4"
+      ],
+      "B_devices": [
+        "R4-U1.1"
+      ],
+      "step": 227,
+      "type": "22 AWG",
+      "cut_mm": 84.72,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 6
+    },
+    {
+      "id": "W239",
+      "net": "S4",
+      "A": "L4 g49",
+      "B": "R4 c13",
+      "A_devices": [
+        "L4-U3.10"
+      ],
+      "B_devices": [
+        "R4-U1.1"
+      ],
+      "step": 180,
+      "type": "22 AWG",
+      "cut_mm": 107.58,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 6
+    },
+    {
+      "id": "W240",
+      "net": "S5",
+      "A": "R3 b17",
+      "B": "R3 a32",
+      "A_devices": [
+        "R3-U1.5"
+      ],
+      "B_devices": [
+        "R3-U2.4"
+      ],
+      "step": 228,
+      "type": "22 AWG",
+      "cut_mm": 79.64,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W241",
+      "net": "S5",
+      "A": "R4 a14",
+      "B": "R4 a49",
+      "A_devices": [
+        "R4-U1.2"
+      ],
+      "B_devices": [
+        "R4-U3.5"
+      ],
+      "step": 154,
+      "type": "22 AWG",
+      "cut_mm": 127.9,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W242",
+      "net": "S5",
+      "A": "R3 a17",
+      "B": "R4 d14",
+      "A_devices": [
+        "R3-U1.5"
+      ],
+      "B_devices": [
+        "R4-U1.2"
+      ],
+      "step": 229,
+      "type": "22 AWG",
+      "cut_mm": 89.8,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W243",
+      "net": "S5",
+      "A": "L4 h47",
+      "B": "R4 c14",
+      "A_devices": [
+        "L4-U3.12"
+      ],
+      "B_devices": [
+        "R4-U1.2"
+      ],
+      "step": 181,
+      "type": "22 AWG",
+      "cut_mm": 122.82,
+      "bends": 8,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W244",
+      "net": "S6",
+      "A": "R4 c16",
+      "B": "R4 c32",
+      "A_devices": [
+        "R4-U1.4"
+      ],
+      "B_devices": [
+        "R4-U2.4"
+      ],
+      "step": 155,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W245",
+      "net": "S6",
+      "A": "R4 d32",
+      "B": "R4 h47",
+      "A_devices": [
+        "R4-U2.4"
+      ],
+      "B_devices": [
+        "R4-U3.12"
+      ],
+      "step": 215,
+      "type": "22 AWG",
+      "cut_mm": 77.1,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W246",
+      "net": "S6",
+      "A": "R3 b48",
+      "B": "R4 i47",
+      "A_devices": [
+        "R3-U3.4"
+      ],
+      "B_devices": [
+        "R4-U3.12"
+      ],
+      "step": 156,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W247",
+      "net": "S6",
+      "A": "L4 b14",
+      "B": "R4 b16",
+      "A_devices": [
+        "L4-U1.2"
+      ],
+      "B_devices": [
+        "R4-U1.4"
+      ],
+      "step": 157,
+      "type": "22 AWG",
+      "cut_mm": 209.18,
+      "bends": 6,
+      "peak_mm": 0.8,
+      "reachable_strips": 5
+    },
+    {
+      "id": "W248",
+      "net": "S7",
+      "A": "R3 c33",
+      "B": "R3 g30",
+      "A_devices": [
+        "R3-U2.5"
+      ],
+      "B_devices": [
+        "R3-U2.13"
+      ],
+      "step": 158,
+      "type": "22 AWG",
+      "cut_mm": 51.7,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W249",
+      "net": "S7",
+      "A": "R3 a33",
+      "B": "R3 c49",
+      "A_devices": [
+        "R3-U2.5"
+      ],
+      "B_devices": [
+        "R3-U3.5"
+      ],
+      "step": 238,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 7,
+      "peak_mm": 3.34,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W250",
+      "net": "S7",
+      "A": "R4 a17",
+      "B": "R4 a33",
+      "A_devices": [
+        "R4-U1.5"
+      ],
+      "B_devices": [
+        "R4-U2.5"
+      ],
+      "step": 177,
+      "type": "22 AWG",
+      "cut_mm": 77.76,
+      "bends": 5,
+      "peak_mm": 2.4,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W251",
+      "net": "S7",
+      "A": "R4 c33",
+      "B": "R4 g46",
+      "A_devices": [
+        "R4-U2.5"
+      ],
+      "B_devices": [
+        "R4-U3.13"
+      ],
+      "step": 159,
+      "type": "22 AWG",
+      "cut_mm": 61.86,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W252",
+      "net": "S7",
+      "A": "R3 a49",
+      "B": "R4 j46",
+      "A_devices": [
+        "R3-U3.5"
+      ],
+      "B_devices": [
+        "R4-U3.13"
+      ],
+      "step": 239,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W253",
+      "net": "S7",
+      "A": "L4 a16",
+      "B": "R4 b17",
+      "A_devices": [
+        "L4-U1.4"
+      ],
+      "B_devices": [
+        "R4-U1.5"
+      ],
+      "step": 178,
+      "type": "22 AWG",
+      "cut_mm": 212.38,
+      "bends": 7,
+      "peak_mm": 2.4,
+      "reachable_strips": 7
+    },
+    {
+      "id": "W254",
+      "net": "X0",
+      "A": "L2 i34",
+      "B": "L2 i46",
+      "A_devices": [
+        "L2-U2.9"
+      ],
+      "B_devices": [
+        "L2-U3.13"
+      ],
+      "step": 263,
+      "type": "22 AWG",
+      "cut_mm": 49.16,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W255",
+      "net": "X0",
+      "A": "L2 c49",
+      "B": "L2 h46",
+      "A_devices": [
+        "L2-U3.5"
+      ],
+      "B_devices": [
+        "L2-U3.13"
+      ],
+      "step": 240,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W256",
+      "net": "X0",
+      "A": "L2 a49",
+      "B": "L3 j42",
+      "A_devices": [
+        "L2-U3.5"
+      ],
+      "B_devices": [
+        "L3-U3.8"
+      ],
+      "step": 264,
+      "type": "22 AWG",
+      "cut_mm": 64.4,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W257",
+      "net": "X1",
+      "A": "L2 h47",
+      "B": "L2 h50",
+      "A_devices": [
+        "L2-U3.12"
+      ],
+      "B_devices": [
+        "L2-U3.9"
+      ],
+      "step": 160,
+      "type": "22 AWG",
+      "cut_mm": 21.22,
+      "bends": 2,
+      "peak_mm": 0.8,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W258",
+      "net": "X1",
+      "A": "L2 c33",
+      "B": "L2 g47",
+      "A_devices": [
+        "L2-U2.5"
+      ],
+      "B_devices": [
+        "L2-U3.12"
+      ],
+      "step": 265,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W259",
+      "net": "X1",
+      "A": "L2 a33",
+      "B": "L3 d41",
+      "A_devices": [
+        "L2-U2.5"
+      ],
+      "B_devices": [
+        "L3-U3.6"
+      ],
+      "step": 241,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 4
+    },
+    {
+      "id": "W260",
+      "net": "Y0N",
+      "A": "L4 a45",
+      "B": "L4 h30",
+      "A_devices": [
+        "L4-U3.1"
+      ],
+      "B_devices": [
+        "L4-U2.15"
+      ],
+      "step": 246,
+      "type": "22 AWG",
+      "cut_mm": 74.56,
+      "bends": 4,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W261",
+      "net": "Y1N",
+      "A": "L4 a47",
+      "B": "L4 g31",
+      "A_devices": [
+        "L4-U3.3"
+      ],
+      "B_devices": [
+        "L4-U2.14"
+      ],
+      "step": 161,
+      "type": "22 AWG",
+      "cut_mm": 89.8,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W262",
+      "net": "Y1N",
+      "A": "L4 c47",
+      "B": "R2 a16",
+      "A_devices": [
+        "L4-U3.3"
+      ],
+      "B_devices": [
+        "R2-U1.4"
+      ],
+      "step": 179,
+      "type": "22 AWG",
+      "cut_mm": 206.64,
+      "bends": 7,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W263",
+      "net": "Y2N",
+      "A": "L4 b49",
+      "B": "L4 j32",
+      "A_devices": [
+        "L4-U3.5"
+      ],
+      "B_devices": [
+        "L4-U2.13"
+      ],
+      "step": 245,
+      "type": "22 AWG",
+      "cut_mm": 112.66,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W264",
+      "net": "Y3N",
+      "A": "L4 j33",
+      "B": "L4 j50",
+      "A_devices": [
+        "L4-U2.12"
+      ],
+      "B_devices": [
+        "L4-U3.9"
+      ],
+      "step": 243,
+      "type": "22 AWG",
+      "cut_mm": 72.02,
+      "bends": 6,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W265",
+      "net": "Y4N",
+      "A": "L4 j34",
+      "B": "L4 g48",
+      "A_devices": [
+        "L4-U2.11"
+      ],
+      "B_devices": [
+        "L4-U3.11"
+      ],
+      "step": 244,
+      "type": "22 AWG",
+      "cut_mm": 61.86,
+      "bends": 5,
+      "peak_mm": 3.34,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W266",
+      "net": "Y5N",
+      "A": "L4 i35",
+      "B": "L4 i46",
+      "A_devices": [
+        "L4-U2.10"
+      ],
+      "B_devices": [
+        "L4-U3.13"
+      ],
+      "step": 162,
+      "type": "22 AWG",
+      "cut_mm": 51.7,
+      "bends": 5,
+      "peak_mm": 0.8,
+      "reachable_strips": 2
+    },
+    {
+      "id": "W267",
+      "net": "Y6N",
+      "A": "L4 c13",
+      "B": "L4 i36",
+      "A_devices": [
+        "L4-U1.1"
+      ],
+      "B_devices": [
+        "L4-U2.9"
+      ],
+      "step": 252,
+      "type": "22 AWG",
+      "cut_mm": 102.5,
+      "bends": 9,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W268",
+      "net": "Y6N",
+      "A": "L4 f3",
+      "B": "L4 b13",
+      "A_devices": [
+        "LED-N.K"
+      ],
+      "B_devices": [
+        "L4-U1.1"
+      ],
+      "step": 163,
+      "type": "22 AWG",
+      "cut_mm": 54.24,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W269",
+      "net": "Y7N",
+      "A": "L4 a15",
+      "B": "L4 a35",
+      "A_devices": [
+        "L4-U1.3"
+      ],
+      "B_devices": [
+        "L4-U2.7"
+      ],
+      "step": 266,
+      "type": "22 AWG",
+      "cut_mm": 69.48,
+      "bends": 4,
+      "peak_mm": 3.34,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W270",
+      "net": "Y7N",
+      "A": "L4 f8",
+      "B": "L4 d15",
+      "A_devices": [
+        "LED-C.K"
+      ],
+      "B_devices": [
+        "L4-U1.3"
+      ],
+      "step": 164,
+      "type": "22 AWG",
+      "cut_mm": 41.54,
+      "bends": 3,
+      "peak_mm": 0.8,
+      "reachable_strips": 3
+    },
+    {
+      "id": "W271",
+      "net": "VCC",
+      "A": "L4 top+24",
+      "B": "L3 a24",
+      "A_devices": [
+        "R-N.1",
+        "R-C.1"
+      ],
+      "B_devices": [
+        "L3-U2.3"
+      ],
+      "step": 249,
+      "type": "22 AWG",
+      "cut_mm": 37.12,
+      "bends": 2,
+      "peak_mm": 2.4,
+      "reachable_strips": 56
+    }
+  ]
+}
