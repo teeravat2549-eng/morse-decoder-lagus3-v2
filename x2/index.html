@@ -4,16 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUS3 · Morse Decoder | X2 X1 X0</title>
 <link rel="stylesheet" href="notes.css?r2-1222a">
-<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=x2-video-1231"></script><script defer src="notes.js?rev=x2-wire-1231"></script>
+<script defer src="model.js?rev=r2-1222a"></script><script defer src="speech.js?rev=x2-video-1231"></script><script defer src="notes.js?rev=x2-r4a-1231"></script>
 <script defer src="qd-data.js?rev=round2-a716c252"></script><script defer src="lab-core.js?r2-1222a"></script><script defer src="practice.js?rev=x2-video-1231"></script>
 <link rel="stylesheet" href="study.css?r2-1222a">
 <!-- Keep the five small K-maps available with this page. tools/prove-kmap.py checks the copy. -->
 <script id="kmap-data">window.KMAP_GROUPS=[{"groups": ["--0-01", "----10", "---1--", "--1--0", "111---", "100--1", "1---01"], "terms": 7, "literals": 18}, {"groups": ["001001", "-1-000", "1-0011", "11-011", "01001-"], "terms": 5, "literals": 25}, {"groups": ["--0-01", "---1--", "-10--1", "-1--01", "0-1-10", "1---0-", "11---1", "10---0", "1-0--1"], "terms": 9, "literals": 25}, {"groups": ["110---"], "terms": 1, "literals": 3}, {"groups": ["111---"], "terms": 1, "literals": 3}];</script>
-<script defer src="records.js?rev=x2-wire-1231"></script><script defer src="study.js?rev=x2-wire-1231"></script>
-<script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-wire-1231"></script><link rel="stylesheet" href="lesson.css?rev=x2-wire-1231">
-<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-wire-1231"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<script defer src="records.js?rev=x2-r4a-1231"></script><script defer src="study.js?rev=x2-r4a-1231"></script>
+<script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-r4a-1231"></script><link rel="stylesheet" href="lesson.css?rev=x2-r4a-1231">
+<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-r4a-1231"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
 <link rel="stylesheet" href="quartus.css?rev=x2-labels-2512">
-<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-wire-1231"></script>
+<script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-r4a-1231"></script>
 </head>
 <body>
 <header><div class="bar">
@@ -27,13 +27,13 @@
 <main>
 <div class="notice"><b>X2 X1 X0 · QD</b> <span>รอบสอง · หลังขอบกดที่ 8 ได้ X2 = 1 · ที่ขอบถัดไป FSM รับ 100 แม้ปล่อยแล้ว</span></div>
 <section id="tab-overview" class="page">
-<div class="tools x2-kit"><a href="X2-design.pdf?rev=round2-a716c252">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip?rev=x2-wire-1231">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv?rev=x2-wire-1231" download>รายการอุปกรณ์ ↓</a></div>
+<div class="tools x2-kit"><a href="X2-design.pdf?rev=round2-a716c252">รวมผังและผลทดสอบ 14 หน้า ↓</a><a href="LAGUS3_Quartus.zip?rev=x2-r4a-1231">Quartus ฉบับเต็ม ↓</a><a href="QD-BOM.csv?rev=x2-r4a-1231" download>รายการอุปกรณ์ ↓</a></div>
 <div class="heading"><div><small>01 &nbsp; / &nbsp; OVERALL SYSTEM</small><h1>จากปุ่มเดียว แยก N กับ C ได้ยังไง</h1></div><a href="#v14-s1">ซ้อมพูด Step 1 ↗</a></div>
 <div class="paper">
 <div class="intro"><div><strong>92 mod 50 = 42</strong><p>แถว 42 ได้ C กับ N ทั้งคู่เริ่มด้วยขีดแล้วจุด<br>ถ้าเปิด N ทันทีที่รับ − · ไฟจะติดระหว่างกด C ด้วย</p></div>
 <div class="marks"><div>N &nbsp;<u>− ·</u>&nbsp; <em>END</em></div><div>C &nbsp;<u>− ·</u> − · <em>END</em></div></div></div>
 <div class="flow">
-<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">ขอบกด 8 → QD = X2 = 1</p><a href="debounce.html" target="_blank" rel="noopener">ดูสัญญาณก่อนเข้า 7474 ↗</a></div>
+<div><small>PART 1</small><h3>จับเวลาปุ่ม Morse</h3><p>ปุ่ม → RC → Schmitt<br>7474 จำค่าปุ่มครั้งก่อน<br>74161 สองตัวแยกนับกดกับปล่อย</p><p class="red">ขอบกด 8 → QD = X2 = 1</p><a href="debounce.html?rev=x2-r4a-1231" target="_blank" rel="noopener">ดูสัญญาณก่อนเข้า 7474 ↗</a></div>
 <div class="connector">X2 X1 X0<br>⟶</div>
 <div><small>PART 2 &nbsp; / &nbsp; MOORE FSM และภาคแสดงผล</small>
 <div class="boxes"><div><b>Left Box</b>รับ X และ Q<br>หา D พร้อมถอดรหัส Q</div><strong>D →</strong><div><b>Middle Box</b>74175 เก็บ D เป็น Q<br>ตอนขอบขึ้น</div></div>
@@ -84,7 +84,7 @@
 <div id="derive"></div><div id="sopStudy"></div>
 </section>
 <section class="page" id="tab-woner" hidden>
-<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ตามสายบนผัง Quartus</h1></div><div class="q-links"><a href="QD-schematic.svg?rev=round2-a716c252" target="_blank" rel="noopener">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF ↓</a><a href="LAGUS3_Quartus.zip?rev=x2-wire-1231" download>ชุด Quartus พร้อมเทสต์ ↓</a></div></div>
+<div class="heading"><div><small>04　/　QUARTUS PRIME</small><h1>ตามสายบนผัง Quartus</h1></div><div class="q-links"><a href="QD-schematic.svg?rev=round2-a716c252" target="_blank" rel="noopener">เปิดภาพเต็ม ↗</a><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF ↓</a><a href="LAGUS3_Quartus.zip?rev=x2-r4a-1231" download>ชุด Quartus พร้อมเทสต์ ↓</a></div></div>
 <div id="qDesk">
  <div class="q-views" aria-label="มุมมองผัง">
   <button id="fitCircuit" data-view="full">ทั้งผัง</button><button data-view="timing">ปุ่มและตัวนับ</button><button data-view="memory">Flip-Flop และ Counter</button><button data-view="decode">74138</button><button data-view="logic">Left Box · หา D</button><button data-view="safe">X2 → D</button><button data-view="state">Middle Box · Q</button><button data-view="led">Right Box · LED</button>
@@ -166,26 +166,26 @@
 <article><h3>เดโมสั้น</h3><p>เริ่มจากขีดจุดที่ใช้ร่วมกัน วาดเส้นจากปุ่มถึง X แล้วเติม D และ Q วนกลับ จากนั้นลอง N ตามด้วยกดค้าง 8 ขอบ ขยายกราฟที่ 24,450 กับ 24,550 ns และแสดงว่าไฟอ่านจาก Q จบด้วยการรอ END ก่อนรับตัวใหม่</p></article>
 <div id="quizStudy"></div><div id="practiceList"></div></section>
 <section class="page" id="tab-breadboard" hidden>
-<div class="heading"><div><small>08　/　BREADBOARD · X2</small><h1>24 IC บนบอร์ด 8 แผ่น</h1></div><a href="eight.html?rev=x2-wire-1231" target="_blank" rel="noopener">เปิดผังเต็มจอ ↗</a></div>
-<div class="tools board-links"><a href="eight.html?rev=x2-wire-1231#W168">ตาม X2 · W168</a><a href="eight.html?rev=x2-wire-1231#sim">จำลองการกด</a><a href="eight.html?rev=x2-wire-1231#render-set">ภาพ Blender</a><a href="eight.html?rev=x2-wire-1231#bend-checks">จุดดัดสั้นที่ R4</a><a href="eight.html?rev=x2-wire-1231#field-notes">จุดวัด</a><a href="LAGUS3-eight-wire-cuts.csv?rev=x2-wire-1231" download>ใบตัด 266 เส้น ↓</a><a href="QD-order.csv?rev=x2-wire-1231" download>ลำดับเสียบ ↓</a><a href="QD-pins.csv" download>ขา IC ↓</a><a href="QD-BOM.csv?rev=x2-wire-1231" download>รายการซื้อ ↓</a></div>
-<p class="board-reminder"><b>L3-U2 ใช้ 74LS11N</b> ตรวจเบอร์ก่อนเสียบ W271 เพราะขา 3 ของ 74LS08 เป็นขาออก · <a href="eight.html?rev=x2-wire-1231#x2-route-changes">93 เส้นที่ปรับใน X2</a> · <a href="X2-assembly.pdf?rev=x2-wire-1231">ใบประกอบ 5 หน้า ↓</a> · <a href="X2-proof.html?rev=x2-wire-1231">ผลทดสอบ</a></p>
-<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=x2-wire-1231" allowfullscreen></iframe>
+<div class="heading"><div><small>08　/　BREADBOARD · X2</small><h1>24 IC บนบอร์ด 8 แผ่น</h1></div><a href="eight.html?rev=x2-r4a-1231" target="_blank" rel="noopener">เปิดผังเต็มจอ ↗</a></div>
+<div class="tools board-links"><a href="eight.html?rev=x2-r4a-1231#W168">ตาม X2 · W168</a><a href="eight.html?rev=x2-r4a-1231#sim">จำลองการกด</a><a href="eight.html?rev=x2-r4a-1231#render-set">ภาพ Blender</a><a href="eight.html?rev=x2-r4a-1231#bend-checks">R4 · ใบตัด 5 เส้น</a><a href="eight.html?rev=x2-r4a-1231#field-notes">จุดวัด</a><a href="LAGUS3-eight-wire-cuts.csv?rev=x2-r4a-1231" download>ใบตัด 266 เส้น ↓</a><a href="QD-order.csv?rev=x2-r4a-1231" download>ลำดับเสียบ ↓</a><a href="QD-pins.csv" download>ขา IC ↓</a><a href="QD-BOM.csv?rev=x2-r4a-1231" download>รายการซื้อ ↓</a></div>
+<p class="board-reminder"><b>L3-U2 ใช้ 74LS11N</b> ตรวจเบอร์ก่อนเสียบ W271 เพราะขา 3 ของ 74LS08 เป็นขาออก · <a href="eight.html?rev=x2-r4a-1231#x2-route-changes">เทียบสะสม 96 เส้นกับ 0ce7406</a> · <a href="X2-assembly.pdf?rev=x2-r4a-1231">ใบประกอบ 5 หน้า ↓</a> · <a href="X2-proof.html?rev=x2-r4a-1231">ผลทดสอบ</a></p>
+<iframe title="ผังบอร์ดและรายการสายแบบเลือกได้" data-src="eight.html?rev=x2-r4a-1231" allowfullscreen></iframe>
 </section>
 
 <section id="tab-video14" class="page" hidden>
 <div class="heading"><div><small>09 &nbsp; / &nbsp; VIDEO SCRIPT</small><h1>ซ้อมวาดจากหน้าว่าง</h1></div><span>ใช้ซ้อมก่อนอัด · ตอนอัดให้วาดสด</span></div>
 <div class="tools"><a href="#v14-s1">Step 1 · Overall</a><a href="#v14-s2">Step 2 · Diagram</a><a href="#v14-s3">3</a><a href="#v14-s4">4</a><a href="#v14-s5">5</a><a href="#v14-s6">6</a><a href="#v14-s7">7</a><a href="#v14-s8">8</a><a href="#v14-s9">9</a><a href="#v14-s10">10 · ยกเลิก</a><a href="#v14-s11">11</a><a href="#v14-s12">12</a><a href="#v14-s13">13</a><a href="#v14-s14">14</a><button id="cue">ซ่อนคิววาด</button><button id="bigger">ก+</button><button id="smaller">ก−</button></div>
-<p><a href="QD-Speech.pdf?rev=x2-wire-1231">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-wire-1231">ใบจดผลหลังประกอบ ↓</a> · <a href="debounce.html">ทดลองปุ่มเด้ง Step 14</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><details id="recordKit" class="lesson-box">
+<p><a href="QD-Speech.pdf?rev=x2-r4a-1231">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-r4a-1231">ใบจดผลหลังประกอบ ↓</a> · <a href="debounce.html?rev=x2-r4a-1231">ทดลองปุ่มเด้ง Step 14</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><details id="recordKit" class="lesson-box">
  <summary>ชุดซ้อมก่อนอัด · เปิดไฟล์ตามบท</summary>
  <p><b>บท 1–5</b> ซ้อมลำดับการวาด เก็บเอกสารออกจากจอก่อนเริ่มวาดสดในบท 1–3</p>
  <div class="tools"><a href="cues.md" download>ลำดับการวาด ↓</a><a href="submission.md" download>รายการตรวจส่ง ↓</a></div>
  <p><b>บท 6–9</b> เปิด Demo.qpf ในชุดฝึก ชี้จุดผิด 2 จุดแยกกันที่ 950 และ 250 ns แล้วคืนสายก่อนเพิ่ม 74175 ไฟล์ Fault1 และ Fault2 ตั้งใจต่อผิดเพื่อสาธิตในโปรแกรมเท่านั้น</p>
  <div class="tools"><a href="QuartusDemo.zip" download>โครงการฝึก Quartus ↓</a><a href="left-check.csv" download>Left · ผิด 0 / 2 / 8 / 0 จาก 64 คู่ต่อรอบ ↓</a></div>
  <p><b>บท 10–14</b> เก็บบท 10 แจ้งยกเลิก แยกเวลาใน VCD หน่วย ns ออกจากเลขขอบ A–Z และการจำลองปุ่มที่ 4 Hz</p>
- <div class="tools"><a href="markers.csv" download>จุดหยุดกราฟ บท 10–13 ↓</a><a href="debounce.html" target="_blank" rel="noopener">ก่อนและหลังกรอง ↗</a><a href="debounce.cir" download>วงจร ngspice ↓</a><a href="replay.csv" download>ตัวอย่าง 4 Hz ↓</a></div>
+ <div class="tools"><a href="markers.csv" download>จุดหยุดกราฟ บท 10–13 ↓</a><a href="debounce.html?rev=x2-r4a-1231" target="_blank" rel="noopener">ก่อนและหลังกรอง ↗</a><a href="debounce.cir" download>วงจร ngspice ↓</a><a href="replay.csv" download>ตัวอย่าง 4 Hz ↓</a></div>
 </details><div id="stepPlan"></div><div id="speech"></div>
 </section>
-<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=x2-wire-1231">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=x2-wire-1231">ชุด Quartus + ModelSim</a></footer>
+<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=x2-r4a-1231">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=x2-r4a-1231">ชุด Quartus + ModelSim</a></footer>
 </main>
 <div id="print"></div>
 </body></html>

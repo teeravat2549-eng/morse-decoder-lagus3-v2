@@ -6,8 +6,8 @@
   },
   "wire_endpoints": 542,
   "plan_clearance": {
-    "segments": 1469,
-    "segment_footprint_pairs": 35256,
+    "segments": 1471,
+    "segment_footprint_pairs": 35304,
     "jacket_radius_mm": 0.65,
     "minimum_surface_gap_mm": 1.63,
     "nearest_wire_segment_package": [
@@ -5256,6 +5256,6 @@
   ],
   "cut_list": {
     "rows": 266,
-    "total_cut_mm": 16894.62
+    "total_cut_mm": 16920.38
   }
 }

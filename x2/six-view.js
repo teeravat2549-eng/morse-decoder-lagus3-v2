@@ -221,7 +221,7 @@
       r.devices=pairing.map(([id,p,strip])=>(stripDevices.get(strip)||[pinDevices.get(id+'|'+mm(p[0])+'|'+mm(p[1]))]).filter(Boolean).join(', '));
       r.search = [w.id,w.net,w.fromLabel,w.toLabel,w.kind,r.fromBoard,r.toBoard,w.fromDevice,w.toDevice,...r.devices].join(' ').toLowerCase();
     }
-    const eight = boards.length===8, revision=eight?"x2r2-3112":"wire22-v7";
+    const eight = boards.length===8, revision=eight?"x2r2-r4a":"wire22-v7";
     if(eight)window.X2Inspect.mapContacts(model,records);
     const printedNotes = `${revision} · วัดจากปลาย A ไป B หน่วย มม. +X ไปทางเลขคอลัมน์เพิ่ม +Z จาก j ไป a และ +Y ขึ้นจากผิวบอร์ด ระยะตามแนวแกนในแบบใช้ฉนวน Ø 1.30 มม. เผื่อปลายเสียบบอร์ด ${boardLeg} มม. ${eight?'แยกสายลอย USB และ STM32 ออกจากใบตัด':`ปอกเข้าปลอก STM32 ${socketStrip} มม. และเข้าขั้ว USB ${usbStrip} มม.`} ปรับความยาวเนื้อสายต่อมุม ${bendOffset} มม. ทาบสามเส้นตัวอย่างก่อนตัดทั้งชุด`;
     const tight = rigid.filter(r=>r.shortFlats);
@@ -250,7 +250,7 @@
       <div class="sx-foot"><div class="sx-legend">${Object.entries(labels).map(([k,l])=>'<span><i style="background:'+palette[k]+'"></i>'+l+'</span>').join('')}</div><span data-el="hint"></span></div>
       <div class="sx-meta" data-el="live" hidden></div><div class="sx-meta" data-el="info" aria-live="polite"></div></div>
       <details class="sx-list"><summary>รายการสาย · ตัด ${rigid.length} เส้น${eight?" + สายลอย "+loose.length+" เส้น":""}</summary>
-      <div class="sx-meta"><p>${base}</p>${eight?'<p>ตัวอย่างขาไฟ <button data-sample="W101">W101 · VCC</button> <button data-sample="W20">W20 · GND</button> และ <button data-sample="W193">W193 · IN_10 เข้า OR</button></p>':'<p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · หลบ LED</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p>'}<p class="sx-note">${printedNotes}</p></div>
+      <div class="sx-meta"><p>${base}</p>${eight?'<p>ตัวอย่างขาไฟ <button data-sample="W101">W101 · VCC</button> <button data-sample="W20">W20 · GND</button> และ <button data-sample="W193">W193 · IN_10 เข้า OR</button></p>':'<p>ดูแนวใหม่ <button type="button" data-sample="W194">W194 · หลบ C-IN</button> <button type="button" data-sample="W80">W80 · ไฟเข้า</button> <button type="button" data-sample="W130">W130 · D0</button> <button type="button" data-sample="W230">W230 · ข้าม W235</button></p><p>ดูตัวอย่าง <button type="button" data-sample="W172">W172 · ตรงตามแถว b</button> <button type="button" data-sample="W97">W97 · ตรงขึ้นรางบวก</button> <button type="button" data-sample="W209">W209 · สัญญาณ PULSE</button></p>'}<p class="sx-note">${printedNotes}</p></div>
       <details class="sx-meta"><summary>สายที่ควรทาบก่อนตัด</summary>
       <p>สายที่มีมุมมากที่สุด ${mostBends.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id} · ${r.sections.length-1} มุม</button>`).join(' ')}</p>
       ${tight.length ? `<p>มีช่วงราบระหว่างมุมยาวไม่เกิน 2.54 มม. ${tight.map(r=>`<button type="button" data-sample="${r.wire.id}">${r.wire.id}</button>`).join(' ')}</p>` : ''}
@@ -272,12 +272,13 @@
     const el = Object.fromEntries([...host.querySelectorAll('[data-el]')].map(n=>[n.dataset.el,n]));
     const action = key => host.querySelector('[data-act="'+key+'"]');
     // Completion marks refer to this layout's W numbers and sockets.
-    const storageKey=eight?'lagus3-eight-x2r2-3112':'lagus3-six-physical-wire22-v7';
+    const storageKey=eight?'lagus3-eight-x2r2-r4a':'lagus3-six-physical-wire22-v7';
     // Retain the old list, but ask for a fresh check where the cut or bends changed.
     const previousKey=eight?'lagus3-eight-wire22-8f':'lagus3-six-physical-wire22-v6';
     const revised=new Set(window.SIX_REVISED_WIRES);
     // Recheck the union of all edits since the saved layout, including skipped releases.
     const rechecks=new Map([[storageKey,new Set()],...(eight?[
+      ['lagus3-eight-x2r2-3112',new Set(window.X2_R4_RECHECK)],
       ['lagus3-eight-x2r2-2412',new Set(window.X2_RECHECK)],
       ['lagus3-eight-x2r2',new Set([...window.X2_RECHECK_2412,...window.X2_RECHECK])]
     ]:[]),[previousKey,revised]]);

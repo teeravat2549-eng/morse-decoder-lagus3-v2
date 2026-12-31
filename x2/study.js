@@ -125,7 +125,7 @@ ${fold('เทียบกับภาพลายมือรุ่นก่อ
 const icById=id=>records.ic.find(z=>z.id===id);
 const dip=id=>{
  const z=icById(id),mid=z.pins.length/2;
- return `<div class="package"><strong>${z.id} · ${z.label}</strong><div class="dip"><div>${z.pins.slice(0,mid).map(t=>`<a href="eight.html?rev=x2-wire-1231#${id}%20${t.label}">${t.net}<b>${t.label}</b></a>`).join('')}</div><div>${z.pins.slice(mid).reverse().map(t=>`<a href="eight.html?rev=x2-wire-1231#${id}%20${t.label}"><b>${t.label}</b>${t.net}</a>`).join('')}</div></div><p>${z.role} · รอยบากด้านบน</p></div>`
+ return `<div class="package"><strong>${z.id} · ${z.label}</strong><div class="dip"><div>${z.pins.slice(0,mid).map(t=>`<a href="eight.html?rev=x2-r4a-1231#${id}%20${t.label}">${t.net}<b>${t.label}</b></a>`).join('')}</div><div>${z.pins.slice(mid).reverse().map(t=>`<a href="eight.html?rev=x2-r4a-1231#${id}%20${t.label}"><b>${t.label}</b>${t.net}</a>`).join('')}</div></div><p>${z.role} · รอยบากด้านบน</p></div>`
 };
 append('tab-hw',`<article class="study">
 <h2>อ่านขา IC จากด้านบน</h2>
@@ -133,7 +133,7 @@ append('tab-hw',`<article class="study">
 <div class="tools"><label>เลือกตำแหน่ง <select id="pickPart">${records.ic.map(z=>`<option value="${z.id}">${z.id} · ${z.label}</option>`).join('')}</select></label>${link('QD-pins.csv','↓ รายการทุกขา')}</div>
 <div class="pair-grid"><div id="partPicture"></div><div id="partTable"></div></div>
 ${fold('เหตุผลที่ AND3 ตัวเดียวทำได้สามหน้าที่',table(['ขาเข้า L3-U2','ขาออก','เหตุผล'],[['9 · PREV, 10 · ¬M, 11 · ¬X2','8 · PULSE','ต้องเพิ่งปล่อย และยังนับไม่ถึง 8'],['1 · PULSE, 2 · ¬QC, 13 · VCC','12 · DOT_VALID','ขาที่ผูก 1 ไม่เปลี่ยนค่าของอีกสองอินพุต'],['3 · VCC, 4 · PULSE, 5 · QC','6 · DASH_VALID','เมื่อ QC = 1 และมี PULSE เท่านั้นจึงเป็นขีด']])+'<p>ขา 7 ลง GND ขา 14 ต่อ VCC ถ้าใช้ 74LS08 ที่ตำแหน่งนี้ ขา 3 จะเป็นขาออก ห้ามเดินสายใหม่โดยยังใส่ชิปเดิมอยู่ ดู '+link('https://www.ti.com/lit/ds/symlink/sn74ls11.pdf','ผังขา 74LS11 ของ TI')+'</p>')}
-${fold('ไฟ LED ที่ Active Low กับค่าในตาราง',`<p>เมื่อ Q = 110, 74138 ขา 9 (Y6N) เป็น 0 กระแสไหลจาก +5 V ผ่าน 1.5 kΩ เข้าขา A ของ N ออกจาก K ไปที่ขา 9 ส่วน C ใช้ Y7N ขา 7 เมื่อ Q = 111 ในตารางเขียน LED = 1 เมื่อดวงนั้นสว่าง ดังนั้น LED_N = ¬Y6N และ LED_C = ¬Y7N</p><p>ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls138.pdf','การเลือกเอาต์พุตของ 74LS138')} และ ${link('eight.html?rev=x2-wire-1231#W268','W268 ไป N')} หรือ ${link('eight.html?rev=x2-wire-1231#W270','W270 ไป C')}</p>`)}
+${fold('ไฟ LED ที่ Active Low กับค่าในตาราง',`<p>เมื่อ Q = 110, 74138 ขา 9 (Y6N) เป็น 0 กระแสไหลจาก +5 V ผ่าน 1.5 kΩ เข้าขา A ของ N ออกจาก K ไปที่ขา 9 ส่วน C ใช้ Y7N ขา 7 เมื่อ Q = 111 ในตารางเขียน LED = 1 เมื่อดวงนั้นสว่าง ดังนั้น LED_N = ¬Y6N และ LED_C = ¬Y7N</p><p>ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls138.pdf','การเลือกเอาต์พุตของ 74LS138')} และ ${link('eight.html?rev=x2-r4a-1231#W268','W268 ไป N')} หรือ ${link('eight.html?rev=x2-r4a-1231#W270','W270 ไป C')}</p>`)}
 ${fold('การต่อจริงและเงื่อนไขทดสอบ',`<p>PA8 ต่อผ่าน W138 จาก Blue Pill สร้างขอบขึ้น 4 Hz ให้ L1-U2 ขา 3, L1-U3 ขา 9 และ L2-U1 กับ L3-U1 ขา 2 ใช้ GND ร่วมและจ่าย 5 V ให้ LS ส่วน PA8 เป็นสัญญาณ 3.3 V ตรวจระดับสูงอย่างน้อย 2.0 V และต่ำไม่เกิน 0.8 V ที่ขารับ LS ทุกจุด พร้อมดูว่าขอบสะอาดที่บอร์ดจริง ดู ${link('https://www.ti.com/lit/ds/symlink/sn74ls161a.pdf','74LS161A')} · ${link('https://www.ti.com/lit/ds/symlink/sn74ls74a.pdf','74LS74A')} · ${link('https://www.ti.com/lit/ds/symlink/sn74ls175.pdf','74LS175')}</p><p>หลังแฟลชให้ถอดคอมพิวเตอร์และ ST-LINK ใช้หัวชาร์จ 5 V แหล่งเดียว วัดรางขณะมีโหลด พิจารณาเพิ่มเซรามิก 100 nF ใกล้ขาไฟไอซีหากประกอบจริง ผังหลักมี 100 nF ที่ปุ่มกับ 100 µF ที่ไฟเข้า จึงควรตรวจสัญญาณรบกวนใกล้ไอซีที่อยู่ไกลด้วย</p>`)}
 </article>`);
 get('pickPart').onchange=()=>{const id=get('pickPart').value;get('partPicture').innerHTML=dip(id);get('partTable').innerHTML=table(['ขา','รูเสียบ','เน็ต'],icById(id).pins.map(t=>[t.label,t.hole,t.net]))};
@@ -175,17 +175,17 @@ let qi=0;
 function question(n){qi=n%exercises.length;get('whichQ').textContent=(qi+1)+' / '+exercises.length;get('quizPrompt').textContent=exercises[qi][0];get('quizA').textContent=exercises[qi][1];get('quizA').hidden=true;get('revealQ').textContent='เปิดแนวตอบ'}
 get('revealQ').onclick=()=>{get('quizA').hidden=!get('quizA').hidden;get('revealQ').textContent=get('quizA').hidden?'เปิดแนวตอบ':'ปิดแนวตอบ'};
 get('anotherQ').onclick=()=>question(qi+1);get('randomQ').onclick=()=>question(qi+1+Math.floor(Math.random()*(exercises.length-1)));question(0);
-const wire=(id,text=id)=>link('eight.html?rev=x2-wire-1231#'+id,text);
+const wire=(id,text=id)=>link('eight.html?rev=x2-r4a-1231#'+id,text);
 append('tab-breadboard',`<article class="study"><small>08　/　ตรวจผังก่อนตัด</small><h2>จาก L3-U1 ไปยังสัญญาณ X2</h2>
 <p>ดู ${wire('W168','W168 จาก QD')} ก่อน แล้วแยกเป็นสองทาง ทางตรงผ่าน ${wire('W205')} และ ${wire('W184')} ให้ D2 กับ D0 เป็น 1 ทางกลับด้านผ่าน ${wire('W81')}, ${wire('W79')}, ${wire('W77')} และ ${wire('W139')} เพื่อหยุด PRESS ปิด PULSE และบังคับ D1 เป็น 0</p>
-<div class="tools">${wire('changes','เทียบกับเว็บหลัก 112 เส้น')}${wire('x2-route-changes','เทียบ X2 รุ่นก่อน 93 เส้น')}${wire('render-set','ภาพ Blender')}${wire('bend-checks','จุดดัดที่ R4')}${wire('field-notes','เช็กขาไฟและสัญญาณ')}${wire('shopping','รายการซื้อ')}${wire('assembly','ขาไอซีทุกตัว')}${wire('cut-choices','เลือกจัมเปอร์ราง')}${wire('commission','เช็กก่อนจ่ายไฟ')}${link('QD-endpoints.json?rev=x2-wire-1231','ผลตรวจปลายสาย')}</div>
+<div class="tools">${wire('bend-checks','R4 · 5 เส้นรุ่นล่าสุด')+wire('changes','เทียบกับเว็บหลัก 115 เส้น')}${wire('x2-route-changes','สะสมจาก 0ce7406 · 96 เส้น')}${wire('render-set','ภาพ Blender')}${wire('bend-checks','จุดดัดที่ R4')}${wire('field-notes','เช็กขาไฟและสัญญาณ')}${wire('shopping','รายการซื้อ')}${wire('assembly','ขาไอซีทุกตัว')}${wire('cut-choices','เลือกจัมเปอร์ราง')}${wire('commission','เช็กก่อนจ่ายไฟ')}${link('QD-endpoints.json?rev=x2-r4a-1231','ผลตรวจปลายสาย')}</div>
 ${table(['สิ่งที่นับ','ผัง X2 · รางแยกกลาง'],[
 ['สายแข็ง + สายลอย','266 + 5 = 271 เส้น มี 81 เส้นแข็งที่เชื่อมคนละแผ่น'],
 ['ความยาวตามใบตัด',records.cut.toLocaleString('en-US')+' มม. รวมเผื่อปลายข้างละ 6 มม. ก่อนเผื่อการทดลองดัด'],
-['กรณีรางถึงกันครบ','วัดจัมเปอร์กลางราง 17 จุด ถ้าต่อถึงกันทั้งหมดจะเหลือสายแข็ง 249 เส้น รวม 16,533.88 มม.'],
-['หลบตัวถัง','ตรวจ 1,469 ท่อนกับไอซี 24 ตัว สายแข็งสูงสุดที่แกน 4 มม. ระยะระหว่างแกนใกล้สุด 1.6 มม. ใช้ฉนวนเส้นผ่านศูนย์กลาง 1.3 มม. ในโมเดล'],
-['สามจุดดัดสั้นที่ R4','ยก 1.6 มม. ที่ W250, W253 และ W235 ตรวจมุมด้านข้างและลองทาบก่อนตัด ระดับแกนสูงสุด 4 มม. ที่ W181, W224, W230 และ W235'],
-['ลำดับเสียบ','5 คู่มีช่วงซ้อนแนวในภาพบน รวมจุดตัดและช่วงซ้อนแล้ว 266 คู่ อยู่ต่างระดับ ไม่มีวงบังคับให้ย้อนสอดถ้าวางตามลำดับ'],
+['กรณีรางถึงกันครบ','วัดจัมเปอร์กลางราง 17 จุด ถ้าต่อถึงกันทั้งหมดจะเหลือสายแข็ง 249 เส้น รวม 16,559.64 มม.'],
+['หลบตัวถัง','ตรวจ 1,471 ท่อนกับไอซี 24 ตัว สายแข็งสูงสุดที่แกน 4 มม. ระยะระหว่างแกนใกล้สุด 1.6 มม. ใช้ฉนวนเส้นผ่านศูนย์กลาง 1.3 มม. ในโมเดล'],
+['ดัดและเสียบที่ R4','W250 ก่อน W253 และ W235 ก่อน W230 ตามด้วย W224 ตามลำดับเต็ม ใช้รูเดิมทั้งห้าเส้น ยกครั้งละ 2.54 มม. ทั้งชุดสูงสุดที่ W181 แกนสูง 4 มม.'],
+['ลำดับเสียบ','4 คู่มีช่วงซ้อนแนวในภาพบน รวมจุดตัดและช่วงซ้อนแล้ว 265 คู่ อยู่ต่างระดับ ไม่มีวงบังคับให้ย้อนสอดถ้าวางตามลำดับ'],
 ['การเชื่อมต่อ','542 ปลายสาย เทียบสถานะ register กับ BDF 5,184 ชุด ตรวจผลกับ VCD 778 จุดเวลา และเทียบผล ModelSim ที่ขอบขึ้น 16,567 ขอบ']
 ])}
 ${fold('สายที่แกนขึ้นถึง 4 มม. · '+records.high.length+' เส้น','<div class="tools">'+records.high.map(n=>wire(n)).join('')+'</div>')}
@@ -206,7 +206,7 @@ const demoSteps=[
  ['แสดงผลรหัสรายตัวและการค้างไฟ ใช้กราฟ C ต่อด้วย N','#tab-timing'],
  ['แยกรหัสผิด จบก่อน เกินความยาว และกดค้าง','#tab-timing'],
  ['แสดงผลตั้งแต่ A ถึง Z แบบไม่รีเซ็ตระหว่างตัว','#tab-timing'],
- ['เทียบก่อนและหลังผ่าน RC กับ Schmitt แล้วดูผลที่ขอบ 4 Hz · เก็บขา 1 และ 4 ของ L1-U1 ไว้วัดตอนประกอบ','debounce.html']
+ ['เทียบก่อนและหลังผ่าน RC กับ Schmitt แล้วดูผลที่ขอบ 4 Hz · เก็บขา 1 และ 4 ของ L1-U1 ไว้วัดตอนประกอบ','debounce.html?rev=x2-r4a-1231']
 ];
 function stepNote(){
  const n=+(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1),entry=demoSteps[n-1]||demoSteps[0];

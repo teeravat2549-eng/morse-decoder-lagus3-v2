@@ -129,7 +129,7 @@ for i,(w,p) in enumerate(zip(m['wires'],paths,strict=True),1):
     detail.append(row)
 assert hard==266 and loose==5 and not feeds and len(used)==910
 assert len(bridges)==17 and 'W16' not in bridges
-assert round(sum(a.get('cut_mm',0) for a in detail),3)==16894.62
+assert round(sum(a.get('cut_mm',0) for a in detail),3)==16920.38
 def graphic(extra,joined=()):
     link=defaultdict(set)
     for a,b in itertools.chain(internal,extra,joined):
@@ -177,7 +177,7 @@ tests=[reject('VCC-GND',lambda:check(graphic(wlinks,[(net_pins['VCC'][0],net_pin
     reject('short to D1',lambda:check(graphic(wlinks,[(net_pins['X2'][0],net_pins['D1'][0])])))]
 for record,(a,b) in zip(detail,all_edges.values()):
     record['reachable_strips']=sum(net==physical[a] for net in physical.values())
-report={'revision':'X2 Round 2 / 2026-12-31','scope':'Ideal metal strips. No hardware measurements.',
+report={'revision':'X2 Round 2 / R4 A / 2026-12-31','scope':'Ideal metal strips. No hardware measurements.',
         'files':{n:sha256((root/n).read_bytes()).hexdigest() for n in ('LAGUS3.bdf','eight-model.js','eight-paths.js','LAGUS3-eight-wire-cuts.csv','QD-pins.csv','QD-order.csv')},
         'package_pinout_references':{k:'https://www.ti.com/lit/ds/symlink/sn'+k[:-1].lower()+'.pdf' for k in roles},
         'boards':8,'sockets':6640,'packages':len(ic),'IC_pins':len(pins),'unused_outputs':len(empty),

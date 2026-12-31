@@ -86,7 +86,7 @@ async function run(b,mode){
    assert.ok(view[0]?.startsWith(r.id+' ')&&view[0].includes(r.expect[1])&&view[1].includes(r.expect[2])&&view[2].includes(r.expect[3]),r.id+' click '+JSON.stringify(view));
    assert.equal(view[3]??null,r.loose?null:r.id,'level chart for '+r.id);
    assert.ok(view[4].includes('ลำดับ '+r.order));
-   if(view[5]){alerts++;assert.ok(['W235','W250','W253'].includes(r.id));assert.match(view[5],/1\.6 /)}
+   if(view[5]){alerts++;assert.fail(r.id+' unexpectedly reports a short lift: '+view[5])}
    if(phone) {
     await p.locator('#unlock-wire').tap();await pause(p);
     await p.locator('[data-el=scene]').evaluate(e=>e.scrollIntoView({block:'center'}));
@@ -99,7 +99,7 @@ async function run(b,mode){
   if(locks&&locks%50===0)console.log(mode,locks);
  }
  console.log(phone?'touch':'mouse',mode,JSON.stringify({hits,locks,alerts,misses,narrow,errors}));
- assert.deepEqual(misses,[]);assert.equal(locks,271);assert.equal(hits,271);assert.equal(alerts,3);assert.deepEqual(errors,[]);
+ assert.deepEqual(misses,[]);assert.equal(locks,271);assert.equal(hits,271);assert.equal(alerts,0);assert.deepEqual(errors,[]);
  await p.close();
 }
 (async()=>{

@@ -22,25 +22,26 @@ const base=path.resolve(__dirname,'..');
         });
         return [id,[t.cells[3].textContent,marks.join(' · ')]];
       }));
-      return {supplies:text('power-check'),probes:text('signal-check'),pairs:text('x2-overlap'),rails,cuts,wires:SIX_MODEL.wires};
+      const jobs=QD_ORDER.order.flatMap((n,i)=>X2_R4_RECHECK.includes('W'+n)?[['W'+n,i+1]]:[]);
+      return {jobs,supplies:text('power-check'),probes:text('signal-check'),pairs:text('x2-overlap'),rails,cuts,wires:SIX_MODEL.wires};
     });
-    assert.deepEqual([data.supplies.length,data.probes.length,data.pairs.length,data.rails.length],[24,22,5,17]);
+    assert.deepEqual([data.supplies.length,data.probes.length,data.pairs.length,data.rails.length],[24,22,4,17]);
     const site='https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/';
-    const wire=id=>data.wires.find(w=>w.id===id),a=(id,label=id)=>`<a href="${site}eight.html?rev=x2-wire-1231#${encodeURIComponent(id)}">${label}</a>`;
+    const wire=id=>data.wires.find(w=>w.id===id),a=(id,label=id)=>`<a href="${site}eight.html?rev=x2-r4a-1231#${encodeURIComponent(id)}">${label}</a>`;
     const grid=(cols,rows,cls='')=>`<table class="${cls}"><thead><tr>${cols.map(v=>`<th>${v}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const spread=(n,topic,title,body)=>`<section>
-      <header><b>LAGUS3　/　X2　·　ROUND 2</b><span>${topic}　/　0${n}</span></header>
+      <header><b>LAGUS3　/　X2　·　ROUND 2　·　R4 A</b><span>${topic}　/　0${n}</span></header>
       <h1>${title}</h1><main>${body}</main>
-      <footer><a href="${site}?rev=x2-wire-1231#tab-breadboard">LAGUS3 · 8 แผ่น　/　เปิดผังและคู่มือเดินสาย ↗</a><span>31.12.69　·　${n} / 5</span></footer></section>`;
+      <footer><a href="${site}?rev=x2-r4a-1231#tab-breadboard">LAGUS3 · 8 แผ่น　/　เปิดผังและคู่มือเดินสาย ↗</a><span>31.12.69　·　${n} / 5</span></footer></section>`;
     const pages=[];
     pages.push(spread(1,'แผนผัง','วางบอร์ดให้ตรงทิศก่อนเสียบ',`
       <p>ให้เลขคอลัมน์เพิ่มไปทางขวา ครึ่งบนอ่านจากขอบเข้าร่องเป็น j i h g f ครึ่งล่างอ่านจากร่องออกมาเป็น e d c b a ทั้งรางบนและล่างมีสีน้ำเงิน − อยู่เหนือสีแดง + หันรอยบากของ IC ไปทางซ้าย ขา 1 อยู่แถว e</p>
       <img class="overview" src="assembly/top.webp" alt="ภาพรวมจาก Blender">
       <div class="caption">ภาพจาก Blender · ซ้าย L1 ถึง L4 ขวา R1 ถึง R4 เรียงจากบนลงล่าง · สีสายช่วยแยกเน็ต ดูเลข W และรูจริงก่อนเสียบ</div>
       <div class="pair"><div><h2>สายบนบอร์ด</h2>
-        <p>รางแยกกลางใช้ 266 เส้น รวม 16.89462 ม. ถ้าวัดแล้วต่อถึงกันครบ 17 จุด ใช้ 249 เส้น รวม 16.53388 ม. ดูหน้า 2 ก่อนตัด</p>
-        <p>เริ่มจากสายระดับต่ำตาม <a href="${site}QD-order.csv?rev=x2-wire-1231">ลำดับเสียบ</a> สายไฟ VCC ขึ้นรางบน + และ GND ลงรางล่าง − ตรงคอลัมน์เดียวกัน</p></div>
+        <p>รางแยกกลางใช้ 266 เส้น รวม 16.92038 ม. ถ้าวัดแล้วต่อถึงกันครบ 17 จุด ใช้ 249 เส้น รวม 16.55964 ม. ดูหน้า 2 ก่อนตัด</p>
+        <p>เริ่มจากสายระดับต่ำตาม <a href="${site}QD-order.csv?rev=x2-r4a-1231">ลำดับเสียบ</a> สายไฟ VCC ขึ้นรางบน + และ GND ลงรางล่าง − ตรงคอลัมน์เดียวกัน</p></div>
         <div><h2>สายลอยแยก 5 เส้น</h2>${grid(['สาย','จุด A','จุด B'],data.wires.filter(w=>w.loose).map(w=>[a(w.id),w.fromLabel,w.toLabel]),'compact')}</div></div>
       <p class="note"><b>เช็ก L3-U2 ก่อนต่อไฟ</b> ใช้ 74LS11N ไม่สลับกับ 74LS08N เพราะ W271 ผูกขา 3 กับ +5 V ขา 3 ของ 74LS08N เป็นเอาต์พุต ต้องถอดไฟก่อนเปลี่ยน IC หรือย้ายสายทุกครั้ง</p>
     `));
@@ -62,16 +63,18 @@ const base=path.resolve(__dirname,'..');
           <p>คงรู + ที่ L1 top+6 และ − ที่ top-6 ลองวาง C-IN 100 µF กับ ${a('W222')} ก่อนตัดสาย ให้ขาทั้งสองขนานกันและไม่แตะกัน</p>
           <p>แบบนี้ใช้ตัวถัง Ø5 มม. และสาย Ø1.30 มม. ตรวจขนาดชิ้นที่ซื้อจริงก่อนเสียบ</p></div>
       </div>
-      <h2>5 คู่ที่ซ้อนแนวเมื่อมองจากด้านบน</h2>
-      <p>ตัวเลขความสูงวัดจากผิวบอร์ดถึงแกนสาย ณ บริเวณที่ซ้อนกัน ช่องว่างเป็นระยะระหว่างผิวฉนวนในแบบ ตรวจคู่ที่เหลือเพียง 0.30 มม. อย่างระมัดระวัง อย่ากดเส้นบนจนเบียดเส้นล่าง</p>
+      <h2>4 คู่ที่ซ้อนแนวเมื่อมองจากด้านบน</h2>
+      <p>วัดความสูงถึงแกนสาย ช่องว่างระหว่างผิวฉนวนในแบบทั้งสี่คู่เท่ากับ 1.24 มม. อย่ากดเส้นบนจนเบียดเส้นล่าง</p>
       ${grid(['ล่าง','บน','สูง (มม.)','ยาว (มม.)','ช่องว่าง (มม.)','ลำดับเสียบ'],data.pairs.map(row=>row.map(v=>v.replace(/W\d+/g,id=>a(id)))),'layers')}
-      <p class="caption">แกนสายสูงสุด 4 มม. ที่ W181, W224, W230 และ W235 คิดถึงผิวฉนวนได้ 4.65 มม. เมื่อใช้สาย Ø1.30 มม.</p>
-      <h2>สามจุดยก 1.6 มม. บน R4</h2>
-      <p>วัดระยะจากปลาย A โดยเผื่อขาข้างละ 6 มม. ทดลองดัดก่อนตัดจริง</p>
-      <p class="caption">ลำดับ 177 · ${a('W250')} 57.60–59.20 มม.　 178 · ${a('W253')} 179.52–181.12 มม.　 225 · ${a('W235')} 56.38–57.98 มม.</p>
+      <p class="caption">แกนสายสูงสุด 4 มม. ที่ W181 คิดถึงผิวฉนวนได้ 4.65 มม. เมื่อใช้สาย Ø1.30 มม.</p>
+      <h2>R4 · ยกครั้งละ 2.54 มม. ใช้รูเดิมทั้งห้าเส้น</h2>
+      <p>วาง W250 ใต้ W253 และ W235 ใต้ W230 ลองทาบ W224 ก่อนเสียบ ทำลำดับที่คั่นอยู่ตาม QD-order.csv</p>
+      ${grid(['ลำดับ','สาย','เน็ต','รู A → B','ตัด (มม.)','มุม'],data.jobs.map(([id,k])=>[k,a(id),wire(id).net,wire(id).fromLabel+' → '+wire(id).toLabel,parseFloat(data.cuts[id][0]).toFixed(2),data.cuts[id][1].split('·').length]),'jobs')}
+      <p class="caption"><a href="${site}X2-R4.csv?rev=x2-r4a-1231">ใบตัด 5 เส้นพร้อมระยะดัดจากปลาย A ↗</a>　รวมมุมปลายและเผื่อขาเสียบด้านละ 6 มม. ลองดัดก่อนตัดทั้งชุด</p>
+      <p class="caption"><b>ถ้าเสียบแล้ว</b> ถอดไฟก่อน ยกชั่วคราวเฉพาะ W269 ที่ทับ W253 กับ W171 ที่ทับ W230 ใส่ W171 คืนลำดับ 218 และ W269 ลำดับ 266 ใช้ชิ้นเดิม</p>
       <h2>แยกรูเสียบออกจากตำแหน่งขา IC</h2>
-      <p>เช่น ${a('W168')} ปลาย A ลง L3 j14 ซึ่งอยู่แถบเดียวกับ L3-U1 ขา 11 QD ที่ f14 ส่วนปลาย B ลง L2 h30 ต่อถึง L2-U2 ขา 13 ที่ f30 ในภาพ 2D เมื่อซูม กรอบประสีเขียวบอกว่ารูใดใช้แถบโลหะร่วมกัน</p>
-      <p class="note">ต่อจากผัง X2 เก่า ให้ดู <a href="${site}X2-changes.csv?rev=x2-wire-1231">93 เส้นที่ปรับ</a> ส่วนผัง 2 บิตบนเว็บหลัก ให้ดู ${a('changes','112 รายการที่ต่างจาก X2')} จำนวนสองชุดนี้เทียบกับคนละรุ่นเสมอ</p>
+      <p>${a('W168')} ปลาย A ลง L3 j14 ในแถบของ L3-U1 ขา 11 ที่ f14 ปลาย B ลง L2 h30 ต่อถึง L2-U2 ขา 13 ที่ f30 ซูมดูแถบโลหะร่วมในกรอบประสีเขียวบนผัง 2D</p>
+      <p class="note">เทียบสะสมกับ X2 0ce7406 ดู <a href="${site}X2-changes.csv?rev=x2-r4a-1231">96 เส้นที่ปรับ</a> ส่วนผัง 2 บิตบนเว็บหลักมี ${a('changes','115 รายการที่ต่างจาก X2')}</p>
     `));
     const quick=(s)=>s.replace(/^.*?ขา (\d+) (VCC|GND) · /,'$1 · ').replace(/W\d+/,id=>a(id));
     pages.push(spread(4,'ไฟเลี้ยง','วัด VCC เทียบกับ GND ทีละตัว',`
@@ -103,6 +106,8 @@ const base=path.resolve(__dirname,'..');
     .blanks{font-size:10.5pt;margin-top:5mm;color:#134350}
     .supply td{height:7.45mm;padding:.7mm 1.6mm}.supply td:last-child,.sample td:last-child,.signals td:last-child{background:white;border-left:.6pt solid #c9d8dc;min-width:21mm}
     .signals{font-size:9.5pt}.signals td{padding:1mm 1.2mm;height:8mm}.signals td:first-child{white-space:nowrap;font-size:9pt}.signals td:nth-child(2){white-space:nowrap;font-size:9pt}
+    section:nth-child(3) .pair{grid-template-columns:40% 1fr}
+    .jobs{font-size:9.7pt}.jobs th,.jobs td{padding:.9mm 1.9mm}.jobs td:nth-child(n+5){font-variant-numeric:tabular-nums}
     .layers{font-size:9.6pt}.layers td{height:8mm}.layers td:nth-child(-n+2){font-size:9pt}
     </style></head><body>${pages.join('')}</body></html>`;
     const sharp=require('sharp');

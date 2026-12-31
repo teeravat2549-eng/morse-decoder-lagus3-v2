@@ -185,7 +185,7 @@ el('qWalk').insertAdjacentHTML('afterend',`<details class="lesson" id="sourceDet
 <p>ลองเลือก IN_010 ตามไป B0.IN3 แล้วเลือก B0.OUT ตามไป D0.IN2 ขา IN1 ของ D0 รับ X2 แล้ว D0.OUT ส่งไปที่ STATE_FF.1D บนบอร์ดให้หาชื่อ IN_10 แทน IN_010 และ D0_BASE แทน B0.OUT</p>
 <p>พจน์ของ END ที่ต้องรวม S2, S4, S6, S7 ถูกวาดแยกสองชุดในไฟล์ ชื่อ D1_011_STATES และ D2_011_STATES บนบอร์ด OR กลุ่มนี้ครั้งเดียวที่ R4-U2 ขา 8 แล้วใช้ W165 กับ W164 ส่งต่อให้ AND ที่ R2-U2 และ R2-U1 ขา 12 ผลเท่ากัน</p>
 <p>Compile รอบสองมีคำเตือน 3 รายการ เรื่อง LogicLock และการกำหนดขา FPGA ตรวจหน้าที่ของวงจรได้ ส่วนการต่อพอร์ตออกบอร์ดจริงยังต้องตรวจแยก</p>
-<div class="tools"><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt?rev=x2-wire-1231">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
+<div class="tools"><a href="LAGUS3.bdf?rev=round2-a716c252" download>ไฟล์ BDF รอบสอง ↓</a><a href="QD-validation.txt?rev=x2-r4a-1231">บันทึกผลตรวจ</a><a href="QD-left.csv">เทียบเกตกับตาราง</a></div></details>`);
 // Use a short list of before/after pairs exported from the same VCD, not from the browser's counter.
 const traceFrame=document.querySelector('#tab-timing iframe');
 traceFrame.insertAdjacentHTML('beforebegin',`<div class="lesson panel" id="edgePanel"><small>06　/　อ่านขอบขึ้นจาก VCD</small>
@@ -300,7 +300,7 @@ const tasks=[
  ['เปิดกราฟกับผล single','ดู C → N → จุดเดี่ยว หยุดที่ 2,700 / 3,100 / 3,150 ns แล้วดู A–Z ทีละตัว'],
  ['ซูมขอบที่ผิด','K · จุดเกิน · 7 กับ 8 ขอบ · กดแทรกก่อน END'],
  ['เปิดผล stream','แถว C → D และ N → O · อ่านหมายเลขขอบจาก QD-AZ.csv'],
- ['ทดลองปุ่มเด้งบนคอม','<a href="debounce.html" target="_blank" rel="noopener">เปิดกราฟ ngspice และ ModelSim 4 Hz</a> · <a href="X2-proof.html#button-test" target="_blank" rel="noopener">ดูพัลส์ดิจิทัลคาบ 100 ns</a>']
+ ['ทดลองปุ่มเด้งบนคอม','<a href="debounce.html?rev=x2-r4a-1231" target="_blank" rel="noopener">เปิดกราฟ ngspice และ ModelSim 4 Hz</a> · <a href="X2-proof.html?rev=x2-r4a-1231#button-test" target="_blank" rel="noopener">ดูพัลส์ดิจิทัลคาบ 100 ns</a>']
 ];
 el('speech').insertAdjacentHTML('beforebegin',`<div class="rehearse" id="rehearse">
  <div id="scriptCue"></div><div class="tools" id="promptTools">

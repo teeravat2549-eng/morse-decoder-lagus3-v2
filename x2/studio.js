@@ -3,7 +3,7 @@ window.createStudio = api => {
   const {host,el,model,records,done,storageKey,select,filter,fly,esc}=api;
   const $=s=>host.querySelector(s), $$=s=>[...host.querySelectorAll(s)];
   const shell=$('.sx-shell'),views=$('.sx-views'),controls=$('.sx-controls');
-  const eight=model.boards.length===8, revision=eight?'X2 · 3112':'wire22-v7';
+  const eight=model.boards.length===8, revision=eight?'X2 · R4 A':'wire22-v7';
   const record=id=>records.find(r=>r.wire.id===id);
   const phase=r=>{
     if(r.loose)return 8;
@@ -95,7 +95,8 @@ window.createStudio = api => {
     legend.innerHTML=Object.entries(window.X2Inspect.colors).map(([label,color])=>`<span><i style="background:${color}"></i>${label}</span>`).join('');
     $('.studio-status').insertAdjacentHTML('afterbegin','<strong class="how-pick">ชี้เพื่อดูรู · คลิกหรือแตะเพื่อล็อกสาย</strong>');
     $('#lenses').insertAdjacentHTML('beforeend','<button id="close-guide" data-release>กลับไปดูผัง</button>');
-    $('#group').add(new Option('เปลี่ยนจาก X2 รุ่นก่อน · '+window.X2_RECHECK.length+' เส้น','x2edit'));
+    $('#group').add(new Option('R4 · แผน A · 5 เส้น','r4a'));
+    $('#group').add(new Option('สะสมจาก 0ce7406 · '+window.X2_RECHECK.length+' เส้น','x2edit'));
     $('#group').add(new Option('เฉพาะขาไฟ IC · 48 เส้น','feed'));
     $('#group').add(new Option('ปรับใน QD · '+api.revised.size+' เส้น','revised'));
     $('#group').add(new Option('R3 และ R4 · รวมสายผ่านแผ่น','r34'));
@@ -133,7 +134,15 @@ window.createStudio = api => {
     catch{window.open(location.href,'_blank','noopener')}
   };
   function showReview(ids){
-    if(ids.length)$('#notice').textContent='ตรวจสายที่เปลี่ยนจากรุ่นก่อนอีกครั้งก่อนติ๊กซ้ำ · '+ids.join(', ');
+    if(!ids.length)return;
+    const notice=$('#notice');
+    notice.textContent='ตรวจสายที่เปลี่ยนจากรุ่นก่อนอีกครั้งก่อนติ๊กซ้ำ · '+ids.join(', ');
+    if(eight&&ids.some(id=>id==='W230'||id==='W253')){
+      const note=document.getElementById('r4-refit'),link=document.createElement('a');
+      link.href='#r4-refit';link.textContent='ถ้าเสียบไว้แล้ว ดูวิธียก W171 และ W269';
+      link.onclick=()=>{note.open=true};
+      notice.append(' · ',link);
+    }
   }
   showReview(api.review);
   const chosen=()=>{
@@ -142,6 +151,7 @@ window.createStudio = api => {
       if($('#todo').checked && done.has(r.wire.id))return false;
       if(group==='thread')return !!r.thread;
       if(group==='feed')return !!r.wire.supplyPin;
+      if(group==='r4a')return window.X2_R4_RECHECK.includes(r.wire.id);
       if(group==='x2edit')return window.X2_RECHECK.includes(r.wire.id);
       if(group==='revised')return api.revised.has(r.wire.id);
       if(group==='r34')return crossesPair(r);
@@ -435,7 +445,7 @@ window.createStudio = api => {
     // Preserve the user's board filter when returning from a hit on the canvas.
     select('');api.pin(null);api.restoreCamera();
     if(current==='sim')renderFrame();
-    if(/^#(W\d+|[RL][1-4]-U\d+%20\d+|r34|revised|x2edit)$/.test(location.hash))
+    if(/^#(W\d+|[RL][1-4]-U\d+%20\d+|r34|r4a|revised|x2edit)$/.test(location.hash))
       history.replaceState(null,'',location.pathname+location.search);
   }
   function switchTo(name,initial=true,stay=false){
@@ -480,12 +490,13 @@ window.createStudio = api => {
     if(val==='sim')switchTo('sim');
     if(eight&&val==='r34')showPair();
     if(eight&&val==='revised')beginGroup('revised');
+    if(eight&&val==='r4a')beginGroup('r4a');
     if(eight&&val==='x2edit')beginGroup('x2edit');
     const [id,num]=val.split(' '),part=model.parts.find(t=>t.id===id);
     const pin=part?.pins.find(p=>String(p.label)===num);
     if(pin)inspect(part,pin);
   }
-  if(eight)for(const link of document.querySelectorAll('a[href="#r34"],a[href="#x2edit"],a[href="#revised"],a[href="#sim"]')){
+  if(eight)for(const link of document.querySelectorAll('a[href="#r34"],a[href="#r4a"],a[href="#x2edit"],a[href="#revised"],a[href="#sim"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
@@ -495,7 +506,7 @@ window.createStudio = api => {
     };
   }
   // The guide is below the planner. Re-select even when its link is already the current hash.
-  for(const link of document.querySelectorAll('#x2-overlap a[href^="#W"], #x2-delta a[href^="#W"], #bench-audit a[href^="#"], #cut-choices a[href^="#W"], #dash-d0 a[href^="#W"], #changes a[href^="#W"], #assembly a[href^="#"]')){
+  for(const link of document.querySelectorAll('#r4-refit a[href^="#W"], #r4-jobs a[href^="#W"], #x2-overlap a[href^="#W"], #x2-delta a[href^="#W"], #bench-audit a[href^="#"], #cut-choices a[href^="#W"], #dash-d0 a[href^="#W"], #changes a[href^="#W"], #assembly a[href^="#"]')){
     link.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();

@@ -65,18 +65,23 @@ Wire-by-wire opens on split rails: 271/271 detectable. Additional injected fault
 short X2 to D1, short VCC to GND. No hardware faults were inserted. See wire-verification.json.
 BDF vs board: 5184 vectors, 64 FSM inputs, 112 release boundary cases, 16567 regression clock edges.
 266 rigid + 5 loose. 185 on one board, 81 between boards. 48 straight IC power connections.
-93 routes changed (43 height only, 26 same endpoints with plan changes, 24 moved within strips).
-178 unchanged. Total axis length with 6 mm per leg: 16927.62 -> 16894.62 mm, before bend calibration.
-With all 17 optional rails physically verified continuous: 249 rigid wires, 16533.88 mm. Do not omit W16.
-Bends incl. ends 1054 -> 1033. Elevated wires 95 -> 90. Interior 1.6 mm steps 57 -> 3 (W235 W250 W253).
-Overlapping plan pairs 8 -> 5, 60.96 -> 35.56 mm. Place lower wire first, follow QD-order.csv.
-Max rigid axis 4 mm (W181 W224 W230 W235), 4.65 mm incl. insulation at assumed diameter 1.30 mm.
-1469 segments x 24 IC checks: 35256. Minimum projected clearance to package envelope 1.63 mm (W76).
-Blender 4.5.18 reopen check: 271 centerlines, 1033 bends, 344 DIP pins. Max deviation < 0.000017 mm.
-6634 rounded segments, smallest modeled gap between jackets approx. 0.30 mm. W222 to C-IN body 1.647 mm
+R4 A vs 11fa32b: changed exactly W250, W253, W235, W230, W224, no terminal, net or component changes.
+Use QD-order.csv for all steps. W250 (#177) under W253 (#178), W235 (#216) under W230 (#217), W224 (#226).
+16894.62 -> 16920.38 mm, 1033 -> 1035 bends, 3 -> 0 short steps. X2-R4.csv contains these five cuts.
+265 crossing/overlapping pairs, 4 collinear pairs. Insertion checked against 35,245 rigid pairs for straight
+segments and rounded Blender centerlines. No obstructed insertion in this model.
+Cumulative vs 0ce7406505: 96 routes changed (42 height only, 30 same endpoints with plan changes, 24 moved within strips).
+175 unchanged. Total axis length with 6 mm per leg: 16927.62 -> 16920.38 mm, before bend calibration.
+With all 17 optional rails physically verified continuous: 249 rigid wires, 16559.64 mm. Do not omit W16.
+Bends incl. ends 1054 -> 1035. Elevated wires 95 -> 90. Interior 1.6 mm steps 57 -> 0.
+Overlapping plan pairs 8 -> 4, 60.96 -> 25.40 mm. Place lower wire first, follow QD-order.csv.
+Max rigid axis 4 mm (W181), 4.65 mm incl. insulation at assumed diameter 1.30 mm.
+1471 segments x 24 IC checks: 35304. Minimum projected clearance to package envelope 1.63 mm (W76).
+Blender 4.5.18 reopen check: 271 centerlines, 1035 bends, 344 DIP pins. Max deviation < 0.000017 mm.
+6646 rounded segments, smallest modeled gap between jackets approx. 0.30 mm. W222 to C-IN body 1.647 mm
 with 3 mm standoff and 5 mm diameter. Check W62 and W222 against the actual board edges before cutting.
 Chrome actual pointer hover and click at 1920 x 1300: 271/271 in top view and 271/271 in initial orbit view.
 Touch emulator 390 x 874: 271/271 locks and endpoints in each view, no neighbour substitution needed.
-Example checks from x2/: python tools/verify-strips.py, python tools/wire-cuts.py, python tools/check-assembly.py --eight,
+Example checks from x2/: python tools/check-r4.py, python tools/verify-strips.py, python tools/wire-cuts.py, python tools/check-assembly.py --eight,
 node tools/qd-test.cjs, node tools/check-guides.cjs, node tools/check-wire-picking.cjs (also with --touch).
 No bench measurements. Confirm rail continuity, switch orientation, wire fit, supply, reset and clock at the pins.

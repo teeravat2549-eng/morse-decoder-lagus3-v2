@@ -90,8 +90,8 @@ if __name__=='__main__':
     old_totals, new_totals=totals(was),totals(now)
     assert all(new_totals[k]<=v for k,v in old_totals.items())
     assert all(new_totals[k]<old_totals[k] for k in ('short','risers','overlap','overlap_mm','corners','lifted','mm','cross','up_mm'))
-    exceptions={'W190','W227','W261','W263','W267'}  # coordinated reroutes reviewed together below
-    groups=[(169,173),(172,185,187,188,190),(227,238,239,242,243),(260,261,262,263),(220,221,267)]
+    exceptions={'W224','W230','W190','W227','W261','W263','W267'}  # coordinated reroutes reviewed together below
+    groups=[(224,230,235,250,253),(169,173),(172,185,187,188,190),(227,238,239,242,243),(260,261,262,263),(220,221,267)]
     for group in groups:
         old_group,new_group=(totals([rows[n-1] for n in group]) for rows in [was,now])
         old_two,new_two=(sum(v<7.6199 for n in group for v in planar(rows[n-1])) for rows in [old,paths])
@@ -111,7 +111,7 @@ if __name__=='__main__':
         assert math.dist(b['from'],b['to'])>=7.6199
         changes.append(dict(id=a['id'],net=a['net'],profileOnly=plan(p)==plan(q),before=[a['fromLabel'],a['toLabel']],after=[b['fromLabel'],b['toLabel']],was=first,now=second))
     assert wire_ids==exceptions,wire_ids
-    assert len(changes)==93 and sum(c['profileOnly'] for c in changes)==43
-    assert new_totals['short']==3 and new_totals['overlap']==5
+    assert len(changes)==96 and sum(c['profileOnly'] for c in changes)==42
+    assert new_totals['short']==0 and new_totals['overlap']==4
     print('changed',len(changes),'different sockets',sum(x!=y for c in changes for x,y in zip(c['before'],c['after'])))
     if len(sys.argv)>3:Path(sys.argv[3]).write_text(json.dumps(changes,indent=2,ensure_ascii=False),'utf8')

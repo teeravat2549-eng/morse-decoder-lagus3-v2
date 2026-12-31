@@ -49,7 +49,7 @@ def change_rows():
                     f'<td>{pair}</td><td>{mm1} → {mm2}</td><td>{a["corners"]} → {b["corners"]}</td>'
                     f'<td>{a["short"]} → {b["short"]}</td><td>{a["height"]:.2f} → {b["height"]:.2f}</td></tr>')
     checks=json.JSONDecoder().raw_decode((root/'eight-paths.js').read_text().split('X2_RECHECK=')[1].strip())[0]
-    assert len(body)==93 and checks==[r[0] for r in rows[1:]]
+    assert len(body)==96 and checks==[r[0] for r in rows[1:]]
     save_csv('X2-changes.csv',rows)
     return '\n'.join(body)
 
@@ -133,17 +133,35 @@ def same_lane():
                 assert ordered[first[1]]<ordered[second[1]]
                 pairs.append((ordered[first[1]],first,second,span))
             group.append((w['id'],start,end,a[1]))
-    assert len(pairs)==5 and round(sum(row[3] for row in pairs),2)==35.56
+    assert len(pairs)==4 and round(sum(row[3] for row in pairs),2)==25.40
     rows=[]
     for order,(y,a),(z,b),length in sorted(pairs):
         rows.append(f'<tr><td>{ref(a)} · {wires[a]["net"]}</td><td>{ref(b)} · {wires[b]["net"]}</td>'
                     f'<td>{y:.2f} / {z:.2f}</td><td>{length:.2f}</td><td>{z-y-1.30:.2f}</td><td>{order} → {ordered[b]}</td></tr>')
     return '\n'.join(rows)
 
-# Update just the generated tables in the page.
+# The five-wire work list is a selection, in installation order, of the full cut sheet.
+def r4_jobs():
+    paths_js=(root/'eight-paths.js').read_text('utf-8-sig')
+    changed=set(json.JSONDecoder().raw_decode(paths_js.split('window.X2_R4_RECHECK=',1)[1])[0])
+    steps=list(csv.reader((root/'QD-order.csv').read_text('utf-8-sig').splitlines()))[1:]
+    cols,*rows=csv.reader((root/'LAGUS3-eight-wire-cuts.csv').read_text('utf-8-sig').splitlines())
+    cuts={r[0]:r for r in rows}
+    jobs=[(s[0],cuts[s[1]]) for s in steps if s[1] in changed]
+    assert [r[0] for _,r in jobs]==['W250','W253','W235','W230','W224']
+    save_csv('X2-R4.csv',[['ลำดับใน QD-order',*cols]]+[[k,*r] for k,r in jobs])
+    return '\n'.join(
+        f'<a href="#{r[0]}"><small>ลำดับ {step} · {r[1]}</small><b>{r[0]}</b>'
+        f'<span>{r[4]} → {r[6]}</span><span>ตัด {float(r[10]):.2f} มม. · {len(paths[int(r[0][1:])-1])-2} มุม</span></a>'
+        for step,r in jobs)
+
+# Update just the generated tables and R4 links in the page.
 import re
 doc=root/'eight.html'
 def rebuild(source):
+    source,count=re.subn(r'(<div id="r4-jobs">).*?(</div>)',
+                         lambda m:m[1]+'\n'+r4_jobs()+'\n'+m[2],source,flags=re.S)
+    assert count==1, 'Missing plan A work list'
     for key,rows in [('x2-delta',change_rows()),('x2-overlap',same_lane()),('power-check',supplies()),('signal-check',signals())]:
         pat=r'(<table id="'+key+r'">.*?<tbody>).*?(</tbody>)'
         source,count=re.subn(pat,lambda m:m[1]+'\n'+rows+'\n'+m[2],source,flags=re.S)
@@ -153,4 +171,4 @@ def rebuild(source):
 result=rebuild(doc.read_text(encoding='utf8'))
 end=b'\r\n' if b'\r\n' in doc.read_bytes() else b'\n'
 doc.write_bytes(result.encode().replace(b'\n',end))
-print('Checked 24 IC supply pairs, 22 named test points and 93 route deltas.')
+print('Checked 24 IC supply pairs, 22 named test points and 96 route deltas.')

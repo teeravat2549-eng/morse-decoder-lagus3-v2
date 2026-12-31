@@ -38,7 +38,7 @@ def export():
             fm(run),fm(LEG),fm(LEG),fm(marks[-1]),fm(max(row[1] for row in p)),
             ' → '.join(f'{label} {fm(length)}' for label,length in zip(d,lengths,strict=True)),
             ' · '.join(map(fm,marks[:-1])),''])
-    assert len(rows)==267 and total==D('16894.62'),(len(rows),total)
+    assert len(rows)==267 and total==D('16920.38'),(len(rows),total)
     return rows,total
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)

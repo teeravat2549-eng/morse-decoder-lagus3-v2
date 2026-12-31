@@ -1,13 +1,13 @@
 {
-  "revision": "X2 Round 2 / 2026-12-31",
+  "revision": "X2 Round 2 / R4 A / 2026-12-31",
   "scope": "Ideal metal strips. No hardware measurements.",
   "files": {
     "LAGUS3.bdf": "a716c252cea0c0e346f02aaa7355fbae08f64f87c5191f05bb6224d6d1026381",
     "eight-model.js": "a89968482eec908ae34d23161bc2e0125eb8114cef7f715ff4c8397a6e889c06",
-    "eight-paths.js": "1f8ef3b5290897f03d69b777616a2609b8296536aa676be4b39fa280f5d407ad",
-    "LAGUS3-eight-wire-cuts.csv": "58dd92b0bbf28a7e188cb4ccd3f9451df327c146ef971cc4d91394af51490c40",
+    "eight-paths.js": "c01caa6e25b768dc54f2b221ba3071fa2aceccf7e025069933de99ef923cbe49",
+    "LAGUS3-eight-wire-cuts.csv": "6bc1820af6304e07dea95d599ac9c6878836c727f3c9395fafcec6ea83e7af8d",
     "QD-pins.csv": "650d185d8744746945186b9d9f0f743e8f0697a3c7460182b275696ba7611125",
-    "QD-order.csv": "69a677fcb7d34244193ad10b9d7f099159e5710f985f2ded652936d153562934"
+    "QD-order.csv": "9e057e8ac4b816ffaf84c329bba40c969b3d2d7dc7d5e3c78141baec9cff071e"
   },
   "package_pinout_references": {
     "74HC14N": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
@@ -2590,7 +2590,7 @@
       "B_devices": [
         "R2-U3.1"
       ],
-      "step": 219,
+      "step": 220,
       "type": "22 AWG",
       "cut_mm": 54.24,
       "bends": 4,
@@ -2644,7 +2644,7 @@
       "B_devices": [
         "R3-U3.8"
       ],
-      "step": 220,
+      "step": 221,
       "type": "22 AWG",
       "cut_mm": 102.5,
       "bends": 8,
@@ -2662,7 +2662,7 @@
       "B_devices": [
         "R2-U3.2"
       ],
-      "step": 221,
+      "step": 222,
       "type": "22 AWG",
       "cut_mm": 49.16,
       "bends": 4,
@@ -2878,7 +2878,7 @@
       "B_devices": [
         "R4-U1.10"
       ],
-      "step": 217,
+      "step": 218,
       "type": "22 AWG",
       "cut_mm": 66.94,
       "bends": 7,
@@ -3831,9 +3831,9 @@
       ],
       "step": 226,
       "type": "22 AWG",
-      "cut_mm": 204.2,
-      "bends": 14,
-      "peak_mm": 4,
+      "cut_mm": 213.4,
+      "bends": 15,
+      "peak_mm": 3.34,
       "reachable_strips": 2
     },
     {
@@ -3865,7 +3865,7 @@
       "B_devices": [
         "R3-U2.1"
       ],
-      "step": 222,
+      "step": 223,
       "type": "22 AWG",
       "cut_mm": 94.88,
       "bends": 5,
@@ -3937,11 +3937,11 @@
       "B_devices": [
         "R4-U2.1"
       ],
-      "step": 216,
+      "step": 217,
       "type": "22 AWG",
-      "cut_mm": 131.76,
-      "bends": 6,
-      "peak_mm": 4,
+      "cut_mm": 145.68,
+      "bends": 8,
+      "peak_mm": 3.34,
       "reachable_strips": 5
     },
     {
@@ -3955,7 +3955,7 @@
       "B_devices": [
         "R3-U3.1"
       ],
-      "step": 218,
+      "step": 219,
       "type": "22 AWG",
       "cut_mm": 120.28,
       "bends": 6,
@@ -3991,7 +3991,7 @@
       "B_devices": [
         "R3-U3.2"
       ],
-      "step": 223,
+      "step": 224,
       "type": "22 AWG",
       "cut_mm": 59.32,
       "bends": 4,
@@ -4009,7 +4009,7 @@
       "B_devices": [
         "R3-U1.2"
       ],
-      "step": 224,
+      "step": 225,
       "type": "22 AWG",
       "cut_mm": 120.28,
       "bends": 5,
@@ -4027,11 +4027,11 @@
       "B_devices": [
         "R4-U2.2"
       ],
-      "step": 225,
+      "step": 216,
       "type": "22 AWG",
-      "cut_mm": 81.62,
-      "bends": 9,
-      "peak_mm": 4,
+      "cut_mm": 82.18,
+      "bends": 8,
+      "peak_mm": 3.34,
       "reachable_strips": 6
     },
     {
@@ -4299,9 +4299,9 @@
       ],
       "step": 177,
       "type": "22 AWG",
-      "cut_mm": 77.76,
+      "cut_mm": 77.96,
       "bends": 5,
-      "peak_mm": 2.4,
+      "peak_mm": 3.34,
       "reachable_strips": 7
     },
     {
@@ -4353,9 +4353,9 @@
       ],
       "step": 178,
       "type": "22 AWG",
-      "cut_mm": 212.38,
+      "cut_mm": 214.26,
       "bends": 7,
-      "peak_mm": 2.4,
+      "peak_mm": 3.34,
       "reachable_strips": 7
     },
     {

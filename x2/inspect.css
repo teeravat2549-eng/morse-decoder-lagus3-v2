@@ -60,8 +60,8 @@ body #six-planner .studio-bar button:focus-visible{outline-offset:1px}
   body #six-planner #board-nav button:nth-child(5){margin-left:6px}
   body #six-planner[data-space=wire] .sx-stage{height:clamp(245px,37svh,440px)}
   body #six-planner .studio-room aside#wire-inspector{max-height:none;overflow:visible;border:0;padding:12px 16px}
-  body #six-planner #wire-inspector .lock-row{float:right}
-  body #six-planner #wire-inspector .lock-row :is(span,kbd){display:none}
+  body #six-planner #wire-inspector .lock-row{flex-wrap:wrap}
+  body #six-planner #wire-inspector .lock-row kbd{display:none}
   body #six-planner #wire-inspector h2{font-size:23px}
   body #six-planner #wire-inspector .point{font-size:15px;padding:7px 1px}
   body #six-planner .studio-status{gap:8px;padding:10px}
@@ -169,15 +169,14 @@ main.container .field h3{font:700 18px/1.45 'Segoe UI',Tahoma,sans-serif;margin:
 }
 
 /* Round 2 · bend checks and side profile */
-.lift-aid{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:center;background:#f2f8f7;border-left:4px solid #087c70;margin:1.1rem 0;padding:1rem 1.15rem;border-radius:.5rem}
-.lift-aid h3{margin:.22rem 0 .45rem;font-size:1.14rem;color:#133d42}
-.lift-aid p{margin:0!important}
-.lift-buttons{display:grid;gap:.42rem}
-.lift-buttons a{display:flex;align-items:center;gap:.72rem;border:1px solid #bad7d3;border-radius:8px;background:white;color:#124c53!important;padding:.62rem .84rem;text-decoration:none!important;font-size:.94rem;line-height:1.4}
-.lift-buttons a:hover,.lift-buttons a:focus-visible{border-color:#007268;background:#e2f3f0}
-.lift-buttons b{font-family:ui-monospace,Consolas,monospace}
+#bend-checks{scroll-margin-top:1rem}
+#r4-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.55rem;margin:.9rem 0}
+#r4-jobs a{display:grid;grid-template-columns:1fr;gap:.22rem;padding:.8rem .9rem;background:#f0f8f8;border:1px solid #b0d8d6;border-radius:.7rem;color:#18394e;text-decoration:none;font-size:.91rem;font-variant-numeric:tabular-nums}
+#r4-jobs small{font-weight:650;color:#376477}
+#r4-jobs b{font-size:1.25rem;line-height:1.22;color:#06625e}
+#r4-jobs a:hover,#r4-jobs a:focus-visible{background:#e0f3ef;outline:2px solid #087266;outline-offset:1px}
+#bend-checks .field-actions{flex-wrap:wrap}
 #six-planner #wire-inspector .wire-profile{color:#125e5c;background:#eff8f7;padding:8px 10px;margin:.5rem 0;border-radius:9px;line-height:1.45}
 #six-planner #wire-inspector .wire-profile summary{cursor:pointer;color:#075f5c;font-size:14px;font-weight:700}
 #six-planner #wire-inspector .wire-profile svg{display:block;width:100%;height:auto;fill:#164a50;font-size:12px;margin:3px 0}
 #six-planner #wire-inspector .wire-profile small{font-size:12px;color:#294b52;line-height:1.6}
-@media(max-width:800px){.lift-aid{grid-template-columns:1fr;gap:.75rem;padding:.9rem}.lift-buttons a{padding:.7rem}}
