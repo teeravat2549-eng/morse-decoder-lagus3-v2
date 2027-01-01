@@ -11,7 +11,7 @@
 <script id="kmap-data">window.KMAP_GROUPS=[{"groups": ["--0-01", "----10", "---1--", "--1--0", "111---", "100--1", "1---01"], "terms": 7, "literals": 18}, {"groups": ["001001", "-1-000", "1-0011", "11-011", "01001-"], "terms": 5, "literals": 25}, {"groups": ["--0-01", "---1--", "-10--1", "-1--01", "0-1-10", "1---0-", "11---1", "10---0", "1-0--1"], "terms": 9, "literals": 25}, {"groups": ["110---"], "terms": 1, "literals": 3}, {"groups": ["111---"], "terms": 1, "literals": 3}];</script>
 <script defer src="records.js?rev=x2-r4a-1231"></script><script defer src="study.js?rev=x2-r4a-1231"></script>
 <script defer src="netlist.js?rev=round2-a716c252"></script><script defer src="workshop.js?rev=x2-r4a-1231"></script><link rel="stylesheet" href="lesson.css?rev=x2-r4a-1231">
-<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=x2-r4a-1231"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
+<script defer src="gate-check.js?rev=round2-a716c252"></script><script defer src="vcd-edges.js?r2-1222a"></script><script defer src="lesson.js?rev=demo-6to14-0101"></script><script defer src="az-data.js?r2-1222a"></script><script defer src="az-view.js?r2-1222a"></script>
 <link rel="stylesheet" href="quartus.css?rev=x2-labels-2512">
 <script defer src="quartus-drawing.js?rev=round2-a716c252"></script><script defer src="quartus-help.js?rev=round2-a716c252"></script><script defer src="quartus.js?rev=x2-r4a-1231"></script>
 </head>
@@ -129,9 +129,14 @@
 </div>
 <div id="qWalk"></div>
 <details class="lesson-box" id="quartusDemo">
- <summary>ฝึก Step 6–9 ใน Quartus · แยกจากวงจรหลัก</summary>
- <p>เปิด Demo.qpf แล้วเริ่มที่ Left โดยป้อน Q กับ X เอง 64 คู่ ใช้ไฟล์ Fault ทีละชุดเพื่อฝึกหาจุดผิดในโปรแกรมเท่านั้น คืนสายก่อนเพิ่ม 74175 แล้วดู D ก่อนขอบ เทียบ Q และไฟหลังขอบใน Middle</p>
- <div class="tools"><a href="QuartusDemo.zip" download>ชุดฝึก BDF + VWF + VCD ↓</a><a href="left-check.csv" download>ผลทั้ง 4 รอบ ↓</a><a href="#v14-s7">ซ้อมชี้จุดผิด ↗</a></div>
+ <summary>Quartus Demo · Step 6–14 · เปิดโปรเจกต์ไหนในแต่ละบท</summary>
+ <p>แตก ZIP แล้วเปิด <b>00_START_HERE.txt</b> ใน QuartusDemo เลือก File → Open Project ใน Quartus แล้วเปิด .qpf ตามบท แต่ละโฟลเดอร์มี 00_README.txt บอกจุดที่ต้องชี้</p>
+ <p><b>06 · Left.qpf</b> เริ่มจากผังเปล่า สาธิตการวางเกต แล้วทดสอบ 64 คู่ก่อนเข้า 07A</p>
+ <p><b>07A → 07B → 07C</b> เปิด Fault1.qpf ที่ 950 ns แล้ว Fault2.qpf ที่ 250 ns สองชุดนี้จงใจต่อผิดเพื่อฝึกในโปรแกรมเท่านั้น ปิดท้ายด้วย Restored.qpf ตรวจผลหลังคืนสาย</p>
+ <p><b>08 · Middle.qpf</b> เพิ่ม 74175 เทียบ D ก่อนขอบกับ Q หลังขอบ</p>
+ <p><b>09 · LAGUS3.qpf</b> ตรวจไฟ N และ C เก็บบท 10 เพื่อแจ้งยกเลิก แล้วใช้โปรเจกต์ 09 ต่อในบท 11–13 เปิดผล C/N รหัสผิด และ A–Z จากโฟลเดอร์ของแต่ละบท</p>
+ <p><b>14 · debounce.html</b> เปิดในเบราว์เซอร์เพื่อเทียบก่อนและหลังกรอง สัญญาณจำลองมาจาก ngspice และ ModelSim</p>
+ <div class="tools"><a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · 6 โปรเจกต์ ↓</a><a href="left-check.csv" download>ผลทั้ง 4 รอบ ↓</a><a href="#v14-s7">ซ้อมชี้จุดผิด ↗</a></div>
 </details>
 <details class="study net-register"><summary id="networkTitle">ค้นหาชื่อสายและชื่อขาใน BDF</summary>
  <p id="qCounts"></p>
@@ -178,14 +183,14 @@
 <p><a href="QD-Speech.pdf?rev=x2-r4a-1231">บทพูด 14 ขั้นสำหรับซ้อม ↓</a> · <a href="QD-Guide.pdf?r2-1222a">ชีทขา IC และลำดับเวลา ↓</a> · <a href="X2-assembly.pdf?rev=x2-r4a-1231">ใบจดผลหลังประกอบ ↓</a> · <a href="debounce.html?rev=x2-r4a-1231">ทดลองปุ่มเด้ง Step 14</a> · Step 1–3 ฝึกสร้างจากหน้าว่าง</p><details id="recordKit" class="lesson-box">
  <summary>ชุดซ้อมก่อนอัด · เปิดไฟล์ตามบท</summary>
  <p><b>บท 1–5</b> ซ้อมลำดับการวาด เก็บเอกสารออกจากจอก่อนเริ่มวาดสดในบท 1–3</p>
- <div class="tools"><a href="cues.md" download>ลำดับการวาด ↓</a><a href="submission.md" download>รายการตรวจส่ง ↓</a></div>
- <p><b>บท 6–9</b> เปิด Demo.qpf ในชุดฝึก ชี้จุดผิด 2 จุดแยกกันที่ 950 และ 250 ns แล้วคืนสายก่อนเพิ่ม 74175 ไฟล์ Fault1 และ Fault2 ตั้งใจต่อผิดเพื่อสาธิตในโปรแกรมเท่านั้น</p>
- <div class="tools"><a href="QuartusDemo.zip" download>โครงการฝึก Quartus ↓</a><a href="left-check.csv" download>Left · ผิด 0 / 2 / 8 / 0 จาก 64 คู่ต่อรอบ ↓</a></div>
- <p><b>บท 10–14</b> เก็บบท 10 แจ้งยกเลิก แยกเวลาใน VCD หน่วย ns ออกจากเลขขอบ A–Z และการจำลองปุ่มที่ 4 Hz</p>
+ <div class="tools"><a href="cues.md?rev=demo-6to14-0101" download>ลำดับการวาด ↓</a><a href="submission.md" download>รายการตรวจส่ง ↓</a></div>
+ <p><b>บท 6–9</b> แตกชุดฝึกแล้วเปิด 00_START_HERE.txt เริ่มที่ 06_Left_Box/Left.qpf ใช้ 07A และ 07B ซ้อมหาจุดผิดทีละจุดในโปรแกรมเท่านั้น เทียบ 07C หลังคืนสาย เพิ่ม 74175 ใน 08 แล้วดู LED ใน 09</p>
+ <div class="tools"><a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · Step 6–14 ↓</a><a href="left-check.csv" download>Left · ผิด 0 / 2 / 8 / 0 จาก 64 คู่ต่อรอบ ↓</a></div>
+ <p><b>บท 10–14</b> เก็บบท 10 แจ้งยกเลิก บท 11–13 ใช้ LAGUS3.qpf ใน 09 ต่อ เปิดผลตามเลขบท ส่วนบท 14 เปิด debounce.html แยกเวลาใน VCD หน่วย ns ออกจากเลขขอบ A–Z และการจำลองปุ่มที่ 4 Hz</p>
  <div class="tools"><a href="markers.csv" download>จุดหยุดกราฟ บท 10–13 ↓</a><a href="debounce.html?rev=x2-r4a-1231" target="_blank" rel="noopener">ก่อนและหลังกรอง ↗</a><a href="debounce.cir" download>วงจร ngspice ↓</a><a href="replay.csv" download>ตัวอย่าง 4 Hz ↓</a></div>
 </details><div id="stepPlan"></div><div id="speech"></div>
 </section>
-<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=x2-r4a-1231">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=x2-r4a-1231">ชุด Quartus + ModelSim</a></footer>
+<footer>LAGUS3 · X2 Round 2 · AND3 / 4 Hz · <a href="X2-design.pdf?rev=round2-a716c252">รวมผัง สมการ และผลจำลอง</a> · <a href="project-guide-th.md?rev=demo-6to14-0101">รายงานผล</a> · <a href="LAGUS3_Quartus.zip?rev=x2-r4a-1231">ชุด Quartus + ModelSim</a></footer>
 </main>
 <div id="print"></div>
 </body></html>

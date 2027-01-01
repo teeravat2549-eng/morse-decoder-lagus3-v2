@@ -150,7 +150,7 @@ el('probeResult').insertAdjacentHTML('afterend',`<div class="lesson-box" id="gat
  <details id="probeDetails"><summary>ดูครบ 64 คู่และตามหาสายผิด 2 จุด</summary><div class="scroller"><table id="testRows"><thead><tr><th>m</th><th>Q</th><th>X</th><th>B</th><th>D ตาราง</th><th>D เกต</th><th>NC ก่อน</th><th>สลับ S1</th><th>IN3 เป็น 0</th></tr></thead><tbody>
  ${fact.map(r=>'<tr>'+r.map((c,i)=>i===0?`<td><button data-key="${c}">m${c}</button></td>`:`<td class="${i>6&&c!==r[4]?'mismatch':''}">${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>
  <p>คอลัมน์ท้ายสองช่องเป็นค่า D หลังจำลองจุดผิดครั้งละหนึ่งจุด สีส้มคือค่าไม่ตรงกับตาราง กดหมายเลข m เพื่อตรวจซ้ำโดยคงจุดผิดที่เลือกไว้</p></details>
- <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a><a href="left-check.csv" download>เทียบผล ModelSim 4 รอบ ↓</a><a href="QuartusDemo.zip" download>ชุดฝึกแยกจากวงจรหลัก ↓</a></div>`);
+ <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a><a href="left-check.csv" download>เทียบผล ModelSim 4 รอบ ↓</a><a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · Step 6–14 ↓</a></div>`);
 function syncProbe(){
  const q=+el('probeQ').value,x=+el('probeX').value,f=+el('fault').value;
  const [m,qs,xs,bs,d,actual,nc,bad1,bad2]=fact[8*q+x];
@@ -318,6 +318,17 @@ el('scriptCue').addEventListener('click',e=>{
  edgePair(ix);
  requestAnimationFrame(()=>el('edgePanel').scrollIntoView({block:'start'}));
 });
+const demoFiles={
+ 6:'06_Left_Box → Left.qpf · ใช้ Left.bdf เทียบตอนซ้อม',
+ 7:'06 Left.qpf → 07A Fault1.qpf (950 ns) → 07B Fault2.qpf (250 ns) → 07C Restored.qpf · ใช้สองชุด Fault ในโปรแกรมเท่านั้น',
+ 8:'08_Middle_74175 → Middle.qpf · เทียบ Results/Middle.vcd กับ Middle.csv',
+ 9:'09_Round2_LED → LAGUS3.qpf · เปิด Waveform.vwf',
+ 10:'10_Cancelled → 00_README.txt · ไม่มีวงจรเพิ่ม',
+ 11:'ใช้ LAGUS3.qpf ใน 09 ต่อ · เปิด 11_Correct_CN → LAGUS3.msim.vcd และ single.csv',
+ 12:'ใช้ LAGUS3.qpf ใน 09 ต่อ · เปิด 12_Wrong_Overlong → LAGUS3.msim.vcd กับ markers.csv',
+ 13:'ใช้ LAGUS3.qpf ใน 09 ต่อ · เปิด 13_Continuous_AZ → stream.csv',
+ 14:'14_Switch_Bounce → debounce.html · ดู replay.csv ที่ 4 Hz และ button.vcd ที่คาบ 100 ns'
+};
 function rehearse(){
  const section=+(location.hash.match(/^#v14-s([1-9]|1[0-4])$/)?.[1]??1);
  const nodes=[...el('speech').querySelectorAll('article')];
@@ -325,14 +336,14 @@ function rehearse(){
  const [heading,hint]=tasks[section-1];
  const chapter=Number(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1);
  const extra=[];
- if(chapter>=6&&chapter<=9)extra.push('<a href="QuartusDemo.zip" download>ชุดฝึก Quartus ↓</a>');
+ if(demoFiles[chapter])extra.push('<a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · Step 6–14 ↓</a>');
  if(chapter===7)extra.push('<a href="left-check.csv" download>ผลเทียบ 4 รอบ ↓</a>');
  if(chapter>=10&&chapter<=13)extra.push('<a href="markers.csv" download>จุดหยุดกราฟ ↓</a>');
  for(const time of edgeLinks[chapter]||[]){
   const row=VCD_EDGES.find(a=>a[0]===time);
   if(row)extra.push('<button type="button" data-jump-time="'+time+'">'+row[2]+' · '+time.toLocaleString('en-US')+' ns</button>');
  }
- el('scriptCue').innerHTML='<b>'+heading+'</b>　'+hint+(extra.length?'<div class="tools">'+extra.join('')+'</div>':'');
+ el('scriptCue').innerHTML='<b>'+heading+'</b>　'+hint+(demoFiles[chapter]?'<div style="overflow-wrap:anywhere"><b>ใน ZIP</b> · '+demoFiles[chapter]+'</div>':'')+(extra.length?'<div class="tools">'+extra.join('')+'</div>':'');
  el('promptTools').hidden=false;
  nodes.forEach((n,i)=>{n.hidden=solo&&i!==currentCue;n.querySelector('p').hidden=silent;});
  el('oneCue').setAttribute('aria-pressed',solo);

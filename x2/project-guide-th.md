@@ -163,7 +163,7 @@ C-M 100 nF ใช้กรองปุ่ม Morse ที่ L1 a52 กับ bo
 
 อ่านเวลาให้ตรงกับการทดลองแต่ละชุด
 
-- บท 6–9 ใช้ [ชุดฝึกกล่องซ้ายและกล่องกลาง](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/QuartusDemo.zip) แยกจากโปรเจกต์หลัก สองกรณีต่อผิดใช้เพื่อซ้อมหาจุดผิดในวงจรจำลองเท่านั้น
+- บท 6–14 ใช้ [ชุดฝึกแยกโฟลเดอร์ตามโปรเจกต์](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/QuartusDemo.zip?rev=demo-6to14-0101) เริ่มที่ 00_START_HERE.txt เปิด 06 Left → 07A Fault1 → 07B Fault2 → 07C Restored → 08 Middle แล้วใช้ 09 LAGUS3 กับบท 9 และ 11–13 สองกรณีต่อผิดใช้เพื่อซ้อมหาจุดผิดในวงจรจำลองเท่านั้น
 - บท 11–12 ใช้ตำแหน่งเวลา ns บนกราฟของ Round 2 คาบ 100 ns ส่วนบท 13 ใช้หมายเลขขอบของชุด A–Z ใน QD-AZ.csv ดูตำแหน่งที่ต้องชี้ใน [markers.csv](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/markers.csv)
 - บท 14 เริ่มจากผลกระทบของพัลส์ดิจิทัลที่ M ต่อด้วย [การทดลอง RC และ Schmitt Trigger](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/debounce.html?rev=x2-r4a-1231) ใน ngspice และจำลองการรับสัญญาณที่ 4 Hz ใน ModelSim ดูเวลาเป็น ms ใน [replay.csv](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/replay.csv) หนึ่งคาบเท่ากับ 250 ms
 - [ผังบอร์ดและใบตัด](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/eight.html?rev=x2-r4a-1231#cut-choices) กับ [ใบจดผลวัด](https://teeravat2549-eng.github.io/morse-decoder-lagus3-v2/x2/X2-probes.csv?rev=x2-r4a-1231) ใช้ตอนลงบอร์ดจริง ค่าจำลองข้างต้นแยกจากค่าที่ต้องวัดเอง
