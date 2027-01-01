@@ -150,7 +150,7 @@ el('probeResult').insertAdjacentHTML('afterend',`<div class="lesson-box" id="gat
  <details id="probeDetails"><summary>ดูครบ 64 คู่และตามหาสายผิด 2 จุด</summary><div class="scroller"><table id="testRows"><thead><tr><th>m</th><th>Q</th><th>X</th><th>B</th><th>D ตาราง</th><th>D เกต</th><th>NC ก่อน</th><th>สลับ S1</th><th>IN3 เป็น 0</th></tr></thead><tbody>
  ${fact.map(r=>'<tr>'+r.map((c,i)=>i===0?`<td><button data-key="${c}">m${c}</button></td>`:`<td class="${i>6&&c!==r[4]?'mismatch':''}">${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>
  <p>คอลัมน์ท้ายสองช่องเป็นค่า D หลังจำลองจุดผิดครั้งละหนึ่งจุด สีส้มคือค่าไม่ตรงกับตาราง กดหมายเลข m เพื่อตรวจซ้ำโดยคงจุดผิดที่เลือกไว้</p></details>
- <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a><a href="left-check.csv" download>เทียบผล ModelSim 4 รอบ ↓</a><a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · Step 6–14 ↓</a></div>`);
+ <div class="tools"><a href="QD-left.csv" download>ผลตรวจเกต 64 คู่ ↓</a><a href="tools/prove-left.py" download>โปรแกรมตรวจ BDF ↓</a><a href="left-check.csv" download>เทียบผล ModelSim 4 รอบ ↓</a><a href="QuartusDemo.zip?rev=demo-view-0101b" download>Quartus Demo · Step 6–14 ↓</a></div>`);
 function syncProbe(){
  const q=+el('probeQ').value,x=+el('probeX').value,f=+el('fault').value;
  const [m,qs,xs,bs,d,actual,nc,bad1,bad2]=fact[8*q+x];
@@ -336,7 +336,12 @@ function rehearse(){
  const [heading,hint]=tasks[section-1];
  const chapter=Number(location.hash.match(/^#v14-s(\d+)$/)?.[1]||1);
  const extra=[];
- if(demoFiles[chapter])extra.push('<a href="QuartusDemo.zip?rev=demo-6to14-0101" download>Quartus Demo · Step 6–14 ↓</a>');
+ if(demoFiles[chapter])extra.push('<a href="QuartusDemo.zip?rev=demo-view-0101b" download>Quartus Demo · Step 6–14 ↓</a>');
+ const diagrams=({6:['Left'],7:['Fault1','Fault2','Restored'],8:['Middle'],9:['LAGUS3'],11:['LAGUS3'],12:['LAGUS3'],13:['LAGUS3']})[chapter];
+ if(diagrams){
+  for(const name of diagrams)extra.push('<a href="demo-view.html#'+name+'" target="_blank" rel="noopener">ดู '+name+'.bdf ↗</a>');
+  extra.push('<span>ใน Quartus กด Ctrl + O เปิด .bdf แล้วกด Ctrl + Alt + W เพื่อดูทั้งวงจร</span>');
+ }
  if(chapter===7)extra.push('<a href="left-check.csv" download>ผลเทียบ 4 รอบ ↓</a>');
  if(chapter>=10&&chapter<=13)extra.push('<a href="markers.csv" download>จุดหยุดกราฟ ↓</a>');
  for(const time of edgeLinks[chapter]||[]){
